@@ -1,3 +1,7 @@
+# 2026-11-24 · #125·#130 Main25 승인 음성 연결
+
+제품 `751c8458b203b55ad71355b5f7d267bd4bc7c4fd`. Main25 WAV 실물·화자·원문 9/9 대조, Unity 6000.6.5f1 호환 QA에서 실제 Clip 9/9 및 네 구간 순서 PASS. 기존 Main24 및 승인 음성 보존. 원본 클린 Import와 실제 장치 청취 미검증. [음성 검증 보고](Issue125_130_Main25_ApprovedVoice_20261124.md)
+
 # 2026-11-24 · #130 Chapter3 Main24~25 격리 구현 완료
 
 Main24 `939f0d82`, Main25 `c1e7dbf1`, Main24 음성 `2dc3ef00`, 통합 보완 `e8583523`. Unity 6000.6.5f1 호환 QA에서 Bootstrap Continue → Main24 보급·패배/재도전·완료 → F3 도보/휠체어·Main25 완료·Continue를 검증했습니다. 표적 223 PASS. Main24 실제 음성 Clip 10/10, Main25 임시 WAV 9건은 청취 승인 증거 대기라 텍스트로 진행합니다. 다음 작업은 Main25 음성 청취 승인 확인과 원본 클린 Import 검증입니다. #85 후보와 #124 승인 제품 보호, main 병합·Push 없음. [구현·검증 보고](Issue130_Main24_Main25_Playable_20261124.md)
