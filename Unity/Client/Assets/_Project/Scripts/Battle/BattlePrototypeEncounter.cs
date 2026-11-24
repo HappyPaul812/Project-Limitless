@@ -88,7 +88,7 @@ namespace ProjectLimitless.Battle
         {
             var party=CreateThreeVsThree(name,job,path,hp,attack,agility,null,null,monster);
             return new BattleEncounterSetup(party.Allies,new[]{CreateMonster(monster,monster.MonsterId,
-                monster.DisplayName,FormationRow.Front,0,monster.BattleAgility)});
+                monster.DisplayName,FormationRow.Rear,0,monster.BattleAgility)});
         }
         public const string GraveWightOneValidationId = "validation_grave_wight_one";
         public const string GraveWightTwoValidationId = "validation_grave_wight_two";
@@ -434,7 +434,7 @@ namespace ProjectLimitless.Battle
             return new BattleParticipantSetup(fallbackId, name, string.Empty, BattleSide.Enemies,
                 new FormationSlot(row, column), monster?.MaxHp ?? 60, attack,
                 monster != null && monster.UseDefinitionBattleAgility ? monster.BattleAgility : agility, 0,
-                monster?.MonsterId == "heatwind_hawk" ? TargetRangeType.RangedPhysical
+                (monster?.MonsterId == "heatwind_hawk" || monster?.MonsterId == "frost_owl") ? TargetRangeType.RangedPhysical
                     : monster?.MonsterId == "ember_wraith" ? TargetRangeType.Magic
                     : TargetRangeType.MeleePhysical,
                 false, BattleParticipantVisualType.EncounterMonster,
