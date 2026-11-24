@@ -1,3 +1,7 @@
+# 2026-11-24 · Issue #124 Chapter1 잡템 4종 격리 적용 마감
+
+제품 `549549a1ff197dc74686c7042c50122b661aa0f2`. 실·비늘 원화와 White Tint 연결. Unity 6000.6.5f1 호환 QA의 인벤토리 30/40/50px 표시·비늘 금색 무늬·기존 ID/수량 호환 PASS. 기존 침·젤·버튼·#85 보호. 제품 클린 Import·전체 Save 왕복 미실행. 다음 리뉴얼은 별도 발주 후 진행. [표적 검증 보고](../../Issue124_Chapter1_Loot2_Apply_20261124.md)
+
 # 2026-11-24 · Issue #123 IceBackdrop / #124 Chapter1 전리품 2종
 
 - 두 ZIP 무결성·원색 재료 판독·빙벽 개념 배치 PASS. 뱀 비늘 현행 Tint 및 화로 실물 대비 PARTIAL.

@@ -1,3 +1,7 @@
+# 2026-11-24 · Issue #124 Chapter1 잡템 4종 격리 적용 마감
+
+제품 `549549a1ff197dc74686c7042c50122b661aa0f2`. 실·비늘 원화와 White Tint 연결. Unity 6000.6.5f1 호환 QA의 인벤토리 30/40/50px 표시·비늘 금색 무늬·기존 ID/수량 호환 PASS. 기존 침·젤·버튼·#85 보호. 제품 클린 Import·전체 Save 왕복 미실행. 다음 리뉴얼은 별도 발주 후 진행. [표적 검증 보고](Issue124_Chapter1_Loot2_Apply_20261124.md)
+
 # 2026-11-24 · Issue #124 승인 기본 취소 버튼 적용
 
 제품 `f47a0908db0eaa7ef2c17e751b3556f783a30fc5`. Unity 6000.6.5f1 호환 QA에서 새 Sprite 표시와 아이템 메뉴 취소 후 명령·포커스 복귀 PASS. 기존 승인 아이콘·#85 후보 보호, 클린 Import와 Save 왕복 미실행, main 병합·Push 없음. [표적 검증 보고](Issue124_Cancel_Apply_20261124.md)
