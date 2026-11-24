@@ -1,3 +1,8 @@
+# 2026-11-24 · Issue #123 F5 구상 및 #124 도망 버튼 기술 검수
+
+- F5 북진·공용 통행로 개념 PASS, 실제 Scene·도보/휠체어 실주행과 제품 적용 HOLD. 도망 Unity 표시·활성/비활성·Field_01 복귀 PASS, 30px 포털 유사성 PARTIAL 및 최종 승인 HOLD.
+- [검수 화면과 검증 근거](../../Issue123_124_F5_Flee_Technical_Review_20261124.md). 제품·#85 보호, 제품 반영·main 병합·Push 없음.
+
 # 2026-11-24 · Issue #124 승인 기본 스킬 버튼
 
 제품 `5deda99eeeb5bb817a22dbee426f5d7d600704ed`. Unity 6000.6.5f1 호환 QA에서 실제 스킬 메뉴 열기·복귀와 활성·비활성 PASS. 기존 승인 아이콘 보존, 클린 Import·Save 왕복 미실행, #85·본편 적용 HOLD.
