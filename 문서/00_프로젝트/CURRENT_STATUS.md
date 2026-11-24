@@ -1,3 +1,7 @@
+# 2026-11-24 · #124 수호자 기본 스킬 승인 Sprite 연결
+
+제품 `931325391a3f5ae1da8c4e7f0ceb7f98a64519d9`. Unity 6000.6.5f1 표적 배치에서 도발 v1·철벽 v2·수호의 맹세 v2 로딩 및 상태 공유 PASS. 맹세 20/24px 세부 판독 PARTIAL은 기획 수용. 별도 후속 브랜치에 보존했으며 통합은 별도 승인 범위입니다. [적용 보고](Issue124_GuardianSkill3_Apply_20261124.md)
+
 # 2026-11-24 · #131 안전 통합 후보 검증 / local main 동기화 HOLD
 
 통합 제품 `5399c89b2be41c2c7ea0a0aedb36b16eb70f3120`. Unity 6000.6.5f1 클린 Import·C# 컴파일·게임 스모크 137 PASS. #85 Editor Search 예외 재현 및 원본 미커밋 변경 8경로 겹침으로 FF HOLD. 원본 local main `65cceb2d6c3283d18abec6e27d8a6f1296411f17`, 사용자 파일·저장 보호. [통합 검증 보고](Issue131_SafeIntegration_20261124.md)
