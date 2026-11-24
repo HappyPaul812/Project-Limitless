@@ -1,3 +1,7 @@
+# 2026-11-24 · #131 안전 통합 후보 검증 / local main 동기화 HOLD
+
+통합 제품 `5399c89b2be41c2c7ea0a0aedb36b16eb70f3120`. Unity 6000.6.5f1 클린 Import·C# 컴파일·게임 스모크 137 PASS. #85 Editor Search 예외 재현 및 원본 미커밋 변경 8경로 겹침으로 FF HOLD. 원본 local main `65cceb2d6c3283d18abec6e27d8a6f1296411f17`, 사용자 파일·저장 보호. [통합 검증 보고](Issue131_SafeIntegration_20261124.md)
+
 # 2026-11-24 · #125·#130 Main25 승인 음성 연결
 
 제품 `751c8458b203b55ad71355b5f7d267bd4bc7c4fd`. Main25 WAV 실물·화자·원문 9/9 대조, Unity 6000.6.5f1 호환 QA에서 실제 Clip 9/9 및 네 구간 순서 PASS. 기존 Main24 및 승인 음성 보존. 원본 클린 Import와 실제 장치 청취 미검증. [음성 검증 보고](Issue125_130_Main25_ApprovedVoice_20261124.md)
