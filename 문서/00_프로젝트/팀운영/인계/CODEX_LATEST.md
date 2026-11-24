@@ -1,3 +1,7 @@
+# 2026-11-24 · #130 Chapter3 Main24~25 격리 구현 완료
+
+Main24 `939f0d82`, Main25 `c1e7dbf1`, Main24 음성 `2dc3ef00`, 통합 보완 `e8583523`. Unity 6000.6.5f1 호환 QA에서 Bootstrap Continue → Main24 보급·패배/재도전·완료 → F3 도보/휠체어·Main25 완료·Continue를 검증했습니다. 표적 223 PASS. Main24 실제 음성 Clip 10/10, Main25 임시 WAV 9건은 청취 승인 증거 대기라 텍스트로 진행합니다. 다음 작업은 Main25 음성 청취 승인 확인과 원본 클린 Import 검증입니다. #85 후보와 #124 승인 제품 보호, main 병합·Push 없음. [구현·검증 보고](../../Issue130_Main24_Main25_Playable_20261124.md)
+
 # 2026-11-24 · Issue #124 Chapter1 잡템 4종 격리 적용 마감
 
 제품 `549549a1ff197dc74686c7042c50122b661aa0f2`. 실·비늘 원화와 White Tint 연결. Unity 6000.6.5f1 호환 QA의 인벤토리 30/40/50px 표시·비늘 금색 무늬·기존 ID/수량 호환 PASS. 기존 침·젤·버튼·#85 보호. 제품 클린 Import·전체 Save 왕복 미실행. 다음 리뉴얼은 별도 발주 후 진행. [표적 검증 보고](../../Issue124_Chapter1_Loot2_Apply_20261124.md)
