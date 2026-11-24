@@ -51,14 +51,14 @@ namespace ProjectLimitless.Battle
         // 보존하고, 런타임에 필요한 PNG만 Resources에서 Sprite로 불러오는 구조입니다.
         private static readonly Dictionary<string, string> ResourcePaths = new Dictionary<string, string>
         {
-            { Attack, "KenneyBattleIcons/sword" },
-            { Skill, "KenneyBattleIcons/star" },
+            { Attack, "BattleItemIcons/AttackButton_Original_128_RGBA" },
+            { Skill, "BattleItemIcons/SkillButton_Original_128_RGBA" },
             { Item, "BattleItemIcons/Battle_Item_Icons_128x128_Sheet" },
-            { Defend, "KenneyBattleIcons/shield" },
-            { Flee, "KenneyBattleIcons/exitRight" },
+            { Defend, "BattleItemIcons/DefendButton_Original_128_RGBA" },
+            { Flee, "BattleItemIcons/FleeButton_v2_128_RGBA" },
             // 취소는 X보다 "한 단계 뒤로 이동" 의미가 분명한 왼쪽 화살표를 사용합니다.
             // cross.png는 투사의 공격 스킬 '난도'에만 사용하고, 전투 자원 기세와 회심의 일격은 skull로 구분합니다.
-            { Cancel, "KenneyBattleIcons/arrowLeft" },
+            { Cancel, "BattleItemIcons/CancelButton_Original_128_RGBA" },
             { Acting, "KenneyBattleIcons/arrowRight" },
             // 도발은 조준점보다 "한 참가자가 특정 방향을 향하게 됨"을 보여 주는 pawn_right를 사용합니다.
             // 실제 강제 대상 판정은 Combatant가 담당하고, 이 경로는 그 결과를 읽어 보여 주기만 합니다.
