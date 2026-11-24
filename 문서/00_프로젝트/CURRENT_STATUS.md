@@ -1,3 +1,7 @@
+# 2026-11-24 · Issue #124 승인 기본 취소 버튼 적용
+
+제품 `f47a0908db0eaa7ef2c17e751b3556f783a30fc5`. Unity 6000.6.5f1 호환 QA에서 새 Sprite 표시와 아이템 메뉴 취소 후 명령·포커스 복귀 PASS. 기존 승인 아이콘·#85 후보 보호, 클린 Import와 Save 왕복 미실행, main 병합·Push 없음. [표적 검증 보고](Issue124_Cancel_Apply_20261124.md)
+
 # 2026-11-24 · Issue #124 승인 도망 버튼 v2 연결
 
 제품 `6a6fc331a5b9672834d823c30965eb9a9057f9d9`. Unity 6000.6.5f1 호환 QA에서 Battle의 새 Sprite 표시와 던전 B2 보스전 도망 차단 PASS. 공격·방어·스킬·전리품 및 #85 후보 보호. 원본 클린 Import·Save 왕복 미실행, main 병합과 원격 Push 없음. 다음 별도 작업은 승인 후 취소 버튼 검수입니다.
