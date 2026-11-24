@@ -672,6 +672,7 @@ namespace ProjectLimitless.Battle
         // 닫힌 갑각은 직접 피해가 실제로 들어갈 때만 소모하며, 다음 자기 차례 시작에도 만료됩니다.
         private Combatant iceShellOwner;
         internal void CloseIceShell(Combatant actor) => iceShellOwner = actor;
+        internal bool HasIceShell(Combatant actor) => actor != null && actor.IsAlive && iceShellOwner == actor;
         internal void ExpireIceShell(Combatant actor)
         {
             if (iceShellOwner == actor) iceShellOwner = null;

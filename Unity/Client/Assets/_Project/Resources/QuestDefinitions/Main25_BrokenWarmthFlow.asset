@@ -43,8 +43,8 @@ MonoBehaviour:
     targetId: main25_broken_flow_debrief
     requiredCount: 1
   reward:
-    Experience: 0
-    Currency: 0
+    Experience: 140
+    Currency: 55
     Items: []
   prerequisiteQuestIds:
   - main_24_first_snow_warning

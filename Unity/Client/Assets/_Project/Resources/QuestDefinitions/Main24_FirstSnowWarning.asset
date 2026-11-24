@@ -53,8 +53,8 @@ MonoBehaviour:
     targetId: main24_first_snow_debrief
     requiredCount: 1
   reward:
-    Experience: 0
-    Currency: 0
+    Experience: 130
+    Currency: 50
     Items: []
   prerequisiteQuestIds:
   - main_23_southbound_traces

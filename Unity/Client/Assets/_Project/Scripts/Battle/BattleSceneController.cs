@@ -3298,6 +3298,7 @@ namespace ProjectLimitless.Battle
             // HUD는 전투 값을 변경하지 않고 읽기 전용 ViewModel의 결과에 Sprite와 짧은 글자를 붙입니다.
             // 아이콘만으로 뜻을 전달하지 않도록 한글을 함께 두며, 상세 팝업은 기존 텍스트 중심 설명을 유지합니다.
             List<(string IconId, Sprite DirectIcon, string Label)> summaries = new List<(string, Sprite, string)>();
+            if (statusEffects.HasIceShell(combatant)) summaries.Add((BattleUiIconCatalog.Defend, null, "갑각 닫힘"));
             if (combatant == currentActor) summaries.Add((BattleUiIconCatalog.Acting, null, "행동 중"));
             foreach (BattleStatusMarker marker in statusModel.Markers)
             {

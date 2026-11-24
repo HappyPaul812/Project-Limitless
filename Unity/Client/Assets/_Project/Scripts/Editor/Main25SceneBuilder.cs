@@ -57,12 +57,29 @@ namespace ProjectLimitless.EditorTools
             var rock = Load("F3_LowFrostRock_Outcrop");
             var marker = Load("F3_FlushStone_EdgeMarker_v2");
             var ground = new GameObject("승인 설원 바닥");
-            for (int row = 0; row < 7; row++)
-                for (int column = 0; column < 6; column++)
-                    Place("설면", snow, new Vector2(-10 + column * 4, -12 + row * 4), new Vector2(4, 4), -20, ground.transform);
-            for (int row = 0; row < 7; row++)
-                Place("고갯길 · 폭 4.5", snow, new Vector2(0, -12 + row * 4), new Vector2(4.5f, 4), -19, ground.transform,
-                    new Color(.84f, .89f, .94f));
+            var frost = Enumerable.Range(1, 3).Select(i => AssetDatabase.LoadAssetAtPath<Sprite>(
+                Root + $"Resources/FrostwayVillageV10/Sprites/Frostway_Ground_ThinFrost_{i:00}.png")).ToArray();
+            var earth = AssetDatabase.LoadAssetAtPath<Sprite>(
+                Root + "Resources/FrostwayVillageV10/Sprites/Frostway_Ground_Earth_01.png");
+            if (frost.Any(tile => tile == null) || earth == null)
+                throw new InvalidOperationException("승인 서릿길 지면 Sprite 없음");
+            // 기반 타일로 영역 전체를 덮고 투명 눈은 길 밖에만 흩어 배치합니다.
+            for (int row = 0; row < 14; row++)
+                for (int column = 0; column < 12; column++)
+                {
+                    var tile = frost[(row * 5 + column * 7) % frost.Length];
+                    var point = new Vector2(-11 + column * 2, -13 + row * 2);
+                    Place("설면", tile, point - (Vector2)tile.bounds.center, new Vector2(2, 2), -20, ground.transform);
+                    if (Mathf.Abs(point.x) > 3 && (row * 3 + column) % 5 == 0)
+                        Place("가장자리 적설", snow, point, snow.bounds.size, -18, ground.transform);
+                }
+            for (int row = 0; row < 14; row++)
+            {
+                var point = new Vector2(0, -13 + row * 2);
+                var scale = new Vector2(4.5f / earth.bounds.size.x, 2 / earth.bounds.size.y);
+                Place("고갯길 · 폭 4.5", earth, point - Vector2.Scale(earth.bounds.center, scale),
+                    new Vector2(4.5f, 2), -19, ground.transform, new Color(.80f, .84f, .89f));
+            }
             Place("지면 접합 · 단일 배치", transition, new Vector2(-2.5f, -8), transition.bounds.size, -17, ground.transform);
             for (int i = 0; i < 8; i++)
             {

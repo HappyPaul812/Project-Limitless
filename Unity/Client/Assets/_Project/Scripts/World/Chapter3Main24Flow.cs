@@ -88,6 +88,11 @@ namespace ProjectLimitless.World
                         });
                     return true;
                 case Main23Site.Kind.Supply:
+                    if (Step != 1)
+                    {
+                        Show(new[] { "한기에 걸린 동료에게는 행동 가능한 아군이 어묵탕을 써 주세요." }, "main24_supply_reminder", null);
+                        return true;
+                    }
                     ShowStory(() =>
                     {
                         if (Step != 1) return;
