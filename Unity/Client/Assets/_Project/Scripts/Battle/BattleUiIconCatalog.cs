@@ -55,7 +55,7 @@ namespace ProjectLimitless.Battle
             { Skill, "BattleItemIcons/SkillButton_Original_128_RGBA" },
             { Item, "BattleItemIcons/Battle_Item_Icons_128x128_Sheet" },
             { Defend, "BattleItemIcons/DefendButton_Original_128_RGBA" },
-            { Flee, "KenneyBattleIcons/exitRight" },
+            { Flee, "BattleItemIcons/FleeButton_v2_128_RGBA" },
             // 취소는 X보다 "한 단계 뒤로 이동" 의미가 분명한 왼쪽 화살표를 사용합니다.
             // cross.png는 투사의 공격 스킬 '난도'에만 사용하고, 전투 자원 기세와 회심의 일격은 skull로 구분합니다.
             { Cancel, "KenneyBattleIcons/arrowLeft" },
