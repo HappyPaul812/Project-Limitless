@@ -36,7 +36,7 @@ namespace ProjectLimitless.World
         public static Main23Site CurrentSite()
         {
             if (SceneManager.GetActiveScene().name == Main24F2Traversal.SceneId)
-                return Object.FindObjectsByType<Main23Site>(FindObjectsSortMode.None).FirstOrDefault(x => x.SiteKind == (Step == 4 || Step == 6 ? Main23Site.Kind.F2Observe : Main23Site.Kind.F2Return));
+                return Object.FindObjectsByType<Main23Site>(FindObjectsSortMode.None).FirstOrDefault(x => x.SiteKind == (Completed ? Main23Site.Kind.F2North : Step == 4 || Step == 6 ? Main23Site.Kind.F2Observe : Main23Site.Kind.F2Return));
             Main23Site.Kind kind = SceneManager.GetActiveScene().name != Chapter3Main23Flow.Village
                 ? Main23Site.Kind.NorthGate : Step == 1 ? Main23Site.Kind.Supply
                 : Step >= 2 ? Main23Site.Kind.LockedNorth : Main23Site.Kind.Skill;
@@ -112,14 +112,14 @@ namespace ProjectLimitless.World
                 case Main23Site.Kind.F2Observe:
                     if (Step == 4)
                         ShowStory(() => { QuestService.NotifyInteraction(Main24F2Traversal.ObserveTarget); SaveProgress(); },
-                            new DialogueLine("serin", "세린", "날개를 펼칠 때 주변 눈이 한곳으로 모여요. 조심하세요.", "main24_serin_003"),
-                            new DialogueLine("haren", "하렌", "태온, 네가 괜히 앞에 나설 필요 없잖아.", "main24_haren_001"),
-                            new DialogueLine("taeon", "태온", "형, 먼저 어떤 공격인지 보고 대비하자는 거야.", "main24_taeon_001"),
-                            new DialogueLine("haren", "하렌", "…그래. 계속 말해 봐.", "main24_haren_002"));
+                            new DialogueLine("companion_serin", "세린", "날개를 펼칠 때 주변 눈이 한곳으로 모여요. 조심하세요.", "main24_serin_003"),
+                            new DialogueLine("story_haren", "하렌", "태온, 네가 괜히 앞에 나설 필요 없잖아.", "main24_haren_001"),
+                            new DialogueLine("companion_taeon", "태온", "형, 먼저 어떤 공격인지 보고 대비하자는 거야.", "main24_taeon_001"),
+                            new DialogueLine("story_haren", "하렌", "…그래. 계속 말해 봐.", "main24_haren_002"));
                     else if (Step == 6)
                         ShowStory(() => { QuestService.NotifyInteraction(Debrief); SaveProgress(); },
-                            new DialogueLine("miel", "미엘", "한기에 걸린 동료는 다른 사람이 도와야 해요.", "main24_miel_002"),
-                            new DialogueLine("paul", "폴", "추위가 더 깊은 곳에서 흘러오는 모양입니다.", "main24_paul_002"),
+                            new DialogueLine("companion_miel", "미엘", "한기에 걸린 동료는 다른 사람이 도와야 해요.", "main24_miel_002"),
+                            new DialogueLine("companion_paul", "폴", "추위가 더 깊은 곳에서 흘러오는 모양입니다.", "main24_paul_002"),
                             new DialogueLine("", "플레이어", "고갯길로 가서 원인을 찾아봅시다.", "main24_player_debrief"));
                     else
                         Show(new[] { "서린 가지 사이로 눈 덮인 흔적이 이어집니다." }, "main24_first_snow_inspected", null);
@@ -163,10 +163,10 @@ namespace ProjectLimitless.World
         {
             if (Step != 3) { travel(); return; }
             ShowStory(travel,
-                new DialogueLine("serin", "세린", "첫눈이네요. 장갑을 더 챙기길 잘했어요.", "main24_serin_001"),
-                new DialogueLine("miel", "미엘", "저는 어묵탕부터 생각나는데요?", "main24_miel_001"),
-                new DialogueLine("serin", "세린", "그건 비상용이에요!", "main24_serin_002"),
-                new DialogueLine("paul", "폴", "두 분 다 준비는 확실하시군요.", "main24_paul_001"));
+                new DialogueLine("companion_serin", "세린", "첫눈이네요. 장갑을 더 챙기길 잘했어요.", "main24_serin_001"),
+                new DialogueLine("companion_miel", "미엘", "저는 어묵탕부터 생각나는데요?", "main24_miel_001"),
+                new DialogueLine("companion_serin", "세린", "그건 비상용이에요!", "main24_serin_002"),
+                new DialogueLine("companion_paul", "폴", "두 분 다 준비는 확실하시군요.", "main24_paul_001"));
         }
 
         internal static void ShowStory(System.Action completed, params DialogueLine[] lines)

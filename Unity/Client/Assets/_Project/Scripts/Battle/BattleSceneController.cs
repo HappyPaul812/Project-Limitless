@@ -284,8 +284,8 @@ namespace ProjectLimitless.Battle
             MonsterDefinition guardian = monsterDefinitions.FirstOrDefault(item => item.MonsterId == "monster_seal_guardian");
             MonsterDefinition warden = monsterDefinitions.FirstOrDefault(item => item.MonsterId == "monster_silent_warden");
             BattleEncounterSetup setup;
-            if (ProjectLimitless.World.Main24FrostOwlCandidate.IsEncounter)
-                setup = BattlePrototypeEncounterFactory.CreateMain24OwlCandidate(playerName,
+            if (Main24FrostOwlCandidate.IsEncounter || BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
+                setup = BattlePrototypeEncounterFactory.CreateNorthStoryEncounter(playerName,
                     GameSessionData.SelectedJobId,GameSessionData.SelectedPlayerPathId,
                     CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId,growth),playerAttack,agility,
                     BattleEncounterContext.Monster);
@@ -932,6 +932,7 @@ namespace ProjectLimitless.Battle
 
             currentActor = turnOrder.TakeNext(AllCombatants);
             if (currentActor == null) return;
+            statusEffects.ExpireIceShell(currentActor);
             opportunityOpen = true; activeOpportunityId++; activeOpportunityBlocked = false;
             currentActor.BeginTurn();
             skillCooldowns.BeginActorTurn(currentActor);
@@ -2438,9 +2439,28 @@ namespace ProjectLimitless.Battle
             StartCoroutine(ReturnAfterDelay(false));
         }
 
+        private int iceBeetleAction;
+
         private IEnumerator EnemyAction()
         {
             yield return new WaitForSeconds(.55f);
+            if (BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
+            {
+                if (iceBeetleAction++ % 4 == 1)
+                {
+                    statusEffects.CloseIceShell(currentActor);
+                    messageText.text = "얼음갑충이 갑각을 닫았습니다. 다음 직접 피해를 한 번 줄입니다.";
+                    RefreshCombatantViews(null);
+                    yield return new WaitForSeconds(.65f);
+                    FinishCurrentAction();
+                    yield break;
+                }
+                var victim = ChooseEnemyTarget(currentActor,
+                    TargetResolver.ResolveHostileTargets(currentActor, allies, currentActor.BasicRange));
+                if (victim != null) PlayBasicAttack(currentActor, victim, 110, "갑각 밀치기");
+                else FinishCurrentAction();
+                yield break;
+            }
             if (currentActor == main20Boss.Boss)
             { yield return PlayMain20Action(currentActor, main20Boss.TakeAction()); yield break; }
             if (participantSetups.TryGetValue(currentActor, out BattleParticipantSetup chapter2Setup)
