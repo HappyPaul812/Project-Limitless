@@ -1,3 +1,6 @@
+# 2026-11-24 · Issue #124 승인 아이콘 3종
+
+독침벌 침 Organic v2·초원 슬라임 젤 White Tint 및 공격 버튼 오리지널 아이콘을 격리 브랜치에 적용했습니다. 제품 SHA `39fa4576e1ae984c09684ac14f56e48f1d541ca1`. Unity 6000.6.5f1 호환 QA 복제본에서 실제 인벤토리 및 공격 활성·비활성·단회 피해 확인. 30px 침끝 가독성 PARTIAL, 본편 적용과 #85 HOLD 유지.
 # 2026-11-23 마감 (#128)
 
 빙각 수호체·승인 BGM 4곡·서리들쥐 1/6·전리품 6종 통합 `e5d58a840e1ee18524af9959ee84f195932d2542`. Unity 6000.6.5f1 격리 Play 11 PASS, 호환 패키지에서 전체 컴파일 및 참조 10 PASS. Git 원본 패키지 #85 HOLD. F3/F5 정식 연결, #124 시안 및 Main24 TTS Runtime HOLD. 로컬 동기화와 원격 복구 실제 SHA는 [Issue #128](https://github.com/HappyPaul812/Project-Limitless/issues/128)에 기록합니다.
