@@ -1,3 +1,8 @@
+# 2026-11-24 · Issue #123 IceBackdrop / #124 Chapter1 전리품 2종
+
+- 두 ZIP 무결성·원색 재료 판독·빙벽 개념 배치 PASS. 뱀 비늘 현행 Tint 및 화로 실물 대비 PARTIAL.
+- [표적 검수 보고](../../Issue123_124_Loot2_IceBackdrop_Targeted_QA_20261124.md). 최종 승인과 제품 반영 HOLD. 기존 취소 적용 및 승인 원본 보호, main 병합·Push 없음.
+
 # 2026-11-24 · Issue #124 승인 기본 취소 버튼 적용
 
 제품 `f47a0908db0eaa7ef2c17e751b3556f783a30fc5`. Unity 6000.6.5f1 호환 QA에서 새 Sprite 표시와 아이템 메뉴 취소 후 명령·포커스 복귀 PASS. 기존 승인 아이콘·#85 후보 보호, 클린 Import와 Save 왕복 미실행, main 병합·Push 없음. [표적 검증 보고](../../Issue124_Cancel_Apply_20261124.md)
