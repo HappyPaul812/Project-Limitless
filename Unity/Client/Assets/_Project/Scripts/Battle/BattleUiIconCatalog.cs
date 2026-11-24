@@ -52,7 +52,7 @@ namespace ProjectLimitless.Battle
         private static readonly Dictionary<string, string> ResourcePaths = new Dictionary<string, string>
         {
             { Attack, "BattleItemIcons/AttackButton_Original_128_RGBA" },
-            { Skill, "KenneyBattleIcons/star" },
+            { Skill, "BattleItemIcons/SkillButton_Original_128_RGBA" },
             { Item, "BattleItemIcons/Battle_Item_Icons_128x128_Sheet" },
             { Defend, "BattleItemIcons/DefendButton_Original_128_RGBA" },
             { Flee, "KenneyBattleIcons/exitRight" },
