@@ -949,3 +949,33 @@ MonoBehaviour:
   - id: main21_haren_haren_03
     clip: {fileID: 8300000, guid: 60f8d8bc334faa64f89cb5e2c574a672, type: 3}
     speakerId: story_haren
+  - id: main24_serin_001
+    clip: {fileID: 8300000, guid: e114a1688244467085eb40ee14ec836f, type: 3}
+    speakerId: companion_serin
+  - id: main24_miel_001
+    clip: {fileID: 8300000, guid: d494d3dbf2504c7ba18592cae7de1788, type: 3}
+    speakerId: companion_miel
+  - id: main24_serin_002
+    clip: {fileID: 8300000, guid: d116e348ab9d478683562b4491069014, type: 3}
+    speakerId: companion_serin
+  - id: main24_paul_001
+    clip: {fileID: 8300000, guid: e6c842d62d454c5085ee6f92297db51e, type: 3}
+    speakerId: companion_paul
+  - id: main24_serin_003
+    clip: {fileID: 8300000, guid: e15453f8e1ad422190b3d18dfdda6ac7, type: 3}
+    speakerId: companion_serin
+  - id: main24_haren_001
+    clip: {fileID: 8300000, guid: c95864bed7594ddead4c06df2be7cb95, type: 3}
+    speakerId: story_haren
+  - id: main24_taeon_001
+    clip: {fileID: 8300000, guid: 936518326ed54554a71d9a59db38e21d, type: 3}
+    speakerId: companion_taeon
+  - id: main24_haren_002
+    clip: {fileID: 8300000, guid: 31077e832e6f4edbacc05cceeaa1f49a, type: 3}
+    speakerId: story_haren
+  - id: main24_miel_002
+    clip: {fileID: 8300000, guid: 60521b5f4ff94a7eaceced27be10976b, type: 3}
+    speakerId: companion_miel
+  - id: main24_paul_002
+    clip: {fileID: 8300000, guid: df0e7d37b6814b1ca256cb782b686e11, type: 3}
+    speakerId: companion_paul
