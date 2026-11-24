@@ -51,7 +51,7 @@ namespace ProjectLimitless.Battle
         // 보존하고, 런타임에 필요한 PNG만 Resources에서 Sprite로 불러오는 구조입니다.
         private static readonly Dictionary<string, string> ResourcePaths = new Dictionary<string, string>
         {
-            { Attack, "KenneyBattleIcons/sword" },
+            { Attack, "BattleItemIcons/AttackButton_Original_128_RGBA" },
             { Skill, "KenneyBattleIcons/star" },
             { Item, "BattleItemIcons/Battle_Item_Icons_128x128_Sheet" },
             { Defend, "KenneyBattleIcons/shield" },
