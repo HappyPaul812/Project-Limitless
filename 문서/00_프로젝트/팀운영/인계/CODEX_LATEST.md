@@ -1,3 +1,7 @@
+# 2026-11-27 · #124 마도사 3종 적용
+
+제품 a4825b7c1913e4e845a6d873bdd9f7fbde4404c5. Unity6000.6.5f1 Battle 8 PASS·종료 0. 실제 버튼·상세 및 화상/가이아 HUD 공유, 감전 별도. [적용 보고](../../Issue124_Mage_Approved_Apply_20261127.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
 # 2026-11-27 · #124 사수·투사·치유사 승인 9종 적용
 
 제품 7c05706ddbce17d3cc76299faf0d45f197276f34. 제품 Unity6000.6.5f1 Battle 12 PASS, 회심/기세 HUD 공유 및 9종 버튼·상세 확인. 동료 공통 아이콘, 야수별 연출 유지. [적용 보고](../../Issue124_ApprovedSkills_Apply_20261127.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
