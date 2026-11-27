@@ -2384,8 +2384,11 @@ namespace ProjectLimitless.Battle
             actorView.CharacterAnimation?.PlaySkill();
             if (actionPresenter == null) actionPresenter = gameObject.AddComponent<BattleActionPresenter>();
             bool executed = false;
+            RectTransform[] protectedAllyRoots = combatantViews
+                .Where(pair => pair.Key != actor && pair.Key.Side == actor.Side && pair.Key.IsAlive)
+                .Select(pair => pair.Value.ActionRoot).ToArray();
             StartCoroutine(actionPresenter.PlayGuardianCover(
-                actorView.ActionRoot, battleFont, BattleGuardianCoverVisuals.LoadProtectionFrames(),
+                actorView.ActionRoot, protectedAllyRoots, battleFont, BattleGuardianCoverVisuals.LoadProtectionFrames(),
                 () =>
                 {
                     executed = skillExecutor.ExecuteGuardianCover(actor, skill, out string result);
