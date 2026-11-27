@@ -110,9 +110,10 @@ namespace ProjectLimitless.EditorTools
                 }
                 if (count != 15) throw new Exception($"15개 대신 {count}개 스킬 검증됨");
 
-                // Unity가 런타임 Sprite를 파괴했지만 정적 캐시 참조는 남은 상황을 재현합니다.
+                // 마도사 두 아이콘의 런타임 Sprite만 파괴해 정적 캐시 복구를 재현합니다.
+                // 정화는 정식 PNG Sprite를 사용하므로 이 파괴 검사에서 제외합니다.
                 foreach (string id in new[] { BattleUiIconCatalog.MageFireballSkill,
-                    BattleUiIconCatalog.MageThunderboltSkill, BattleUiIconCatalog.HealerCleanseSkill })
+                    BattleUiIconCatalog.MageThunderboltSkill })
                 {
                     Sprite stale = BattleUiIconCatalog.LoadSkillButtonIcon(id);
                     UnityEngine.Object.DestroyImmediate(stale);
