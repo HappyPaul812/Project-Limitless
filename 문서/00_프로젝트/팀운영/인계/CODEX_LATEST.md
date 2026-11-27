@@ -1,3 +1,7 @@
+# 2026-11-27 · #125 Main26 승인 음성 연결
+
+제품 0a2cead1270f758f0776444b908db3ac487a6dd4. Unity 6000.6.5f1 F4에서 승인 음성 22개 순차 재생과 무음 4개 확인. 기기 출력 청취는 별도 미실시. [검수 보고](../../Issue125_Main26_ApprovedVoice_20261127.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
 # 2026-11-27 · #130 Main26 사라지는 피난처
 
 제품 `bbee953023f8b1d5f0f63ca918838aea8ed64593`. F4 왕복·정령·단회 보급·대사 완료 Unity 38 PASS. Main26 음성 HOLD, Main27 미구현. [구현 보고](../../Issue130_Main26_20261127.md)
