@@ -1,6 +1,6 @@
 # 2026-11-27 · #132 원본 로컬 동기화 PASS
 
-원본 local main dcc0a90ff037480a11f89a4ac73f08b3baceb864. Unity 6000.6.5f1 Resolve·컴파일·씬 28개 확인. 원본 AI Inference·App UI 및 #85 보존, 원격 그대로. [동기화 보고](../../Issue132_LocalSync_20261127.md)
+원본 local main dcc0a90ff037480a11f89a4ac73f08b3baceb864. Unity 6000.6.5f1 Resolve·컴파일·씬 28개 확인. 원본 AI Inference·App UI 및 #85 보존, 원격 main과 이전 복구 ref 그대로. 최종 복구 backup/2026-11-27-final-sync e8aa097415bda2a0727ee701b2cffb837a1ddbaa, 복구 PASS. [동기화 보고](../../Issue132_LocalSync_20261127.md)
 
 # 2026-11-27 · #132 마감
 

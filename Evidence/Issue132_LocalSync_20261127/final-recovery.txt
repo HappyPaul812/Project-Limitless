@@ -1,0 +1,1 @@
+PASS independent fetch, full checkout, git fsck, exact tree, SHA256 7/7, 28 scene GUIDs, 845 user paths untouched, existing refs unchanged.
