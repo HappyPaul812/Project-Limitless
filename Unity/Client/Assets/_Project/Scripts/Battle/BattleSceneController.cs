@@ -543,9 +543,10 @@ namespace ProjectLimitless.Battle
             Image marker = MakeImage(hitObject.transform, "GroundMarker", Color.clear);
             SetRect(marker.rectTransform, new Vector2(.5f, .12f), new Vector2(104, 7));
             BattleParticipantSetup setup = participantSetups[combatant];
+            MonsterDefinition visualDefinition = BattleVisualResolver.ResolveMonsterPresentation(setup.MonsterDefinition);
             Sprite sprite = setup.VisualType == BattleParticipantVisualType.Player ? BattleEncounterContext.PlayerBattleSprite
                 : setup.VisualType == BattleParticipantVisualType.EncounterMonster
-                    ? BattleVisualResolver.ResolveMonsterIdleSprite(setup.MonsterDefinition, BattleEncounterContext.MonsterBattleSprite)
+                    ? BattleVisualResolver.ResolveMonsterIdleSprite(visualDefinition, BattleEncounterContext.MonsterBattleSprite)
                     : null;
             bool placeholder = setup.VisualType == BattleParticipantVisualType.PrototypeCompanion;
             if (setup.Id == ProjectLimitless.World.Chapter2IntroFlow.SerinId)
@@ -567,17 +568,17 @@ namespace ProjectLimitless.Battle
             // Sprite를 HitArea 중앙보다 조금 아래에 두어 위쪽 StatusAnchor와 시각적으로 분리합니다.
             Vector2 displaySize = characterAnimation != null ? new Vector2(145, 145) : placeholder ? new Vector2(82, 104) : combatant.Side == BattleSide.Allies
                 ? new Vector2(112, 126) : new Vector2(136, 112);
-            if (setup.MonsterDefinition != null && setup.MonsterDefinition.UsesSpriteSheetAnimation)
-                displaySize *= setup.MonsterDefinition.VisualScale;
+            if (visualDefinition != null && visualDefinition.UsesSpriteSheetAnimation)
+                displaySize *= visualDefinition.VisualScale;
             SetRect(spriteImage.rectTransform, new Vector2(.5f, .45f), displaySize);
             MonsterSpriteSheetAnimation monsterAnimation = null;
-            if (setup.MonsterDefinition != null && setup.MonsterDefinition.UsesSpriteSheetAnimation)
+            if (visualDefinition != null && visualDefinition.UsesSpriteSheetAnimation)
             {
                 monsterAnimation = spriteImage.gameObject.AddComponent<MonsterSpriteSheetAnimation>();
-                monsterAnimation.Configure(spriteImage, setup.MonsterDefinition);
+                monsterAnimation.Configure(spriteImage, visualDefinition);
                 // 적은 화면 왼쪽에서 오른쪽의 아군을 바라봅니다. Pilot Bee 원본이 우향이므로 그대로 두고,
                 // 반대 방향 원본인 새 몬스터만 X축을 런타임에 뒤집어 별도 PNG를 만들지 않습니다.
-                float direction = setup.MonsterDefinition.SourceFacesRight ? 1f : -1f;
+                float direction = visualDefinition.SourceFacesRight ? 1f : -1f;
                 spriteImage.rectTransform.localScale = new Vector3(direction, 1f, 1f);
             }
             if (placeholder)
@@ -2891,6 +2892,10 @@ namespace ProjectLimitless.Battle
                 return;
             }
 
+            // 타격 시점은 외형과 맞추고, 애니메이터가 없으면 기존 조우 설정을 사용합니다.
+            float impactSeconds = actorView.MonsterAnimation?.MeleeImpactSeconds
+                ?? (participantSetups.TryGetValue(actor, out BattleParticipantSetup meleeSetup)
+                    ? meleeSetup.MonsterDefinition?.MeleeImpactSeconds ?? 0f : 0f);
             StartCoroutine(actionPresenter.PlayMeleeAttack(
                 actorView.ActionRoot,
                 targetView.ActionRoot,
@@ -2900,8 +2905,7 @@ namespace ProjectLimitless.Battle
                 onImpact,
                 onComplete,
                 actorView.MonsterAnimation == null || !actorView.MonsterAnimation.UsesApprovedAttackTiming ? null : (Func<bool>)(() => actorView.MonsterAnimation.IsAttackPlaying),
-                !strongVisual && participantSetups.TryGetValue(actor, out BattleParticipantSetup meleeSetup)
-                    ? meleeSetup.MonsterDefinition?.MeleeImpactSeconds ?? 0f : 0f));
+                strongVisual ? 0f : impactSeconds));
         }
         /// <summary>파일명 순서로 추출된 Projectile 프레임을 불러와 공용 Presenter에 전달합니다.</summary>
         private static Sprite[] LoadProjectileFrames(string resourcesPath)
