@@ -66,6 +66,7 @@ namespace ProjectLimitless.Battle
         private readonly BattleFighterResourceRuntime fighterResources = new BattleFighterResourceRuntime();
         // 승인된 F2 Owl 전투만 B 정책을 사용합니다. 다른 전투에는 냉기 부여 정책을 켜지 않습니다.
         private readonly BattleStatusEffectRuntime statusEffects = new BattleStatusEffectRuntime(
+            Main28Encounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) :
             Main24FrostOwlCandidate.IsEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) : null);
         private readonly BattleMonsterAbilityRuntime monsterAbilities = new BattleMonsterAbilityRuntime();
         private readonly BattleDungeonMonsterRuntime dungeonMonsters = new BattleDungeonMonsterRuntime();
@@ -146,6 +147,7 @@ namespace ProjectLimitless.Battle
             statusEffects.Chapter2Monsters = chapter2Monsters;
             CreateEventSystem();
             CreateInterface();
+            if (Main28Encounter) InitializeMain28();
             owlChillProductionEnabled = Main24FrostOwlCandidate.IsEncounter;
             statusEffects.GuardianInterceptionOccurred += OnGuardianInterceptionOccurred;
             turnOrder = new TurnOrderQueue();
@@ -157,6 +159,11 @@ namespace ProjectLimitless.Battle
 
         private void OnDestroy()
         {
+            if (Main28Encounter)
+            {
+                statusEffects.ColdStatusChanged -= HandleMain28ColdChange;
+                DestroyMain28Frames();
+            }
             statusEffects.ClearOverheat();
             statusEffects.ClearColdStatuses();
             ResetOwlFirstChillPattern();
@@ -284,7 +291,11 @@ namespace ProjectLimitless.Battle
             MonsterDefinition guardian = monsterDefinitions.FirstOrDefault(item => item.MonsterId == "monster_seal_guardian");
             MonsterDefinition warden = monsterDefinitions.FirstOrDefault(item => item.MonsterId == "monster_silent_warden");
             BattleEncounterSetup setup;
-            if (Main24FrostOwlCandidate.IsEncounter || BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
+            if (Main28Encounter)
+                setup = BattlePrototypeEncounterFactory.CreateMain28(playerName, GameSessionData.SelectedJobId,
+                    GameSessionData.SelectedPlayerPathId, CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth),
+                    playerAttack, agility, BattleEncounterContext.Monster);
+            else if (Main24FrostOwlCandidate.IsEncounter || BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
                 setup = BattlePrototypeEncounterFactory.CreateNorthStoryEncounter(playerName,
                     GameSessionData.SelectedJobId,GameSessionData.SelectedPlayerPathId,
                     CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId,growth),playerAttack,agility,
@@ -493,6 +504,7 @@ namespace ProjectLimitless.Battle
             Sprite chapter2Backdrop = chapter2 != null ? chapter2.Find(BattleEncounterContext.FieldSceneName, BattleEncounterContext.StableEncounterId) : null;
             Sprite backdrop = chapter3Backdrop != null ? chapter3Backdrop : chapter2Backdrop != null ? chapter2Backdrop : backgrounds != null ? backgrounds.Find(BattleEncounterContext.FieldSceneName,
                 BattleEncounterContext.StableEncounterId) : null;
+            if (Main28Encounter) backdrop = Resources.Load<Sprite>("Main28FrostTyrant/IceBackdrop");
             if (backdrop != null)
             {
                 // 얕은 전장 패널에 Fit하면 배경이 중앙에만 좁게 보입니다. 기존 전체 화면 Background에
@@ -890,7 +902,8 @@ namespace ProjectLimitless.Battle
             skillButton = MakeCommandButton(commandPanel.transform, "SkillButton", BattleUiIconCatalog.Skill, "스킬", font, new Vector2(.29f, .42f), ShowSkillMenu);
             itemButton = MakeCommandButton(commandPanel.transform, "ItemButton", BattleUiIconCatalog.Item, "아이템", font, new Vector2(.48f, .42f), ShowItemMenu);
             defendButton = MakeCommandButton(commandPanel.transform, "DefendButton", BattleUiIconCatalog.Defend, "방어", font, new Vector2(.67f, .42f), Defend);
-            fleeButton = MakeCommandButton(commandPanel.transform, "FleeButton", BattleUiIconCatalog.Flee, "도망", font, new Vector2(.86f, .42f), Flee);
+            fleeButton = MakeCommandButton(commandPanel.transform, "FleeButton", BattleUiIconCatalog.Flee, Main28Encounter ? "화로 사용" : "도망", font, new Vector2(.86f, .42f),
+                Main28Encounter ? (Action)BeginMain28Hearth : Flee);
             cancelButton = MakeAuxiliaryButton(commandPanel.transform, "CancelButton", "취소", font,
                 new Vector2(.92f, .42f), BattleUiIconCatalog.Cancel, CancelCurrentSelection);
             cancelButton.gameObject.SetActive(false);
@@ -947,6 +960,7 @@ namespace ProjectLimitless.Battle
             RefreshCombatantViews(null);
             if (currentActor.IsPlayerControlled)
             {
+                if (Main28Encounter) RecordMain28HearthOpportunity();
                 SetCancelButtonVisible(false);
                 messageText.text = $"{currentActor.DisplayName}의 행동을 선택하세요.";
                 SetCommandButtons(true);
@@ -2445,6 +2459,11 @@ namespace ProjectLimitless.Battle
         private IEnumerator EnemyAction()
         {
             yield return new WaitForSeconds(.55f);
+            if (Main28Encounter)
+            {
+                yield return PlayMain28Action(currentActor);
+                yield break;
+            }
             if (BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
             {
                 if (iceBeetleAction++ % 4 == 1)
@@ -2829,6 +2848,8 @@ namespace ProjectLimitless.Battle
                     }
                 }
                 ApplyOwlFirstChillAtImpact(actor, target, damage);
+                if (Main28Encounter && actor.IsBoss && abilityName == "얼음 발톱" && damage > 0)
+                    ShowMain28DamageVfx(target);
                 if (inflictBurn && damage > 0 && target.IsAlive)
                     statusEffects.ApplyOrRefreshBurn(target,
                         (int)Math.Max(1L, ((long)actor.Attack * 30L + 99L) / 100L), 2);
@@ -3134,6 +3155,7 @@ namespace ProjectLimitless.Battle
                 StartCoroutine(ReturnAfterDefeatDelay());
             }
             messageText.text = message;
+            if (Main28Encounter) RefreshMain28Presentation();
         }
 
         private void RecordAllyResources()
@@ -3197,7 +3219,8 @@ namespace ProjectLimitless.Battle
                     combatant, statusJob, statusSetup, skillCooldowns, fighterResources, statusEffects, pathTraits);
                 RefreshHpRow(combatant, statusModel);
             }
-            if (bossTelegraphText != null)
+            if (Main28Encounter) RefreshMain28Presentation();
+            else if (bossTelegraphText != null)
             {
                 string protectedNames = string.Join(", ", enemies.LivingMembers
                     .Where(item => !item.IsBoss && dungeonMonsters.IsProtected(item))

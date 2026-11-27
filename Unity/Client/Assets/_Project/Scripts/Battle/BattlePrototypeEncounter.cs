@@ -90,6 +90,16 @@ namespace ProjectLimitless.Battle
             return new BattleEncounterSetup(party.Allies,new[]{CreateMonster(monster,monster.MonsterId,
                 monster.DisplayName,monster.MonsterId == "frost_owl" ? FormationRow.Rear : FormationRow.Front,0,monster.BattleAgility)});
         }
+        internal static BattleEncounterSetup CreateMain28(string name, string job, string path,
+            int hp, int attack, int agility, MonsterDefinition boss)
+        {
+            var party = CreateThreeVsThree(name, job, path, hp, attack, agility, null, null, boss);
+            return new BattleEncounterSetup(party.Allies.Take(3).ToArray(), new[]
+            {
+                CreateMonster(boss, boss.MonsterId, boss.DisplayName, FormationRow.Front, 0, boss.BattleAgility, true)
+            });
+        }
+
         public const string GraveWightOneValidationId = "validation_grave_wight_one";
         public const string GraveWightTwoValidationId = "validation_grave_wight_two";
 
