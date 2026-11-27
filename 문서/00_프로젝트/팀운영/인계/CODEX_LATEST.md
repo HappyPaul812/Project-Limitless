@@ -1,3 +1,7 @@
+# 2026-11-27 · #30 설빙의 폭군 VFX 구현 준비
+
+승인 냉기 HUD/정지 VFX 재사용, 브레스·공용 입자·피격·동결괴사 KO 발주 범위 및 전투 시점 정리. Main28 실전 연결은 후속. [계획](../../Issue30_FrostTyrant_VFX_Plan_20261127.md)
+
 # 2026-11-27 · #30 설빙의 폭군 승인 원화 연결
 
 제품 `6ac382729242bb9ab25cfe2b8c487b965a2f2c9c`. 승인 원화와 실제 Battle 공용 근접 공격 및 KO·승리 경로 14 PASS. Main28 전장/퀘스트·기믹·복귀 미구현. [적용 보고](../../Issue30_FrostTyrant_Approved_Apply_20261127.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
