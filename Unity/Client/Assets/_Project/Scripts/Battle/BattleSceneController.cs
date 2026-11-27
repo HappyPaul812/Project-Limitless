@@ -67,6 +67,7 @@ namespace ProjectLimitless.Battle
         // 승인된 F2 Owl 전투만 B 정책을 사용합니다. 다른 전투에는 냉기 부여 정책을 켜지 않습니다.
         private readonly BattleStatusEffectRuntime statusEffects = new BattleStatusEffectRuntime(
             Main28Encounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) :
+            Main26WispEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, frostbiteMaxHpPercent: 4) :
             Main24FrostOwlCandidate.IsEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) : null);
         private readonly BattleMonsterAbilityRuntime monsterAbilities = new BattleMonsterAbilityRuntime();
         private readonly BattleDungeonMonsterRuntime dungeonMonsters = new BattleDungeonMonsterRuntime();
@@ -295,7 +296,7 @@ namespace ProjectLimitless.Battle
                 setup = BattlePrototypeEncounterFactory.CreateMain28(playerName, GameSessionData.SelectedJobId,
                     GameSessionData.SelectedPlayerPathId, CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth),
                     playerAttack, agility, BattleEncounterContext.Monster);
-            else if (Main24FrostOwlCandidate.IsEncounter || BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
+            else if (Main26WispEncounter || Main24FrostOwlCandidate.IsEncounter || BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
                 setup = BattlePrototypeEncounterFactory.CreateNorthStoryEncounter(playerName,
                     GameSessionData.SelectedJobId,GameSessionData.SelectedPlayerPathId,
                     CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId,growth),playerAttack,agility,
@@ -2459,6 +2460,11 @@ namespace ProjectLimitless.Battle
         private IEnumerator EnemyAction()
         {
             yield return new WaitForSeconds(.55f);
+            if (Main26WispEncounter)
+            {
+                PlayMain26WispAction(currentActor);
+                yield break;
+            }
             if (Main28Encounter)
             {
                 yield return PlayMain28Action(currentActor);
@@ -2848,6 +2854,7 @@ namespace ProjectLimitless.Battle
                     }
                 }
                 ApplyOwlFirstChillAtImpact(actor, target, damage);
+                if (Main26WispEncounter) ApplyMain26FrostbiteAtImpact(actor, target);
                 if (Main28Encounter && actor.IsBoss && abilityName == "얼음 발톱" && damage > 0)
                     ShowMain28DamageVfx(target);
                 if (inflictBurn && damage > 0 && target.IsAlive)
@@ -2893,18 +2900,20 @@ namespace ProjectLimitless.Battle
 
             if (actor.BasicRange == TargetRangeType.Magic)
             {
+                bool wispAttack = Main26WispEncounter && actor.Side == BattleSide.Enemies;
                 bool healerAttack = combatantJobs.TryGetValue(actor, out JobDefinition actorJob) && actorJob.JobId == "healer";
                 StartCoroutine(actionPresenter.PlayProjectileAttack(
                     actorView.ActionRoot,
                     targetView.ActionRoot,
                     targetView.SpriteImage,
                     battleFont,
-                    healerAttack ? LoadProjectileFrames("BattleProjectiles/HealerMagicalProjectile") : LoadProjectileFrames("BattleProjectiles/Fireball"),
+                    // 정령은 기존 기본 구체를 냉기 색으로 표시하고 불 원화를 공유하지 않습니다.
+                    wispAttack ? Array.Empty<Sprite>() : healerAttack ? LoadProjectileFrames("BattleProjectiles/HealerMagicalProjectile") : LoadProjectileFrames("BattleProjectiles/Fireball"),
                     healerAttack ? .05f : .06f,
                     healerAttack ? .24f : .35f,
                     healerAttack ? new Vector2(72f, 72f) : new Vector2(52f, 52f),
                     true,
-                    Color.white,
+                    wispAttack ? new Color(.62f, .82f, 1f, .92f) : Color.white,
                     BattleProjectileStyle.Orb,
                     .26f,
                     applyImpact,
@@ -3156,6 +3165,7 @@ namespace ProjectLimitless.Battle
             }
             messageText.text = message;
             if (Main28Encounter) RefreshMain28Presentation();
+            if (Main26WispEncounter) RefreshMain26WispDisplay();
         }
 
         private void RecordAllyResources()
@@ -3220,6 +3230,7 @@ namespace ProjectLimitless.Battle
                 RefreshHpRow(combatant, statusModel);
             }
             if (Main28Encounter) RefreshMain28Presentation();
+            else if (Main26WispEncounter) RefreshMain26WispDisplay();
             else if (bossTelegraphText != null)
             {
                 string protectedNames = string.Join(", ", enemies.LivingMembers
