@@ -1,3 +1,8 @@
+# 2026-11-27 · #124 승인 사수·투사·치유사 스킬 아이콘
+
+- #132 기반 별도 worktree에서 9종 버튼·상세 Sprite 및 회심/기세 HUD 공유 연결. 동료의 습격은 공통 Sprite, 야수별 연출 유지. 제품 7c05706ddbce17d3cc76299faf0d45f197276f34.
+- Unity 6000.6.5f1 제품 Battle 표적 12 PASS. 기세 HUD 실제 20/24px 확인. 전체 전투 및 펫 애니메이션 회귀 미실행. 원본 동기화 및 main 병합은 별도 승인 대기. [적용 보고](Issue124_ApprovedSkills_Apply_20261127.md)
+
 # 2026-11-24 · #132 개발 마감
 
 제품 `931325391a3f5ae1da8c4e7f0ceb7f98a64519d9` · Unity 6000.6.5f1 기존 통합 137 PASS 및 수호자 7 PASS 재사용. 원본 설정 충돌로 local main FF HOLD, #85 Editor Search 미해결. 원격 복구 `cede8815dc0fdcf4d81e95031167365a8b2a2244` 독립 수신·무결성 PASS. [마감 보고](Issue132_EOD_SafeCheckpoint_20261124.md) · [복구 영수증](https://github.com/HappyPaul812/Project-Limitless/issues/132).
