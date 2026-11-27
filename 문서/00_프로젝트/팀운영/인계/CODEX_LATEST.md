@@ -1,3 +1,7 @@
+# 2026-11-27 · #30 ColdVFX5 v1 검수
+
+BreathCast PASS, BreathHit·Cryonecrosis PARTIAL, Chill·Frostbite HOLD. 승인 공용 상태 VFX 유지. Unity 실제 Battle 비교판과 40프레임 검증, Main28 실전 발동 미검증. [검수 보고](../../Issue30_ColdVFX5_v1_Review_20261127.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
 # 2026-11-27 · #30 설빙의 폭군 VFX 구현 준비
 
 승인 냉기 HUD/정지 VFX 재사용, 브레스·공용 입자·피격·동결괴사 KO 발주 범위 및 전투 시점 정리. Main28 실전 연결은 후속. [계획](../../Issue30_FrostTyrant_VFX_Plan_20261127.md)
