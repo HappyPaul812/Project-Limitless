@@ -1,3 +1,7 @@
+# 2026-11-27 · #30 ColdVFX5 배치 표적 보완
+
+피격 112px·무피해 접촉 92px·동결괴사 144px 후면 후보. Unity 실제 비교판, KO 표시 8셀 1회 재생 및 정리 확인. Main28 이벤트 미연결. [검수 보고](../../Issue30_ColdVFX5_Placement_20261127.md)
+
 # 2026-11-27 · #30 ColdVFX5 v1 검수
 
 BreathCast PASS, BreathHit·Cryonecrosis PARTIAL, Chill·Frostbite HOLD. 승인 공용 상태 VFX 유지. Unity 실제 Battle 비교판과 40프레임 검증, Main28 실전 발동 미검증. [검수 보고](../../Issue30_ColdVFX5_v1_Review_20261127.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
