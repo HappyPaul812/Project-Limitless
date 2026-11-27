@@ -95,8 +95,8 @@ namespace ProjectLimitless.World
                     {
                         Chapter3Main24Flow.ShowStory(() => Advance(2, "main26_shelter"),
                             Line("", "피난 주민", "원래 이곳은 잠시 몸을 녹일 수 있었어요. 이제는 길마저 얼어서 움직이기 어렵네요."),
-                            Line("companion_miel", "미엘", "먼저 상태를 확인할게요. 서둘러 움직이지 마세요."),
-                            Line("companion_serin", "세린", "눈바람이 한곳에 모이고 있어요."));
+                            Line("companion_miel", "미엘", "먼저 상태를 확인할게요. 서둘러 움직이지 마세요.", "main26_miel_001"),
+                            Line("companion_serin", "세린", "눈바람이 한곳에 모이고 있어요.", "main26_serin_001"));
                     }
                     else if (Step == 5) ShowTea();
                     else QuestHudPresenter.Notify("얼어붙은 원정 쉼터입니다.");
@@ -106,21 +106,21 @@ namespace ProjectLimitless.World
                     {
                         if (choice != 0 || Step != 3) return;
                         Chapter3Main24Flow.ShowStory(EnterWisp,
-                            Line("companion_paul", "폴", "마력이 응축되고 있습니다. 저 공격은 한기보다 위험할 수 있어요."),
-                            Line("companion_miel", "미엘", "동상은 행동하지 못하는 동안 체력도 줄어듭니다. 연고를 준비해 주세요."));
+                            Line("companion_paul", "폴", "마력이 응축되고 있습니다. 저 공격은 한기보다 위험할 수 있어요.", "main26_paul_001"),
+                            Line("companion_miel", "미엘", "동상은 행동하지 못하는 동안 체력도 줄어듭니다. 연고를 준비해 주세요.", "main26_miel_002"));
                     });
                     return true;
                 case Main23Site.Kind.F4Evacuation when Step == 4:
                     Chapter3Main24Flow.ShowStory(() => Advance(4, "main26_evacuation"),
-                        Line("story_haren", "하렌", "위험하니까 넌 안에 있어. 내가 확인하고 올게."),
-                        Line("companion_taeon", "태온", "형, 나 혼자 하겠다는 게 아니야. 우리가 어디로 갈지 같이 정하자는 거야."),
-                        Line("story_haren", "하렌", "네가 다치면 어쩌려고!"),
-                        Line("companion_taeon", "태온", "나도 형이 다치는 건 싫어. 그래서 혼자 가게 두기 싫은 거야."),
+                        Line("story_haren", "하렌", "위험하니까 넌 안에 있어. 내가 확인하고 올게.", "main26_haren_001"),
+                        Line("companion_taeon", "태온", "형, 나 혼자 하겠다는 게 아니야. 우리가 어디로 갈지 같이 정하자는 거야.", "main26_taeon_001"),
+                        Line("story_haren", "하렌", "네가 다치면 어쩌려고!", "main26_haren_002"),
+                        Line("companion_taeon", "태온", "나도 형이 다치는 건 싫어. 그래서 혼자 가게 두기 싫은 거야.", "main26_taeon_002"),
                         Line("", "플레이어", "함께 길을 확인합시다."),
-                        Line("companion_serin", "세린", "저는 바람이 덜 부는 쪽을 볼게요."),
-                        Line("companion_paul", "폴", "바퀴와 짐수레가 지나갈 길을 확인하겠습니다."),
-                        Line("companion_miel", "미엘", "저는 주민들의 상태를 살필게요."),
-                        Line("story_haren", "하렌", "…알았어. 같이 가자."),
+                        Line("companion_serin", "세린", "저는 바람이 덜 부는 쪽을 볼게요.", "main26_serin_002"),
+                        Line("companion_paul", "폴", "바퀴와 짐수레가 지나갈 길을 확인하겠습니다.", "main26_paul_002"),
+                        Line("companion_miel", "미엘", "저는 주민들의 상태를 살필게요.", "main26_miel_003"),
+                        Line("story_haren", "하렌", "…알았어. 같이 가자.", "main26_haren_003"),
                         Line("", "피난 주민", "이제 돌아갈 길을 알겠어요. 정말 고맙습니다."));
                     return true;
                 case Main23Site.Kind.F4North:
@@ -145,20 +145,21 @@ namespace ProjectLimitless.World
                     });
                 else FinishStory();
             },
-            Line("companion_serin", "세린", "미엘 씨, 폴 씨가 요즘 미엘 씨 몫의 차부터 챙기던데요?"),
-            Line("companion_miel", "미엘", "어머, 그런 것까지 보고 계셨어요?"),
-            Line("companion_serin", "세린", "하하, 제가 사수잖아요. 놓치는 게 별로 없죠."),
-            Line("companion_miel", "미엘", "그럼 저도 조심해야겠네요."),
-            Line("companion_serin", "세린", "그런데 미엘 씨는 다른 분들 치료부터 하시면서, 정작 자기 손은 왜 늘 나중이에요?"),
-            Line("companion_miel", "미엘", "……예전에도 저한테 먼저 치료받으라고 하던 사람이 있었어요."),
-            Line("companion_serin", "세린", "그럼 이번엔 제 말도 들어 주세요. 차 식기 전에 마셔요."),
-            Line("companion_miel", "미엘", "네. 이번엔 그럴게요."));
+            Line("companion_serin", "세린", "미엘 씨, 폴 씨가 요즘 미엘 씨 몫의 차부터 챙기던데요?", "main26_serin_003"),
+            Line("companion_miel", "미엘", "어머, 그런 것까지 보고 계셨어요?", "main26_miel_004"),
+            Line("companion_serin", "세린", "하하, 제가 사수잖아요. 놓치는 게 별로 없죠.", "main26_serin_004"),
+            Line("companion_miel", "미엘", "그럼 저도 조심해야겠네요.", "main26_miel_005"),
+            Line("companion_serin", "세린", "그런데 미엘 씨는 다른 분들 치료부터 하시면서, 정작 자기 손은 왜 늘 나중이에요?", "main26_serin_005"),
+            Line("companion_miel", "미엘", "……예전에도 저한테 먼저 치료받으라고 하던 사람이 있었어요.", "main26_miel_006"),
+            Line("companion_serin", "세린", "그럼 이번엔 제 말도 들어 주세요. 차 식기 전에 마셔요.", "main26_serin_006"),
+            Line("companion_miel", "미엘", "네. 이번엔 그럴게요.", "main26_miel_007"));
         }
 
         private static void FinishStory() => Chapter3Main24Flow.ShowStory(() => Advance(5, "main26_debrief"),
-            Line("companion_taeon", "태온", "이제 더 북쪽을 확인해 보죠."), Line("story_haren", "하렌", "그래."));
+            Line("companion_taeon", "태온", "이제 더 북쪽을 확인해 보죠.", "main26_taeon_003"), Line("story_haren", "하렌", "그래.", "main26_haren_004"));
 
-        private static DialogueLine Line(string id, string speaker, string text) => new DialogueLine(id, speaker, text);
+        private static DialogueLine Line(string speakerId, string speaker, string text, string dialogueId = null) =>
+            new DialogueLine(speakerId, speaker, text, dialogueId);
 
         private static void EnterWisp()
         {
