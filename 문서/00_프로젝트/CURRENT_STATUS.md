@@ -1,3 +1,7 @@
+# 2026-11-27 · #30 Main28 설빙의 폭군 보스전
+
+- 제품 `edcf208988c9d7e26834e0475c28c3f9f24b1358`. Main28 2페이즈·화로·KO와 승패 연결, Unity 6000.6.5f1 격리 21 PASS. Main26·27 및 실제 북부 현장 씬 연결은 남아 있습니다. [구현 보고](Issue30_Main28_FrostTyrant_20261127.md)
+
 # 2026-11-27 · #30 설빙의 폭군 승인 원화 연결
 
 - #132 안전 후보와 #124 후속 기반. 승인 원화 5종을 별도 worktree의 Battle 외형으로 연결. 제품 `6ac382729242bb9ab25cfe2b8c487b965a2f2c9c`. Unity 6000.6.5f1 표적 14 PASS. Main28 진입·보스 패턴·화로·퀘스트 완료와 복귀는 미구현. [적용 보고](Issue30_FrostTyrant_Approved_Apply_20261127.md)
