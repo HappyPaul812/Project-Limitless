@@ -1,3 +1,7 @@
+# 2026-11-27 · #30 설빙의 폭군 승인 원화 연결
+
+제품 `6ac382729242bb9ab25cfe2b8c487b965a2f2c9c`. 승인 원화와 실제 Battle 공용 근접 공격 및 KO·승리 경로 14 PASS. Main28 전장/퀘스트·기믹·복귀 미구현. [적용 보고](../../Issue30_FrostTyrant_Approved_Apply_20261127.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
 # 2026-11-27 · #124 마도사 3종 적용
 
 제품 a4825b7c1913e4e845a6d873bdd9f7fbde4404c5. Unity6000.6.5f1 Battle 8 PASS·종료 0. 실제 버튼·상세 및 화상/가이아 HUD 공유, 감전 별도. [적용 보고](../../Issue124_Mage_Approved_Apply_20261127.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
