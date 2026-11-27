@@ -1,3 +1,7 @@
+# 2026-11-27 · #130 Main26 사라지는 피난처
+
+제품 `bbee953023f8b1d5f0f63ca918838aea8ed64593`. F4 왕복·정령·단회 보급·대사 완료 Unity 38 PASS. Main26 음성 HOLD, Main27 미구현. [구현 보고](Issue130_Main26_20261127.md)
+
 # 2026-11-27 · #30 Main28 설빙의 폭군 보스전
 
 - 제품 `edcf208988c9d7e26834e0475c28c3f9f24b1358`. Main28 2페이즈·화로·KO와 승패 연결, Unity 6000.6.5f1 격리 21 PASS. Main26·27 및 실제 북부 현장 씬 연결은 남아 있습니다. [구현 보고](Issue30_Main28_FrostTyrant_20261127.md)
