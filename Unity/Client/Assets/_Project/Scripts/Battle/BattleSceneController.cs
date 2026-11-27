@@ -2877,6 +2877,9 @@ namespace ProjectLimitless.Battle
             if (strongVisual) actorView.MonsterAnimation?.PlaySkill();
             else if (actorView.MonsterAnimation != null) actorView.MonsterAnimation.PlayAttack(actorView.MonsterAnimation.UsesApprovedAttackTiming);
 
+            // 직업 기본 공격만 고유 원화를 읽습니다. 적과 스킬의 공용 투사체 경로는 계속 사용합니다.
+            combatantJobs.TryGetValue(actor, out JobDefinition actorJob);
+            string allyJobId = actor.Side == BattleSide.Allies ? actorJob?.JobId : null;
             if (actor.BasicRange == TargetRangeType.RangedPhysical)
             {
                 StartCoroutine(actionPresenter.PlayProjectileAttack(
@@ -2884,7 +2887,8 @@ namespace ProjectLimitless.Battle
                     targetView.ActionRoot,
                     targetView.SpriteImage,
                     battleFont,
-                    LoadProjectileFrames("BattleProjectiles/GoldenArrow"),
+                    LoadProjectileFrames(allyJobId == "sharpshooter"
+                        ? "BattleProjectiles/Sharpshooter_Arrow" : "BattleProjectiles/GoldenArrow"),
                     .08f,
                     .35f,
                     new Vector2(52f, 52f),
@@ -2901,14 +2905,16 @@ namespace ProjectLimitless.Battle
             if (actor.BasicRange == TargetRangeType.Magic)
             {
                 bool wispAttack = Main26WispEncounter && actor.Side == BattleSide.Enemies;
-                bool healerAttack = combatantJobs.TryGetValue(actor, out JobDefinition actorJob) && actorJob.JobId == "healer";
+                bool healerAttack = actorJob?.JobId == "healer";
+                string projectilePath = allyJobId == "healer" ? "BattleProjectiles/Healer_Light"
+                    : allyJobId == "mage" ? "BattleProjectiles/Mage_BasicFire"
+                    : healerAttack ? "BattleProjectiles/HealerMagicalProjectile" : "BattleProjectiles/Fireball";
                 StartCoroutine(actionPresenter.PlayProjectileAttack(
                     actorView.ActionRoot,
                     targetView.ActionRoot,
                     targetView.SpriteImage,
                     battleFont,
-                    // 정령은 기존 기본 구체를 냉기 색으로 표시하고 불 원화를 공유하지 않습니다.
-                    wispAttack ? Array.Empty<Sprite>() : healerAttack ? LoadProjectileFrames("BattleProjectiles/HealerMagicalProjectile") : LoadProjectileFrames("BattleProjectiles/Fireball"),
+                    wispAttack ? Array.Empty<Sprite>() : LoadProjectileFrames(projectilePath),
                     healerAttack ? .05f : .06f,
                     healerAttack ? .24f : .35f,
                     healerAttack ? new Vector2(72f, 72f) : new Vector2(52f, 52f),
