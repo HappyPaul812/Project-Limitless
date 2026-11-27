@@ -1,0 +1,36 @@
+SYNC132 PACKAGE com.unity.ai.inference 2.6.1
+SYNC132 PACKAGE com.unity.dt.app-ui 2.2.4
+SYNC132 PACKAGE com.unity.2d.animation 16.0.1
+SYNC132 PACKAGE com.unity.2d.psdimporter 15.0.1
+SYNC132 PACKAGE com.unity.2d.tooling 4.0.1
+SYNC132 SCENE True Assets/_Project/Scenes/Bootstrap.unity 66a117c04f6158a4a968de1f574a1f7e
+SYNC132 SCENE True Assets/_Project/Scenes/OpeningIntro.unity 55be265063b14205df533d8f02487145
+SYNC132 SCENE True Assets/_Project/Scenes/CharacterCreation.unity 0ee8c784d66e57f4eb4054d79015dbbe
+SYNC132 SCENE True Assets/_Project/Scenes/PathSelection.unity 9e47c65d3b344da48b335da575255ffa
+SYNC132 SCENE True Assets/_Project/Scenes/JobSelection.unity 3e3506b45a814b87ba486d987cefc601
+SYNC132 SCENE True Assets/_Project/Scenes/FinalConfirmation.unity c5ab839c063d4fcf8a3f84e5968e412b
+SYNC132 SCENE True Assets/_Project/Scenes/World_StarterVillage.unity d4a08be9af5ce2b4988023a66f57091c
+SYNC132 SCENE True Assets/_Project/Scenes/Field_01.unity d3294f3ff016344428247fd60ebf23c9
+SYNC132 SCENE True Assets/_Project/Scenes/Field_02.unity f2020000000000000000000000000002
+SYNC132 SCENE True Assets/_Project/Scenes/Battle.unity aeeaf599728e4385ef7ef24ef346df45
+SYNC132 SCENE True Assets/Scenes/SampleScene.unity 8c9cfa26abfee488c85f1582747f6a02
+SYNC132 SCENE True Assets/_Project/Scenes/Field_03.unity c7d0c3fd54a7cac4fb0aa9bd648810a4
+SYNC132 SCENE True Assets/_Project/Scenes/Dungeon_01.unity 453acfb22c63c514ca143ea1112bd0ad
+SYNC132 SCENE True Assets/_Project/Scenes/Dungeon_01_B2.unity c06a4b1df50f8e34796d99de36da64cc
+SYNC132 SCENE True Assets/_Project/Scenes/Field_04_WesternBorder.unity 30df47a78f514a3e89c481bdbfebb9fd
+SYNC132 SCENE True Assets/_Project/Scenes/Arbel.unity ad86be8a1cdd4b2da606ea266b2a240b
+SYNC132 SCENE True Assets/_Project/Scenes/Field_05_WesternOutskirts.unity e8c322808c8e4bdcae75234ec2af0342
+SYNC132 SCENE True Assets/_Project/Scenes/Field_06_ScorchedTrail.unity 4b57f326013047b08fc7f923bbeda7fa
+SYNC132 SCENE True Assets/_Project/Scenes/Field_07_AshenReach.unity f6fd4898372c0a54eaa201d769ce51fe
+SYNC132 SCENE True Assets/_Project/Scenes/Field_08_RedRift.unity 1f2f58692d5f71d409dc133f36a82d83
+SYNC132 SCENE True Assets/_Project/Scenes/Field_09_ObsidianScar.unity 6ec5c808e3339c6418e29d81fc191e41
+SYNC132 SCENE True Assets/_Project/Scenes/Field_10_BurningPulse.unity 4951f4ecaa7f6b64bbb230aa84042eab
+SYNC132 SCENE True Assets/_Project/Scenes/Field_11_DeepCore.unity 7f4bb919653496c4d95b212f2b7e3abb
+SYNC132 SCENE True Assets/_Project/Scenes/World_NorthF1.unity 7f5ef746a0eb33c4581e3ab5a72e1490
+SYNC132 SCENE True Assets/_Project/Scenes/World_FrostwayVillage.unity 42a253fb196cf584b89d837a04fb56db
+SYNC132 SCENE True Assets/_Project/Scenes/World_NorthF2_CANDIDATE.unity bcd0e6f38e69dc141b741fe5247855cf
+SYNC132 SCENE True Assets/_Project/Scenes/World_NorthF3.unity b952998b7b1a4964a99a700130c8c121
+SYNC132 SCENE True Assets/_Project/Scenes/World_NorthF4.unity 47d0f1a07dd84266b600ff65652d1fc7
+SYNC132 APP bound=True path=Packages/com.unity.ai.inference/Editor/Visualizer/App UI Settings.asset title=App UI Settings
+SYNC132 RESULT True
+Unity 6000.6.5f1 batch exit 0

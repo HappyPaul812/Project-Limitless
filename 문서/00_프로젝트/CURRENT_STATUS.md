@@ -1,3 +1,7 @@
+# 2026-11-27 · #132 원본 로컬 동기화 PASS
+
+원본 local main dcc0a90ff037480a11f89a4ac73f08b3baceb864. Unity 6000.6.5f1 Resolve·컴파일·씬 28개 확인. 원본 AI Inference·App UI 및 #85 보존, 원격 그대로. [동기화 보고](Issue132_LocalSync_20261127.md)
+
 # 2026-11-27 · #132 마감
 
 통합 제품 6d232addede55d249f7ea1856c89f19db462aa5b. Unity 6000.6.5f1 최소 스모크 9 PASS. 원본 FF HOLD, Main27 구현 확인 안 됨. [마감 기록](Issue132_EOD_20261127.md)
