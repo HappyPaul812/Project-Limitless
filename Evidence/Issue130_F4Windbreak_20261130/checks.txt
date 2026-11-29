@@ -1,0 +1,6 @@
+manifest illustration|pivot=(-4.80, -4.00, 0.00)|spriteBounds=Center: (-4.80, -3.00, 0.00), Extents: (1.50, 1.00, 0.10)|staticBoundsHits=|decorBoundsHits=Conifer@(-5.10, -5.00, 0.00)
+west trial|pivot=(-4.00, -3.65, 0.00)|spriteBounds=Center: (-4.00, -2.65, 0.00), Extents: (1.50, 1.00, 0.10)|staticBoundsHits=|decorBoundsHits=Conifer@(-5.10, 0.00, 0.00),Conifer@(-5.10, -5.00, 0.00)
+east trial|pivot=(4.00, -6.50, 0.00)|spriteBounds=Center: (4.00, -5.50, 0.00), Extents: (1.50, 1.00, 0.10)|staticBoundsHits=|decorBoundsHits=Conifer@(5.20, -8.00, 0.00),Conifer@(5.20, -3.00, 0.00)
+route|samples=198|blocked=0|widthWU=4.5|radius=.52
+wheelchair|sprite=Physical_Fighter_Female_Frame_00|body=(-3.44, -5.00)|collider=(1.00, 1.00, 0.00)
+reuse|fire=LL_C2_Arbel_Campfire_128_v1|firePPU=128|resident=OGA07_Resident01_HandFix_v2_Approved|residentPPU=360.5

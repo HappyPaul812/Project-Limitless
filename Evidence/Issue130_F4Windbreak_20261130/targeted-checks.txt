@@ -1,0 +1,35 @@
+Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+I26 PASS site F3North
+I26 PASS site F3North
+I26 PASS choice exists
+I26 PASS approved wheelchair visual
+I26 PASS south to shelter baseline route found
+I26 PASS south to shelter baseline body=(0.00, -4.56)
+I26 PASS 01_baseline.ActualGameViewResolution.1280
+I26 PASS 01_baseline.NoCameraRTSubstitution.1280
+I26 PASS 384x256 128PPU bottom-center
+I26 PASS real 72px/WU
+I26 PASS 02_manifest_position.ActualGameViewResolution.1280
+I26 PASS 02_manifest_position.NoCameraRTSubstitution.1280
+I26 PASS 03_west_trial.ActualGameViewResolution.1280
+I26 PASS 03_west_trial.NoCameraRTSubstitution.1280
+I26 PASS 04_east_trial.ActualGameViewResolution.1280
+I26 PASS 04_east_trial.NoCameraRTSubstitution.1280
+I26 PASS northbound with opaque-footprint proxy route found
+I26 PASS northbound with opaque-footprint proxy body=(0.00, 9.44)
+I26 PASS southbound with opaque-footprint proxy route found
+I26 PASS southbound with opaque-footprint proxy body=(0.00, -9.44)
+I26 PASS wheelchair shelter front approach with proxy route found
+I26 PASS wheelchair shelter front approach with proxy body=(-3.44, -5.00)
+I26 PASS 05_wheelchair_approach.ActualGameViewResolution.1280
+I26 PASS 05_wheelchair_approach.NoCameraRTSubstitution.1280
+I26 PASS back to comparison anchor route found
+I26 PASS back to comparison anchor body=(-0.54, -4.50)
+I26 PASS existing reusable sprites loaded
+I26 PASS 06_reuse_both.ActualGameViewResolution.1280
+I26 PASS 06_reuse_both.NoCameraRTSubstitution.1280
+I26 PASS 07_reuse_resident_only.ActualGameViewResolution.1280
+I26 PASS 07_reuse_resident_only.NoCameraRTSubstitution.1280
+I26 PASS 08_reuse_fire_only.ActualGameViewResolution.1280
+I26 PASS 08_reuse_fire_only.NoCameraRTSubstitution.1280

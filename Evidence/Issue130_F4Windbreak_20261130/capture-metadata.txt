@@ -1,0 +1,8 @@
+01_baseline|1280x720|UnityEditor.GameView.RenderView|batch=True|camera=(0.00, -4.56, -10.00)|ortho=5|screen=1280x720|overlayCanvases=7
+02_manifest_position|1280x720|UnityEditor.GameView.RenderView|batch=True|camera=(0.00, -4.56, -10.00)|ortho=5|screen=1280x720|overlayCanvases=7
+03_west_trial|1280x720|UnityEditor.GameView.RenderView|batch=True|camera=(0.00, -4.56, -10.00)|ortho=5|screen=1280x720|overlayCanvases=7
+04_east_trial|1280x720|UnityEditor.GameView.RenderView|batch=True|camera=(0.00, -4.56, -10.00)|ortho=5|screen=1280x720|overlayCanvases=7
+05_wheelchair_approach|1280x720|UnityEditor.GameView.RenderView|batch=True|camera=(-3.09, -5.00, -10.00)|ortho=5|screen=1280x720|overlayCanvases=7
+06_reuse_both|1280x720|UnityEditor.GameView.RenderView|batch=True|camera=(-0.57, -4.50, -10.00)|ortho=5|screen=1280x720|overlayCanvases=7
+07_reuse_resident_only|1280x720|UnityEditor.GameView.RenderView|batch=True|camera=(-0.54, -4.50, -10.00)|ortho=5|screen=1280x720|overlayCanvases=7
+08_reuse_fire_only|1280x720|UnityEditor.GameView.RenderView|batch=True|camera=(-0.54, -4.50, -10.00)|ortho=5|screen=1280x720|overlayCanvases=7
