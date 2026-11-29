@@ -1,3 +1,7 @@
+## 2026-11-30 · #124 치유사 VFX 3종 표적 검수
+
+ZIP·46프레임 검증 및 Unity 6000.6.5f1 밝고 어두운 실제 Battle의 index 7·동시 재생 PASS. 후보 광채가 캐릭터와 휠체어 일부에 겹쳐 가독성 PARTIAL. F4는 기존 일반 모닥불·OGA07 주민 외형 조건부 재사용 후보, Main28 화로 보호. 격리 검수만 수행. [상세](../../Issue124_HealerVFX3_Audit_20261130.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
 # 2026-11-28 전체 마감
 
 승인 제품 6d232add 및 기존 Unity 6000.6.5f1 동기화 상태를 유지했습니다. Discord F는 원인 UNKNOWN과 Task·Worker 비활성 복귀 상태로 분리 보존합니다. [전체 통합·복구 인계](../../20261128_Final_Integration_Recovery.md)

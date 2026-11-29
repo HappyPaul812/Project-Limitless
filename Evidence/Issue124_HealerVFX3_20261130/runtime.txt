@@ -1,0 +1,53 @@
+mobility|appearance.external.v1.mobility.healer.female|Physical_Healer_Female_Frame_04
+Light|Original|HealingLight|backdrop=BattleBG_Grassland|party=3
+Light|Original|source|HealingLight|14|radiant_heal_00
+Light|Original|HealingLight|result=55,0,0|MP=60|message=플레이어의 치유의 빛! 플레이어의 HP가 55 회복되었습니다.
+Light|Original|HealingLight|UI=96|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13|targetFrames=0|duration=0.72
+Light|Original|HealingWave|backdrop=BattleBG_Grassland|party=3
+Light|Original|source|HealingWave|16|arcane_parry_sheet
+Light|Original|source|HealingLight|14|radiant_heal_00
+Light|Original|HealingWave|result=33,56,42|MP=56|message=플레이어의 회복의 파동! 아군 3명의 HP가 총 131 회복되었습니다.
+Light|Original|HealingWave|UI=180|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=14|duration=0.97
+Light|Original|Cleanse|backdrop=BattleBG_Grassland|party=3
+Light|Original|source|Cleanse|16|spectral_bloom_sheet
+Light|Original|Cleanse|result=0,0,0|MP=61|message=플레이어의 정화! 플레이어의 해로운 상태이상 1개를 제거했습니다.
+Light|Original|Cleanse|UI=132|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=0|duration=0.97
+Light|Candidate|HealingLight|backdrop=BattleBG_Grassland|party=3
+Light|Candidate|source|HealingLight|14|radiant_heal_00
+Light|Candidate|HealingLight|result=55,0,0|MP=60|message=플레이어의 치유의 빛! 플레이어의 HP가 55 회복되었습니다.
+Light|Candidate|HealingLight|UI=96|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13|targetFrames=0|duration=0.72
+Light|Candidate|HealingWave|backdrop=BattleBG_Grassland|party=3
+Light|Candidate|source|HealingWave|16|arcane_parry_sheet
+Light|Candidate|source|HealingLight|14|radiant_heal_00
+Light|Candidate|HealingWave|result=33,56,42|MP=56|message=플레이어의 회복의 파동! 아군 3명의 HP가 총 131 회복되었습니다.
+Light|Candidate|HealingWave|UI=180|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=14|duration=0.97
+Light|Candidate|Cleanse|backdrop=BattleBG_Grassland|party=3
+Light|Candidate|source|Cleanse|16|spectral_bloom_sheet
+Light|Candidate|Cleanse|result=0,0,0|MP=61|message=플레이어의 정화! 플레이어의 해로운 상태이상 1개를 제거했습니다.
+Light|Candidate|Cleanse|UI=132|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=0|duration=0.97
+Dark|Original|HealingLight|backdrop=BattleBG_Silent_Catacombs|party=3
+Dark|Original|source|HealingLight|14|radiant_heal_00
+Dark|Original|HealingLight|result=55,0,0|MP=60|message=플레이어의 치유의 빛! 플레이어의 HP가 55 회복되었습니다.
+Dark|Original|HealingLight|UI=96|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13|targetFrames=0|duration=0.72
+Dark|Original|HealingWave|backdrop=BattleBG_Silent_Catacombs|party=3
+Dark|Original|source|HealingWave|16|arcane_parry_sheet
+Dark|Original|source|HealingLight|14|radiant_heal_00
+Dark|Original|HealingWave|result=33,56,42|MP=56|message=플레이어의 회복의 파동! 아군 3명의 HP가 총 131 회복되었습니다.
+Dark|Original|HealingWave|UI=180|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=14|duration=0.97
+Dark|Original|Cleanse|backdrop=BattleBG_Silent_Catacombs|party=3
+Dark|Original|source|Cleanse|16|spectral_bloom_sheet
+Dark|Original|Cleanse|result=0,0,0|MP=61|message=플레이어의 정화! 플레이어의 해로운 상태이상 1개를 제거했습니다.
+Dark|Original|Cleanse|UI=132|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=0|duration=0.97
+Dark|Candidate|HealingLight|backdrop=BattleBG_Silent_Catacombs|party=3
+Dark|Candidate|source|HealingLight|14|radiant_heal_00
+Dark|Candidate|HealingLight|result=55,0,0|MP=60|message=플레이어의 치유의 빛! 플레이어의 HP가 55 회복되었습니다.
+Dark|Candidate|HealingLight|UI=96|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13|targetFrames=0|duration=0.72
+Dark|Candidate|HealingWave|backdrop=BattleBG_Silent_Catacombs|party=3
+Dark|Candidate|source|HealingWave|16|arcane_parry_sheet
+Dark|Candidate|source|HealingLight|14|radiant_heal_00
+Dark|Candidate|HealingWave|result=33,56,42|MP=56|message=플레이어의 회복의 파동! 아군 3명의 HP가 총 131 회복되었습니다.
+Dark|Candidate|HealingWave|UI=180|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=14|duration=0.97
+Dark|Candidate|Cleanse|backdrop=BattleBG_Silent_Catacombs|party=3
+Dark|Candidate|source|Cleanse|16|spectral_bloom_sheet
+Dark|Candidate|Cleanse|result=0,0,0|MP=61|message=플레이어의 정화! 플레이어의 해로운 상태이상 1개를 제거했습니다.
+Dark|Candidate|Cleanse|UI=132|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=0|duration=0.97

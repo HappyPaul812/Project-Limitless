@@ -1,0 +1,170 @@
+{
+  "bytes": 8846978,
+  "sha256": "d9dae90c66b3d37ea8b9704e140d5b44e3c9adcec68002400baed7e4334f6f16",
+  "zip": 73,
+  "manifest": 71,
+  "sha256sums": 72,
+  "assets": {
+    "HealingLight": {
+      "frames": 14,
+      "sha256": "917eb5a18e96d62e0c189a2df0c7e5ee4725e56ff72f4d2e609acbdcb11fe2e6",
+      "alpha_at_7": 186,
+      "gif_ms": {
+        "Preview/HealingLight_Dark.gif": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "Preview/HealingLight_Light.gif": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    "HealingWave": {
+      "frames": 16,
+      "sha256": "3cde0629d64ea43dd9aec02d7656e44cb616bdf3fb7d53f323869b841f59f478",
+      "alpha_at_7": 202,
+      "gif_ms": {
+        "Preview/HealingWave_Combined_Dark.gif": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "Preview/HealingWave_Combined_Light.gif": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "Preview/HealingWave_Dark.gif": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "Preview/HealingWave_Light.gif": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    "Cleanse": {
+      "frames": 16,
+      "sha256": "50a9341dd3b332dacf8a88893b0e3bdc75ddd54701de51d24778ae6b5b4932d0",
+      "alpha_at_7": 189,
+      "gif_ms": {
+        "Preview/Cleanse_Dark.gif": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ],
+        "Preview/Cleanse_Light.gif": [
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    }
+  }
+}
