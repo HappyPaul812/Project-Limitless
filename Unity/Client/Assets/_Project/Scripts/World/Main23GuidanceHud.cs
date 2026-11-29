@@ -63,8 +63,10 @@ public sealed class Main23GuidanceHud : MonoBehaviour
  }
  void Update(){if(group==null)return;bool show=Chapter3Main22Flow.Completed&&!WorldModalState.IsOpen;group.alpha=show?1:0;group.blocksRaycasts=group.interactable=show;if(!show)return;var target=Chapter3Main23Flow.CurrentSite();var p=FindAnyObjectByType<PlayerController>();string direction="";if(gameObject.scene.name==Main24F2Traversal.SceneId&&Chapter3Main24Flow.Step==5&&p!=null){var dist=Vector2.Distance(p.transform.position,Main24FrostOwlCandidate.EncounterPosition);direction=$"동쪽 숲길 · {dist:0.0}m → 서리올빼미";}else if(target!=null&&p!=null){var diff=target.transform.position-p.transform.position;direction=$"{(diff.y>.5f?"북":diff.y<-.5f?"남":"")}{(diff.x>.5f?"동":diff.x<-.5f?"서":"")}쪽 · {diff.magnitude:0.0}m → {target.DisplayTitle}";}
   text.text=$"Main23 · 따뜻한 땅을 떠난 자들 {(Chapter3Main23Flow.Completed?"완료":$"{Mathf.Max(0,Chapter3Main23Flow.Step+1)}/5")}\n{Chapter3Main23Flow.Hint}\n{direction}\n표식 클릭: 이동·선택 / E·F: 상호작용\nEsc: 이동·창 취소 / 우클릭: 이동 취소";
-  if(gameObject.scene.name==Chapter3Main26Flow.SceneId)
-   text.text=$"Main26 · 사라지는 피난처\n{(Chapter3Main26Flow.Completed?"완료 · 북쪽은 준비 중입니다.":QuestService.ActiveMainQuest?.CurrentObjective?.Description)}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
+  if(gameObject.scene.name==Chapter3Main27Flow.SceneId)
+   text.text=$"{Chapter3Main27Flow.Title}\n{Chapter3Main27Flow.Hint}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
+  else if(gameObject.scene.name==Chapter3Main26Flow.SceneId)
+   text.text=$"Main26 · 사라지는 피난처\n{(Chapter3Main26Flow.Completed?"완료 · 북쪽 동토의 균열로 이동할 수 있습니다.":QuestService.ActiveMainQuest?.CurrentObjective?.Description)}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
   else if(gameObject.scene.name==Chapter3Main25Flow.SceneId)
    text.text=$"Main25 · 끊어진 온맥\n{(Chapter3Main25Flow.Completed?(QuestService.ActiveMainQuest?.CurrentObjective?.Description ?? "완료 · 북쪽 백색 침엽림으로 이동할 수 있습니다."):QuestService.ActiveMainQuest?.CurrentObjective?.Description)}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
   else if(Chapter3Main23Flow.Completed)text.text=$"Main24 · 첫눈 아래의 경고\n{Chapter3Main24Flow.Hint}\n{direction}\n표식 클릭: 이동·선택 / E·F: 상호작용\nK: 무료 스킬 장착 / Esc: 취소";

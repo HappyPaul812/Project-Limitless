@@ -296,7 +296,7 @@ namespace ProjectLimitless.Battle
                 setup = BattlePrototypeEncounterFactory.CreateMain28(playerName, GameSessionData.SelectedJobId,
                     GameSessionData.SelectedPlayerPathId, CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth),
                     playerAttack, agility, BattleEncounterContext.Monster);
-            else if (Main26WispEncounter || Main24FrostOwlCandidate.IsEncounter || BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
+            else if (Main27SentinelEncounter || Main26WispEncounter || Main24FrostOwlCandidate.IsEncounter || BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
                 setup = BattlePrototypeEncounterFactory.CreateNorthStoryEncounter(playerName,
                     GameSessionData.SelectedJobId,GameSessionData.SelectedPlayerPathId,
                     CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId,growth),playerAttack,agility,
@@ -2458,11 +2458,57 @@ namespace ProjectLimitless.Battle
             StartCoroutine(ReturnAfterDelay(false));
         }
 
+        private bool Main27SentinelEncounter =>
+            BattleEncounterContext.StableEncounterId == Chapter3Main27Flow.SentinelEncounter;
+        private int sentinelAction;
+        private Combatant sentinelMarkedTarget;
+
+        private IEnumerator PlayMain27SentinelAction(Combatant actor)
+        {
+            var targets = TargetResolver.ResolveHostileTargets(actor, allies, TargetRangeType.MeleePhysical);
+            int phase = sentinelAction++ % 3;
+            if (phase == 1)
+            {
+                // 예고 행동은 피해 없이 끝나며, 표시된 대상에게만 다음 강타가 닿습니다.
+                sentinelMarkedTarget = ChooseEnemyTarget(actor, targets);
+                if (sentinelMarkedTarget != null)
+                {
+                    bossTelegraphText.text = $"{sentinelMarkedTarget.DisplayName} 대상 · 다음 행동: 균열 강타";
+                    bossTelegraphText.gameObject.SetActive(true);
+                    messageText.text = $"빙각 수호체가 팔을 들어 올렸습니다. {sentinelMarkedTarget.DisplayName}이(가) 대상입니다.";
+                    yield return new WaitForSeconds(.65f);
+                }
+                FinishCurrentAction();
+                yield break;
+            }
+
+            if (phase == 2)
+            {
+                var marked = sentinelMarkedTarget;
+                sentinelMarkedTarget = null;
+                bossTelegraphText.gameObject.SetActive(false);
+                if (marked != null && marked.IsAlive)
+                    PlayBasicAttack(actor, marked, 180, "균열 강타");
+                else
+                    FinishCurrentAction();
+                yield break;
+            }
+
+            var target = ChooseEnemyTarget(actor, targets);
+            if (target != null) PlayBasicAttack(actor, target, 110, "얼음 주먹");
+            else FinishCurrentAction();
+        }
+
         private int iceBeetleAction;
 
         private IEnumerator EnemyAction()
         {
             yield return new WaitForSeconds(.55f);
+            if (Main27SentinelEncounter)
+            {
+                yield return PlayMain27SentinelAction(currentActor);
+                yield break;
+            }
             if (Main26WispEncounter)
             {
                 PlayMain26WispAction(currentActor);

@@ -17,7 +17,11 @@ MonoBehaviour:
   monsterLevel: 21
   baseExperience: 125
   currencyReward: 32
-  lootEntries: []
+  lootEntries:
+  - itemId: material_rime_sentinel_magic_blocking_crystal
+    dropChance: 1
+    minCount: 1
+    maxCount: 1
   maxHp: 820
   encounterSupportMonster: {fileID: 0}
   fieldMoveSpeed: 0.8

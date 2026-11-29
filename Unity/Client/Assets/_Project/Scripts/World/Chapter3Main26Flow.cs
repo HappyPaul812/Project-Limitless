@@ -124,8 +124,8 @@ namespace ProjectLimitless.World
                         Line("", "피난 주민", "이제 돌아갈 길을 알겠어요. 정말 고맙습니다."));
                     return true;
                 case Main23Site.Kind.F4North:
-                    QuestHudPresenter.Notify(Completed ? "북쪽 동토의 균열 방향입니다. 다음 구간은 준비 중입니다."
-                        : "피난 주민의 안전을 먼저 확인하세요.");
+                    if (Completed) Travel("동토의 균열로 이동", Chapter3Main27Flow.SceneId, Chapter3Main27Flow.EntrySpawn);
+                    else QuestHudPresenter.Notify("피난 주민의 안전을 먼저 확인하세요.");
                     return true;
                 default:
                     return false;

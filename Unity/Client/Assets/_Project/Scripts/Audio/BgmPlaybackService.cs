@@ -15,6 +15,7 @@ namespace ProjectLimitless.Audio
         private bool westernIntroductionPlaying;
         private Coroutine transition;
         private bool battleMusicActive;
+        private bool finaleDuck;
         public AudioClip CurrentClip => loopSource != null && loopSource.clip != null &&
             AudioSettings.dspTime >= loopStart ? loopSource.clip : source != null ? source.clip : null;
 
@@ -48,6 +49,7 @@ namespace ProjectLimitless.Audio
         {
             // 소개 음악의 수명은 해당 Scene 안입니다. 전투·이동·패배 복귀에 이전 소개가 남지 않습니다.
             westernIntroductionPlaying = false;
+            finaleDuck = false;
             // Battle는 참가자를 만든 Controller의 Start가 배정합니다. 서비스 Start 순서에 따라 덮어쓰지 않습니다.
             if (scene.name != "Battle")
             {
@@ -149,8 +151,17 @@ namespace ProjectLimitless.Audio
 
         private void SetGain(float gain)
         {
-            source.volume = gain;
-            if (loopSource != null) loopSource.volume = gain;
+            float audibleGain = finaleDuck ? gain * .35f : gain;
+            source.volume = audibleGain;
+            if (loopSource != null) loopSource.volume = audibleGain;
+        }
+
+        /// <summary>Chapter3 마지막 대사의 여백에서만 BGM을 줄이고 사용자 설정은 유지합니다.</summary>
+        public void SetFinaleDuck(bool active)
+        {
+            if (SceneManager.GetActiveScene().name != ProjectLimitless.World.Chapter3Main27Flow.SceneId) return;
+            finaleDuck = active;
+            SetGain(1f);
         }
 
         private void CancelTransition()

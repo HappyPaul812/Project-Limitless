@@ -61,11 +61,11 @@ namespace ProjectLimitless.World
                             QuestHudPresenter.Notify("설빙의 폭군 전투를 시작할 수 없습니다.");
                     });
                 },
-                new DialogueLine("companion_serin", "세린", "화로에서 나오는 빛을 저 괴물의 냉기가 가로막고 있어요."),
-                new DialogueLine("companion_paul", "폴", "화로의 마력은 아직 살아 있습니다. 저 힘이라면 놈의 냉기를 걷어낼 수 있을 겁니다."),
-                new DialogueLine("companion_miel", "미엘", "한 사람에게 동결괴사가 세 번 쌓이면 전투불능이 될 수 있어요. 두 번이라도 위험합니다."),
-                new DialogueLine("story_haren", "하렌", "태온, 어떻게 할까?"),
-                new DialogueLine("companion_taeon", "태온", "저 화로를 이용하자. 누구든 위험해지면 서로 도와주면 돼."),
+                new DialogueLine("companion_serin", "세린", "화로에서 나오는 빛을 저 괴물의 냉기가 가로막고 있어요.", "main28_serin_001"),
+                new DialogueLine("companion_paul", "폴", "화로의 마력은 아직 살아 있습니다. 저 힘이라면 놈의 냉기를 걷어낼 수 있을 겁니다.", "main28_paul_001"),
+                new DialogueLine("companion_miel", "미엘", "한 사람에게 동결괴사가 세 번 쌓이면 전투불능이 될 수 있어요. 두 번이라도 위험합니다.", "main28_miel_001"),
+                new DialogueLine("story_haren", "하렌", "태온, 어떻게 할까?", "main28_haren_001"),
+                new DialogueLine("companion_taeon", "태온", "저 화로를 이용하자. 누구든 위험해지면 서로 도와주면 돼.", "main28_taeon_001"),
                 new DialogueLine("", "플레이어", "준비되면 들어갑시다."));
                 return true;
             }
@@ -76,9 +76,9 @@ namespace ProjectLimitless.World
                 QuestService.NotifyInteraction(DebriefId);
                 Chapter3Main23Flow.Save();
             },
-            new DialogueLine("companion_serin", "세린", "눈발이… 잦아들고 있어요."),
-            new DialogueLine("companion_paul", "폴", "온기가 다시 흐르기 시작했습니다."),
-            new DialogueLine("companion_miel", "미엘", "다들 괜찮으세요? 우선 안전한 곳으로 가요."));
+            new DialogueLine("companion_serin", "세린", "눈발이… 잦아들고 있어요.", "main28_serin_002"),
+            new DialogueLine("companion_paul", "폴", "온기가 다시 흐르기 시작했습니다.", "main28_paul_002"),
+            new DialogueLine("companion_miel", "미엘", "다들 괜찮으세요? 우선 안전한 곳으로 가요.", "main28_miel_002"));
             return true;
         }
     }
