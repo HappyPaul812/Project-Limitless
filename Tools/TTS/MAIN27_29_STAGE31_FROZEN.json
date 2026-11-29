@@ -1,0 +1,601 @@
+{
+  "schema": "LIMITLESS_MAIN27_29_STAGE31_20261130",
+  "model": "gemini-3.8-flash-tts",
+  "source_git_blob_sha": "93c6920ae7ea31312044333deae82a97375cc67a",
+  "protected_main24": [
+    {
+      "stage_id": "ch3stage_main24_serin_001",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "6bf00d66d0b230cb339d0a68079272a9fc2f1510f254a0cff365751b53f14464",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_miel_001",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "1097dabc14a3958f51b97e2b7e72eef3751782725b018a9ef1e70806ef1ca7dd",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_serin_002",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "20d863e8a6888ef25bc793c3aeba608b6f7d5dcc20053905f10191582ed3eeca",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_paul_001",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "b004762334254582f2a773e1fb1a8a54557e230b2c5333e84106dd1d70037a71",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_serin_003",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "468de099c712bce509325da740f7105f59e5bf91d67999501c8a7b2f8026dca5",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_haren_001",
+      "speaker_id": "story_haren",
+      "measured_sha256": "6dcb313bf20fcaa632785c2b881bd579433adf3bbb8f769548499342f3bf0dde",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_taeon_001",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "c770f38af11d76bc7223ff8e1809f3ece766eb25ea5bb9ed764b6299c1371751",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_haren_002",
+      "speaker_id": "story_haren",
+      "measured_sha256": "4ee62fb6e5c6d129d72b59e13c67fbaaf7bfbd268609a943aa1e36cf08348e04",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_miel_002",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "4d9f1b5347784cdd4d213723d8de5529933a06160cf412513ea423e30b373648",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_paul_002",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "c989e45a5139a50560eb0dd2b471d3b45eb13fba685a0cbaee5eae65276de1ec",
+      "chapter": "Main24"
+    }
+  ],
+  "rows": [
+    {
+      "order": 1,
+      "chapter": "Main27",
+      "candidate_id": "main27_paul_001",
+      "proposed_stage_id": "ch3stage_main27_paul_001",
+      "speaker_id": "companion_paul",
+      "voice": "Achird",
+      "approved_text": "얼음 사이로 마력이 새어 나오고 있어요. 저 금빛이 온기의 근원인 것 같습니다.",
+      "stage": "흔적",
+      "runtime_id": null
+    },
+    {
+      "order": 2,
+      "chapter": "Main27",
+      "candidate_id": "main27_serin_001",
+      "proposed_stage_id": "ch3stage_main27_serin_001",
+      "speaker_id": "companion_serin",
+      "voice": "Erinome",
+      "approved_text": "그 앞에 움직이는 구조물이 있어요.",
+      "stage": "흔적",
+      "runtime_id": null
+    },
+    {
+      "order": 3,
+      "chapter": "Main27",
+      "candidate_id": "main27_taeon_001",
+      "proposed_stage_id": "ch3stage_main27_taeon_001",
+      "speaker_id": "companion_taeon",
+      "voice": "Algieba",
+      "approved_text": "먼저 주변을 확인하고 접근하죠.",
+      "stage": "흔적",
+      "runtime_id": null
+    },
+    {
+      "order": 4,
+      "chapter": "Main27",
+      "candidate_id": "main27_haren_001",
+      "proposed_stage_id": "ch3stage_main27_haren_001",
+      "speaker_id": "story_haren",
+      "voice": "Alnilam",
+      "approved_text": "팔을 들었어. 큰 공격이 오겠군.",
+      "stage": "빙각 수호체 예고",
+      "runtime_id": null
+    },
+    {
+      "order": 5,
+      "chapter": "Main27",
+      "candidate_id": "main27_taeon_002",
+      "proposed_stage_id": "ch3stage_main27_taeon_002",
+      "speaker_id": "companion_taeon",
+      "voice": "Algieba",
+      "approved_text": "방어할 준비를 하세요.",
+      "stage": "빙각 수호체 예고",
+      "runtime_id": null
+    },
+    {
+      "order": 6,
+      "chapter": "Main27",
+      "candidate_id": "main27_haren_002",
+      "proposed_stage_id": "ch3stage_main27_haren_002",
+      "speaker_id": "story_haren",
+      "voice": "Alnilam",
+      "approved_text": "태온. 이 길, 네 생각은 어때?",
+      "stage": "승리",
+      "runtime_id": null
+    },
+    {
+      "order": 7,
+      "chapter": "Main27",
+      "candidate_id": "main27_taeon_003",
+      "proposed_stage_id": "ch3stage_main27_taeon_003",
+      "speaker_id": "companion_taeon",
+      "voice": "Algieba",
+      "approved_text": "왼쪽으로 가는 게 낫겠어. 먼저 주변부터 확인하고 함께 들어가자.",
+      "stage": "승리",
+      "runtime_id": null
+    },
+    {
+      "order": 8,
+      "chapter": "Main27",
+      "candidate_id": "main27_haren_003",
+      "proposed_stage_id": "ch3stage_main27_haren_003",
+      "speaker_id": "story_haren",
+      "voice": "Alnilam",
+      "approved_text": "알았어. 네가 정한 대로 가자.",
+      "stage": "승리",
+      "runtime_id": null
+    },
+    {
+      "order": 9,
+      "chapter": "Main27",
+      "candidate_id": "main27_miel_001",
+      "proposed_stage_id": "ch3stage_main27_miel_001",
+      "speaker_id": "companion_miel",
+      "voice": "Sulafat",
+      "approved_text": "폴 씨, 오늘은 제 몫까지 휴식 시간을 챙겨 두었어요.",
+      "stage": "결전 전",
+      "runtime_id": null
+    },
+    {
+      "order": 10,
+      "chapter": "Main27",
+      "candidate_id": "main27_paul_002",
+      "proposed_stage_id": "ch3stage_main27_paul_002",
+      "speaker_id": "companion_paul",
+      "voice": "Achird",
+      "approved_text": "다행인데요. 제가 괜한 걱정을 한 건가요?",
+      "stage": "결전 전",
+      "runtime_id": null
+    },
+    {
+      "order": 11,
+      "chapter": "Main27",
+      "candidate_id": "main27_miel_002",
+      "proposed_stage_id": "ch3stage_main27_miel_002",
+      "speaker_id": "companion_miel",
+      "voice": "Sulafat",
+      "approved_text": "아뇨. 걱정해 주시는 게… 싫지는 않아요.",
+      "stage": "결전 전",
+      "runtime_id": null
+    },
+    {
+      "order": 12,
+      "chapter": "Main27",
+      "candidate_id": "main27_paul_003",
+      "proposed_stage_id": "ch3stage_main27_paul_003",
+      "speaker_id": "companion_paul",
+      "voice": "Achird",
+      "approved_text": "그러면 저도 조금은 안심해도 되겠네요.",
+      "stage": "결전 전",
+      "runtime_id": null
+    },
+    {
+      "order": 13,
+      "chapter": "Main27",
+      "candidate_id": "main27_miel_003",
+      "proposed_stage_id": "ch3stage_main27_miel_003",
+      "speaker_id": "companion_miel",
+      "voice": "Sulafat",
+      "approved_text": "이 일이 끝나면, 둘이서 따뜻한 차 한 잔 할까요?",
+      "stage": "결전 전",
+      "runtime_id": null
+    },
+    {
+      "order": 14,
+      "chapter": "Main27",
+      "candidate_id": "main27_paul_004",
+      "proposed_stage_id": "ch3stage_main27_paul_004",
+      "speaker_id": "companion_paul",
+      "voice": "Achird",
+      "approved_text": "좋습니다. 그 약속은 꼭 지키겠습니다.",
+      "stage": "결전 전",
+      "runtime_id": null
+    },
+    {
+      "order": 15,
+      "chapter": "Main28",
+      "candidate_id": "main28_serin_001",
+      "proposed_stage_id": "ch3stage_main28_serin_001",
+      "speaker_id": "companion_serin",
+      "voice": "Erinome",
+      "approved_text": "화로에서 나오는 빛을 저 괴물의 냉기가 가로막고 있어요.",
+      "stage": "접근",
+      "runtime_id": null
+    },
+    {
+      "order": 16,
+      "chapter": "Main28",
+      "candidate_id": "main28_paul_001",
+      "proposed_stage_id": "ch3stage_main28_paul_001",
+      "speaker_id": "companion_paul",
+      "voice": "Achird",
+      "approved_text": "화로의 마력은 아직 살아 있습니다. 저 힘이라면 놈의 냉기를 걷어낼 수 있을 겁니다.",
+      "stage": "접근",
+      "runtime_id": null
+    },
+    {
+      "order": 17,
+      "chapter": "Main28",
+      "candidate_id": "main28_miel_001",
+      "proposed_stage_id": "ch3stage_main28_miel_001",
+      "speaker_id": "companion_miel",
+      "voice": "Sulafat",
+      "approved_text": "한 사람에게 동결괴사가 세 번 쌓이면 전투불능이 될 수 있어요. 두 번이라도 위험합니다.",
+      "stage": "접근",
+      "runtime_id": null
+    },
+    {
+      "order": 18,
+      "chapter": "Main28",
+      "candidate_id": "main28_haren_001",
+      "proposed_stage_id": "ch3stage_main28_haren_001",
+      "speaker_id": "story_haren",
+      "voice": "Alnilam",
+      "approved_text": "태온, 어떻게 할까?",
+      "stage": "접근",
+      "runtime_id": null
+    },
+    {
+      "order": 19,
+      "chapter": "Main28",
+      "candidate_id": "main28_taeon_001",
+      "proposed_stage_id": "ch3stage_main28_taeon_001",
+      "speaker_id": "companion_taeon",
+      "voice": "Algieba",
+      "approved_text": "저 화로를 이용하자. 누구든 위험해지면 서로 도와주면 돼.",
+      "stage": "접근",
+      "runtime_id": null
+    },
+    {
+      "order": 20,
+      "chapter": "Main28",
+      "candidate_id": "main28_serin_002",
+      "proposed_stage_id": "ch3stage_main28_serin_002",
+      "speaker_id": "companion_serin",
+      "voice": "Erinome",
+      "approved_text": "눈발이… 잦아들고 있어요.",
+      "stage": "승리",
+      "runtime_id": null
+    },
+    {
+      "order": 21,
+      "chapter": "Main28",
+      "candidate_id": "main28_paul_002",
+      "proposed_stage_id": "ch3stage_main28_paul_002",
+      "speaker_id": "companion_paul",
+      "voice": "Achird",
+      "approved_text": "온기가 다시 흐르기 시작했습니다.",
+      "stage": "승리",
+      "runtime_id": null
+    },
+    {
+      "order": 22,
+      "chapter": "Main28",
+      "candidate_id": "main28_miel_002",
+      "proposed_stage_id": "ch3stage_main28_miel_002",
+      "speaker_id": "companion_miel",
+      "voice": "Sulafat",
+      "approved_text": "다들 괜찮으세요? 우선 안전한 곳으로 가요.",
+      "stage": "승리",
+      "runtime_id": null
+    },
+    {
+      "order": 23,
+      "chapter": "Main29",
+      "candidate_id": "main29_paul_001",
+      "proposed_stage_id": "ch3stage_main29_paul_001",
+      "speaker_id": "companion_paul",
+      "voice": "Achird",
+      "approved_text": "마력의 흐름이 돌아오고 있습니다. 아직 시간이 좀 필요하겠어요.",
+      "stage": "확인",
+      "runtime_id": null
+    },
+    {
+      "order": 24,
+      "chapter": "Main29",
+      "candidate_id": "main29_serin_001",
+      "proposed_stage_id": "ch3stage_main29_serin_001",
+      "speaker_id": "companion_serin",
+      "voice": "Erinome",
+      "approved_text": "그래도 이제 마을에도 온기가 돌아가겠죠.",
+      "stage": "확인",
+      "runtime_id": null
+    },
+    {
+      "order": 25,
+      "chapter": "Main29",
+      "candidate_id": "main29_miel_001",
+      "proposed_stage_id": "ch3stage_main29_miel_001",
+      "speaker_id": "companion_miel",
+      "voice": "Sulafat",
+      "approved_text": "모두 무사해서 다행이에요.",
+      "stage": "확인",
+      "runtime_id": null
+    },
+    {
+      "order": 26,
+      "chapter": "Main29",
+      "candidate_id": "main29_paul_002",
+      "proposed_stage_id": "ch3stage_main29_paul_002",
+      "speaker_id": "companion_paul",
+      "voice": "Achird",
+      "approved_text": "미엘 씨, 차 약속은 잊지 않았습니다.",
+      "stage": "확인",
+      "runtime_id": null
+    },
+    {
+      "order": 27,
+      "chapter": "Main29",
+      "candidate_id": "main29_miel_002",
+      "proposed_stage_id": "ch3stage_main29_miel_002",
+      "speaker_id": "companion_miel",
+      "voice": "Sulafat",
+      "approved_text": "저도요.",
+      "stage": "확인",
+      "runtime_id": null
+    },
+    {
+      "order": 28,
+      "chapter": "Main29",
+      "candidate_id": "main29_taeon_001",
+      "proposed_stage_id": "ch3stage_main29_taeon_001",
+      "speaker_id": "companion_taeon",
+      "voice": "Algieba",
+      "approved_text": "형, 이제 돌아가도 되겠지?",
+      "stage": "마지막 하렌·태온",
+      "runtime_id": null
+    },
+    {
+      "order": 29,
+      "chapter": "Main29",
+      "candidate_id": "main29_haren_001",
+      "proposed_stage_id": "ch3stage_main29_haren_001",
+      "speaker_id": "story_haren",
+      "voice": "Alnilam",
+      "approved_text": "……그래.",
+      "stage": "마지막 하렌·태온",
+      "runtime_id": null
+    },
+    {
+      "order": 30,
+      "chapter": "Main29",
+      "candidate_id": "main29_taeon_002",
+      "proposed_stage_id": "ch3stage_main29_taeon_002",
+      "speaker_id": "companion_taeon",
+      "voice": "Algieba",
+      "approved_text": "왜? 또 뭐라고 할 거 있어?",
+      "stage": "마지막 하렌·태온",
+      "runtime_id": null
+    },
+    {
+      "order": 31,
+      "chapter": "Main29",
+      "candidate_id": "main29_haren_002",
+      "proposed_stage_id": "ch3stage_main29_haren_002",
+      "speaker_id": "story_haren",
+      "voice": "Alnilam",
+      "approved_text": "잘.했.어.",
+      "stage": "마지막 하렌·태온",
+      "runtime_id": null
+    }
+  ],
+  "protected_main25": [
+    {
+      "stage_id": "ch3stage_main25_serin_001",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "4c23155cfec976cd7d3259c649161aedf71fa02cea80bc87f245d69bea7fbc12",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_paul_001",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "372aec106750c311b207949973780453986fdc3cc8610812831c5e71b03f583d",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_paul_002",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "38edfc50c9ea63ed37187382639fc833ff8204c40ebf1804e94d0f93266497b4",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_taeon_001",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "a54acbce38c9ff66b67918ba8eaa4697faaab975c2ebf7a3b721d818bfa10fb2",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_haren_001",
+      "speaker_id": "story_haren",
+      "measured_sha256": "63a68cd199164d2f551bebe66e4411fdbbd1a6a8ff923f368b080239be9e237b",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_serin_002",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "6b3f73baa7bb7aaf8fa3254971e2968615b40fe4f9a77306bc45527736f92939",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_taeon_002",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "11c69c74235027df6ef9cb2d52d51a79da9a27f9082307aab90296157c5b8829",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_miel_001",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "dd66600832134a40f94cf4f02197f57e286d8c16192ea78993896b9e50cbb009",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_paul_003",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "f5d5f13f4c18e920fd5c0ec8fcc134f37322ffaa0c3916ff40609708067b0bde",
+      "chapter": "Main25"
+    }
+  ],
+  "protected_main26": [
+    {
+      "stage_id": "ch3stage_main26_miel_001",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "bc23b811b2d389f1f78ab090b2d65f95920a5b5957a58bb77978e75266abf34f",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_001",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "5d859d66adfd3287eb6ff9f939e6ebd80729eb259216969137929666d885ac7a",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_paul_001",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "c1b49209248c00752fe08205c9e7e96176e9cc211b991a5382eb85edda8ae3a0",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_002",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "e622a53bc6c6dc36ef0662c5f7651c8e49013edfa5507f3b58cc4da6f5ff509f",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_haren_001",
+      "speaker_id": "story_haren",
+      "measured_sha256": "c2bc99e82c448d88f282beb735ef6348c225f2a6c8d8afbcb663b797c4714d47",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_taeon_001",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "140772b88fbde8e9e762c979da3298c06fa0328727b4ea4ea4e8c3234a6fbefe",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_haren_002",
+      "speaker_id": "story_haren",
+      "measured_sha256": "f8997adaf731975bf3e0e69a8807db0d9e53a61979b813fbb35a0738f91642fb",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_taeon_002",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "8ffc708bfd80d7df07272a7178ef197d1d4abcbcc3a0daca98f1f405f1180d4d",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_002",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "4a130caa4e02ca9c207f20803c677e0fb585a4c84cb4d00b39de1d403842bab3",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_paul_002",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "a450b4a3246b3ee6ab8de05966840b421709cd78f3d668004c1d9ea5fc75ac7f",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_003",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "efdd873138228cf74dfa335e73cefe1195765468b8d4de14a2dfa897abd1731e",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_haren_003",
+      "speaker_id": "story_haren",
+      "measured_sha256": "30235ff50525ebcb8138a29dc93f285082ca06cb08a2df8427ea9d3536c32645",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_003",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "8a6fc0651d97393bc02e4bd83d085947b996cca647d0b36a6d01842b7c19ca3f",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_004",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "09d5d5cc76120a2971003fdd7c4fbb0d952b6b0cc7cfd934e526dd0ae3a75b65",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_004",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "40a9ebaffc6e1942951169c1e5c8724fabe0c3673945518dcabeaf29b9351a3c",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_005",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "8aa89d83de14e318ac03b30b9f2ef8e9d667f3488d2ffe8c68ad3b0b5c5cf1a0",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_005",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "00c2a640d51838691e7828e87b7c8eeb93e4a728a8dd7fd0afc841512956ebed",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_006",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "98a05b47f4cca3916bfc1ffa1118b09eb76e90c3102975051cd0c46638a1db77",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_006",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "4e6a86b62bf61c59abf897a3f0ed35ba0beeae1f5c6d2316866b85dca3f09cdb",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_007",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "65042377cf0220338d196a4715142c19098fa7fefe3edb7498ba64131d420538",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_taeon_003",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "d6de094f26cef527ba2322f8cf0db465cd7ada122db4340526c4aaf7abcdf175",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_haren_004",
+      "speaker_id": "story_haren",
+      "measured_sha256": "efb7ea233a31de70facc818e3e8b0589915d00b238bb1f7f331c9c88a7f46365",
+      "chapter": "Main26"
+    }
+  ],
+  "main26_sha_source": "backup/2026-11-27-final-sync@e8aa097415bda2a0727ee701b2cffb837a1ddbaa: 문서/00_프로젝트/Issue125_Main26_ApprovedVoice_20261127.md"
+}
