@@ -1,5 +1,13 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-11-30 Chapter3 주요 인물 TTS 72/72 제작·청취 승인 완료
+
+- 사용자 직접 최종 보고: "다 뽑았다. 다 들어봤는데. 좋아." 직전 Remaining31 배치(Main27 14, Main28 8, Main29 9)에 대한 전량 제작 및 청취 승인으로 기록. Main24~26 기존 승인41 유지. Chapter3 72/72 제작 및 사용자 청취 승인 완료, 미제작0. 기존162+신규72=234 KEEP/NO_RESYNTHESIS/NO_OVERWRITE.
+- Main27~29 신규31은 USER_LISTEN_APPROVED / STAGING ONLY. 사용자 보고에 근거하며 개별 WAV SHA256/sidecar/PCM/실제 공유 원장 종료 수치 및 실제 Runtime ID는 아직 이번 세션에서 확인되지 않음. 원본 제작 폴더 및 고정 manifest 보존, 추정 Runtime ID 사용 금지. 기존162/590 중복 감사 미완 상태 유지.
+- 후속은 실제 제품 대사 Runtime ID/화자/원문/Voice와 승인 WAV/sidecar/SHA/PCM 일치 검증 및 별도 승인에 따른 Unity 연결. 기존 Main24~26 및 기존 승인 음성/.meta/GUID/Save 보호, 주민·단역·플레이어 무음 자막 유지. TTS 추가 합성 불필요. 이 기록은 사용자 청취 승인이며 Main27~29 Unity 연결 완료 또는 실제 API 사용량 검증을 뜻하지 않음.
+- 본 기록 작업에서 추가 TTS API 호출0, Unity 수정0, main 병합0. 기획/통합 담당에게 인계.
+
+
 ## 2026-11-30 Issue #125 — Chapter3 잔여31개 최종 Stage-only 배치 납품
 
 - [최신 기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/125#issuecomment-7263228494), 승인 72행 큐 blob 93c6920ae7ea31312044333deae82a97375cc67a, 11/19 기획 정본 대조. Main27 14/Main28 8/Main29 9=31, 폴8 Achird/미엘7 Sulafat/세린4 Erinome/태온6 Algieba/하렌6 Alnilam. 정확 원문 및 Voice 일치, 큐 내부 동일 화자+문장 중복0. 기존 모델 gemini-3.8-flash-tts 유지. 마지막 하렌 '잘.했.어.' 원문 그대로, 짧은 여백·절제된 인정·평서 하강 연기 지시. 주민/단역/플레이어 무음 정책 유지.
