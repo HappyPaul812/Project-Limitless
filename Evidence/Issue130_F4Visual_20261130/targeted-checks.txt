@@ -1,0 +1,44 @@
+Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+  at UnityEditor.Search.SearchDatabase+<EnumerateAll>d__78.MoveNext () [0x00089] in <60f2bd518b604435bcf930e6d229f684>:0
+  at UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () [0x00005] in <60f2bd518b604435bcf930e6d229f684>:0
+I26 PASS site F3North
+I26 PASS site F3North
+I26 PASS choice exists
+I26 PASS 01_south_entry.ActualGameViewResolution.1280
+I26 PASS 01_south_entry.NoCameraRTSubstitution.1280
+I26 PASS 00_overview_zoomed.ActualGameViewResolution.1280
+I26 PASS 00_overview_zoomed.NoCameraRTSubstitution.1280
+I26 PASS wheelchair entry to shelter route found
+I26 PASS wheelchair entry to shelter body=(0.00, -4.56)
+I26 PASS 02_shelter.ActualGameViewResolution.1280
+I26 PASS 02_shelter.NoCameraRTSubstitution.1280
+I26 PASS site F4Shelter
+I26 PASS 03_shelter_resident_dialogue.ActualGameViewResolution.1280
+I26 PASS 03_shelter_resident_dialogue.NoCameraRTSubstitution.1280
+I26 PASS shelter reviewed
+I26 PASS wheelchair shelter to wisp route found
+I26 PASS wheelchair shelter to wisp body=(-0.60, 2.49)
+I26 PASS 04_wisp.ActualGameViewResolution.1280
+I26 PASS 04_wisp.NoCameraRTSubstitution.1280
+I26 PASS synthetic wisp win
+I26 PASS wheelchair wisp to evacuation route found
+I26 PASS wheelchair wisp to evacuation body=(-0.50, 6.40)
+I26 PASS 05_evacuation.ActualGameViewResolution.1280
+I26 PASS 05_evacuation.NoCameraRTSubstitution.1280
+I26 PASS site F4Evacuation
+I26 PASS 06_evacuation_dialogue.ActualGameViewResolution.1280
+I26 PASS 06_evacuation_dialogue.NoCameraRTSubstitution.1280
+I26 PASS wheelchair evacuation to shelter route found
+I26 PASS wheelchair evacuation to shelter body=(-0.60, -3.49)
+I26 PASS site F4Shelter
+I26 PASS 07_shelter_tea_dialogue.ActualGameViewResolution.1280
+I26 PASS 07_shelter_tea_dialogue.NoCameraRTSubstitution.1280
+I26 PASS choice exists
+I26 PASS wheelchair shelter to north route found
+I26 PASS wheelchair shelter to north body=(-0.60, 9.99)
+I26 PASS 08_north.ActualGameViewResolution.1280
+I26 PASS 08_north.NoCameraRTSubstitution.1280
+I26 PASS site F4North
+I26 PASS 09_north_notice.ActualGameViewResolution.1280
+I26 PASS 09_north_notice.NoCameraRTSubstitution.1280
