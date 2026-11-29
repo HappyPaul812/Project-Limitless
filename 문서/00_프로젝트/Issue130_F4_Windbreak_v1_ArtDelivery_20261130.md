@@ -1,0 +1,8 @@
+# Issue #130 / F4 원정 쉼터 바람막이 v1 — 2026-11-30
+
+[기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7263949402), [실제 F4 검수](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7263664266) 확인. 증거 ref 01048855bf9a0f3ef3b13ca4e5d0600213c84b37. 전체 맵 PNG 직접 열람, 남북 통행로/침엽수/풍설 확인. 쉼터 02 확대 PNG는 fetch_file base64 내용 미반환, fetch_blob UTF8 오류로 실물 미확보. 상세 위치/카메라는 Codex 보고서 기준. 
+- 기존 생성 후보 2종 중 입구가 더 넓게 읽히는 원화 선택. 이번 납품 정리 시 추가 생성0. 원본 1536×1024 RGBA SHA256 1390743e725d069cd0e2195a1cb4142611ae298c6581594b658fcbfc900619f7 바이트 복사 보존. 비례 축소 및 미세 알파 정리, 하단 중앙 정렬만 수행.
+- Art/F4_Expedition_Windbreak_v1_384x256_RGBA.png SHA256 6f31b976de12d1572daf642cf10f8499cb01b69aa0c4679d732553afeebfb640, 384×256 RGBA, bbox [46,10,337,250), 네 변 alpha0. 128 PPU, Pivot(0.5,0), 캔버스 3×2 WU. 기본 1280×720 직교 size5 ->72px/WU, 표시 캔버스216×144px. 실제 출력 비교판 및 동일 카메라 배율 도식. 도식은 GameView 합성 아님. 전체 맵의 통행로 폭 약4.5WU 추정, 기존 표식(-1.2,-4) 보존, 측면 배치(-4.8,-4)는 설명용 가정이며 실제 배치/침엽수 충돌/휠체어 통행/Sorting/Collider 미검증. 화풍과 입구는 미술 승인 필요.
+- 난로는 기존 StarterVillage V4/Arbel V3 모닥불 재사용 후보(검수 보고 근거), 실제 바이너리 및 쉼터 적합성 미확인. 동일 역할의 주민 승인 외형 재사용 우선, 실제 동일 역할 확인 미완. 난로/주민 신규 제작0, 별도 승인 전 금지. 기존 정령/지면/경계석/침엽수/풍설/공용 표식/대화/초상 보호.
+- ZIP LIMITLESS_Issue130_F4_Windbreak_v1_REVIEW_20261130.zip 2494437 bytes/7 entries SHA256 5f7b90534a61da6cf39a12878b2a17a16a8ff109fd077e96e972c90da37e3417. CRC7/7, SUMS6/6, Manifest/QA JSON/원본/게임 PNG/비교판/배치 도식 포함. 대화 다운로드 납품, GitHub 바이너리 미업로드.
+**OFFLINE_FILE_QA_PASS / USER_ART_REVIEW_PENDING / ACTUAL_PLACEMENT_NOT_VERIFIED / UNITY_NOT_APPLIED**. 전체 맵/전투/퀘스트/Unity/Scene/main 변경0. #85/#131/#132/Save/UserData 보호. 실제 검수 및 본편 적용 별도 승인.
