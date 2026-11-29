@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-11-30 / Issue #130 — F4 원정 쉼터 바람막이 v1 검수 후보
+
+- [기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7263949402), [실제 F4 검수](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7263664266) 확인. 전체 맵 실 PNG 직접 열람, 02 확대 PNG 미확보. 실제 1280×720 size5 카메라 72px/WU 기준 오프라인 도식(실 GameView 합성 아님).
+- 기존 생성 후보 중 넓은 입구 원화 선택, 비례 축소·알파 정리만. 384×256 RGBA, 128PPU/Pivot(0.5,0)/3×2WU, bbox [46,10,337,250), 외곽 alpha0, SHA256 6f31b976de12d1572daf642cf10f8499cb01b69aa0c4679d732553afeebfb640. 실제 위치/Collider/Sorting/휠체어 통행 미검증. 난로 기존 모닥불 후보, 주민 승인 외형 재사용 우선(실물 적합성 미확인), 신규 제작0.
+- ZIP LIMITLESS_Issue130_F4_Windbreak_v1_REVIEW_20261130.zip 2494437 bytes/7 entries SHA256 5f7b90534a61da6cf39a12878b2a17a16a8ff109fd077e96e972c90da37e3417, CRC7/7/SUMS6/6. [보고](../../Issue130_F4_Windbreak_v1_ArtDelivery_20261130.md) commit 6dca96329c5cbce470f5ee0fe883d103723d5ed6.
+- **OFFLINE_FILE_QA_PASS / USER_ART_REVIEW_PENDING / ACTUAL_PLACEMENT_NOT_VERIFIED / UNITY_NOT_APPLIED**. 기존 F4 지면/환경/정령/대사/표식/퀘스트 보호. Unity/전체 맵/main 변경0. 실제 검수 및 적용 별도.
+
+
 ## 2026-11-27 / 설빙의 폭군 전용 냉기 VFX5 v1 검수 후보
 
 - 대표 직접 발주, 발사/피격/한기/동상/동결괴사 5종. 기존 #30 보스 승인 5종 및 #88/#89 공용 상태 VFX3/아이콘3 KEEP, 교체 승인 아님.
