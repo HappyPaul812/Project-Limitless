@@ -1,3 +1,9 @@
+# PLANNING / 2026-11-30 — Main26 임시 표시 실게임 확인 후 필요한 신규 아트만 발주
+
+- 대표 지시: Main26 쉼터·주민의 임시 표시 등은 추후 실제 게임을 확인하고 필요한 자산만 발주. [Main26 구현 보고](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7215137132)의 쉼터·주민 표식 대체 상태를 유지하며, 현재 신규 아트 담당에게 제작 발주하지 않음. 추후 실제 F4 진행 화면에서 표식/임시 외형의 위치·역할·시인성, 휠체어 통행, 정식 대사와의 일치 및 기존 승인 자산 재사용 가능성을 확인. 실제로 교체 필요한 항목만 목록·화면·규격·우선순위로 정리 후 발주. 기존 승인 환경/NPC 원화 보존, 불필요한 새 주민/초상화/애니메이션/환경 전체 재제작 금지. 이번은 문서화만, Unity 실행/신규 Codex QA/아트 발주 없음. 리뉴얼 치유사 VFX 및 TTS 잔여31개 기존 발주 유지.
+
+---
+
 # PLANNING / 2026-11-27 — 최종 개발 마감: 통합·로컬 동기화·원격 복구 모두 PASS
 
 - [#132 최종 동기화](https://github.com/HappyPaul812/Project-Limitless/issues/132#issuecomment-7217677386) 및 [최종 원격 복구](https://github.com/HappyPaul812/Project-Limitless/issues/132#issuecomment-7217817511) 확인. 통합 제품 `6d232addede55d249f7ea1856c89f19db462aa5b`, 원본 local main `dcc0a90ff037480a11f89a4ac73f08b3baceb864` FF 완료, 최종 원격 복구 `backup/2026-11-27-final-sync` SHA `e8aa097415bda2a0727ee701b2cffb837a1ddbaa`, 복구 보고 `e2257a2502a28166054287f1a6946a9bfd3d0cff`. 원본 local main 커밋 트리 일치, 별도 fetch/checkout/fsck/변경7 SHA/전체28 씬 GUID PASS. Unity6000.6.5f1 Resolve/컴파일/씬 등록 PASS 및 기존 AI Inference2.6.1/App UI2.2.4/#85 패키지 보존. F3/F4 신규 활성 등록. 원본 수정/미추적845건 보존, 사용자 파일/개인정보/키/Save는 복구 증분 제외. 원격 main 및 이전 복구 ref 보호. 마지막 복구는 Unity 재실행 없이 완료.
