@@ -1,0 +1,11 @@
+Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+CH3 PASS fixed editor/version
+CH3 PASS disk save reads
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+CH3 PASS disk restored ending, crystal, F4 return and north checkpoint
+CH3 PASS F4North
+CH3 PASS choice
+CH3 PASS real sentinel battle loaded
+CH3 PASS warning state
+CH3 PASS marked target available
+CH3 PASS 180 percent marked-only strike raw 72, applied 69, expected 69

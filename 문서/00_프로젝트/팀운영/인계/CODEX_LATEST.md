@@ -1,3 +1,9 @@
+## 2026-11-30 · Chapter3 Main27~29 통합 / F4·치유사 표시 검수
+
+- 제품 7991268e0de88e096b28d592fe5bfaf806ea37e8, 음성 6e5430253518131a46d2edcaaa4786814d5a58c1. F4 북쪽→F5 남북→수호체·설빙의 폭군→Main29 완료→F4 복귀와 승인 음성 31개 연결.
+- Unity 6000.6.5f1 표적 흐름 114 / 저장·강타 9 확인, 종료 0/0. 시험 승리 사용, 보스 전체 실전 플레이·출력 장치 청취는 별도. F4 쉼터·치유사 후보 본편 미적용, 최종 미술 승인 대기, 기존 F4 바람막이 8장 원격 게시 보류.
+- 다음 확인은 실제 전투 난이도 및 출력 장치 청취, 미술 승인 결정입니다. `codex/chapter3-integration-20261130` · [통합 보고](../../Chapter3_Integration_Report_20261130.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
 # 2026-11-28 전체 마감
 
 승인 제품 6d232add 및 기존 Unity 6000.6.5f1 동기화 상태를 유지했습니다. Discord F는 원인 UNKNOWN과 Task·Worker 비활성 복귀 상태로 분리 보존합니다. [전체 통합·복구 인계](../../20261128_Final_Integration_Recovery.md)

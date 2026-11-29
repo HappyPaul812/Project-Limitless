@@ -1,0 +1,116 @@
+Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+CH3 PASS fixed editor/version
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+CH3 PASS F4North
+CH3 PASS choice
+CH3 PASS south checkpoint
+CH3 PASS 01_F5_south.ActualGameViewResolution.1280
+CH3 PASS 01_F5_south.NoCameraRTSubstitution.1280
+CH3 PASS path toward (0.00, 8.00)
+CH3 PASS actual wheelchair path (0.00, 8.00)
+CH3 PASS path toward (0.00, -6.00)
+CH3 PASS actual wheelchair path (0.00, -6.00)
+CH3 PASS F5Trace
+CH3 PASS dialogue opened
+CH3 PASS loaded main27_paul_001
+CH3 PASS samples main27_paul_001
+CH3 PASS loaded main27_serin_001
+CH3 PASS samples main27_serin_001
+CH3 PASS loaded main27_taeon_001
+CH3 PASS samples main27_taeon_001
+CH3 PASS F5Sentinel
+CH3 PASS choice
+CH3 PASS dialogue opened
+CH3 PASS loaded main27_haren_001
+CH3 PASS samples main27_haren_001
+CH3 PASS loaded main27_taeon_002
+CH3 PASS samples main27_taeon_002
+CH3 PASS sentinel single approved stats
+CH3 PASS sentinel zero-damage warning
+CH3 PASS sentinel victory crystal and quest
+CH3 PASS victory return
+CH3 PASS F5Light
+CH3 PASS dialogue opened
+CH3 PASS loaded main27_haren_002
+CH3 PASS samples main27_haren_002
+CH3 PASS loaded main27_taeon_003
+CH3 PASS samples main27_taeon_003
+CH3 PASS loaded main27_haren_003
+CH3 PASS samples main27_haren_003
+CH3 PASS F5Rest
+CH3 PASS dialogue opened
+CH3 PASS loaded main27_miel_001
+CH3 PASS samples main27_miel_001
+CH3 PASS loaded main27_paul_002
+CH3 PASS samples main27_paul_002
+CH3 PASS loaded main27_miel_002
+CH3 PASS samples main27_miel_002
+CH3 PASS loaded main27_paul_003
+CH3 PASS samples main27_paul_003
+CH3 PASS loaded main27_miel_003
+CH3 PASS samples main27_miel_003
+CH3 PASS loaded main27_paul_004
+CH3 PASS samples main27_paul_004
+CH3 PASS Main27 completed
+CH3 PASS path toward (0.00, 9.50)
+CH3 PASS actual wheelchair path (0.00, 9.50)
+CH3 PASS F5Tyrant
+CH3 PASS dialogue opened
+CH3 PASS loaded main28_serin_001
+CH3 PASS samples main28_serin_001
+CH3 PASS loaded main28_paul_001
+CH3 PASS samples main28_paul_001
+CH3 PASS loaded main28_miel_001
+CH3 PASS samples main28_miel_001
+CH3 PASS loaded main28_haren_001
+CH3 PASS samples main28_haren_001
+CH3 PASS loaded main28_taeon_001
+CH3 PASS samples main28_taeon_001
+CH3 PASS unvoiced F5 QA
+CH3 PASS boss north checkpoint
+CH3 PASS choice
+CH3 PASS existing boss encounter with 3 allies
+CH3 PASS victory return
+CH3 PASS F5Tyrant
+CH3 PASS dialogue opened
+CH3 PASS loaded main28_serin_002
+CH3 PASS samples main28_serin_002
+CH3 PASS loaded main28_paul_002
+CH3 PASS samples main28_paul_002
+CH3 PASS loaded main28_miel_002
+CH3 PASS samples main28_miel_002
+CH3 PASS Main28 post-battle confirmed
+CH3 PASS F5Ending
+CH3 PASS dialogue opened
+CH3 PASS loaded main29_paul_001
+CH3 PASS samples main29_paul_001
+CH3 PASS loaded main29_serin_001
+CH3 PASS samples main29_serin_001
+CH3 PASS loaded main29_miel_001
+CH3 PASS samples main29_miel_001
+CH3 PASS loaded main29_paul_002
+CH3 PASS samples main29_paul_002
+CH3 PASS loaded main29_miel_002
+CH3 PASS samples main29_miel_002
+CH3 PASS F5Ending
+CH3 PASS dialogue opened
+CH3 PASS loaded main29_taeon_001
+CH3 PASS samples main29_taeon_001
+CH3 PASS loaded main29_haren_001
+CH3 PASS samples main29_haren_001
+CH3 PASS loaded main29_taeon_002
+CH3 PASS samples main29_taeon_002
+CH3 PASS final Haren exact
+CH3 PASS 02_final_Haren.ActualGameViewResolution.1280
+CH3 PASS 02_final_Haren.NoCameraRTSubstitution.1280
+CH3 PASS dialogue opened
+CH3 PASS loaded main29_haren_002
+CH3 PASS samples main29_haren_002
+CH3 PASS ending completed
+CH3 PASS 31 actual ordered voice pages and one mute
+CH3 PASS completed state persists and free return
+CH3 PASS path toward (0.00, -11.00)
+CH3 PASS actual wheelchair path (0.00, -11.00)
+CH3 PASS F5South
+CH3 PASS choice
+CH3 PASS return to F4
