@@ -1,3 +1,15 @@
+## 2026-11-30 / Issue #124 치유사 VFX 3종 검수 납품 (최신)
+
+- 최신 기획 발주 https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7263228026 및 2026-11-27 최종 복구 브랜치 backup/2026-11-27-final-sync (기획 기록 e8aa097415bda2a0727ee701b2cffb837a1ddbaa)의 실제 BattleSceneController.cs, BattleActionPresenter.cs, BattleGaiaWallVisuals.cs, BattleCleanseVisuals.cs 확인. 수호자 마감 자산 보호. 이번 작업 치유사 VFX 3계열 후보만. 기존 승인 고유 VFX 대체본의 전수 부재는 독립 확인하지 못했으므로 교체 직전 최신 로컬 참조 확인 필요.
+- 치유의 빛: Art/HealingLight_96px_14f_5x3_RGBA.png (480x288), SHA256 917eb5a18e96d62e0c189a2df0c7e5ee4725e56ff72f4d2e609acbdcb11fe2e6. RadiantHeal 14셀/50ms/peak7(.35초 명목)/96x96 UI/offset(0,-42)/UI pivot(.5,29/96) 유지. 기존 Resources.LoadAll<Sprite> 이름순 계약에 맞춘 개별 00~13 PNG. 마지막 미사용 셀 투명.
+- 회복의 파동: Art/HealingWave_96px_16f_5x4_RGBA.png (480x384), SHA256 3cde0629d64ea43dd9aec02d7656e44cb616bdf3fb7d53f323869b841f59f478. 실제 PlayHealingWave는 시전자 ArcaneParry 16셀/180x180 UI/offset(0,12)/Tint(.72,1,1,1) + 살아 있는 아군별 RadiantHeal 14셀/78x78 UI/offset(0,-42)/UI pivot(.5,29/96)/Tint(1,.94,.62,1)를 동시에 50ms로 재생. 총 max(16,14)=16장(.8초 명목), 회복 index7, 짧은 배열 마지막 프레임 유지. 시전자용 파동만 독립 디자인, 아군별 치유광은 치유의 빛 후보 공유 계약 유지. 생성 원천14장에서 7~8 및 12~13 사이 보간 2장으로 16장 정규화. 가이아 웰의 공용 ArcaneParry 원본 및 경로 덮어쓰기 금지.
+- 정화: Art/Cleanse_96px_16f_5x4_RGBA.png (480x384), SHA256 50a9341dd3b332dacf8a88893b0e3bdc75ddd54701de51d24778ae6b5b4932d0. SpectralBloom 16셀/50ms/release7(.35초 명목)/132x132 UI/offset(0,-8)/Tint(.68,1,.86,1). 기존 승인 정화 버튼 및 상태/스킬 카탈로그 변경 금지. 전용 신규 시트 후보, 기존 외부 공유 원본 덮어쓰기 금지. 미사용4셀 완전 투명.
+- 기존 ArcaneParry 원본 480x384 (Git blob 0bae34ac09e15f2fc1d5268661e5122c2ed59101) 및 SpectralBloom 원본 480x384 (Git blob e76742734e43f78b3a19510a07aa6551c6956791) 직접 시각 확인, RadiantHeal/radiant_heal_00.png blob 892807899560eb7f64472e26db86f7535fc9ef67 확인. 기존 RadiantHeal 전체 시퀀스 및 원본 바이트를 검수 ZIP에 수록하지 못했으므로 기존/신규 동일 배율 합성 비교 미완료. Review는 신규 후보 실제 UI 크기 밝고 어두운 배경 Point 근사 및 기존 Tint 곱 합성, 아군 배치 합성은 게임 캐릭터 없는 목업이며 Unity GameView 아님.
+- 생성 원천3 보존, 셀별 축소/경계 alpha taper/중앙 인물 및 광무리 alpha 감쇠. 금백 단일 치유광, 넓은 낮은 파동, 청백/금백 및 보라색 파편의 정화. 중앙 인물 잔상 및 밝은 배경 대비, 정화 release에서 해로운 파편의 소멸 판독, 휠체어/HUD 가림은 실제 검수 필요. 치유사 기본 공격 빛과 별도. 46개 96x96 RGBA 개별 PNG, 시트3, APNG3(모든 프레임 픽셀 및 50ms 일치), GIF8(밝고 어두운 단독 및 합성 목업) 포함. 시트-개별 픽셀 일치 및 미사용 셀 투명 확인.
+- ZIP LIMITLESS_Issue124_HealerVFX3_Original_20261130.zip, 8846978 bytes, SHA256 d9dae90c66b3d37ea8b9704e140d5b44e3c9adcec68002400baed7e4334f6f16. ZIP CRC73/73, Manifest71/71 SHA+size, SHA256SUMS72/72 PASS. 대화 다운로드 파일, GitHub PNG 바이너리 업로드/F: 자동복사 아님.
+- 기능/수치/타이밍/기존 VFX/상태 HUD 공유/승인15 아이콘/기본3투사체/수호자/코드/GUID/meta/Unity/Save/UserData/#85/#131/#132/main 변경0. Unity 실행/적용·main 병합/Push0. 전체 스킬 VFX 완료 전 버프·디버프 신규 제작 금지(최신 정책 우선). FILE_QA_PASS / EXTERNAL_COMPARISON_PENDING / GAMEVIEW_NOT_VERIFIED / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 커밋 ea134c6db3a7f204b974ff5b3003e392a702423b
+
 ## 2026-11-27 / Issue #124 직업별 상태 HUD 교체 준비 (최신)
 
 - 대표 최신 지시: 직업별 스킬 VFX 교체가 마감된 직업부터 해당 버프/디버프/상태 HUD 오리지널화 준비. 기존 고유 승인 자산은 KEEP, 외부 실사용 참조만 신규 제작. 기능·수치·타이밍·턴/중첩/해제·HUD 라벨·공유 계약 유지. 수호자 VFX2 납품(7215314368)은 현재 검수/승인 대기이며 교체 완료 아님. 이번은 읽기 전용 참조 조사 및 문서화만, 신규 PNG/ZIP/Unity 작업0.
