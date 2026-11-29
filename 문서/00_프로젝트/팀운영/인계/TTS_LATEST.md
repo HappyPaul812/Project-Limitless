@@ -1,5 +1,15 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-11-30 Issue #125 — Chapter3 잔여31개 최종 Stage-only 배치 납품
+
+- [최신 기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/125#issuecomment-7263228494), 승인 72행 큐 blob 93c6920ae7ea31312044333deae82a97375cc67a, 11/19 기획 정본 대조. Main27 14/Main28 8/Main29 9=31, 폴8 Achird/미엘7 Sulafat/세린4 Erinome/태온6 Algieba/하렌6 Alnilam. 정확 원문 및 Voice 일치, 큐 내부 동일 화자+문장 중복0. 기존 모델 gemini-3.8-flash-tts 유지. 마지막 하렌 '잘.했.어.' 원문 그대로, 짧은 여백·절제된 인정·평서 하강 연기 지시. 주민/단역/플레이어 무음 정책 유지.
+- [Main26 사용자 청취 승인](https://github.com/HappyPaul812/Project-Limitless/issues/125#issuecomment-7216680752) 및 [실제 Unity 연결 보고](https://github.com/HappyPaul812/Project-Limitless/issues/125#issuecomment-7216948226) 확인. 이전 청취 대기 기록 갱신: 기존162+Main24 10+Main25 9+Main26 22=203 KEEP, Chapter3 제작·청취 승인41/72. 실제 Main26 22개 SHA는 최종 복구 branch backup/2026-11-27-final-sync (e8aa097415bda2a0727ee701b2cffb837a1ddbaa) 문서/00_프로젝트/Issue125_Main26_ApprovedVoice_20261127.md에서 확보. Main24~26 41개 SHA를 사전 및 요청 전후 검증, 기존162는 출력 경로 분리 보호(162개 직접 재검사 아님).
+- [잔여31개 고정 manifest](https://github.com/HappyPaul812/Project-Limitless/blob/docs/tts/Tools/TTS/MAIN27_29_STAGE31_FROZEN.json) commit 208162d7fcd44796eeb816e35c79f766927c19bc, blob 2013337606d924efbcd298f4df7f3e7f780e3f57. 대화 ZIP의 manifest와 GitHub blob 일치. SHA256 4f7ee8a32b4d11b07ef5a70f606e48b51840ffb7fb6beb258354a16c11aacd36. 신규 Runtime ID 모두 null.
+- TTS 담당 직접 작성, 이전 실제 성공 Main26 Python SHA a42448f168d1eecf1548b89f42d4c8d7545953d996a7946fc4512c0ff4ad28e5 소스를 확보하여 재사용. 신규 Python Chapter3_Remaining31_STAGING_ONLY.py SHA256 757b1c17cc7184a1f0bd648ffa38c9e3943c3d81e58722e3884d98e74b3c0051. ZIP LIMITLESS_Chapter3_Remaining31_20261130.zip 18632 bytes, SHA256 9eb485ce5a0e17d2ba0f76d9c188d0c2fe0834faad7d0f695a7a9c6187426a89. 대화에 Python/manifest/README/test/results/checksum ZIP 납품, GitHub는 manifest 및 문서 기록만.
+- F:\Downloads\Voice에 새 파일 추가. `python .\Chapter3_Remaining31_STAGING_ONLY.py check` → 실제 PT 날짜/동일 모델/독립 네 프로젝트별 무료 잔량(외부 사용 포함)/과금 불가 확인 → `python .\Chapter3_Remaining31_STAGING_ONLY.py run` → 표시 그룹 순서대로 실제 확인한 네 무료 잔량 정수 → RUN_CH3_REMAINING31. 기존 공유 ledger/HOLD/lock 및 엔진 재사용, 최대31 또는 허용량 분할, --max-calls 1..31, 기생성 검증 prefix skip. 실제 잔량은 미확인. 429/오류/불명/날짜 변경/원장 변화 즉시 STOP, 자동 retry/failover0. 정상 성공 요청 사이의 허용 프로젝트 배분만 사용. 기존 출력 WAV 해시 검사, 신규 챕터별 경로/manifest 검사. Chapter3_StageOnly_72/Main27~29/<인물>/ch3stage_*.wav 및 sidecar 저장. 기존 162/590 중복 감사 미완.
+- 모의 엔진 오프라인 31/31 PASS, py_compile/ZIP CRC PASS. 31개 완주/분할 재개/챕터 경계 전환/중복 보호/41개 SHA 보호/오류 및 잠금 중단 검증. 실제 사용자 PC 새 어댑터 결합/실제 합성 미검증. 현재 Main27~29 생성0/31, 실제 API0/유료0, Unity 변경0, Codex 신규 작업0. 청취 승인 및 실제 Runtime ID 확인 전 Unity 적용 금지. 기존 승인 음성/Save/main 보호.
+
+
 ## 2026-11-27 Main26 Stage-only 22/22 제작 완료 — 청취 대기
 
 - 사용자 제출 실행 종료 로그: `[DONE] Main26 22/22 STAGING ONLY; 0 pending. Listen to each new WAV. No Unity apply.` 제작기 기준 22/22 완료, 미제작0. 사용자 청취 승인은 아직 없음. Main26 신규22 재합성/덮어쓰기 금지, 기존 승인181 KEEP. Chapter3 제작41/72, 청취 승인19/72, 신규 청취대기22, 미제작31.
