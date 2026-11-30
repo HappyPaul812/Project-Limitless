@@ -1,3 +1,11 @@
+# PLANNING / 2026-11-30 — 외부 애셋 실사용 제거 우선 / 승인 상태6 적용 접수
+
+- 대표 직접 지시: '일단 외부애셋 다 걷어내고,'. 전체 UI 비주얼 리뉴얼 논의 전에 Chapter1~3 및 현재 구현 전체의 실사용 외부 미술 애셋 오리지널화 마감을 우선한다. 범위: 아군/적 투사체, 스킬·상태·피격·공용 VFX, 상태/명령/길/아이템 및 UI 아이콘, 타이틀/메뉴/월드/전투 UI 이미지, 환경/소품/캐릭터/NPC/몬스터/펫/보스 등 실제 제품 참조. 기존 승인·자체 코드 생성·고유 원화 KEEP. 미확인/외부/임시 참조만 분리하여 기존 승인 대체본 우선, 없는 경우 담당 미술 발주. 외부 오디오·폰트 등은 실사용 및 라이선스/대체 영향 별도 목록으로 보고하되 이번 미술 교체 지시로 무단 교체 금지. Unity 패키지/엔진/개발도구와 미술 애셋 구분. ThirdParty 보관 원본·라이선스·저작자 표기·복구 증거 삭제 금지, 참조 제거와 물리 파일 삭제를 구분하며 삭제는 참조0 증명 및 별도 승인 후. 완료 기준: 확인된 실사용 외부 미술 참조0, 미확인 항목0, 제품 적용 및 좁은 QA, 남은 보관본/예외 명시. 전체 UI 디자인 변경은 기존 후속 논의 보류 유지. 이번은 우선순위 확정 및 감사 발주, 물리 삭제나 main 병합 승인 아님.
+- [Codex 승인 상태 HUD 적용](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7273946678): 도발v3/독v2/감전/침묵/행동 중/전투불능 6종 제품 연결 PASS, Unity6000.6.5f1 스모크 종료0. 제품 3b77026f0d863ffa872f380370312a67bf298349, 보고 f66ffff8f5e5853b65d6958639415fb907d5d9f8, codex/chapter3-integration-20261130, LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 기존 PASS 반복 금지. 재사용3단 외부 Kenney 유지 및 12px 무색 HOLD/긴 문구 잘림 FAIL, 신규 후보 14px PASS. 기존 승인 위임 조건에 따라 실제 14px 표시/문구 최소 배치 보완의 표적 QA PASS 후 적용, 원화 재제작 금지. 길5 승인 원화 및 14px 3+2 격리 PASS안 실제 제품 연결 여부 미확인, 미적용이면 기존 채택안만 연결 및 표적 확인. 과열 원본 출처 PASS/미술 승인 HOLD. 독 틱 AcidSplash 등 외부 가능성이 남은 공용 VFX와 실제 잔여 참조를 우선 분류하되 미검증 자산 외부 확정 금지.
+- Codex는 최신 로컬 제품 기준 이전 #57/#124 감사 및 승인/교체 이력 재사용, Scene/Prefab/ScriptableObject/GUID/Resources 동적 로딩/런타임 fallback 포함 실제 참조 조사. 실제 사용/보관 전용/미확인 분리, 대체본/출처/라이선스/담당/우선순위/필요 검수 기록. 신규 후보 발주는 기획에서 판단 후 병렬 진행. F:\Downloads 없으면 F:\Downloads\Limitless_Sprites 동일 파일명/SHA. 기존 기능·수치·Save/UserData/#85/#131/#132 보호, Unity6000.6.5f1, main 병합/Push 별도 승인. 기획은 실제 최신 로컬/비교판 미열람, 이번 문서화 및 감사 발주만.
+
+---
+
 # PLANNING / 2026-11-30 — 공통 표시6 검수 접수 / 3종 조건 충족 승인 / 14px HUD 채택
 
 - [Codex 공통6/길5 실제 격리 QA](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7273810731), 보고 bae11598e183308ea78fac8c89d1ec56109fcd9c, 기준 제품 3622a12aa6c5a772355646595bfbdd0d72118406, codex/chapter3-integration-20261130. Unity6000.6.5f1 종료0, ZIP SHA/CRC113/Manifest111/SUMS112 PASS, 제품 변경0. 대표 추가 지시 전달 완료 보고. 기획 실제 로컬 비교판 미열람.
