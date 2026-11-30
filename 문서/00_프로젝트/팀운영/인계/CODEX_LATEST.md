@@ -1,3 +1,7 @@
+# 2026-11-30 Issue #124 공통 상태 6종 HUD 검수
+
+[검수 보고](../../Issue124_CommonStatus6_HUD_QA_20261130.md). 침묵·행동 중·전투불능과 14px 쿨타임 PASS, 12px 쿨타임 무색 판독 HOLD. 승인 길 원화 바이트 5종 일치, 14px 밀집 격리안 PASS. 제품 변경 없음.
+
 # 2026-11-30 Issue #124 상태 파일럿 v3
 
 [검수 보고](../../Issue124_StatusIcons_Pilot3_SmallHUD_20261130.md). 도발·독 12px 무색 판독 PASS, 길 능력 밀집 HOLD, 승인 불씨망령 Fireball 제품 3622a12a 적용.
