@@ -337,3 +337,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - 중반 완급 및 후반 강도 상승. 보스곡 채택 추천 / 원곡 사용자 승인 대기. 자동 onset 주기 후보 130.4/65.2/87.0 BPM 등 실제 박동 미확정. 2페이즈 동기화/F5 선율 일치/TTS/SFX 런타임 미검증.
 - 승인 후 Loop A/B 및 -2dB 감쇠 제안, 실제 true peak 재검증. Master0/Unity0/main0. 기존 승인6/WAV12 KEEP, 원본 수정0, 담당 직접 생성/유료 API/결제0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter3_FrostTyrant_BGM_FirstDemo_QA_20261130.md
+
+
+## 2026-11-30 설빙의 폭군 원곡 승인 및 Loop A/B (#31)
+
+- 사용자 직접 청취 후 “채택해” → Embers On The Permafrost 원곡 승인. SHA256 181ad72a0ac94ab77ea3871885e34e88edc267b982b71076bda9bf390e6dc0d4 전후 일치.
+- B 993520→3460160 samples @44100Hz / xfade24255 samples / A/B 동일 -2dB. WAV2 decode PASS, 저레벨 A2.68/B0초, true peak -1.9/-1.7dBTP. 가상 Master 경계 저레벨0/클릭 proxy PASS. 음악적 연결 승인 대기.
+- ZIP LIMITLESS_Issue31_FrostTyrant_LoopReview_20261130.zip / 3905121bytes / SHA256 0ede49461228a4ddb6f51fc65f901cfe2eef09c1869efdf81a19298c6d59ddf2 / CRC 및 내부 SHA PASS.
+- Chapter3 원곡7/7 승인, Master6곡/WAV12 유지. 보스 Master 미제작, Unity/TTS/SFX/페이즈 동기화 미검증. 기존 승인곡 보호, 신규 생성/유료 API/결제/Unity/main0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 상세: 문서/00_프로젝트/Chapter3_FrostTyrant_LoopReview_QA_20261130.md
