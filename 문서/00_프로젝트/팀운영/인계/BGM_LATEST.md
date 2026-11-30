@@ -346,3 +346,13 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Issue31_FrostTyrant_LoopReview_20261130.zip / 3905121bytes / SHA256 0ede49461228a4ddb6f51fc65f901cfe2eef09c1869efdf81a19298c6d59ddf2 / CRC 및 내부 SHA PASS.
 - Chapter3 원곡7/7 승인, Master6곡/WAV12 유지. 보스 Master 미제작, Unity/TTS/SFX/페이즈 동기화 미검증. 기존 승인곡 보호, 신규 생성/유료 API/결제/Unity/main0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter3_FrostTyrant_LoopReview_QA_20261130.md
+
+
+## 2026-11-30 설빙의 폭군 최종 Master 및 Chapter3 신규 BGM 제작 마감 (#31)
+
+- 사용자 “좋구마” → B 루프/-2dB 최종 승인. 원곡 SHA256 181ad72a0ac94ab77ea3871885e34e88edc267b982b71076bda9bf390e6dc0d4 전후 일치.
+- Embers_On_The_Permafrost_Intro_FINAL.wav 23.078798186s SHA a93bc10d4cc21fbd3fcef5c297bbcfe0b811cd513b3a32686880aa83c24007ba; Loop_FINAL.wav 55.382879819s SHA 12be769c01c9c4bbe469219fcb419faa61648f366d8562ceaeedb1d805df175d. PCM16/44100 stereo.
+- 2/2 decode PASS, 경계 저레벨0, 클릭 proxy PASS, true peak -1.6/-1.5dBTP, 승인 B 11.45s 비교 최대0 LSB.
+- ZIP LIMITLESS_Issue31_FrostTyrant_FinalLoopMasters_20261130.zip / 13052941bytes / SHA256 bc31cf3a78e24a58f21af3ff33b9623f1386cda4aade8ac390f1e2fc68db4932 / CRC 및 내부 SHA PASS.
+- Chapter3 신규 BGM 원곡 승인7/7, 최종 Master 제작7/7, WAV14(기존 완료 기록 합산). 기존 승인6곡/WAV12 KEEP. 이번 신규 생성/원본 변경/결제/Unity/main0. Unity 실제 배정·TTS/SFX·2페이즈 동기화는 Codex 별도 검증, 상업권 COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
+- 상세: 문서/00_프로젝트/Chapter3_FrostTyrant_FinalLoopMasters_QA_20261130.md
