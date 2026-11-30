@@ -1,3 +1,13 @@
+## 2026-11-30 / Issue #124 공통 상태 표시 6종 (최신)
+
+- 기획 2f70c345b641d56057a9ca92c4242c7d6d067464 및 #124 7272592982, 최신 Codex 7273300975 확인. 도발v3/독v2/감전 기술 PASS 및 사용자 승인 대기 상태 유지. 공통6종 독립 제작.
+- Art/Status_{Silence,Incapacitated,Acting,CooldownStart,CooldownProgress,CooldownFinal}_Original_128_RGBA.png 각128×128 RGBA, 네 변 투명, PNG verify PASS. 생성 원천6 보존 및 알파 정리/비율 유지 120px 이내 중앙 정렬. 침묵 말풍선+금지선, 전투불능 파손 투구+X, 행동 중 연속 화살표, 재사용 대기 모래시계 상/중/하 모래 위치. 모래시계 장식도 다르므로 동일 프레임 아트 계약 및 12px 흑백 단계 판독 추가 검수 필요. 전투불능과 도발 투구 혼동 여부도 검수 필요.
+- SHA256: Silence 37aa1791ee06c0d05c9c0bab5ef69711d96be539cf97f1b5918177d943810ed3; Incapacitated 9ccfb7fa743d5c53362512ea8e3d77952c0e80ddce3c63c5927961357da81d18; Acting d947942a0ba49f2521bd25cc086fcc4960369b5c1243d21f85666f2d891a6e40; CooldownStart d9dfdab5972145ce29496fd1161e1611bea597e113ac76e5d1a5966298284a15; CooldownProgress b7703bfb28731a44b7e0fae560a008e6845419d70972f08b9ea027b0951e4799; CooldownFinal c37b9369567c07b5d5bdf9b00ec7ef250659ada7ec39c1da021193c4632b0d60.
+- 이전 v3 ZIP SHA e21cdf50a07ea572bbd442e461f90d65445923c623ca91f5e75593e7229e0129 일치. 도발/독/감전, 길5/냉기3 및 공유 승인 원화 등 17장 비교용 바이트 복사 및 원본 일치 검증. 신규 적용 후보 Art/6종만. 12/14/20/24/30/40px Lanczos 컬러/흑백 72개 축소 PNG, 12/14px 6배 확대, 무라벨 및 별도 정답, 승인 배경 오프라인 합성(어두운 명도 시험 포함). 생성 QA 포스터 미수록. 실제 Unity 화면/독립 판독 미검증.
+- 침묵 기존 상태명 병기, KO 기존 문자 옆 별도 표시 후보이며 일반 상태 슬롯 강제 추가 금지, 기존 배지 숨김/입력 차단 유지. 행동/재사용 3단계 기존 분기·타이밍·숫자 유지. 기능/수치/코드/Unity/Save/main/#85/#131/#132 변경0. 기존 원화 재제작0. 
+- ZIP LIMITLESS_Issue124_CommonStatus6_Original_20261130.zip 5817757 bytes SHA256 8a68b96406000294ec40d1fb6293a49e50f887a7a0d8d9a7f567573ac44a830f, CRC113/113, Manifest111/111, SHA256SUMS112/112 PASS. 대화 다운로드 파일. GitHub 바이너리 업로드 및 F: 자동복사 아님. FILE_QA_PASS / SEMANTIC_QA_PENDING / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 fa091c285927f63351dbe9c3084ed89c208dd88d
+
 ## 2026-11-30 / Issue #124 상태 아이콘 소형 가독성 보완 (최신)
 
 - 최신 Codex [7272777309](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272777309), 기획 [7272868641](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272868641) 및 공통 표시6종 발주 [7272592982](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272592982) 확인. 불씨망령 방향/기능 PASS, 상태3 파일/12·14px 표시 PASS, 도발v2·독 12px 무색 형상 HOLD. 최신 로컬 실제 비교판 자체는 미열람. 대표 지시 범위 도발과 독만 보완.
