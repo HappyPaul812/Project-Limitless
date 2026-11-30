@@ -1,3 +1,13 @@
+# PLANNING / 2026-11-30 — 사수 방향 조건부 최종 승인 / 투사 KEEP 조사 및 마도사 후속
+
+- 대표 직접 지시 "방향만 맞으면 승인. 다음으로 가자." [사수 표적 보고](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7267798997) 3500cfd09ace196ddc7ba71c4b8295075ee604f3 확인. 정조준 원화 기존 SHA, 1.25 UI px 어두운 외곽 및 전용50ms/8장/비행.42초/도착 피해1회, 화살비 승인 기본 화살 재사용 다수 후열2 각각1회/전열0/후열0 거절 PASS. 실제 화살촉 방향 미검증. 원화 우향 전체8장과 실제 비행 벡터/회전/반전, 화살비 상승 위·낙하 아래 각도 및 반전 중복 여부만 표적 확인. PASS이면 대표 조건부 최종 승인 충족으로 추가 승인 없이 별도 제품 적용·표적 검증. 실패 시 표시 방향만 최소 수정 후 재검증, 해결 불가 HOLD. 기존 피해/타이밍·기본화살·동료·적 공유 GoldenArrow 보호.
+- 최신 Codex 대표 제출: Ch2 Field11 정비 거점39 PASS 제품 df9313a5, Ch3 F4/F5/폭군 BGM23 PASS 제품 eaef6343, 종합 보고3500cfd0. 실제 출력 장치 청취·상업 출시 라이선스·#85 Search 예외 보류. 기존234 음성/Save 보호, 격리 제품, 원본 동기화/main 병합/Push 없음.
+- 투사 11/27 복구본 Scripts/Battle/BattleSceneController.cs PlayFighterMeleeSkill→PlayMeleeAttack, PlayFighterWhirlwind→PlayWhirlwindAttack, BattleActionPresenter.cs GetOrbSprite 자체 Texture2D 계산/생성, PlayHitReaction 코드 기반 확인. 난도/회심 기존 근접, 회오리 코드 참격; 확인 범위 외부 VFX 없음. 최신 로컬 참조 확인 후 동일하면 KEEP, 재제작 불필요. 외부 참조 실제 발견 시 해당 항목만 보고/후속 제작. 기세 HUD 공유 및 스킬 기능 계약 보호.
+- 리뉴얼은 투사 KEEP 감사 후 마도사 스킬 VFX 진행. 파이어 볼 전용 충전·비행·폭발 및 화상 틱 외부 참조 조사, 기본 공격 불과 독립 디자인, 공용 기존 적 경로 보호. 썬더볼트 electric-impact, 가이아 웰 arcane-parry(땅에서 벽이 솟는 자기 보호) 실제 사용 계약 확인. README 기준 후보 규격: 파이어 볼 충전20FPS 초기2장/비행7장80UI/폭발96셀15장192UI peak4/틱46UI; 썬더볼트96셀14 peak1; 가이아96셀16/20FPS/peak8. 기존 타이밍/피해/상태 적용 불변. 기존 승인 자산 재사용 우선 및 필요한 외부 VFX만 오리지널 후보 제작, 실제 최신 규격 추측 금지. Unity 적용 금지. 전체 스킬 VFX 마감 이후에만 잔여 버프·디버프 HUD 신규 제작.
+- 기획 실제 로컬 화살 화면/ZIP 및 최신 코드 미확인, 원격 보고·복구 코드 근거. Unity6000.6.5f1, 기존 PASS 반복 금지, 작업별 커밋, main/Save/#85/#131/#132 보호.
+
+---
+
 # PLANNING / 2026-11-30 — F4/F5 마감 접수 / Chapter2 보스 직전 정비 거점 추가 승인 / BGM7곡
 
 - 대표 직접 지시: "챕터2에도 확인하고 없다면 넣고. ok?" [실제 Field10/11 검수](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7267392604) 서비스5종 모두0 확인. 이전 구현 보류를 해제하고 Chapter2 보스 직전 최소 정비 거점 구현 승인. Field11 동쪽 입구 남측(6.2,-2.0)은 후보, 반경0.6WU 고체 충돌체 없음은 확인하였으나 실제 접근/배치 미검증. 기존 Arbel/카타콤/F4 서비스 코드·승인 정지 NPC/소품 재사용 우선. 보급·치유·파티·펫 교체·미래 포탈 비활성 안내/기존 장치 우선, 필요 시 최소 NPC 구성. 기존 Chapter2 퀘스트/보스/Main20/과열/동선·체크포인트 및 보상 보호, 거점 국소 안전/접근/저장 계약 검증, 전체 필드 안전화 금지. 신규 원화 필요 시 목록만 보고. 원본/Save 보호.
