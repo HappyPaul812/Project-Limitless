@@ -1,3 +1,14 @@
+## 2026-11-30 / Issue #124 불씨망령 전용 Fireball 검수 납품 (최신)
+
+- 최신 기획 [7269220870](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7269220870), 방향 감사/마도사 적용 [7268601481](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268601481), [7268868453](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268868453) 및 후속 UI 논의 보류 7269453891 확인. 신규 불씨망령 1종만.
+- backup/2026-11-27-final-sync BattleSceneController.cs 실제 ember_wraith Magic 분류 및 PlayBasicAttack 비아군 Fireball fallback 확인: BattleProjectiles/Fireball, 32px7장/60ms/52×52 UI/준비 .26초/비행 .35초/directional true/Orb/도착 피해 콜백. 명목 비행 index0~5, 전체 시퀀스 .42초. 최신 로컬 방향 코드 및 실제 발동 미검증. 기존 피해/상태/타격/방향 코드 보호. 정상 적 좌→아군 우, 원화 우향, 선단 우/잔상 좌.
+- 승인 불씨망령 Idle/Attack 통합 시트 SHA256 d25afb4cc932fd333f67854a28821bf239afa43c36ed937f479793e03285197a 및 #120 실제 적용/검수 [7004742285](https://github.com/HappyPaul812/Project-Limitless/issues/120#issuecomment-7004742285) 확인. 공식 PNG GitHub blob c43deefdd1cebe40b2141963da8c7028832373c7 응답 0 bytes 및 Library 검색 실패로 승인 몬스터 실물 직접 대조 미완료. 문서 설명과 사용자 발주 기준 검붉은 잿불/망령형 독립 디자인. 기존 몬스터 원화 재작화0.
+- Art/EmberWraith_Fireball_32px_7f_4x2_RGBA.png SHA256 b73981ef821d1331d183e53ca9f080c9bec5da637eebafe4c738f8198a701175. 생성 원천 1774×887 RGBA 4×2 중 7셀 추출, alpha<=24 정리, 25~28px 폭으로 크기 변화 완화, 우측 선단 정렬 및 32px 투명 중앙 배치. 128×64 시트, 마지막 셀 완전 RGBA0, 7개 개별 RGBA, 시트와 개별 픽셀 일치, 테두리 투명. APNG7장 60ms 픽셀 일치, GIF 밝고 어두운 2종 7장60ms, 반복은 검수용.
+- Reference 기존 외부 Fireball7/승인 기본 불7/승인 스킬 Fireball7을 이전 ZIP에서 바이트 복사. 실제 동일 52px Point 근사 밝고 어두운 비교 1x/3x (마도사 스킬 실제 80px임을 표기), 정상 우향/대각선 모식도. 생성 비교 포스터 제외. 어두운 배경에서 검붉은 잔상 대비 약할 수 있어 실제 게임 검수 필요. 비교판은 Unity GameView 아님. 다른 외부 VFX 신규 참조 확인 없음(전수 부재 단정 금지).
+- ZIP LIMITLESS_Issue124_EmberWraithFireball_Original_20261130.zip 1089391 bytes SHA256 169e6c31602194f0fabd72dd89e602669cdb98d24395aed82926eeead057fe4e. CRC39/39, Manifest37/37 SHA+size, SUMS38/38 PASS. 대화 다운로드 실물; GitHub PNG 바이너리 업로드/F: 자동복사 아님. Art/Frames만 신규 후보.
+- Codex 실행/Unity 실행·적용/기존 몬스터/마도사 승인 VFX/사수/깃털/공용 Fireball/기능·수치·타이밍·상태·코드/Save/UserData/main 변경0. main 병합/Push0. 신규 상태 아이콘0. FILE_QA_PASS / MONSTER_SOURCE_COMPARISON_PENDING / LATEST_RUNTIME_NOT_VERIFIED / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 커밋 8d17c13d53db07b21c2e1d96b7503b2eff0aa4d4
+
 ## 2026-11-30 / Issue #124 적 전용 깃털 투사체 2종 납품 (최신)
 
 - 최신 [Codex GoldenArrow 전수 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268153073) 및 [기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268263277) 확인. 열풍매/서리올빼미 실제 사용자2종, 5행동, 32셀8/80ms/52UI/준비.20초/비행.35초/도착 피해 및 상태 콜백 계약. Chapter1 사용0, 다른 적 Fireball/냉기 구체 제작0. 사수 방향 HOLD [7268163453] 유지.
