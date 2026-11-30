@@ -6,8 +6,8 @@ namespace ProjectLimitless.Core
     public static class CurrencyPresentation
     {
         public const string DisplayName = "탈렌트";
-        public static readonly Color IconTint = new Color(0.9f, 0.7f, 0.22f, 1f);
-        private const string IconResourcePath = "Currency/CurrencyIcon";
+        public static readonly Color IconTint = Color.white;
+        private const string IconResourcePath = "Currency/TalentCurrency_Original_128_RGBA";
         private static Sprite icon;
 
         public static Sprite Icon
