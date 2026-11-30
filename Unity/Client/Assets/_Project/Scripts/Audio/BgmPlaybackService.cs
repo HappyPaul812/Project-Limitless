@@ -207,9 +207,11 @@ namespace ProjectLimitless.Audio
         {
             if (SceneManager.GetActiveScene().name != "Battle") return;
             battleMusicActive = true;
-            Transition(catalog != null ? catalog.FindBattle(
+            AudioClip intro = null;
+            AudioClip clip = catalog != null ? catalog.FindBattle(
                 ProjectLimitless.Battle.BattleEncounterContext.FieldSceneName ?? string.Empty,
-                ProjectLimitless.Battle.BattleEncounterContext.StableEncounterId, isBoss) : null, 0f, .20f);
+                ProjectLimitless.Battle.BattleEncounterContext.StableEncounterId, isBoss, out intro) : null;
+            Transition(clip, 0f, .20f, intro);
         }
 
         /// <summary>미래의 첫 서부 소개 시작 Hook입니다. 임의 타이머나 Save 플래그를 추가하지 않습니다.</summary>

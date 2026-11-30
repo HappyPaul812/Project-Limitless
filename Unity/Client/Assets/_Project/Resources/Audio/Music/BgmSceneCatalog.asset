@@ -54,11 +54,11 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: ef4b230178164d0fb0f25ac62def65dc, type: 3}
     intro: {fileID: 8300000, guid: f7beb59b42fe44119f92939ea116d7e7, type: 3}
   - sceneName: World_NorthF4
-    clip: {fileID: 8300000, guid: 77ebb7af66bd4a45aeee17914bb46fe5, type: 3}
-    intro: {fileID: 8300000, guid: efc2bc1ee3514e2bb1888993344d849b, type: 3}
+    clip: {fileID: 8300000, guid: 0c5395f088324ee6bf4bd7c9a28e0b08, type: 3}
+    intro: {fileID: 8300000, guid: 5a35deca7a804946a05565462a65b4d0, type: 3}
   - sceneName: World_NorthF5
-    clip: {fileID: 8300000, guid: 77ebb7af66bd4a45aeee17914bb46fe5, type: 3}
-    intro: {fileID: 8300000, guid: efc2bc1ee3514e2bb1888993344d849b, type: 3}
+    clip: {fileID: 8300000, guid: ba6af61d7fff49c48c932e31032d5684, type: 3}
+    intro: {fileID: 8300000, guid: d342f524fb394949b6ded1a49c8c5d74, type: 3}
   safeZoneClip: {fileID: 8300000, guid: bbb81dfc8750786489989a28098bbff6, type: 3}
   chapter1BattleClip: {fileID: 8300000, guid: 3d11958c811f4bf68fe4ce3e6fb1675a, type: 3}
   chapter2BattleClip: {fileID: 8300000, guid: 629fdad08236c394ea9623741bd7053f, type: 3}
@@ -66,3 +66,5 @@ MonoBehaviour:
   veinfireColossusClip: {fileID: 8300000, guid: 7a14679382a43604294a5f6fd33423ef, type: 3}
   westernIntroductionClip: {fileID: 8300000, guid: 1cad0945c44346b099bd6053ed2238a2, type: 3}
   deepWestClip: {fileID: 8300000, guid: 367915f56ea94efa8715ccf447ba920b, type: 3}
+  frostTyrantClip: {fileID: 8300000, guid: 5425084c082340759d5e9a79c231028f, type: 3}
+  frostTyrantIntro: {fileID: 8300000, guid: 72c4388f49af4eea8146f11bd4cf72fd, type: 3}
