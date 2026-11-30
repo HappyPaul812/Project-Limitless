@@ -1559,7 +1559,7 @@ namespace ProjectLimitless.Battle
             StartCoroutine(actionPresenter.PlayCleanse(
                 targetView.ActionRoot,
                 battleFont,
-                BattleCleanseVisuals.LoadFrames(),
+                BattleHealerVisuals.LoadCleanse(),
                 () =>
                 {
                     executed = skillExecutor.ExecuteSingleAllyCleanse(
@@ -1622,7 +1622,7 @@ namespace ProjectLimitless.Battle
             StartCoroutine(actionPresenter.PlayHealingEffect(
                 targetView.ActionRoot,
                 battleFont,
-                LoadProjectileFrames("BattleSkillEffects/RadiantHeal"),
+                BattleHealerVisuals.LoadHealingLight(),
                 .05f,
                 7,
                 new Vector2(96f, 96f),
@@ -1679,8 +1679,8 @@ namespace ProjectLimitless.Battle
                 actorView.ActionRoot,
                 targetRects,
                 battleFont,
-                BattleGaiaWallVisuals.LoadFrames(),
-                LoadProjectileFrames("BattleSkillEffects/RadiantHeal"),
+                BattleHealerVisuals.LoadHealingWave(),
+                BattleHealerVisuals.LoadHealingLight(),
                 () =>
                 {
                     executed = skillExecutor.ExecuteAreaAllyHeal(

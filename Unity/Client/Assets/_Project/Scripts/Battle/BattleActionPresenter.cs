@@ -830,7 +830,8 @@ namespace ProjectLimitless.Battle
 
             Text callout = CreateSkillCallout(target, font, "정화!");
             Image effect = CreateEffectImage(target, "SpectralBloomCleanse", frames,
-                BattleCleanseVisuals.EffectSize, new Vector2(0f, -8f), BattleCleanseVisuals.EffectTint);
+                new Vector2(116f, 116f), new Vector2(0f, -24f), new Color(.60f, 1f, .94f, .76f));
+            PlaceHealerEffectBehind(effect, addContrastShadow: true);
             bool applied = false;
             for (int frameIndex = 0; frameIndex < frames.Length; frameIndex++)
             {
@@ -882,6 +883,18 @@ namespace ProjectLimitless.Battle
             rect.anchoredPosition = anchoredPosition;
             SetEffectSprite(image, FindFirstValidSprite(frames));
             return image;
+        }
+
+        private static void PlaceHealerEffectBehind(Image image, bool addContrastShadow = false)
+        {
+            if (image == null) return;
+            // 캐릭터와 바퀴 뒤에 배치하고, 파동·정화에만 기존 검수의 작은 대비 그림자를 더합니다.
+            image.rectTransform.SetAsFirstSibling();
+            if (!addContrastShadow) return;
+            var shadow = image.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(.06f, .16f, .23f, .64f);
+            shadow.effectDistance = new Vector2(2f, -2f);
+            shadow.useGraphicAlpha = true;
         }
 
         private static Sprite FindFirstValidSprite(Sprite[] frames)
@@ -1128,7 +1141,7 @@ namespace ProjectLimitless.Battle
             }
 
             Image effectImage = CreateEffectImage(target, "RadiantHealEffect", frames, effectSize,
-                new Vector2(0f, -42f));
+                new Vector2(0f, -66f), new Color(1f, 1f, 1f, .72f));
             if (effectImage == null)
             {
                 int fallbackHealing = applyHealing == null ? 0 : applyHealing();
@@ -1137,6 +1150,7 @@ namespace ProjectLimitless.Battle
                 onComplete?.Invoke();
                 yield break;
             }
+            PlaceHealerEffectBehind(effectImage);
             RectTransform effectRect = effectImage.rectTransform;
             effectRect.pivot = new Vector2(.5f, 29f / 96f);
 
@@ -1170,9 +1184,9 @@ namespace ProjectLimitless.Battle
         }
 
         /// <summary>
-        /// 회복의 파동 전체를 하나의 Coroutine으로 재생합니다. 중앙 Arcane Parry는 치유사 위치에서 한 번,
-        /// Radiant Heal은 대상 수만큼 동시에 만들기 때문에 아군이 3명에서 6명 이상으로 늘어나도 연출
-        /// 시간이 길어지지 않습니다. Radiant Heal의 peak에 계산 콜백을 딱 한 번 호출하여 모든 HP와
+        /// 회복의 파동 전체를 하나의 Coroutine으로 재생합니다. 시전자 파동은 한 번,
+        /// 치유의 빛과 공유하는 광채는 대상 수만큼 동시에 만들기 때문에 아군이 3명에서 6명 이상으로 늘어나도 연출
+        /// 시간이 길어지지 않습니다. 치유광의 index 7에 계산 콜백을 딱 한 번 호출하여 모든 HP와
         /// Bar가 같은 프레임에 바뀌고, 모든 이펙트가 끝난 뒤에만 완료를 알립니다.
         /// </summary>
         public IEnumerator PlayHealingWave(RectTransform actor,
@@ -1191,7 +1205,8 @@ namespace ProjectLimitless.Battle
             const int healPeakFrame = 7;
             Text callout = CreateSkillCallout(actor, font, "회복의 파동!");
             Image wave = CreateEffectImage(actor, "HealingWaveArcaneParry", waveFrames,
-                new Vector2(180f, 180f), new Vector2(0f, 12f), new Color(.72f, 1f, 1f, 1f));
+                new Vector2(180f, 180f), new Vector2(0f, -4f), new Color(.54f, .94f, 1f, .96f));
+            PlaceHealerEffectBehind(wave, addContrastShadow: true);
 
             List<Image> heals = new List<Image>();
             for (int index = 0; index < targets.Count; index++)
@@ -1204,12 +1219,13 @@ namespace ProjectLimitless.Battle
                 }
 
                 Image image = CreateEffectImage(target, $"RadiantHealWave_{index}", healFrames,
-                    new Vector2(78f, 78f), new Vector2(0f, -42f), new Color(1f, .94f, .62f, 1f));
+                    new Vector2(78f, 78f), new Vector2(0f, -64f), new Color(1f, .94f, .62f, .68f));
                 if (image == null)
                 {
                     heals.Add(null);
                     continue;
                 }
+                PlaceHealerEffectBehind(image);
                 RectTransform rect = image.rectTransform;
                 rect.pivot = new Vector2(.5f, 29f / 96f);
                 heals.Add(image);
