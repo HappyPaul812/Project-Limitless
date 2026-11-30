@@ -1,3 +1,11 @@
+# PLANNING / 2026-11-30 — 과열 대표 최종 승인 / Field03·B1 통합 적용 발주
+
+- 대표 직접 지시: '과열도 내가 안했니? 역시 미안, 승인, Field03 Rock B v2, 던전 B1 봉인 하강로 벽·단 같이 처리할 지시문 줘'. 과열 Main18 기존 PNG 최종 미술 승인(USER_ART_APPROVED / KEEP_CURRENT_PRODUCT). [후속 검수](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276420934)에서 Main18 납품 원본 바이트 일치 및 실제 Battle 배지 없음/과열 1/3/과열 2/3 위험 표시 PASS. 신규 제작·재연결·기존 검수 반복 금지. 기존 상태 규칙과 표시 유지, 감사표 승인 상태 갱신. 이전 승인 기록 미확인과 이번 명시 승인 구분.
+- Field03 Rock B v2 앞선 대표 최종 승인(00345a82022c551aea5442ea84a38a712a7745bc) 유지. RockNorth 외부 원화만 기존 승인 후보로 연결, 기존 크기/중심/접지/충돌/동선 보호. 이미 적용했으면 반복 금지. B1 봉인 하강로 벽4.50×0.70/단4.00×0.60 외부 두 요소는 기존 승인 직선 벽·전이석 사용 격리안 채택 및 적용 발주. 잠긴 상태 중심·경계·충돌·봉인 표식 PASS 재사용, 아직 미검수인 해금 후 실제 왕복/접근 동선 표적 검증(테스트 데이터만) 후 제품 연결/확인. 실패 시 B1 해당 범위만 HOLD, 기존 충돌·봉인·해금·퀘스트·Save 동작 변경 금지. 세 범위 한 작업으로 묶되 결과 구분. 실제 외부 참조 제거 및 제품 적용 확인 후 감사 CSV 갱신, 보관 원본 삭제 금지. Unity6000.6.5f1, codex/chapter3-integration-20261130, main 병합/Push 별도 승인, #85/#131/#132/Save/UserData 보호. 기획 실제 로컬 비교판 미열람, 이번 문서화/적용 발주만.
+- [최신 피해 틱 격리 QA](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276732226) 별도 접수: 독/비마도사 화상 후보 밝고 어두운 실제 Battle, 타이밍·피해·만료·중복 방지·HUD 식별 PASS, 종료0/0, 보고 737b68aa61c84288a32a47663e08f73ae690f804. 미술 승인 권고하되 이번 대표 승인 범위 아님, 제품 적용 HOLD 유지. 기존 승인 마도사 분기 보호. UNKNOWN353 및 화폐/공용 소형 HP·MP 물약 후속 별도 유지. 전체 UI 리뉴얼 보류.
+
+---
+
 # PLANNING / 2026-11-30 — Field03 Rock B v2 대표 최종 승인 / 외부 감사 후속 접수
 
 - 대표 직접 지시: 'Field03 Rock B v2 내가 안했니? 미안, 승인.' 이전 최종 미술 승인 기록 미확인 상태를 이번 명시 승인으로 해소. USER_ART_APPROVED / PRODUCT_INTEGRATION_PENDING. [Codex 기존 실제 Unity 비교 및 기술 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276420934) 근거, 기존 승인 Rock B v2 원화만 Field03 RockNorth 외부 참조 대체에 연결. 동일 원화/기존 중심·크기·접지·정렬·충돌·동선 보존, 신규 제작 및 기존 PASS 반복 금지. 기존 실물과 납품 이력 해시 대조 후 적용 표적 확인. 기존 안전 작업브랜치 codex/chapter3-integration-20261130, Unity6000.6.5f1, main/Save 보호. 제품 적용 보고 전 완료 단정 금지.
