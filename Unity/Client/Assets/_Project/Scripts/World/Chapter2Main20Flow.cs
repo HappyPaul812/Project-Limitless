@@ -52,6 +52,7 @@ namespace ProjectLimitless.World
                 site.GetComponent<Main20Site>().Configure(i);QuestNavigationTarget.Attach(site,Targets[i],i==5?"열맥 거신 재도전":"심부 조사");
             }
             gameObject.AddComponent<Main20FieldPresentation>();
+            DeepCorePreparation.Install(transform);
         }
         private static void Begin(){if(Unlocked&&QuestService.GetState(QuestId)==QuestState.Available&&QuestService.TryStart(QuestId))Save();}
         private void OnDestroy()=>QuestService.Changed-=Begin;

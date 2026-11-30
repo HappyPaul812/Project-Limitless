@@ -51,6 +51,9 @@ namespace ProjectLimitless.UI
             if (scene == "World_StarterVillage" || scene == "Field_03" || scene == "Arbel" || scene == "World_FrostwayVillage")
                 return true;
 
+            if (scene == ProjectLimitless.World.Chapter2Main20Flow.Field)
+                return facility.GetComponent<ProjectLimitless.World.DeepCorePreparation>() is { IsPartyFacility: true };
+
             // F4 전체가 아니라 피난 이후에 열린 원정대 관리 표식에서만 편성을 허용합니다.
             var site = facility.GetComponent<ProjectLimitless.World.Main23Site>();
             return scene == ProjectLimitless.World.Chapter3Main26Flow.SceneId &&
