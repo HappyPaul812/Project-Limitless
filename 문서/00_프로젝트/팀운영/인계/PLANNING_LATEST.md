@@ -1,3 +1,10 @@
+# PLANNING / 2026-11-30 — 독·비마도사 화상 피해 틱 VFX2 대표 최종 승인
+
+- 대표 직접 승인: 두 피해 틱 검수 보고에 '승인.' 답변. 독 피해 틱 및 비마도사 화상 피해 틱 2종 USER_ART_APPROVED / PRODUCT_INTEGRATION_PENDING. [Codex 격리 검수](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276732226) 보고 737b68aa61c84288a32a47663e08f73ae690f804, 기준 제품 b7d571ae3e24937b9439b44f2aae7c3b9bfd600e, 종료0/0. ZIP LIMITLESS_Issue124_DamageTickVFX2_Original_20261130.zip SHA256 d438412d328190fac27c89b4c818f40f2cdc30efb3f939663fc1279e5dc3ac01. F:\Downloads 우선, 없으면 F:\Downloads\Limitless_Sprites 동일 파일명/SHA 확인.
+- 승인 원화만 전용 연결: 독 96셀6장(5x3 슬롯3~8)/52UI/50ms/offset(0,8), 비마도사 화상 32셀7장/46UI/60ms/offset(0,12). 두 연출 기존 index3 피해1회, 기존 피해·종료 타이밍·상태 만료·중복 방지 보존. 마도사 승인 화상 틱 분기, 독 상태 배지, 불씨망령, 적 깃털 및 기타 기존 승인 자산/공유 원본 보호. 기존 검수 재사용 및 제품 연결 표적 확인만. Acid Splash/비마도사 외부 Fireball 실사용 경로 제거 확인 및 감사표 갱신. 이미 적용된 항목 반복 금지. 앞선 Rock B v2/B1/과열 통합 지시와 병행 가능, 별도 결과 기록. Unity6000.6.5f1, codex/chapter3-integration-20261130, Save/UserData/#85/#131/#132 보호. 외부 원본 물리 삭제/main 병합/Push 금지. 기획 실제 로컬 비교판 미열람, 이번 승인 문서화만이며 제품 적용 미확인. 화폐/소형 HP·MP 물약 및 UNKNOWN353 후속 유지. 전체 UI 리뉴얼 보류.
+
+---
+
 # PLANNING / 2026-11-30 — 과열 대표 최종 승인 / Field03·B1 통합 적용 발주
 
 - 대표 직접 지시: '과열도 내가 안했니? 역시 미안, 승인, Field03 Rock B v2, 던전 B1 봉인 하강로 벽·단 같이 처리할 지시문 줘'. 과열 Main18 기존 PNG 최종 미술 승인(USER_ART_APPROVED / KEEP_CURRENT_PRODUCT). [후속 검수](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276420934)에서 Main18 납품 원본 바이트 일치 및 실제 Battle 배지 없음/과열 1/3/과열 2/3 위험 표시 PASS. 신규 제작·재연결·기존 검수 반복 금지. 기존 상태 규칙과 표시 유지, 감사표 승인 상태 갱신. 이전 승인 기록 미확인과 이번 명시 승인 구분.
