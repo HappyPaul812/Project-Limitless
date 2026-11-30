@@ -321,7 +321,7 @@ namespace ProjectLimitless.Battle
         public IEnumerator PlayProjectileAttack(RectTransform attacker, RectTransform target, Image targetSprite, Font damageFont,
             Sprite[] projectileFrames, float frameDuration, float travelDuration, Vector2 projectileSize, bool directional,
             Color projectileColor, BattleProjectileStyle projectileStyle, float preparationDuration,
-            Func<int> applyImpact, Action<int> onImpact, Action onComplete, bool addArrowContrast = false)
+            Func<int> applyImpact, Action<int> onImpact, Action onComplete, bool addArrowContrast = false, bool holdLastProjectileFrame = false)
         {
             if (attacker == null || target == null || targetSprite == null)
             {
@@ -363,7 +363,7 @@ namespace ProjectLimitless.Battle
                 ? Quaternion.Euler(0f, 0f, GetDirectionalAngle(direction))
                 : Quaternion.identity;
 
-            yield return MoveProjectile(projectile, projectileImage, projectileFrames, frameDuration, travelDuration, start, destination);
+            yield return MoveProjectile(projectile, projectileImage, projectileFrames, frameDuration, travelDuration, start, destination, holdLastProjectileFrame);
             Destroy(projectileObject);
 
             Color targetOriginalColor = targetSprite.color;
@@ -1331,7 +1331,7 @@ namespace ProjectLimitless.Battle
         }
 
         private static IEnumerator MoveProjectile(RectTransform subject, Image image, Sprite[] frames, float frameDuration,
-            float travelDuration, Vector3 from, Vector3 to)
+            float travelDuration, Vector3 from, Vector3 to, bool holdLastFrame = false)
         {
             travelDuration = Mathf.Max(.01f, travelDuration);
             float elapsed = 0f;
@@ -1341,7 +1341,11 @@ namespace ProjectLimitless.Battle
                 float t = Mathf.Clamp01(elapsed / travelDuration);
                 subject.localPosition = Vector3.LerpUnclamped(from, to, 1f - Mathf.Pow(1f - t, 3f));
                 if (frames != null && frames.Length > 0 && frameDuration > 0f)
-                    image.sprite = frames[Mathf.FloorToInt(elapsed / frameDuration) % frames.Length];
+                {
+                    int frame = Mathf.FloorToInt(elapsed / frameDuration);
+                    // 정조준은 8장을 한 번 표시하고 0.42초 명중까지 마지막 그림을 유지합니다.
+                    image.sprite = frames[holdLastFrame ? Mathf.Min(frame, frames.Length - 1) : frame % frames.Length];
+                }
                 yield return null;
             }
             subject.localPosition = to;

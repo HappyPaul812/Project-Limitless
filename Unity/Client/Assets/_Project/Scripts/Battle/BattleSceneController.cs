@@ -1792,7 +1792,7 @@ namespace ProjectLimitless.Battle
                             ShowSkillMenu();
                             messageText.text = string.IsNullOrEmpty(failureMessage) ? "정조준을 사용할 수 없습니다." : failureMessage;
                         }
-                    }, addArrowContrast: true))));
+                    }, addArrowContrast: true, holdLastProjectileFrame: true))));
         }
 
         /// <summary>
