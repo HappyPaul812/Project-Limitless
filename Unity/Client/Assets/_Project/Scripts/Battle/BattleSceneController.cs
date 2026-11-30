@@ -722,6 +722,7 @@ namespace ProjectLimitless.Battle
                     StatusBadges = CreateStatusBadgeSlots(row.transform, font)
                 });
             }
+            if (statusHudExpanded) ReflowExpandedStatusHud();
         }
 
         /// <summary>
@@ -3430,7 +3431,7 @@ namespace ProjectLimitless.Battle
                     : marker.Id == "gaia" ? BattleUiIconCatalog.GaiaWall
                     : marker.Id == "iron_wall" ? BattleUiIconCatalog.IronWall
                     : marker.Id == "guardian_cover" ? BattleUiIconCatalog.GuardianCover : null;
-                // path.* 상태에는 Game-icons.net TraitIcon을 사용합니다. 아이콘이 없어도 한글 상태명은 남아
+                // path.* 상태에는 길 정의가 참조하는 승인 능력 원화를 씁니다. 아이콘이 없어도 한글 상태명은 남아
                 // 색상이나 그림만으로 전투 정보를 판단하지 않게 합니다.
                 Sprite traitIcon = marker.Id == "overheat" ? Resources.Load<Sprite>("Main18/UI/Status_Overheat")
                     : BattleApprovedColdAssets.IsCold(marker.Id) ? BattleApprovedColdAssets.Icon(marker.Id)
@@ -3441,10 +3442,13 @@ namespace ProjectLimitless.Battle
             // Sprite 파일이 빠진 경우 RefreshStatusBadges가 아이콘만 숨기고 같은 재사용 텍스트를 유지합니다.
             summaries.AddRange(statusModel.Cooldowns.Select(cooldown =>
                 (BattleUiIconCatalog.GetCooldownIconId(cooldown.RemainingTurns, cooldown.TotalTurns),
-                    (Sprite)null, cooldown.DisplayText)));
+                    (Sprite)null, $"{cooldown.SkillName} {cooldown.RemainingTurns}턴")));
             RefreshStatusBadges(row, summaries);
-            // 냉기 만료 뒤에도 이미 확장된 행은 같은 글자 높이를 유지해야 기존 표식이 잘리지 않습니다.
-            if (statusModel.Markers.Any(marker => BattleApprovedColdAssets.IsCold(marker.Id)) || row.Background.rectTransform.sizeDelta.y >= 80) ApplyApprovedColdRow(row);
+            // 상세 팝업은 기존 전체 문구를 유지합니다. 배지는 스킬명과 남은 턴으로 폭을 줄이고
+            // 냉기·길 특성·재사용 대기는 14px 두 줄을 사용합니다.
+            bool hasExpandedStatus = statusModel.Cooldowns.Count > 0 || statusModel.Markers.Any(marker =>
+                BattleApprovedColdAssets.IsCold(marker.Id) || marker.Id.StartsWith("path.", StringComparison.Ordinal));
+            if (hasExpandedStatus || row.Background.rectTransform.sizeDelta.y >= 80) ApplyExpandedStatusRow(row);
         }
 
         /// <summary>

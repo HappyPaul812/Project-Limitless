@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 namespace ProjectLimitless.Battle
@@ -50,37 +51,91 @@ namespace ProjectLimitless.Battle
     }
     public sealed partial class BattleSceneController
     {
-        bool approvedColdHudExpanded;
-        /// <summary>이미 전달된 냉기 표식이 있을 때 표시만 넓힙니다. 신규 상태를 부여하지 않습니다.</summary>
-        private void ApplyApprovedColdRow(CombatantHpRow row)
+        bool statusHudExpanded;
+
+        /// <summary>이미 계산된 상태를 읽기 쉽게 배치하고, 같은 진영의 다음 줄과 겹치지 않게 합니다.</summary>
+        private void ApplyExpandedStatusRow(CombatantHpRow row)
         {
-            RectTransform hud = hpHudTransform.GetComponent<RectTransform>();
-            if (!approvedColdHudExpanded)
-            {
-                var positions = new Dictionary<Transform, Vector3>(); foreach (Transform child in hud) positions[child] = child.position;
-                hud.sizeDelta += new Vector2(0, 58); hud.anchoredPosition -= new Vector2(0, 29); Canvas.ForceUpdateCanvases();
-                foreach (var pair in positions) pair.Key.position = pair.Value;
-                approvedColdHudExpanded = true;
-            }
             var background = row.Background.rectTransform;
-            // 같은 행을 갱신해도 위치가 매번 내려가지 않도록 크기를 기준으로 한 번만 확장합니다.
             if (background.sizeDelta.y < 80)
             {
-                background.sizeDelta = new Vector2(background.sizeDelta.x, 82); background.anchoredPosition -= new Vector2(0, 25);
-                foreach (var rect in new[] { row.Name.rectTransform, row.HpFill.transform.parent.GetComponent<RectTransform>() }) { rect.anchorMin = new Vector2(rect.anchorMin.x, 1); rect.anchorMax = new Vector2(rect.anchorMax.x, 1); rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -10.24f); }
+                background.sizeDelta = new Vector2(background.sizeDelta.x, 82);
+                foreach (var rect in new[] { row.Name.rectTransform, row.HpFill.transform.parent.GetComponent<RectTransform>() })
+                {
+                    rect.anchorMin = new Vector2(rect.anchorMin.x, 1);
+                    rect.anchorMax = new Vector2(rect.anchorMax.x, 1);
+                    rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -10.24f);
+                }
+                statusHudExpanded = true;
+                ReflowExpandedStatusHud();
             }
+
             for (int i = 0; i < row.StatusBadges.Count; i++)
             {
-                var badge = row.StatusBadges[i]; var root = badge.Root.GetComponent<RectTransform>();
-                // 배지는 해당 인물의 행을 부모로 삼아 다른 인물의 HP 아래로 이동하지 않게 합니다.
+                var badge = row.StatusBadges[i];
+                var root = badge.Root.GetComponent<RectTransform>();
                 root.SetParent(background, false);
                 float width = (background.rect.width - 8) / (i < 3 ? 3 : 2);
-                root.anchorMin = root.anchorMax = new Vector2(0, 1); root.pivot = Vector2.one * .5f; root.sizeDelta = new Vector2(width, 22); root.anchoredPosition = new Vector2(4 + width * .5f + (i < 3 ? i : i - 3) * width, i < 3 ? -34 : -61);
-                var icon = badge.Icon.rectTransform; icon.anchorMin = icon.anchorMax = new Vector2(0, .5f); icon.pivot = Vector2.one * .5f; icon.anchoredPosition = new Vector2(8, 0); icon.sizeDelta = new Vector2(14, 14);
-                Text label = badge.Label; label.fontSize = 14; label.resizeTextForBestFit = false; label.horizontalOverflow = HorizontalWrapMode.Overflow; var text = label.rectTransform; text.anchorMin = text.anchorMax = new Vector2(0, .5f); text.pivot = new Vector2(0, .5f); text.anchoredPosition = new Vector2(19, 0); text.sizeDelta = new Vector2(width - 21, 22);
+                root.anchorMin = root.anchorMax = new Vector2(0, 1);
+                root.pivot = Vector2.one * .5f;
+                root.sizeDelta = new Vector2(width, 22);
+                root.anchoredPosition = new Vector2(4 + width * .5f + (i < 3 ? i : i - 3) * width, i < 3 ? -34 : -61);
+
+                var icon = badge.Icon.rectTransform;
+                icon.anchorMin = icon.anchorMax = new Vector2(0, .5f);
+                icon.pivot = Vector2.one * .5f;
+                icon.anchoredPosition = new Vector2(8, 0);
+                icon.sizeDelta = new Vector2(14, 14);
+
+                var label = badge.Label;
+                var text = label.rectTransform;
+                text.anchorMin = text.anchorMax = new Vector2(0, .5f);
+                text.pivot = new Vector2(0, .5f);
+                float left = badge.Icon.sprite == null ? 2f : 17f;
+                text.anchoredPosition = new Vector2(left, 0);
+                text.sizeDelta = new Vector2(width - left - 2f, 22);
+                label.horizontalOverflow = HorizontalWrapMode.Wrap;
+                label.resizeTextForBestFit = false;
+                label.fontSize = 14;
+                while (label.fontSize > 10 && label.preferredWidth > text.rect.width)
+                    label.fontSize--;
+            }
+        }
+
+        private void ReflowExpandedStatusHud()
+        {
+            var hud = (RectTransform)hpHudTransform;
+            // 기존 HUD의 상단은 고정합니다. 각 줄은 가장 높은 참가자 행만큼 공간을 확보합니다.
+            float offset = 14;
+            foreach (var group in combatantHpRows.Values.GroupBy(row => row.Background.rectTransform.anchorMin.y)
+                         .OrderByDescending(group => group.Key))
+            {
+                float height = group.Max(row => row.Background.rectTransform.sizeDelta.y);
+                foreach (var row in group)
+                {
+                    RectTransform rect = row.Background.rectTransform;
+                    rect.anchoredPosition = new Vector2(0, (1f - group.Key) * hud.rect.height - offset - rect.sizeDelta.y * .5f);
+                }
+                foreach (string titleName in new[] { "EnemiesTitle", "AlliesTitle" })
+                {
+                    if (hpHudTransform.Find(titleName) is RectTransform title && Mathf.Approximately(title.anchorMin.y, group.Key))
+                        title.anchoredPosition = new Vector2(0, (1f - group.Key) * hud.rect.height - offset - 16);
+                }
+                offset += height + 4;
+            }
+
+            float oldHeight = hud.rect.height;
+            float updatedHeight = Mathf.Max(116, offset + 4);
+            hud.sizeDelta += new Vector2(0, updatedHeight - oldHeight);
+            hud.anchoredPosition -= new Vector2(0, (updatedHeight - oldHeight) * .5f);
+            foreach (Transform child in hpHudTransform)
+            {
+                var rect = (RectTransform)child;
+                rect.anchoredPosition += new Vector2(0, (1f - rect.anchorMin.y) * (updatedHeight - oldHeight));
             }
             EnsureApprovedHudFieldGap();
         }
+
         private void EnsureApprovedHudFieldGap()
         {
             if (battlefieldTransform == null || hpHudTransform == null) return; Canvas.ForceUpdateCanvases();

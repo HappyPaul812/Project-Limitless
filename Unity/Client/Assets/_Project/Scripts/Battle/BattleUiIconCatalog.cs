@@ -70,9 +70,9 @@ namespace ProjectLimitless.Battle
             { Taunt, "BattleStatusIcons/Status_Taunt_v3_128_RGBA" },
             { Silence, "BattleStatusIcons/Status_Silence_Original_128_RGBA" },
             { Incapacitated, "BattleStatusIcons/Status_Incapacitated_Original_128_RGBA" },
-            { CooldownStart, "KenneyBattleIcons/hourglass_top" },
-            { CooldownProgress, "KenneyBattleIcons/hourglass" },
-            { CooldownEnd, "KenneyBattleIcons/hourglass_bottom" },
+            { CooldownStart, "BattleStatusIcons/Status_CooldownStart_Original_128_RGBA" },
+            { CooldownProgress, "BattleStatusIcons/Status_CooldownProgress_Original_128_RGBA" },
+            { CooldownEnd, "BattleStatusIcons/Status_CooldownFinal_Original_128_RGBA" },
             // 도발 스킬 버튼과 대상에 표시하는 상태 배지는 서로 다른 원화를 사용합니다.
             { GuardianTauntSkill, "BattleItemIcons/Guardian_Taunt_v1_KEEP_128_RGBA" },
             // 철벽 버튼과 상태 HUD는 같은 실제 성벽 아이콘을 사용해 두 화면의 의미를 일치시킵니다.
