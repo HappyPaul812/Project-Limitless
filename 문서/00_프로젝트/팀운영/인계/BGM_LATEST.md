@@ -328,3 +328,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Issue31_F5_FinalLoopMasters_20261130.zip / 10169094bytes / SHA256 a1b4443ee42312f9a8303611e2e5a6d32f2416954dcb8a5bb0d3604e90772ef5 / CRC 및 내부 SHA PASS.
 - FINAL_MASTER_DELIVERED / MASTER_QA_PASS / UNITY_INTEGRATION_PENDING_CODEX / MAIN_NOT_MERGED. Chapter3 승인곡6/WAV12. 기존곡5/WAV10 KEEP. 신규 생성/결제/원본 수정/Unity/main0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 설빙의 폭군 프롬프트 전달 완료, 사용자 생성 음원 수령 대기. 상세: 문서/00_프로젝트/Chapter3_F5_FinalLoopMasters_QA_20261130.md
+
+
+## 2026-11-30 설빙의 폭군 전용 BGM 데모 수령 (#31)
+
+- Embers_On_The_Permafrost.mp3 / 2067210bytes / SHA256 181ad72a0ac94ab77ea3871885e34e88edc267b982b71076bda9bf390e6dc0d4.
+- 85.812167s / 44.1kHz stereo / 전체 decode PASS / -12.3LUFS / LRA8.2LU / true peak +0.5dBTP / sample peak +0.411dBFS / abs(sample)>1 채널 샘플90 / 끝 저레벨2.31s.
+- 중반 완급 및 후반 강도 상승. 보스곡 채택 추천 / 원곡 사용자 승인 대기. 자동 onset 주기 후보 130.4/65.2/87.0 BPM 등 실제 박동 미확정. 2페이즈 동기화/F5 선율 일치/TTS/SFX 런타임 미검증.
+- 승인 후 Loop A/B 및 -2dB 감쇠 제안, 실제 true peak 재검증. Master0/Unity0/main0. 기존 승인6/WAV12 KEEP, 원본 수정0, 담당 직접 생성/유료 API/결제0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 상세: 문서/00_프로젝트/Chapter3_FrostTyrant_BGM_FirstDemo_QA_20261130.md
