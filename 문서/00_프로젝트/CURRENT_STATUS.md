@@ -1,3 +1,9 @@
+## 2026-11-30 · F4 바람막이와 치유사 VFX 최종 승인본 적용
+
+- F4 제품 88974527218d5ee3cba9de19e5dd829c2b889cc3. 실제 1.34 WU 입구의 휠체어 왕복·내부 진입/후진 이탈 확인. 기존 모닥불·OGA07 조건부 후보 유지.
+- 치유사 제품 05bd1e394a2e5e6ac23beded269a1cc2adb61453. Unity 6000.6.5f1 초원/지하묘지 실제 Battle 6회, index 7·표시값·동시 발동 확인. 두 시험 종료 0. 기존 PASS 전수 반복 없음.
+- 다음 사수 외부 VFX는 정조준·화살비의 GoldenArrow 공유입니다. 동료의 습격과 사수 기본 공격 승인 자산은 보호 대상입니다. [적용 보고 및 조사](ApprovedF4Healer_Apply_20261130.md) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
 ## 2026-11-30 · Chapter3 Main27~29 통합 / F4·치유사 표시 검수
 
 - 제품 7991268e0de88e096b28d592fe5bfaf806ea37e8, 음성 6e5430253518131a46d2edcaaa4786814d5a58c1. F4 북쪽→F5 남북→수호체·설빙의 폭군→Main29 완료→F4 복귀와 승인 음성 31개 연결.
