@@ -2962,12 +2962,20 @@ namespace ProjectLimitless.Battle
                 string projectilePath = allyJobId == "healer" ? "BattleProjectiles/Healer_Light"
                     : allyJobId == "mage" ? "BattleProjectiles/Mage_BasicFire"
                     : healerAttack ? "BattleProjectiles/HealerMagicalProjectile" : "BattleProjectiles/Fireball";
+                Sprite[] frames = null;
+                if (!wispAttack && actor.Side == BattleSide.Enemies
+                    && participantSetups.TryGetValue(actor, out var magicSetup)
+                    && magicSetup.MonsterDefinition?.MonsterId == "ember_wraith")
+                {
+                    frames = BattleEnemyProjectileVisuals.LoadEmberWraithFireball();
+                }
+
                 StartCoroutine(actionPresenter.PlayProjectileAttack(
                     actorView.ActionRoot,
                     targetView.ActionRoot,
                     targetView.SpriteImage,
                     battleFont,
-                    wispAttack ? Array.Empty<Sprite>() : LoadProjectileFrames(projectilePath),
+                    wispAttack ? Array.Empty<Sprite>() : frames is { Length: > 0 } ? frames : LoadProjectileFrames(projectilePath),
                     healerAttack ? .05f : .06f,
                     healerAttack ? .24f : .35f,
                     healerAttack ? new Vector2(72f, 72f) : new Vector2(52f, 52f),
