@@ -1,3 +1,7 @@
+# 2026-11-30 Issue #124·#57 외부 참조 마감
+
+[보고](../../Issue124_57_ExternalFinal_20261130.md). T 금화·승인 B2 석재 연결. UNKNOWN 266.
+
 # 2026-11-30 Issue #124 화폐와 잔여 마감
 
 [통합 보고](../../Issue124_CurrencyAndCloseout_20261130.md). 화폐 비교 PASS, 적용 승인 대기. Rock B v2·B1·피해 틱 제품 연결 완료.
