@@ -1,3 +1,15 @@
+## 2026-11-30 / Issue #124 사수 VFX 검수 납품 (최신)
+
+- 최신 기획 [7265660895](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7265660895) 및 Codex 치유사 적용/사수 읽기 전용 감사 [7265689781](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7265689781), 제품 05bd1e394a2e5e6ac23beded269a1cc2adb61453 확인. 11/27 복구 브랜치 backup/2026-11-27-final-sync의 BattleSceneController.cs 및 BattleActionPresenter.cs 실제 호출 확인. 최신 로컬 제품 직접 열람은 불가하며 Codex 보고와 대조.
+- 정조준: PlayAimedShot -> PlaySkillEmphasis -> PlayProjectileAttack, 기존 BattleProjectiles/GoldenArrow, 32셀8장, 80ms, 52×52 UI px, 중앙 Pivot, 우향/방향각 및 반전, 흰 tint, 준비 .08초 및 비행 .42초, 도착 후 단일 피해 1회. 기존 스킬 강조 및 160%/대상 규칙 보존. 기본 화살과 차별화하기 위해 금빛 가속 궤적이 있는 신규 독립 후보 1종 제작.
+- Art/AimedShot_32px_8f_4x2_RGBA.png 128×64 RGBA SHA256 c7205e606059461dec65185a593060f0076a9d76380bceb963695f1bdb40a444. 생성 원천7개 가시 포즈 중 비행5개 선택, 충돌처럼 보이는 2개 제외, 정렬/고정 배율 축소 및 보간 3장으로 8장 구성. 실제 비행 .42초에서는 뒤 프레임 일부가 보이지 않을 수 있음. 기본 화살과 독립 디자인이지만 화살 몸체 계열은 유지. 52px 어두운 배경에서 금빛 구분 개선 가능, 밝은 배경 및 화살촉의 세부 가독성/보간 잔상은 표적 QA 필요.
+- 화살비: PlaySharpshooterArrowRain -> PlayProjectileVolleyAttack, 기존 GoldenArrow 80ms/52 UI px/중앙 Pivot, 조준 .10초, 3발 상승 .13초(+220 UI px, +90도), 대기 .16초, 대상별 장식3발 낙하 .18초(-90도, .03초씩 시차), 모두 종료 뒤 공유 타격 1회(대상당120% 1회). 별도 광역 VFX 시트 불필요. 승인 기본 화살 재사용 제안, 새 화살비 생성 시안은 납품 제외. 사수 기본 공격 원화/적 공유 GoldenArrow 변경 금지, 스킬 호출별 별도 참조로 후속 승인 연결. 회복/수치/타이밍/후열 규칙/쿨타임 변경 금지.
+- 동료의 습격: PlayBeastCompanionAssault -> 승인 Beast RunResourcePath 또는 장착 MonsterDefinition 프레임, Run6/12FPS/Transform 이동/접촉 1회 및 코드 피격 반응. 실제 호출 내 별도 외부 VFX 참조 없음. 늑대·곰·여우 Run6 및 장착 몬스터 외형/공용 승인 아이콘 KEEP. 외부 잔여 전수 부재는 단정하지 않음.
+- Reference/GoldenArrow/의 원본 8 PNG를 복구 브랜치에서 직접 fetch 후 Git blob SHA1 8/8 재계산 일치. Reference/ApprovedBasicArrow/는 기존 납품 ZIP 승인 기본 화살 시트 SHA256 ea91f0f3e37687ce1d6626f98dcd9e4183e540a04a87929e9b3c6ff8026d9f3b 일치 및 개별8장 바이트 복사. 비교 전용, 신규 임포트/덮어쓰기 금지. 실제 기존 외부/승인 기본/신규 52 UI px 밝고 어두운 비교판 1x/3x. APNG 8장 80ms 및 시트-개별 프레임 픽셀 일치, GIF 밝고 어두운 후보/재사용 및 화살비 이동 목업. 목업은 실제 게임 화면이 아니며 캐릭터/HUD 없이 방향·배치 시연, Unity 타격/가독성 미검증.
+- ZIP LIMITLESS_Issue124_SharpshooterVFX_Original_20261130.zip, 979272 bytes, SHA256 0505c0b19800e5ee3ec01e4bd75b7320a2eac99177458186e2f615a3d6cc35bc. CRC40/40, Manifest38/38 SHA+size, SHA256SUMS39/39 PASS. Art/ 및 Frames/AimedShot만 신규 게임용 후보. 대화 다운로드 파일, GitHub 바이너리 업로드나 F: 자동복사 아님.
+- Unity 실행/적용, 제품 코드, 기능/수치/타이밍, 승인15아이콘/기본3투사체/수호자/치유사/야수/공유 GoldenArrow/Save/UserData/#85/#131/#132/main 변경0. 상태 HUD 신규 제작0, 전체 스킬 VFX 완료 후 진행 정책 유지. AimedShot_NEW_CANDIDATE / ArrowRain_REUSE_PROPOSED / Companion_KEEP / FILE_QA_PASS / GAMEVIEW_NOT_VERIFIED / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 커밋 7f393c0ac72346ca47fb8bcf382e2fde843a5baf
+
 ## 2026-11-30 / Issue #124 치유사 VFX 3종 검수 납품 (최신)
 
 - 최신 기획 발주 https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7263228026 및 2026-11-27 최종 복구 브랜치 backup/2026-11-27-final-sync (기획 기록 e8aa097415bda2a0727ee701b2cffb837a1ddbaa)의 실제 BattleSceneController.cs, BattleActionPresenter.cs, BattleGaiaWallVisuals.cs, BattleCleanseVisuals.cs 확인. 수호자 마감 자산 보호. 이번 작업 치유사 VFX 3계열 후보만. 기존 승인 고유 VFX 대체본의 전수 부재는 독립 확인하지 못했으므로 교체 직전 최신 로컬 참조 확인 필요.
