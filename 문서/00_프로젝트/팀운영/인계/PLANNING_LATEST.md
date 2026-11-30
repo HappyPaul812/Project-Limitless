@@ -1,3 +1,11 @@
+# PLANNING / 2026-11-30 — 마도사 VFX5 대표 최종 미술 승인 및 적 깃털 검수 접수
+
+- 대표 직접 지시 '마도사 승인.' [Codex 격리 비교 보고](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268601481) 근거 5계열(충전/비행 및 화상 틱/폭발/썬더볼트/가이아 웰) USER_ART_APPROVED / PRODUCT_INTEGRATION_PENDING. 기존 충전 얼굴 일부 가림, 폭발 피격 캐릭터 일시 가림, 가이아 캐릭터·휠체어 일부 겹침은 보고된 미술상 제한으로 기록, HUD 판독 유지. 기획은 검수 후보의 가이아 약19UI px 하향 배치를 채택 권고(대표 별도 수치 확정 아님), 검수값 그대로 제품 연결 및 좁은 확인. SHA/CRC97/Manifest95/SHA96/RGBA54 PASS 보고. 기존 수치/peak/화상 콜백/공유 원본 및 승인 아이콘 보호. 신규 5종 격리 미적용 상태에서 승인 적용으로 전환, main 병합/Push는 별도 승인.
+- 사수 실제 지적 방향 현상 재현 안 됨, 정상 편성 좌우 상하 대각 일치 보고. 정조준 .40초 이후 07→00 오류를 명중 직전 07 유지로 수정, 6배치 8장/마지막07/피해1회, .42초/50ms/외곽 유지. 제품 b8055dda7f4001a13d3b6460568813c8cffe1e5a, 보고 3c23e456f3732ab810b39f16a8527a87d2bf00e8, codex/chapter3-integration-20261130, LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 성공4회 종료0, 최초 QA 이름중복 종료1 수정, #85 기존 예외. 사수 대표 비교판 확인 HOLD 및 숲거미/화열딱정벌레 판독 HOLD 유지. 대표 이번 승인은 마도사만.
+- 대표 제출 경로 F:\Downloads\LIMITLESS_Issue124_EnemyFeather2_Original_20261130.zip, 기대 SHA eb66dc17b5d4dfc3d6ae920e046f37fabb103908f8f3fc59bee7813786d30622. 실제 로컬 확인 및 격리 검수: 열풍매 기본/불꽃 깃털/잿바람 급습, 서리올빼미 기본/Main24 첫 서리 깃털. 승인 몬스터 원화와 실제 동배율 비교, 사수와 구분, 32셀8/52UI/80ms/.35비행/.20준비/0~4표시/도착1회 및 화상/한기 유지, 좌우 대각 선단·잔상 확인. 문제 표시만 최소 수정. 신규 깃털 미술 승인 전 정식 적용 금지. 공유 GoldenArrow/Fireball/ArcaneParry 원본 및 타 참조 보호. Unity6000.6.5f1, #85/#131/#132/Save/main 보호, 기존 PASS 반복 금지. 기획 로컬 ZIP/실제 비교판 직접 미열람.
+
+---
+
 # PLANNING / 2026-11-30 — 전체 투사체 방향 감사 4건 수정 접수 / 후속 좁은 QA
 
 - [Codex 전체 방향 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268385128) 및 대표 제출 보고 확인. 제품 8e427d772cc86317fe5dc7ae6e771daaef8d55b5, 보고 a559a71d5d0e34a8bde31235f5f5b47ad0095972, codex/chapter3-integration-20261130, LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 마도사 기본 불/파이어볼, 치유사 기본 빛, 불씨망령 Fireball 4경로 대각선 선단 수평 FAIL. 공용 마법 분기의 화살 전용 회전 및 전용 파이어볼 X반전 전용 분기 두 렌더 위치에 기존 각도 공식 재사용, 표시만 수정 후 좌우 상하 대각 발사/중간/마지막 PASS 보고. 사수 기본/정조준/화살비 및 적 GoldenArrow 정상 보고, 눈보라 원형/폭군 숨결/고정 VFX PASS. 야수 10종 방향 확인, 숲거미/화열딱정벌레 머리 방향 판독 어려움 HOLD(오류 확정 아님), HealerMagicalProjectile 미사용, 독침벌/맹독뱀 이동 투사체 없음. Unity6회 종료0, #85 Search 예외 유지, 피해·상태·타이밍·AI·Save 보호. 실제 비교판은 로컬 Temp/AllProjectiles1130/이며 기획 미열람. 사수 방향 기술 재검수 PASS 접수, 대표 실제 비교판 확인 전 최종 승인 HOLD 유지. 정상 경로 전체 반복 금지.
