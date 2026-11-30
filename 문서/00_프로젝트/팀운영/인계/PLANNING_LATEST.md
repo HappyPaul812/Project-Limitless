@@ -1,3 +1,11 @@
+# PLANNING / 2026-11-30 — 전체 마감 완료 및 12월 1일 재개 우선사항
+
+- 대표 최종 마감 화면 및 [PR #134](https://github.com/HappyPaul812/Project-Limitless/pull/134) 접수. GitHub PR MERGED 직접 확인, 통합 제품 1586f47b4fa1ad73b1f72d4fd5a84d60f9c72c33, 원격 main 및 backup/2026-11-30-final-sync 모두 7f1587b83be3e6a3a214485f14c3b7bf42186f2e 직접 확인. 원본 로컬 main 동일 SHA, 보호 경로871 SHA256 일치, Unity6000.6.5f1 컴파일/F4/F5/B1/B2/음성 카탈로그 배치 종료0, 독립 checkout 복구 무결성 PASS는 Codex 보고 기준(기획 로컬 직접 미검증). 별도 검수 브랜치6개 로컬 복구 번들 보존 보고. 기존 복구 브랜치 보호.
+- 대표 12월1일 재개 요청: (1) 숲거미·화열딱정벌레 돌진 방향 판독 — 실제 방향·대상·프레임 및 기존 적용 자산/QA를 먼저 대조해 어떤 문제가 남았는지 설명, 필요한 경우 최소 표적 검수 지시. (2) 기존 미승인 후보가 무엇인지 최신 통합 제외 목록 및 보존된 검수 브랜치/QA에서 정확한 명칭·버전·미승인 사유·필요 결정·재사용 여부를 확인해 대표에게 설명. 확인 전 임의 승인/재제작/적용 금지. 이 두 가지를 다음 재개 첫 순서로 한다.
+- 기타 HOLD: UNKNOWN191, BGM 상업 이용권, SFX/영상 최신 별도 인계 미확인. 새 작업 없이 오늘 종료. 이 마감 후 기획 인계 기록만 docs/planning에 추가하며 제품 main/복구 브랜치/원본 로컬 변경 및 추가 Push 없음.
+
+---
+
 # PLANNING / 2026-11-30 — 최종 폴백 감사 접수 / UNKNOWN191
 
 - 대표 전달 화면 및 [Codex 최종 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7279796535) 일치 확인. ORIGINAL482 / EXTERNAL0 / STORED_ONLY468 / UNKNOWN191 / 합계1141. 직전 UNKNOWN266 중 75개(자체51, 보관24) 재분류. 확인된 런타임 외부 미술 0, 신규 원화 발주 대상 0. 미확인191을 외부 또는 자체/미사용으로 단정하지 않음.
