@@ -1,3 +1,11 @@
+# PLANNING / 2026-11-30 — 탈롄트 조건 충족 최종 승인 / 환경·피해 틱 적용 완료 / B2 잔여 참조
+
+- [Codex 최신 마감 보고](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7279347315), 보고 ab46a59ea72b677d796a778ee807556e9eeca548, codex/chapter3-integration-20261130. 대표 조건부 승인 f0f913c5c5c53677ada5c6fca273cdb7ff8b2745에 따라 탈롄트 T 금화 실제 UI 검수 PASS로 기획 최종 승인(PLANNING_FINAL_APPROVED_UNDER_USER_CONDITION / PRODUCT_INTEGRATION_PENDING). ZIP SHA/CRC/Manifest 일치, 인벤토리·상점42px/승리 보상25px T 판독 및 금액 겹침 없음, 잔액123456/보상+10 일치. 추가 대표 승인 없이 검수 통과 원화 그대로 실제 화폐 사용처 연결 및 좁은 적용 확인. 기존 가격/획득/거래/저장 기능 보호. 원화 재제작 및 기존 PASS 반복 금지.
+- 제품 적용 완료 접수: Field03 Rock B v2 c99554af1b25d7dc73a65f181aae3e95ec8d8743, B1 봉인 하강로 벽·단 b997aa345cfb8ebe352997f8d9fc16edc255af5e(해금 후 이동·B2 입장·확인 버튼 귀환 PASS), 독/비마도사 화상 틱 e333e707d483f5e751e6c5320fc9d11118f8922f(피해9+10 및 마도사 시트 보호). Unity6000.6.5f1 두 표적 배치 종료0. 과열/공용 HP·MP 포함 기존 완료 보호. main 병합/Push 없음.
+- 최신 감사 ORIGINAL400/EXTERNAL2/STORED_ONLY388/UNKNOWN350. 확인된 외부2는 현행 화폐와 B2 보스 후 단서용 조건부 Kenney 참조. 화폐 적용 후 B2의 실제 조건부 노출 경로 및 기존 승인 대체본 확인. 동일 의미/치수/접지·동선·보스 후 단서 및 퀘스트 계약 보존 가능한 기존 승인 원화가 있으면 격리 표적 확인 후 기획 재사용 적용 지시, 없거나 미승인/불명확하면 HOLD 및 최소 신규 발주 필요 여부 보고. 단서/기능 자체 삭제 금지. UNKNOWN350은 기존 CSV/해시/참조 기반 추가 분류, 외부로 단정하거나 임의 삭제 금지. 적용 후 실사용 참조 및 감사표 재산정. 기존 완료 반복 금지, 외부 원본/라이선스 보존, 전체 UI 리뉴얼 보류. F:\Downloads 없으면 F:\Downloads\Limitless_Sprites. Unity6000.6.5f1/main/Save/UserData/#85/#131/#132 보호, 병합/Push 별도 승인. 기획 로컬 화면/ZIP 직접 미열람, 이번 문서화 및 발주만.
+
+---
+
 # PLANNING / 2026-11-30 — 탈롄트 화폐 조건부 적용 승인
 
 - 대표 직접 지시 '돈까지 별문제 없으면 넣자.' 탈롄트 T 각인 금화 USER_CONDITIONAL_ART_APPROVAL / CODEX_QA_PENDING. 앞선 시안 긍정 및 [검수 발주](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7279175590)의 최종 재승인 대기를 이번 위임으로 갱신. LIMITLESS_Issue124_TalentCurrency_Original_20261130.zip SHA256 73cbb4df9e253a47788621f863087d05e2ca00ab48c57afc45d2f5ad20a62ed8. 기존 실제 UI 전체 사용처, T 판독/금액 간격/밝고 어두운 배경/가격·잔액·거래 로직 유지 및 파일 무결성 표적 QA에 문제 없으면 추가 대표 승인 없이 제품 연결 및 좁은 적용 확인. FAIL/HOLD는 적용 보류 및 보고. 실제 Codex 화폐 QA 결과 아직 미게시, 적용 완료 단정 금지. 독/비마도사 화상 피해 틱 기존 최종 승인 유지, 미적용이면 함께 처리. 과열/물약 완료 보호, Rock B v2 커밋 확인 및 B1 해금 왕복 잔여 검수 유지. F:\Downloads 없으면 F:\Downloads\Limitless_Sprites. Unity6000.6.5f1/main/Save 보호, 외부 원본 삭제/병합/Push 금지. 기획 로컬 실물 미열람, 문서화 및 조건부 적용 발주만.
