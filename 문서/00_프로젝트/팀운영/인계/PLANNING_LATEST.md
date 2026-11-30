@@ -1,3 +1,9 @@
+# PLANNING / 2026-11-30 — 탈롄트 화폐 조건부 적용 승인
+
+- 대표 직접 지시 '돈까지 별문제 없으면 넣자.' 탈롄트 T 각인 금화 USER_CONDITIONAL_ART_APPROVAL / CODEX_QA_PENDING. 앞선 시안 긍정 및 [검수 발주](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7279175590)의 최종 재승인 대기를 이번 위임으로 갱신. LIMITLESS_Issue124_TalentCurrency_Original_20261130.zip SHA256 73cbb4df9e253a47788621f863087d05e2ca00ab48c57afc45d2f5ad20a62ed8. 기존 실제 UI 전체 사용처, T 판독/금액 간격/밝고 어두운 배경/가격·잔액·거래 로직 유지 및 파일 무결성 표적 QA에 문제 없으면 추가 대표 승인 없이 제품 연결 및 좁은 적용 확인. FAIL/HOLD는 적용 보류 및 보고. 실제 Codex 화폐 QA 결과 아직 미게시, 적용 완료 단정 금지. 독/비마도사 화상 피해 틱 기존 최종 승인 유지, 미적용이면 함께 처리. 과열/물약 완료 보호, Rock B v2 커밋 확인 및 B1 해금 왕복 잔여 검수 유지. F:\Downloads 없으면 F:\Downloads\Limitless_Sprites. Unity6000.6.5f1/main/Save 보호, 외부 원본 삭제/병합/Push 금지. 기획 로컬 실물 미열람, 문서화 및 조건부 적용 발주만.
+
+---
+
 # PLANNING / 2026-11-30 — 탈롄트 화폐 납품·시안 긍정 / 공용 물약 적용 완료 / 환경 후속
 
 - 대표 디자인 결정: 탈롄트(Talent) 화폐는 둥근 금화 중앙에 굵은 대문자 T 각인. 대표 제출 F:\Downloads\LIMITLESS_Issue124_TalentCurrency_Original_20261130.zip 및 '화폐 웹으로 보니 좋아.' 시안 긍정 확인, 디자인 유지. [리뉴얼 납품](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7277337360), 보고 51d1531775353eaad588c9ab8a41e8c6f05d21ed. ZIP 기대 SHA256 73cbb4df9e253a47788621f863087d05e2ca00ab48c57afc45d2f5ad20a62ed8, CRC26/Manifest24/SUMS25 PASS 보고. Art/TalentCurrency_Original_128_RGBA.png SHA256 8420e4cab7dcc5b29591278b9b1412b2e1e9f01ab212e8b5ea5288ff2344e1e8. 실제 화폐 참조 전체 및 표시 크기 확인, 현행/후보 동배율 격리 비교, T 판독·금화 의미·금액 문자 간격·밝고 어두운 배경 확인. 실제 사용처 검수 전 제품 적용 금지, 대표 웹 시안 긍정은 기록하되 명시적 최종 적용 승인과 구분. 가격·획득량·거래·저장·상점 기능 보호. F:\Downloads에 없으면 F:\Downloads\Limitless_Sprites 동일 파일명/SHA 확인.
