@@ -308,3 +308,13 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - F5 탐험곡 후보 유지 추천 / USER_LISTENING_PENDING. 승인 후 루프 A/B 및 헤드룸 검토. 실제 TTS/런타임/BPM/온기 동기 미검증. 보스 생성은 F5 원곡 승인 후.
 - 기존 승인5/WAV10 KEEP, 원본 수정0, 유료 API/결제0, Master/Unity/main0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter3_F5_BGM_FirstDemo_QA_20261130.md
+
+
+## 2026-11-30 F5 원곡 채택 및 Loop A/B (#31)
+
+- 사용자 “채택” → Where the Ice Rests 원곡 승인. 원본 SHA256 368f34a28288ddf6dd947da1d36adfc1f3eae3ce1b8d156f531e07d771c198be 전후 일치.
+- B 658540→2694196 samples @44100Hz / xfade24255 samples(0.55s) / A/B 동일 -1.5dB. A/B 저레벨1.33/0s, true peak -2.9/-1.7dBTP, decode PASS. 가상 Master 경계 저레벨0/클릭 proxy PASS.
+- ZIP LIMITLESS_Issue31_F5_LoopReview_20261130.zip / 3886884bytes / SHA256 25bfd30e7cb7dcda594f0cc5e5d16ec875eb5c025374634ac8ee139194022a67 / CRC PASS.
+- F5 원곡 승인 / 루프 청취 승인 대기 / Master0. 보스곡 생성 게이트 해제: 기존 브리프 v1로 무료 Gemini 수동 1회. 실제 보스 음원0. F5 선율 일치 미검증.
+- 기존 승인5/WAV10 KEEP, 원본 수정0, 유료 API0, 신규 결제0, Unity0, main0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
+- 상세: 문서/00_프로젝트/Chapter3_F5_LoopReview_QA_20261130.md
