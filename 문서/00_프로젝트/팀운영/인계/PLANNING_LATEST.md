@@ -1,3 +1,9 @@
+# PLANNING / 2026-11-30 — 불씨망령 전용 Fireball 대표 최종 승인
+
+- 대표 직접 지시 '망령 투사체 승인'. 불씨망령 전용 Fireball 1종만 USER_ART_APPROVED / PRODUCT_INTEGRATION_PENDING. [Codex 검수](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272777309) 보고 76bddb7f400f8b821adcd3bdcd1e9972b800fc63, 기준 제품 b0c54d8fbc2a3ff84c4d4a0a8eaf8a80975c3968. ZIP F:\Downloads\LIMITLESS_Issue124_EmberWraithFireball_Original_20261130.zip SHA256 169e6c31602194f0fabd72dd89e602669cdb98d24395aed82926eeead057fe4e. 승인 원화 7장 그대로 불씨망령 전용 경로에 연결. 32셀7/60ms/52UI/준비.26초/비행.35초, 정상 적 좌→아군 우 선단 및 후방 잔상/대각선, 기존 착탄 피해1회/화상/타이밍/방향 처리 유지. 기존 12회 PASS 재사용, 제품 연결 후 정상 배치 좁은 확인만. 공유 외부 Fireball 및 다른 참조 원본은 덮어쓰기/삭제 금지. 마도사 기본 불/파이어볼 및 기타 승인 VFX 보호. Unity6000.6.5f1, 기존 안전 작업브랜치 codex/chapter3-integration-20261130 상태 확인 후 적용, main 병합/Push 별도 승인, Save/UserData/#85/#131/#132 보호. 감전은 승인 권고 상태 그대로, 도발/독 소형 보완 및 나머지 상태 표시 기존 발주 유지. 기획 실제 로컬 비교판 미열람; 이번은 승인 기록/발주만, Unity 적용 아직 없음.
+
+---
+
 # PLANNING / 2026-11-30 — 불씨망령·상태 파일럿 v2 검수 접수 및 소형 HUD 보완
 
 - [Codex 격리 검수](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272777309) 및 대표 제출 화면 확인. 보고 76bddb7f400f8b821adcd3bdcd1e9972b800fc63, 기준 제품 b0c54d8fbc2a3ff84c4d4a0a8eaf8a80975c3968, codex/chapter3-integration-20261130, LOCAL_COMMITTED / REMOTE_NOT_PUSHED. Unity6000.6.5f1 종료0, 두 ZIP 무결성 PASS, 제품 변경0. 실제 비교판 로컬 Temp/StatusEmber1130, 기획 직접 미열람.
