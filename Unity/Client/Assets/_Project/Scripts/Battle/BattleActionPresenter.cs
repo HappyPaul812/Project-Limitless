@@ -684,8 +684,13 @@ namespace ProjectLimitless.Battle
             }
 
             Text callout = CreateSkillCallout(actor, font, "가이아 웰!");
+            // 암벽이 솟는 지면을 기존 발밑 기준점에 맞춥니다. 회복의 파동의 Arcane Parry는 독립 경로입니다.
+            Transform ground = actor.Find("GroundMarker");
+            float groundAlignedY = ground != null
+                ? ground.localPosition.y + BattleGaiaWallVisuals.EffectSize.y * (32f / 96f)
+                : -7f;
             Image barrier = CreateEffectImage(actor, "ArcaneParry", frames,
-                BattleGaiaWallVisuals.EffectSize, new Vector2(0f, 12f), BattleGaiaWallVisuals.EffectTint);
+                BattleGaiaWallVisuals.EffectSize, new Vector2(0f, groundAlignedY), BattleGaiaWallVisuals.EffectTint);
             bool applied = false;
             for (int frameIndex = 0; frameIndex < frames.Length; frameIndex++)
             {

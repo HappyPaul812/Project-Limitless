@@ -1858,9 +1858,9 @@ namespace ProjectLimitless.Battle
                 targetView.ActionRoot,
                 targetView.SpriteImage,
                 battleFont,
-                LoadProjectileFrames("BattleProjectiles/Fireball"),
-                BattleFireballVisuals.LoadChargeFrames(),
-                BattleFireballVisuals.LoadExplosionFrames(),
+                BattleMageApprovedVisuals.Projectile,
+                BattleMageApprovedVisuals.Charge,
+                BattleMageApprovedVisuals.Explosion,
                 () =>
                 {
                     executed = skillExecutor.ExecuteSingleMagicAttackWithBurn(
@@ -2234,7 +2234,7 @@ namespace ProjectLimitless.Battle
 
             StartCoroutine(actionPresenter.PlayThunderboltAttack(
                 actorView.ActionRoot, targetRects, targetSprites, battleFont,
-                BattleThunderboltVisuals.LoadImpactFrames(),
+                BattleMageApprovedVisuals.Thunderbolt,
                 () =>
                 {
                     // electric-impact가 가장 강한 index 1에 도달한 한 순간에 Executor를 한 번만 호출합니다.
@@ -2286,7 +2286,7 @@ namespace ProjectLimitless.Battle
             if (actionPresenter == null) actionPresenter = gameObject.AddComponent<BattleActionPresenter>();
             bool executed = false;
             StartCoroutine(actionPresenter.PlayGaiaWall(
-                actorView.ActionRoot, battleFont, BattleGaiaWallVisuals.LoadFrames(),
+                actorView.ActionRoot, battleFont, BattleMageApprovedVisuals.Gaia,
                 () =>
                 {
                     executed = skillExecutor.ExecuteSelfDamageReduction(actor, skill, out string result);
@@ -3053,7 +3053,8 @@ namespace ProjectLimitless.Battle
                     burnedView.ActionRoot,
                     burnedView.SpriteImage,
                     battleFont,
-                    LoadProjectileFrames("BattleProjectiles/Fireball"),
+                    statusEffects.UsesMageFireballVisual(completedActor) ? BattleMageApprovedVisuals.Projectile
+                        : LoadProjectileFrames("BattleProjectiles/Fireball"),
                     () => pathTraits.ObserveHealthChange(completedActor,
                         () => statusEffects.ApplyBurnTickAtActionEnd(completedActor, out _)),
                     damage =>

@@ -475,6 +475,7 @@ namespace ProjectLimitless.Battle
         {
             public int RemainingTicks;
             public int RawDamagePerTick;
+            public bool UseMageFireballVisual;
         }
 
         private sealed class GaiaWallState
@@ -837,7 +838,7 @@ namespace ProjectLimitless.Battle
         /// 남은 횟수를 2로 되돌리고, 새 명중 당시 마도사의 공격력으로 계산한 피해를 덮어씁니다.
         /// 이렇게 저장해야 이후 마도사의 능력치가 바뀌어도 이미 붙은 화상 피해가 소급 변경되지 않습니다.
         /// </summary>
-        public void ApplyOrRefreshBurn(Combatant target, int rawDamagePerTick, int ticks)
+        public void ApplyOrRefreshBurn(Combatant target, int rawDamagePerTick, int ticks, bool useMageFireballVisual = false)
         {
             if (target == null || !target.IsAlive || rawDamagePerTick <= 0 || ticks <= 0) return;
             // 실제 적용 가능한 화상만 첫 저항을 소비합니다. 실패한 부여와 전투 간 상태는 남기지 않습니다.
@@ -847,9 +848,14 @@ namespace ProjectLimitless.Battle
             burns[target] = new BurnState
             {
                 RemainingTicks = ticks,
-                RawDamagePerTick = rawDamagePerTick
+                RawDamagePerTick = rawDamagePerTick,
+                UseMageFireballVisual = useMageFireballVisual
             };
         }
+
+        // 마지막으로 화상을 부여한 공격의 표시만 구분합니다. 피해 계산과 남은 횟수는 같은 상태를 사용합니다.
+        internal bool UsesMageFireballVisual(Combatant target) => target != null
+            && burns.TryGetValue(target, out BurnState burn) && burn.UseMageFireballVisual;
 
         public int GetBurnRemaining(Combatant target) => target != null && burns.TryGetValue(target, out BurnState burn)
             ? burn.RemainingTicks : 0;
@@ -1295,7 +1301,7 @@ namespace ProjectLimitless.Battle
             if (target.IsAlive)
             {
                 int storedBurnDamage = CalculateOutgoingAttackDamage(actor, skill.BurnDamagePercent);
-                statusEffects.ApplyOrRefreshBurn(target, storedBurnDamage, skill.EffectDuration);
+                statusEffects.ApplyOrRefreshBurn(target, storedBurnDamage, skill.EffectDuration, useMageFireballVisual: true);
             }
 
             cooldowns.Start(actor, skill.Id, skill.CooldownTurns);
