@@ -1,3 +1,7 @@
+## 2026-11-30 · 불씨망령 승인 Fireball 적용
+
+- 제품 3622a12aa6c5a772355646595bfbdd0d72118406. Unity 6000.6.5f1 실제 Battle 표적 확인. 도발 v3·독 v2는 12px 회색조 판독 PASS, 대표 미술 승인 대기. 길 능력 12px 밀집 배치 미결. [검수 보고](Issue124_StatusIcons_Pilot3_SmallHUD_20261130.md). LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
 ## 2026-11-30 · 적 깃털 최종 승인 적용
 
 - 제품 `b0c54d8fbc2a3ff84c4d4a0a8eaf8a80975c3968`. 열풍매·서리올빼미 양쪽 선단과 잔상 조건 충족, 각 전용 원본 적용. 정상 Battle 2건 표적 확인, Unity 6000.6.5f1 종료 0. LOCAL_COMMITTED / REMOTE_NOT_PUSHED.

@@ -1,3 +1,7 @@
+# 2026-11-30 Issue #124 상태 파일럿 v3
+
+[검수 보고](../../Issue124_StatusIcons_Pilot3_SmallHUD_20261130.md). 도발·독 12px 무색 판독 PASS, 길 능력 밀집 HOLD, 승인 불씨망령 Fireball 제품 3622a12a 적용.
+
 # 2026-11-30 Issue #124 불씨망령 및 상태 HUD 격리 검수
 
 [검수 보고서](../../Issue124_EmberWraith_StatusPilot2_QA_20261130.md). 불씨망령 Battle 방향 PASS, 파일럿 HUD 배치 PASS, 12px 형태 및 신규 원화 승인 HOLD. 제품 변경 없음.
