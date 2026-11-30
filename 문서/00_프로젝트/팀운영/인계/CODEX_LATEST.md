@@ -1,3 +1,7 @@
+# 2026-11-30 Issue #124 화폐와 잔여 마감
+
+[통합 보고](../../Issue124_CurrencyAndCloseout_20261130.md). 화폐 비교 PASS, 적용 승인 대기. Rock B v2·B1·피해 틱 제품 연결 완료.
+
 # 2026-11-30 Issue #124 공용 소형 물약
 
 [보고](../../Issue124_SharedPotionIcons_20261130.md). 제품 85fe6168, 공용 정의의 외부 HP·MP 참조 제거, Unity 표적 PASS.
