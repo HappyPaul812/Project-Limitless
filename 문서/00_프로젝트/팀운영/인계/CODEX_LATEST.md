@@ -1,3 +1,7 @@
+# 2026-11-30 Issue #124 불씨망령 및 상태 HUD 격리 검수
+
+[검수 보고서](../../Issue124_EmberWraith_StatusPilot2_QA_20261130.md). 불씨망령 Battle 방향 PASS, 파일럿 HUD 배치 PASS, 12px 형태 및 신규 원화 승인 HOLD. 제품 변경 없음.
+
 ## 2026-11-30 · 적 깃털 최종 승인 적용
 
 - 제품 `b0c54d8fbc2a3ff84c4d4a0a8eaf8a80975c3968`. 열풍매·서리올빼미 양쪽 선단과 잔상 조건 충족, 각 전용 원본 적용. 정상 Battle 2건 표적 확인, Unity 6000.6.5f1 종료 0. LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
