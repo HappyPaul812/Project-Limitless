@@ -502,7 +502,7 @@ namespace ProjectLimitless.Battle
         }
 
         /// <summary>
-        /// 독 틱은 매 행동 종료마다 큰 지속 효과를 반복하지 않고 Acid Splash의 짧은 접촉 구간만 보여 줍니다.
+        /// 독 틱은 매 행동 종료마다 승인 시트의 짧은 접촉·확산 구간을 한 번 보여 줍니다.
         /// 중간 프레임에서 피해 숫자와 피격 반응을 시작하고, 모두 예약한 뒤 다음 상태 처리로 넘깁니다.
         /// </summary>
         public IEnumerator PlayPoisonTick(RectTransform target, Image targetSprite, Font damageFont,

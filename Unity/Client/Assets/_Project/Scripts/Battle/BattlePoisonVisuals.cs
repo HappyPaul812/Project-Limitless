@@ -5,8 +5,8 @@ using UnityEngine;
 namespace ProjectLimitless.Battle
 {
     /// <summary>
-    /// PVFX Foundry의 Venom Ward 아이콘과 Acid Splash 독 틱 연출을 한곳에서 준비합니다.
-    /// ThirdParty ZIP은 수정하지 않고 Resources의 프로젝트용 복사본만 런타임 Sprite로 나눕니다.
+    /// 기존 Venom Ward 보관 경로와 현행 승인 독 피해 틱의 Sprite를 관리합니다.
+    /// 원본 시트는 유지하고 표시할 셀만 Sprite로 나눕니다.
     /// </summary>
     public static class BattlePoisonVisuals
     {
@@ -17,7 +17,7 @@ namespace ProjectLimitless.Battle
         private const int CellSize = 96;
         private const int Columns = 5;
         private const string VenomWardPath = "BattleStatusEffects/Poison/venom_ward_sheet";
-        private const string AcidSplashPath = "BattleStatusEffects/Poison/acid_splash_sheet";
+        private const string PoisonTickPath = "BattleStatusEffects/Poison/PoisonTick_Original";
         private static Sprite[] venomWardFrames;
         private static Sprite[] poisonTickFrames;
 
@@ -30,8 +30,8 @@ namespace ProjectLimitless.Battle
         public static Sprite[] LoadTickFrames()
         {
             if (poisonTickFrames != null) return poisonTickFrames;
-            Sprite[] allFrames = SliceGrid(Resources.Load<Texture2D>(AcidSplashPath), 14, "AcidSplash");
-            // 낙하 전 빈 공간이 큰 0~2와 긴 잔상 9~13은 제외하고 접촉·확산 3~8만 짧게 사용합니다.
+            Sprite[] allFrames = SliceGrid(Resources.Load<Texture2D>(PoisonTickPath), 9, "PoisonTick");
+            // 승인 시트의 슬롯 3~8을 순서대로 사용합니다. 피해 위치는 Presenter의 재생 index 3입니다.
             poisonTickFrames = allFrames.Skip(3).Take(6).ToArray();
             return poisonTickFrames;
         }

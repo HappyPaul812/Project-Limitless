@@ -21,6 +21,11 @@ namespace ProjectLimitless.Battle
         private const string ExplosionResourcePath = "BattleSkillEffects/WarmExplosion/warm_explosion_sheet";
         private static Sprite[] chargeFrames;
         private static Sprite[] explosionFrames;
+        private static Sprite[] nonMageBurnTickFrames;
+
+        // 마도사의 전용 Fireball 시트와 분리해 다른 화상은 대상 위치에서 타오르는 원화를 사용합니다.
+        internal static Sprite[] LoadNonMageBurnTickFrames() => nonMageBurnTickFrames ??= SliceGrid(
+            Resources.Load<Texture2D>("BattleStatusEffects/NonMageBurnTick_Original"), 7, "NonMageBurnTick", 32, 4);
 
         public static Sprite[] LoadChargeFrames() => chargeFrames ??= SliceGrid(
             Resources.Load<Texture2D>(ChargeResourcePath), 2, "SolarShrapnelCharge");

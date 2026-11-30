@@ -3072,7 +3072,7 @@ namespace ProjectLimitless.Battle
                     burnedView.SpriteImage,
                     battleFont,
                     statusEffects.UsesMageFireballVisual(completedActor) ? BattleMageApprovedVisuals.Projectile
-                        : LoadProjectileFrames("BattleProjectiles/Fireball"),
+                        : BattleFireballVisuals.LoadNonMageBurnTickFrames(),
                     () => pathTraits.ObserveHealthChange(completedActor,
                         () => statusEffects.ApplyBurnTickAtActionEnd(completedActor, out _)),
                     damage =>
