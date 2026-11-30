@@ -1,3 +1,11 @@
+# PLANNING / 2026-11-30 — 상태 아이콘3 최종 승인 / 공통 표시6 조건부 승인
+
+- 대표 직접 지시: '덱스씨한테 줬고 3아이콘 승인. 공통 상태 표시 6종 웹으로 봤는데 좋아 덱스씨가 별 문제 없다면 승인해줘.' 도발v3/독v2/감전 3종 USER_ART_APPROVED / PRODUCT_INTEGRATION_PENDING. [Codex 기술 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7273300975) 재사용, ZIP LIMITLESS_Issue124_StatusIcons_Pilot1_v3_SmallHUD_20261130.zip SHA256 e21cdf50a07ea572bbd442e461f90d65445923c623ca91f5e75593e7229e0129의 Art/승인3종만 연결. 기존 도발v3 d8a35c072a60fd69c7a9682e1e5f16431ff41860aa51575953e21b1902ea13a2, 독v2 985fadadaa1d2991edb8a192297105a246a82c97389f6d463c3e8ecd35076aa4, 감전 ca710347c0ddddf89ae4a72fed62e01afa2ce750f273ce3445ee4c2f4bb43fa1. 기존 12/14px PASS 반복 금지, 연결 후 좁은 표시 확인만. 상태명/숫자/배치/스킬·독피해 VFX 독립 참조 보호.
+- 공통 표시6종(침묵/전투불능/행동 중/재사용 대기 시작·진행·마지막)은 대표 웹 시안 확인 긍정, USER_CONDITIONAL_ART_APPROVAL / CODEX_QA_PENDING. [납품](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7273550260), ZIP LIMITLESS_Issue124_CommonStatus6_Original_20261130.zip SHA256 8a68b96406000294ec40d1fb6293a49e50f887a7a0d8d9a7f567573ac44a830f. 기존 전달한 실제 Battle 12/14px 컬러·흑백 검수, 도발/KO 구분, 재사용3단 판독 및 일관성, 기존 문자·입력 차단·다른 배지 숨김/상태 규칙/숫자/분기·타이밍 유지에 이상 없으면 해당 통과 원화 기획 최종 승인 처리 및 별도 대표 재승인 없이 제품 연결 가능. FAIL/HOLD 있는 항목은 자동 승인 금지, 나머지 통과 항목과 분리 보고. 검수 결과 최신 원격 Issue에 아직 없음, 조건 충족 미확정. 기존 KO 일반 상태 슬롯 강제 추가 금지. 대표 추가 승인 필요 여부는 실제 결과에 따름.
+- Codex 기존 지시 전달 완료. 납품 경로 F:\Downloads 우선, 없으면 F:\Downloads\Limitless_Sprites 동일 파일명/SHA 확인. 불씨망령 적용 완료 보호, 길 특성5 원화·배치 별도 미결, 과열 승인 HOLD, 전체 UI 후속 논의 보류 유지. Unity6000.6.5f1, Save/main/#85/#131/#132 보호, main 병합/Push 금지. 기획 로컬 ZIP/실제 비교판 직접 미열람, 이번 승인 문서화/후속 지시만이며 제품 적용 완료 아님.
+
+---
+
 # PLANNING / 2026-11-30 — 불씨망령 제품 적용 완료 / 상태 v3 PASS / 공통6종 납품 / 아트 검색 경로
 
 - 대표 직접 지시: `F:\Downloads`에 납품 파일이 없으면 `F:\Downloads\Limitless_Sprites`에서 동일 파일명 확인. [공통 규칙](https://github.com/HappyPaul812/Project-Limitless/commit/230a3c9394d1022285f76cdfb35c5e48f0688d37). 기대 SHA/Manifest 대조, 임의 이동/삭제·대체 금지. 후임 포함 적용.
