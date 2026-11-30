@@ -321,7 +321,7 @@ namespace ProjectLimitless.Battle
         public IEnumerator PlayProjectileAttack(RectTransform attacker, RectTransform target, Image targetSprite, Font damageFont,
             Sprite[] projectileFrames, float frameDuration, float travelDuration, Vector2 projectileSize, bool directional,
             Color projectileColor, BattleProjectileStyle projectileStyle, float preparationDuration,
-            Func<int> applyImpact, Action<int> onImpact, Action onComplete)
+            Func<int> applyImpact, Action<int> onImpact, Action onComplete, bool addArrowContrast = false)
         {
             if (attacker == null || target == null || targetSprite == null)
             {
@@ -342,6 +342,13 @@ namespace ProjectLimitless.Battle
             Image projectileImage = projectileObject.GetComponent<Image>();
             projectileImage.sprite = firstFrame != null ? firstFrame : projectileStyle == BattleProjectileStyle.Orb ? GetOrbSprite() : null;
             projectileImage.color = projectileColor;
+            if (addArrowContrast && firstFrame != null)
+            {
+                // 정조준 원화는 그대로 두고 밝은 전장에서만 묻히던 윤곽을 UI에서 보강합니다.
+                var outline = projectileObject.AddComponent<Outline>();
+                outline.effectColor = new Color(.09f, .055f, .035f, .84f);
+                outline.effectDistance = new Vector2(1.25f, -1.25f);
+            }
             projectileImage.raycastTarget = false;
             projectileImage.preserveAspect = true;
             RectTransform projectile = projectileImage.rectTransform;
@@ -1295,7 +1302,7 @@ namespace ProjectLimitless.Battle
             return direction.x < 0f ? -angle : angle;
         }
 
-        /// <summary>원본 golden_arrow Sprite는 그대로 두고 개별 UI 인스턴스의 회전만 바꿉니다.</summary>
+        /// <summary>오른쪽을 향하는 원본 화살 Sprite는 그대로 두고 개별 UI 인스턴스의 회전만 바꿉니다.</summary>
         private static Image CreateVolleyProjectile(RectTransform parent, Sprite[] frames, Vector3 position, float angle)
         {
             if (parent == null) return null;

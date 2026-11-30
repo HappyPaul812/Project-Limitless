@@ -1764,8 +1764,8 @@ namespace ProjectLimitless.Battle
                     targetView.ActionRoot,
                     targetView.SpriteImage,
                     battleFont,
-                    LoadProjectileFrames("BattleProjectiles/GoldenArrow"),
-                    .08f,
+                    LoadProjectileFrames("BattleProjectiles/Sharpshooter_AimedShot"),
+                    .05f,
                     .42f,
                     new Vector2(52f, 52f),
                     true,
@@ -1792,7 +1792,7 @@ namespace ProjectLimitless.Battle
                             ShowSkillMenu();
                             messageText.text = string.IsNullOrEmpty(failureMessage) ? "정조준을 사용할 수 없습니다." : failureMessage;
                         }
-                    }))));
+                    }, addArrowContrast: true))));
         }
 
         /// <summary>
@@ -2166,7 +2166,7 @@ namespace ProjectLimitless.Battle
                 targetRects,
                 targetSprites,
                 battleFont,
-                LoadProjectileFrames("BattleProjectiles/GoldenArrow"),
+                LoadProjectileFrames("BattleProjectiles/Sharpshooter_Arrow"),
                 .08f,
                 () =>
                 {
