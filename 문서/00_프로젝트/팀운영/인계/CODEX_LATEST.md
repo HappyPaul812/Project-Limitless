@@ -1,3 +1,7 @@
+# 2026-11-30 Issue #124 공용 소형 물약
+
+[보고](../../Issue124_SharedPotionIcons_20261130.md). 제품 85fe6168, 공용 정의의 외부 HP·MP 참조 제거, Unity 표적 PASS.
+
 # 2026-11-30 Issue #124 피해 틱 2종 격리 검수
 
 [검수 보고](../../Issue124_DamageTickVFX2_QA_20261130.md). 독·비마도사 화상 실제 Battle 표적 PASS. 대표 미술 승인 대기, 제품 변경 없음.
