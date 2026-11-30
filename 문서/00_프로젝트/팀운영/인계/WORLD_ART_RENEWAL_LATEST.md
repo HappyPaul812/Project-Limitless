@@ -1,3 +1,13 @@
+## 2026-11-30 / Issue #124 적 전용 깃털 투사체 2종 납품 (최신)
+
+- 최신 [Codex GoldenArrow 전수 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268153073) 및 [기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268263277) 확인. 열풍매/서리올빼미 실제 사용자2종, 5행동, 32셀8/80ms/52UI/준비.20초/비행.35초/도착 피해 및 상태 콜백 계약. Chapter1 사용0, 다른 적 Fireball/냉기 구체 제작0. 사수 방향 HOLD [7268163453] 유지.
+- Art/HeatwindHawk_FlameFeather_32px_8f_4x2_RGBA.png SHA256 becb9e2eee2cd3e184256bc5a8482a4a62effce71fc1e46721fdbf5c89c13d4d. 적갈색 길고 굽은 깃털과 주황색 불꽃. 공식 Heatwind_Hawk_Sprite_Sheet.png 경로 확인했으나 GitHub 응답 이미지 바이트 미확보, 실제 몬스터 원화 직접 대조 미완료.
+- Art/FrostOwl_FrostFeather_32px_8f_4x2_RGBA.png SHA256 9430e5fc0a5a9c7cbb90700d06fdb8731e05acc802b2c3c06497cdd1047ddc47. 청회색 넓은 겹깃과 얼음 입자. Library /LIMITLESS/Main24_Issue74_Owl_Attack02_20261103/Attack02_03_Idle00_Review.png 승인 비교판 실제 열람 및 비교 참고로 수록. 현행 런타임 원화 바이트 직접 검증은 아님.
+- 생성 원천16포즈에서 개별 독립 셀 추출, 동일 배율/우향 선단 기준 정렬, alpha 정리/경계 투명화. 단순 재색상 아님. 각각32×32 RGBA8장/4×2 128×64/80ms, APNG2 프레임 픽셀/간격 및 GIF4 재생간격 검증. 기존 GoldenArrow8/기본 화살8/정조준 후보8은 이전 납품 ZIP에서 비교용 바이트 복사; 정조준 현재 승인 HOLD. Reference는 교체용 아님. Review/Actual_UI_1x.png 및 3x.png 밝고 어두운 배경 52px, First5_Direction_2x.png 원화 우향/좌우 반전 모식도. 0~4 우선, 실제 Unity 방향·배율·피해/화상/한기 콜백 및 밝은 배경 가독성 미검증. 저해상도에서 서리 입자 및 두 깃털 모티프 판독성 표적 검수 필요.
+- ZIP LIMITLESS_Issue124_EnemyFeather2_Original_20261130.zip 2207780 bytes SHA256 eb66dc17b5d4dfc3d6ae920e046f37fabb103908f8f3fc59bee7813786d30622. CRC57/57, Manifest55/55 SHA+size, SUMS56/56 PASS. 신규 PNG16 및 시트2, 비교판3, APNG2/GIF4, 생성 원천/README/QA 수록. 대화 다운로드 실물, Windows F: 자동복사 또는 GitHub 바이너리 업로드 아님.
+- 기존 몬스터/사수 투사체/GoldenArrow/마도사 VFX 납품/공격 기능·수치·상태이상·타이밍·코드·Unity·GUID/meta·Save/UserData/#85/#131/#132/main 변경0. Unity 실행/적용·병합/Push0. 신규 상태 아이콘0. ART_CANDIDATE / FILE_QA_PASS / HAWK_SOURCE_COMPARISON_PENDING / GAMEVIEW_DIRECTION_NOT_VERIFIED / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED. 사용자 승인 및 Codex 실제 방향 전수 감사에 연계한 좁은 표적 QA 후 별도 연결.
+- 보고 커밋 66925d1762357441caa43ba3b97fb3fcb7da7cfe
+
 ## 2026-11-30 / Issue #124 투사 KEEP 및 마도사 VFX 5계열 검수 납품 (최신)
 
 - 최신 기획 [7267966319](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7267966319) 및 사수 표적 QA [7267798997](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7267798997) 확인. 사수 대표 방향 조건부 승인, 방향 검증 완료/적용은 별도 Codex 보고 대기. backup/2026-11-27-final-sync 실제 BattleSceneController/BattleActionPresenter/BattleFireballVisuals/BattleThunderboltVisuals/BattleGaiaWallVisuals 코드 확인. 최신 로컬 제품 직접 접근 불가.
