@@ -1,3 +1,13 @@
+## 2026-11-30 / Issue #124 상태 아이콘 소형 가독성 보완 (최신)
+
+- 최신 Codex [7272777309](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272777309), 기획 [7272868641](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272868641) 및 공통 표시6종 발주 [7272592982](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272592982) 확인. 불씨망령 방향/기능 PASS, 상태3 파일/12·14px 표시 PASS, 도발v2·독 12px 무색 형상 HOLD. 최신 로컬 실제 비교판 자체는 미열람. 대표 지시 범위 도발과 독만 보완.
+- Art/Status_Taunt_v3_128_RGBA.png SHA256 d8a35c072a60fd69c7a9682e1e5f16431ff41860aa51575953e21b1902ea13a2: 외곽 원과 작은 강조선 제거, 투구 및 세 굵은 집중 화살표 유지. Art/Status_Poison_v2_128_RGBA.png SHA256 985fadadaa1d2991edb8a192297105a246a82c97389f6d463c3e8ecd35076aa4: 외부 기포 제거, 단일 독액 방울과 단순 확대 해골. 생성 표적 재구성으로 기존 도상/색상/미감을 유지하되 픽셀 단위 국소 편집은 아님. 원천에서 두 도상을 분리(중간 투명 간격), 낮은 알파 정리, 비율 유지 120px 이내 중앙 배치. 이전 도발v2/독v1 원본 별도 Reference/Previous 바이트 보존 및 공인 SHA 일치.
+- Art/Status_Shock_Original_128_RGBA.png SHA256 ca710347c0ddddf89ae4a72fed62e01afa2ce750f273ce3445ee4c2f4bb43fa1 원본 바이트 KEEP, 재작화0. 이전 v2 ZIP SHA256 dc32bd40c45193efd956c84a42978a7e173f9239c246a944597be66e06d5558f 직접 일치 확인. Reference/Source 원본 보존.
+- 128×128 RGBA 3종 및 네 변 완전투명, PNG verify PASS. 실제 PNG에서 12/14/20/24/30/40px Lanczos 컬러/흑백 축소 60장, 12/14px 6배 최근접 확대판, 무라벨 흑백 1:1 및 별도 답안, 승인 배경 밝은/어두운 오프라인 비교. 기존 도발/독 대비 십자형/물방울 외곽의 시각 차이 개선 관찰, 12px 무색 내부 세부 및 독립 의미 판독은 여전히 미검증. 실제 Unity GameView 아님. 기존 라벨/숫자 및 슬롯 보호.
+- ZIP LIMITLESS_Issue124_StatusIcons_Pilot1_v3_SmallHUD_20261130.zip 6258388 bytes SHA256 e21cdf50a07ea572bbd442e461f90d65445923c623ca91f5e75593e7229e0129, CRC102/102, Manifest100/100 SHA+size, SHA256SUMS101/101 PASS. 대화 다운로드 실물. Art/3종 통합 검수(변경2, 감전 KEEP1), Reference/Source/Review 비교 전용. 기존 감사표는 이력 보존, 후속 변경된 과열/침묵 상태는 README와 QA에 명시.
+- 침묵/전투불능/행동 중/재사용 대기 3단계 총6종 기존 발주 유지, 이번에는 신규6종 제작0. 과열 Main18 원본 출처 PASS/미술 승인 HOLD, 원화 보호. 길 능력5 승인 재사용 및 후속12/14px 판독, 재작화0. 불씨망령/감전 기존 후보 보호. 기능·수치·타이밍·스킬/상태공유·승인 VFX/몬스터/보스/투사체·Save/UserData·#85/#131/#132·main 변경0. Codex/Unity 실행·적용·main 병합/Push0. FILE_QA_PASS / SMALL_HUD_SEMANTIC_QA_PENDING / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 e4357df06f2c1ac3993c500cf6a294eb0cc7514e
+
 ## 2026-11-30 / Issue #124 상태 아이콘 파일럿 v2 (최신)
 
 - 대표 피드백: 도발 v1 갈고리/낚싯바늘 형태의 의미 판독 부족. 도발 v2는 투구 중심 세 방향 집중 화살표. 독/감전 변경 금지, 기존 도발 v1 Reference/V1 보존. v2는 구성 재작화, 기존 스킬 도발과 별개 상태 표시. 화살표는 의미적 집중 표시이며 실제 공격 방향 지시 아님.
