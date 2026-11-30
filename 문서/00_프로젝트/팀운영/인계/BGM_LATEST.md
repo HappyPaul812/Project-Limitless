@@ -289,3 +289,13 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - 상태: FINAL_MASTER_DELIVERED / MASTER_QA_PASS / UNITY_INTEGRATION_PENDING_CODEX / MAIN_NOT_MERGED.
 - 기존 승인곡4/WAV8 KEEP. 신규 생성/원본 변경/Unity/main 변경0. #85 HOLD 보호. 상업권 COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
 - 상세: 문서/00_프로젝트/Issue129_F4_FinalLoopMasters_QA_20261124.md
+
+
+## 2026-11-30 Chapter3 F5 및 설빙의 폭군 신규 BGM 준비 (#31)
+
+- 기존 승인곡5 / Intro·Loop WAV10 KEEP. 재생성/편집0.
+- 조사: Chapter2 BGM 정본, BGM_LATEST, #31 최신 발주/#127/#129/#126, Library/대화 파일 검색. F5/폭군 전용 완성곡 미확인. Iron and Incantation은 미래 강적 후보, The Weight of Crowns는 Ch2 Main20 Boss 배정 유지. 로컬 미기록 음원/런타임 전수 확인 불가.
+- F5 Main27 동토의 균열: A Glimmer Beneath the Rift (가제), 68~78BPM, 60~85s, 저현/고대 정적/희미한 금빛, 탐험 전용. 프롬프트 v1 작성, 무료 Gemini 수동 1회 생성 대기.
+- Main28 설빙의 폭군: The Tyrant of the Last Frost (가제), 112~128BPM, 60~90s, 강한 현악/타악·2페이즈 압박·온기 대선율. 프롬프트 v1 준비, F5 원곡 청취 승인 후 생성만. 단일곡, 실제 페이즈 동기화 미확정.
+- 상세: 문서/00_프로젝트/Chapter3_F5_FrostTyrant_BGM_Production_Brief_20261130.md
+- 상용권 공식 Google 약관/도움말 재확인, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지. 실제 생성0/유료 API0/신규 결제0/Unity0/main0. F5_PROMPT_READY_MANUAL_GENERATION_PENDING / BOSS_PROMPT_PREPARED_F5_APPROVAL_GATE.
