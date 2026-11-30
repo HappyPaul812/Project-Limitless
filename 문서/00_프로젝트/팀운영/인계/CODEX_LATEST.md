@@ -1,3 +1,10 @@
+## 2026-11-30 · 전투 전수 투사체 방향 감사
+
+- 제품 `8e427d772cc86317fe5dc7ae6e771daaef8d55b5`. 마도사 기본 불·파이어볼·치유사 기본 빛·적 Fireball의 대각선 선단 정렬만 수정. 실제 Battle 상·하 대각선 및 사수 발사, 화살비 상승·낙하 화면 확보.
+- HOLD는 정면이 모호한 소환 숲거미·화열딱정벌레, 제품 미사용 치유사 폴백입니다. #85 Search 예외 재현, 검수 정상 종료. LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
+[전수 감사 판정 및 화면](../../Issue124_AllProjectileDirections_20261130.md)
+
 ## 2026-11-30 · Issue #124 적 GoldenArrow 읽기 전용 감사
 
 - Chapter1~3 전수 대조에서 열풍매와 서리올빼미만 사용합니다. Unity 6000.6.5f1의 실제 Battle로 두 종 다섯 행동의 참조와 방향을 확인했습니다.
