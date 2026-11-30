@@ -14,6 +14,9 @@ namespace ProjectLimitless.World
             public Sprite sprite;
             // 같은 위치의 상태별 표시에 쓰는 선택 이미지입니다. 상태 판정은 담당 시스템이 수행합니다.
             public Sprite alternateSprite;
+            // 봉인 표식처럼 sprite가 별도 상태 표시에 쓰일 때 환경 렌더러에만 지정하는 원화입니다.
+            public Sprite baseSprite;
+            public Sprite EnvironmentSprite => baseSprite != null ? baseSprite : sprite;
             public Vector2 worldSize;
             // 보행 가능한 방·복도만 지정합니다. 배경 StoneBase와 벽/소품은 포함하지 않습니다.
             public bool walkableFloor;
