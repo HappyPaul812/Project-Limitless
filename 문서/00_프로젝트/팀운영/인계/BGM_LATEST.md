@@ -318,3 +318,13 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - F5 원곡 승인 / 루프 청취 승인 대기 / Master0. 보스곡 생성 게이트 해제: 기존 브리프 v1로 무료 Gemini 수동 1회. 실제 보스 음원0. F5 선율 일치 미검증.
 - 기존 승인5/WAV10 KEEP, 원본 수정0, 유료 API0, 신규 결제0, Unity0, main0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
 - 상세: 문서/00_프로젝트/Chapter3_F5_LoopReview_QA_20261130.md
+
+
+## 2026-11-30 F5 최종 Intro/Loop Master 완료 (#31)
+
+- 사용자 “B 연결 부분 좋아.” → B 루프/-1.5dB 승인. 원곡 SHA 368f34a28288ddf6dd947da1d36adfc1f3eae3ce1b8d156f531e07d771c198be 전후 일치.
+- Where the Ice Rests Intro 15.482879819s SHA 6612db6a872009ed1e69d0398e5059bad626848869f1d671e1ad1f4064781e4c; Loop45.61s SHA 0097b84e4bce49a3e9b1fbb633d8380878a7d6d067316e502c84ed6cff64aa80. PCM16/44100 stereo.
+- 2/2 decode PASS, 경계 저레벨0초, 클릭 proxy PASS, true peak -2.1/-1.6dBTP. 승인 B PCM16 비교 최대 차이0LSB.
+- ZIP LIMITLESS_Issue31_F5_FinalLoopMasters_20261130.zip / 10169094bytes / SHA256 a1b4443ee42312f9a8303611e2e5a6d32f2416954dcb8a5bb0d3604e90772ef5 / CRC 및 내부 SHA PASS.
+- FINAL_MASTER_DELIVERED / MASTER_QA_PASS / UNITY_INTEGRATION_PENDING_CODEX / MAIN_NOT_MERGED. Chapter3 승인곡6/WAV12. 기존곡5/WAV10 KEEP. 신규 생성/결제/원본 수정/Unity/main0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 설빙의 폭군 프롬프트 전달 완료, 사용자 생성 음원 수령 대기. 상세: 문서/00_프로젝트/Chapter3_F5_FinalLoopMasters_QA_20261130.md
