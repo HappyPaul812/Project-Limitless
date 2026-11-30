@@ -32,10 +32,40 @@ namespace ProjectLimitless.Battle
             // 도망이 금지된 보스전에서는 다섯 번째 명령 칸에 화로를 표시합니다.
             var icon = fleeButton.GetComponentsInChildren<Image>().FirstOrDefault(image => image.transform != fleeButton.transform);
             if (icon != null) icon.sprite = hearth.sprite;
+            AnimateMain28Hearth(hearth);
             var help = MakeText(battlefieldTransform, "HearthHelp",
                 "동결괴사 3중첩 시 즉시 전투불능 · 화로 사용: 생존 아군 1명의 중첩 전체 제거 · 행동 1회 · 아이템·탈렌트 소비 없음",
                 battleFont, 15, new Vector2(.5f, .04f), new Vector2(1080, 26));
             help.color = Color.white;
+        }
+
+        private void AnimateMain28Hearth(Image hearth)
+        {
+            var fixedBase = Resources.Load<Sprite>("Main28FrostTyrant/HearthFixedBase");
+            var sheet = Resources.Load<Texture2D>("Main28FrostTyrant/Flame8");
+            if (fixedBase == null || sheet == null || sheet.width != 1024 || sheet.height != 512) return;
+
+            // 고정 베이스와 불꽃만 합성합니다. 원래 v3와 명령 아이콘에는 불꽃을 중복하지 않습니다.
+            var flame = MakeImage(hearth.transform, "LastWarmthFlame", Color.white);
+            Stretch(flame.rectTransform);
+            flame.preserveAspect = true;
+            flame.raycastTarget = false;
+            var frames = LoadMain28Vfx("Flame8");
+            hearth.sprite = fixedBase;
+            flame.sprite = frames[0];
+            StartCoroutine(Loop());
+
+            IEnumerator Loop()
+            {
+                var delay = new WaitForSeconds(.125f);
+                int i = 0;
+                while (flame != null)
+                {
+                    flame.sprite = frames[i];
+                    i = (i + 1) % frames.Length;
+                    yield return delay;
+                }
+            }
         }
 
         private void RecordMain28HearthOpportunity()

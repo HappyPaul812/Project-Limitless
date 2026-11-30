@@ -68,6 +68,17 @@ namespace ProjectLimitless.World
             site(Main23Site.Kind.F5Tyrant, new Vector2(0,10.5f), "설빙의 폭군 · 마지막 온기의 화로");
             site(Main23Site.Kind.F5Ending, new Vector2(-1.1f,10.5f), "안전해진 화로 · Chapter3 마무리");
 
+            var edge = Resources.Load<Sprite>("Main27F5/Edge");
+            if (edge != null)
+            {
+                // 3 WU 외곽 장식의 안쪽 끝을 중앙 통행로 밖에 둡니다.
+                var edgeRenderer = new GameObject("동토 균열 가장자리", typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
+                edgeRenderer.transform.SetParent(field, false);
+                edgeRenderer.transform.position = new Vector2(4.2f, 3.4f);
+                edgeRenderer.sprite = edge;
+                edgeRenderer.sortingOrder = 1;
+            }
+
             // 승인 화로는 보스 구역에 한 개만 보여 줍니다. 장식은 통과 경로와 별개입니다.
             var hearth = Resources.Load<Sprite>("Main28FrostTyrant/Hearth");
             if (hearth == null) return;
