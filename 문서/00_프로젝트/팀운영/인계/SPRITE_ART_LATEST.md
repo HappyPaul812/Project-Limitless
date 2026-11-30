@@ -1,5 +1,12 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-11-30 / Issue #130 — F4 임시 전진 거점 미술 범위
+
+- 대표 최신 지시: 바람막이·간이 서비스 지점·포탈 장치·소수 피난 주민. 정식 마을 규모 확장 금지. [바람막이 제품 적용](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7265688602) 제품88974527/보고fe9187d9, 기존 서쪽(-4,-3.65) 및 남향 개구부1.34WU/휠체어 통행 KEEP.
+- 기존 OGA03/06/07/11/13/19 및 #119 승인 포털 관리인 재사용 우선(역할/정체성/승인 실물 대조 필요). 기존 상자/보급 소품/포탈 기단 우선 조사. 재사용 불가능한 근거가 있을 때만 보급대256×192/소형 포탈 장치256×256 RGBA 각1종 후보, 128PPU/하단 중앙 제안. 신규 NPC·난로·VFX는 별도 승인 전 금지. 포탈 활성화/서비스 기능 별도 기획.
+- [범위·조건부 발주 보고](../../Issue130_F4_ForwardOutpost_ArtScope_20261130.md) commit 505459d66d03dc36a825a5a834518ce13305e05b. 기존 북진 통행로/바람막이 진입·후진 공간 보호. 실제 위치 미확정. **REUSE_AUDIT_PENDING / CONDITIONAL_NEW_ART_MAX2 / NO_NEW_PNG / NO_UNITY_CHANGE**. 기존 원화·Save/main 보호.
+
+
 ## 2026-11-30 / Issue #123 — Chapter3 최종 지역 미술 마감 준비
 
 - [기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/123#issuecomment-7265660332), [Main27~29 격리 통합](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7264653474) 제품7991268e/음성6e543025/보고9df38561, 114+9PASS. 실제 최신 F5/Main29 GameView 미확보, 제품 배치 및 Flame8 재생 직접 미확인. 이전 Main28 화로/결빙 SHA 검증 기록 보존.
