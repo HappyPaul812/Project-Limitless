@@ -1,3 +1,10 @@
+# PLANNING / 2026-11-30 — 확인된 정상 사용 외부 미술 참조 0 / 최종 미확인 및 폴백 감사
+
+- [Codex 제품 적용 및 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7279546738) 대표 보고 접수. 탈롄트 T 금화 제품 87b44d07eda7824df68a2260e9e3ee09c43c83cb, 공용 화폐 경로 인벤토리·상점·승리 보상 유지/잔액123456/가격·보상·거래 보호. B2 보스 후 단서7개 제품 8f85d7a30b6195c8c509603139c04ccfb41dbf1a, 숨은 Kenney 렌더러 복제 대신 기존 승인 B2 Floor Stone A 재사용, 합성 Main11 상태에서 보스 전 숨김·장벽 활성/보스 후 단서·석판 표시 및 장벽 해제 PASS, Unity6000.6.5f1 종료0. 신규 발주 불필요. 보고 5dffd1a78e9dd3189280f9885d75b137376bde37, codex/chapter3-integration-20261130 LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 정상 항목 재검수·재제작 금지.
+- 최신 감사 ORIGINAL431 / EXTERNAL0 / STORED_ONLY444 / UNKNOWN266, 합계1141. 직전 UNKNOWN350 중 자체30·보관54 분류. EXTERNAL0은 확인된 정상 사용 경로 기준이며, 미확인266 및 구형 지형/앵커 폴백이 남아 전체 외부 자산 완전 제거 선언 금지. 다음 Codex: 기존 ExternalFinal_20261130 감사표의 미확인 사유별 그룹화, 승인 SHA·Manifest·GUID·직렬화/동적 참조 및 활성 빌드 사용 여부 대조. 구형 지형/앵커 폴백의 실제 도달 가능 조건과 외부 참조 확인, 기존 승인 대체본 적합 시 좁은 검수 후 교체, 없으면 발주 후보 보고. 정상 경로 검수 반복 금지. 미확인 항목을 임의로 자체/미사용 처리하지 않고 증거·남은 사유 명시. 보관 외부 원본·라이선스·복구 자료 물리 삭제 금지. 새 외부 실사용이 확인될 경우에만 미술 발주 검토. 기존 완료 조건(확인 외부0, 미확인 해소) 유지. 전체 UI 비주얼 리뉴얼은 기존 후속 논의 보류, BGM 상업 권리 등 별도 HOLD 보호. Unity6000.6.5f1, main/Save/UserData/#85/#131/#132 보호, 병합/Push 별도 승인. 기획 실제 로컬 화면·CSV 직접 미열람, 문서화 및 최종 감사 발주만.
+
+---
+
 # PLANNING / 2026-11-30 — 탈롄트 조건 충족 최종 승인 / 환경·피해 틱 적용 완료 / B2 잔여 참조
 
 - [Codex 최신 마감 보고](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7279347315), 보고 ab46a59ea72b677d796a778ee807556e9eeca548, codex/chapter3-integration-20261130. 대표 조건부 승인 f0f913c5c5c53677ada5c6fca273cdb7ff8b2745에 따라 탈롄트 T 금화 실제 UI 검수 PASS로 기획 최종 승인(PLANNING_FINAL_APPROVED_UNDER_USER_CONDITION / PRODUCT_INTEGRATION_PENDING). ZIP SHA/CRC/Manifest 일치, 인벤토리·상점42px/승리 보상25px T 판독 및 금액 겹침 없음, 잔액123456/보상+10 일치. 추가 대표 승인 없이 검수 통과 원화 그대로 실제 화폐 사용처 연결 및 좁은 적용 확인. 기존 가격/획득/거래/저장 기능 보호. 원화 재제작 및 기존 PASS 반복 금지.
