@@ -1,3 +1,9 @@
+## 2026-11-30 · 적 깃털 최종 승인 적용
+
+- 제품 `b0c54d8fbc2a3ff84c4d4a0a8eaf8a80975c3968`. 열풍매·서리올빼미 양쪽 선단과 잔상 조건 충족, 각 전용 원본 적용. 정상 Battle 2건 표적 확인, Unity 6000.6.5f1 종료 0. LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
+[제품 적용 보고](Issue124_EnemyFeather2_FinalApply_20261130.md)
+
 ## 2026-11-30 · 마도사 VFX5 승인 적용 및 적 깃털 검수
 
 - 제품 `7f43256b7abac32a099cda6df4e320df3221418e`. 승인 5종과 가이아 -19 UI px 조정 연결, Unity 6000.6.5f1 제품 표적 종료 0.
