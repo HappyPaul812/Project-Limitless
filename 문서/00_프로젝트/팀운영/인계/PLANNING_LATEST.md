@@ -1,3 +1,11 @@
+# PLANNING / 2026-11-30 — 최종 폴백 감사 접수 / UNKNOWN191
+
+- 대표 전달 화면 및 [Codex 최종 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7279796535) 일치 확인. ORIGINAL482 / EXTERNAL0 / STORED_ONLY468 / UNKNOWN191 / 합계1141. 직전 UNKNOWN266 중 75개(자체51, 보관24) 재분류. 확인된 런타임 외부 미술 0, 신규 원화 발주 대상 0. 미확인191을 외부 또는 자체/미사용으로 단정하지 않음.
+- B1 63개/B2 54개 구형 앵커 Kenney 석재 폴백을 각 층 기존 승인 석재로 연결. Unity6000.6.5f1 종료0, 실제 폴백 표시·정상 렌더러 복귀·스프라이트/충돌 경계 유지 확인 보고. 기존 씬 생성 Editor 도구의 Kenney 참조는 잔존. 제품 ad05382a6a57f8efa7cfaa2c0e797f72bce58d9e, 보고 a16d03ea89f9b3d22836dc783ce960f393547521, codex/chapter3-integration-20261130 LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 최종 감사표 로컬 문서/00_프로젝트/ExternalAuditFinalFallback_20261130/Visual_Inventory_Final.csv SHA256 7889635452df4a320aae493bd7baf1218f9234cce75356369e5d4eb43b392ae5 및 Unknown266_Delta.csv. 기획 로컬 CSV·실제 화면 직접 미열람.
+- 후속 권고: UNKNOWN191만 기존 감사표 및 승인 이력·SHA·GUID·직렬화/동적 참조·활성 빌드 여부로 읽기 전용 표적 분류. Editor 생성 도구의 잔존 Kenney 참조가 재생성 시 제품에 재유입되는지 읽기 전용 확인, 필요 시 최소 수정안만 보고(승인 전 변경 금지). 근거 부족 항목 UNKNOWN 유지, 원인/추가 필요 증거 기록. 기존 PASS 반복·신규 원화 발주·외부 원본/라이선스 삭제·전체 UI 리뉴얼 금지. 신규 외부 실사용 확인 시에만 별도 발주 판단. Unity6000.6.5f1/main/Save/UserData/#85/#131/#132 보호. 원격 병합/Push 및 원본 동기화 별도 승인. 이번 기획 작업은 보고 접수·문서화이며 제품 변경 없음.
+
+---
+
 # PLANNING / 2026-11-30 — 확인된 정상 사용 외부 미술 참조 0 / 최종 미확인 및 폴백 감사
 
 - [Codex 제품 적용 및 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7279546738) 대표 보고 접수. 탈롄트 T 금화 제품 87b44d07eda7824df68a2260e9e3ee09c43c83cb, 공용 화폐 경로 인벤토리·상점·승리 보상 유지/잔액123456/가격·보상·거래 보호. B2 보스 후 단서7개 제품 8f85d7a30b6195c8c509603139c04ccfb41dbf1a, 숨은 Kenney 렌더러 복제 대신 기존 승인 B2 Floor Stone A 재사용, 합성 Main11 상태에서 보스 전 숨김·장벽 활성/보스 후 단서·석판 표시 및 장벽 해제 PASS, Unity6000.6.5f1 종료0. 신규 발주 불필요. 보고 5dffd1a78e9dd3189280f9885d75b137376bde37, codex/chapter3-integration-20261130 LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 정상 항목 재검수·재제작 금지.
