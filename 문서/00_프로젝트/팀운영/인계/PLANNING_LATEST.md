@@ -1,3 +1,14 @@
+# PLANNING / 2026-11-30 — F4 서비스 작업 한도 중단 / 사수 및 최종 지역 납품 접수
+
+- 대표 보고: Codex 5시간 한도 중단, F4 최종 준비 거점 구현 진행 중. 실제 중단 지점/미커밋/커밋은 미확인. 재개 시 동일 worktree/세션 상태·HEAD·index/dirty·로그 확인 및 미완 작업 보존, 처음부터 재실행 금지.
+- [F4 적용](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7265688602) 제품 88974527218d5ee3cba9de19e5dd829c2b889cc3, [치유사 적용](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7265689781) 제품 05bd1e394a2e5e6ac23beded269a1cc2adb61453, 보고 fe9187d91f3fb94bec4c773219920d8dbf8d37de, codex/chapter3-integration-20261130 LOCAL_COMMITTED/REMOTE_NOT_PUSHED. F4 23 표적 확인/종료0, 내부 회전/주민·모닥불 최종 위치 미완; 치유사6회 표시/기능 계약 PASS/종료0, 정화 작은 파편 PARTIAL 기존 수용 유지. 재검수 금지.
+- [메인 최종 지역 준비](https://github.com/HappyPaul812/Project-Limitless/issues/123#issuecomment-7265750143) 원본 ZIP8 CRC81/81 SUMS73/73; F:\Downloads\LIMITLESS_Issue123_Chapter3_FinalArtPrep_20261130.zip SHA f633f6d92d6dcf3adc546218cc837e57998639e72329d91efcea2e81c77cbe32, 보관 ZIP10/10 SUMS9/9, 자동 Import 금지. 승인 Edge/빙벽/화로 v3 및 Flame8 KEEP; 실제 최신 F5/Main29 GameView/배치/Flame8 미확인. 기존 실제 연결을 먼저 확인하여 미적용 승인 자산만 적용, 고정 베이스+8FPS Flame8 중복 합성 금지. 남북 동선·휠체어 통행/가림/Sorting/Collider/엔딩 보호. 추가 암반·온기 오버레이 HOLD. 신규 원화 추측 제작 금지.
+- [메인 F4 서비스 범위](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7265950820) 재사용 우선/조건부 보급대256x192 및 포탈256x256 각1종은 실제 부족 증거 후 별도 발주. 신규 PNG0. 포탈 OFF. Ch2 Field10~11 서비스 존재 최신 로컬 읽기 전용 확인, Ch2 신규 구현 별도 승인.
+- [사수 납품](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7265926561) F:\Downloads\LIMITLESS_Issue124_SharpshooterVFX_Original_20261130.zip SHA 0505c0b19800e5ee3ec01e4bd75b7320a2eac99177458186e2f615a3d6cc35bc; CRC40/40 Manifest38/38 SUMS39/39. 정조준 신규32셀8/80ms/52UI/.08준비/.42비행/도착1회, 밝고 어두운 실제 Battle 가독성/기본 화살과 차별화/방향·잔상 확인. 화살비 승인 기본 화살 재사용 후보, 상승3/.13초/대기.16/대상별 낙하3/.18초/.03시차/대상당120% 피해1회, 후열 규칙 유지. 동료 승인 Run6/장착 몬스터 KEEP, 적 공유 GoldenArrow 보호. 실제 후보 Unity 검수 및 사용자 미술 승인 전 제품 적용 금지.
+- 재개 Codex 통합 발주: F4 중단 작업 우선 완료 및 기존 서비스/승인 원화 재사용, Ch2 좁은 감사, F5/화로/엔딩 승인 자산 적용 및 실제 화면 확보, 사수 표적 검수. Unity6000.6.5f1 고정, 안전 worktree/작업별 커밋, 기존 PASS 반복 금지, Save/#85/#131/#132/원격 main 보호. 원본 동기화/main 병합/Push 별도 승인. 기획 ZIP 실물/로컬 미열람. 신규 작업 자동 실행 없음.
+
+---
+
 # PLANNING / 2026-11-30 — F4 원정 쉼터 보스전 전 정비 거점 기획
 
 대표 지시: F4에 Chapter1 던전 앞처럼 상인·파티 관리인·펫 교체·치유사 및 장래 멀티플레이 포탈 필요. 기획 담당 직접 문서화 및 Chapter2 확인.
