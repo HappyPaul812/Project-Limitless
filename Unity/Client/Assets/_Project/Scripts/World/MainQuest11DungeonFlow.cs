@@ -144,12 +144,14 @@ namespace ProjectLimitless.World
         {
             // 기존 B2의 보스 뒤 Anchor와 석재 계열을 따라 작은 단서 공간만 표시합니다.
             // 아래에서 올라온 빛이 파손된 돌 사이로 지나가므로 구조물이 빛의 원천처럼 보이지 않습니다.
-            Stone("DeepCrack", new Vector2(0, 11.5f), new Vector2(2.3f, .22f), new Color(.045f, .075f, .1f), 2);
-            Stone("BlueFromBelow", new Vector2(0, 11.62f), new Vector2(.35f, .85f), new Color(.22f, .47f, .68f, .75f), 3);
-            Stone("BrokenStoneLeft", new Vector2(-.72f, 11.45f), new Vector2(.8f, .55f), new Color(.54f, .58f, .6f), 4);
-            Stone("BrokenStoneRight", new Vector2(.75f, 11.7f), new Vector2(.7f, .48f), new Color(.51f, .55f, .57f), 4);
+            // 승인 B2 바닥 원화를 명시해 숨겨진 구형 지형 순서와 무관하게 단서를 그립니다.
+            var clueStone = Resources.Load<Sprite>("Art/Environment/Dungeon01B2/V1/Ground/LL_C1_D01B2_Floor_Stone_A_128_v1");
+            Stone(clueStone, "DeepCrack", new Vector2(0, 11.5f), new Vector2(2.3f, .22f), new Color(.045f, .075f, .1f), 2);
+            Stone(clueStone, "BlueFromBelow", new Vector2(0, 11.62f), new Vector2(.35f, .85f), new Color(.22f, .47f, .68f, .75f), 3);
+            Stone(clueStone, "BrokenStoneLeft", new Vector2(-.72f, 11.45f), new Vector2(.8f, .55f), new Color(.54f, .58f, .6f), 4);
+            Stone(clueStone, "BrokenStoneRight", new Vector2(.75f, 11.7f), new Vector2(.7f, .48f), new Color(.51f, .55f, .57f), 4);
             for (int i = 0; i < 3; i++)
-                Stone("RepeatedUnknownMark" + i, new Vector2(-.9f + i * .9f, 11.98f), new Vector2(.13f, .13f),
+                Stone(clueStone, "RepeatedUnknownMark" + i, new Vector2(-.9f + i * .9f, 11.98f), new Vector2(.13f, .13f),
                     new Color(.18f, .37f, .51f), 5);
             var barrier = new GameObject("BossChamberBarrier", typeof(BoxCollider2D), typeof(MainQuest11BossBarrier));
             barrier.transform.SetParent(transform, false);
@@ -168,15 +170,12 @@ namespace ProjectLimitless.World
             RefreshSealedVisuals();
         }
 
-        private void Stone(string name, Vector2 position, Vector2 size, Color color, int order)
+        private void Stone(Sprite sprite, string name, Vector2 position, Vector2 size, Color color, int order)
         {
+            if (sprite == null) return;
             var stone = new GameObject(name, typeof(SpriteRenderer));
             stone.transform.SetParent(transform, false);
             stone.transform.position = position;
-            // B2 바닥이 이미 사용하는 석재 Sprite를 참조해 새 이미지나 임시 텍스처를 만들지 않습니다.
-            var existingStone = GameObject.Find("Dungeon01B2_Environment")?.GetComponentInChildren<SpriteRenderer>();
-            var sprite = existingStone != null ? existingStone.sprite : null;
-            if (sprite == null) { Destroy(stone); return; }
             var renderer = stone.GetComponent<SpriteRenderer>();
             renderer.sprite = sprite; renderer.color = color; renderer.sortingOrder = order;
             sealedClues.Add(renderer);
