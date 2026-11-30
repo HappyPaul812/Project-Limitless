@@ -1,5 +1,14 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-11-30 / Issue #123 — Chapter3 최종 지역 미술 마감 준비
+
+- [기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/123#issuecomment-7265660332), [Main27~29 격리 통합](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7264653474) 제품7991268e/음성6e543025/보고9df38561, 114+9PASS. 실제 최신 F5/Main29 GameView 미확보, 제품 배치 및 Flame8 재생 직접 미확인. 이전 Main28 화로/결빙 SHA 검증 기록 보존.
+- 원본 납품 ZIP 8개 실물 CRC81/81/SUMS73/73 및 기존 ZIP SHA 일치. F3/F4 재사용 5종, F5 Edge, 화로 v3, Flame8, 결빙 승인 KEEP. F3 v1 경계석 보관만, v2 사용. [정식 적용 준비·전체 ZIP/PNG SHA 및 후속 QA 목록](../../Issue123_Chapter3_FinalArtPrep_20261130.md) commit 810cc74a2f23fffa7159f53e540aa0e3cdc04e1a.
+- F5 남→북 주동선, 기존 지면 및 외곽 소품 유지, 4.5WU 목표 미실측. Edge 길 밖 단일 배치, 결빙 북쪽 외곽/후면, 화로 Flame8 파생 고정 베이스+불꽃 normal source-over/8FPS/1초 loop, v3 위 중복 합성 금지. Main29 동일 현장·기존 인물/대사/복귀 유지. 실제 화면·좌표·Import/Sorting/Collider/휠체어/HUD 및 루프 검수 후 필요한 항목만 신규 발주. P2 암반·온기 오버레이 HOLD.
+- 통합 보관 ZIP LIMITLESS_Issue123_Chapter3_FinalArtPrep_20261130.zip 16807685 bytes/10 entries SHA256 f633f6d92d6dcf3adc546218cc837e57998639e72329d91efcea2e81c77cbe32 CRC10/10/SUMS9/9. 원본 8 ZIP+보고+SUMS, 대화 다운로드, 자동 Import 금지.
+- **ART_REUSE_PREP_READY / ORIGINAL_ZIP_SHA_PASS / ACTUAL_F5_MAIN29_VISUAL_REVIEW_PENDING / FLAME8_RUNTIME_NOT_VERIFIED / NO_NEW_ART / UNITY_NOT_APPLIED_THIS_TASK**. 기존 보스·VFX·F4 별도 발주 및 #85/#131/#132/Save/UserData/Unity6000.6.5f1 보호. 신규 원화/Unity/Scene/코드/main 변경0, 제품 Push/Merge0.
+
+
 ## 2026-11-30 / Issue #130 — F4 원정 쉼터 바람막이 v1 검수 후보
 
 - [기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7263949402), [실제 F4 검수](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7263664266) 확인. 전체 맵 실 PNG 직접 열람, 02 확대 PNG 미확보. 실제 1280×720 size5 카메라 72px/WU 기준 오프라인 도식(실 GameView 합성 아님).
