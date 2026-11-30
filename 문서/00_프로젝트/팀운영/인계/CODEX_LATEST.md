@@ -1,3 +1,11 @@
+## 2026-11-30 · F4 정비 거점·F5 승인 미술·사수 검수
+
+- F4 제품 `de0d730334f75e3cc5d89edfa649562fdb9bfd52`. Main26 완료 후 치유·파티·펫·보급·비활성 포탈, 승인 주민과 야외 모닥불. 휠체어 접근 및 서비스 동작 41 PASS.
+- F5 제품 `1a4dcfd8ec5bd163e773732d4a2e4bcee0d59c60`. Edge와 Battle Flame8 추가, 화로 v3·결빙 배경 재사용. Unity 6000.6.5f1 표적 21 PASS, GameView 5장.
+- Field10~11 서비스 0종. 사수 밝고 어두운 Battle의 기본/정조준/화살비/늑대 비교 완료, 본편 반영 보류. 다음 결정은 조준 8장 표시 규격입니다. #85 Search 예외 재현. LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
+[통합 보고 및 촬영 자료](../../Resume_Integrated_Review_20261130.md)
+
 ## 2026-11-30 · F4 바람막이와 치유사 VFX 최종 승인본 적용
 
 - F4 제품 88974527218d5ee3cba9de19e5dd829c2b889cc3. 실제 1.34 WU 입구의 휠체어 왕복·내부 진입/후진 이탈 확인. 기존 모닥불·OGA07 조건부 후보 유지.
