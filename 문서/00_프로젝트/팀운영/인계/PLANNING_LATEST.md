@@ -1,3 +1,9 @@
+# PLANNING / 2026-11-30 — 전체 UI 비주얼 리뉴얼 후속 논의 보류
+
+- 대표 직접 지시: 첫 시작 화면부터 버튼·UI 전반이 칙칙하고 AI처럼 느껴짐. 버프·디버프 작업을 모두 마친 뒤 논의할 것. [후속 기획 문서](https://github.com/HappyPaul812/Project-Limitless/commit/a68d44402e6e1ae853711c59cf4d6d4f1da8730e). 전투 UI만의 폴리시가 아니라 첫 화면/타이틀 및 게임 전반 UI의 시각적 품질 개선 과제. 기존 기능·접근성·승인 자산 보호, 실제 화면 감사 및 스타일 비교는 추후 대표와 논의. DEFERRED_DISCUSSION / DOCS_ONLY / ART_DIRECTION_TBD. 현재 신규 제작·Codex 실행·Unity 적용·main 병합/Push 없음. 구체 스타일/색감/우선순위 미확정. 현재 투사체/VFX 및 버프·디버프 오리지널화 우선 유지.
+
+---
+
 # PLANNING / 2026-11-30 — 불씨망령 Fireball 오리지널화 발주 (Codex 한도 대기)
 
 - 대표 직접 지시 '불씨망령 Fireball 오리지널화 하자. 덱스씨는 일 못하니까..'. 리뉴얼 아트 담당에게 불씨망령 전용 비행 투사체 1종 후보 제작 발주. [전체 방향 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268385128)에서 불씨망령 Fireball 대각선 방향 수정 PASS, [마도사 적용](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268868453)에서 공유 외부 Fireball 원본 유지. 마도사 기본 불/전용 파이어볼과 독립된 잿불·어두운 적주황 불씨 중심의 외형 제안, 승인 불씨망령 실제 원화 우선 참고. 단순 재색상/복제 금지. [기존 규격 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7210907911)의 외부 Polar_34 Fireball 32셀7장/4x2/60ms/기본 52UI/준비.26초/비행.35초를 참고하되 불씨망령 실제 호출 계약은 안전 복구본 코드로 우선 확인, 최신 로컬 규격 미확인 사항 표기. 우향 RGBA 7장, 마지막 빈 셀 투명, 중심 및 뒤쪽 잔상, 정상 적 좌측→아군 우측/대각 모식 비교, 기존 원화·아군 두 화염구와 실제 크기 밝고 어두운 정적 비교, PNG/시트/GIF/APNG/Manifest/SHA256/ZIP. 기존 승인 대체본이 실제 존재하면 재사용 검토 우선. 기존 피해·상태·시간·방향 수정·공유 원본 보호. 다른 적/공용 VFX 신규 제작은 이번 범위 밖, 실제 외부 참조 발견 시 목록만. Codex 실행·Unity 적용·main 병합/Push 없음. 적 깃털 조건부 승인 적용 지시 전달 완료이나 아직 실행 전, 현재 Codex 한도 대기. 향후 미술 승인 및 좁은 QA 후 연결. 기획 실제 로컬 미열람.
