@@ -1,3 +1,23 @@
+# PLANNING / 2026-11-30 — F4 원정 쉼터 보스전 전 정비 거점 기획
+
+대표 지시: F4에 Chapter1 던전 앞처럼 상인·파티 관리인·펫 교체·치유사 및 장래 멀티플레이 포탈 필요. 기획 담당 직접 문서화 및 Chapter2 확인.
+
+## 기존 구현 조사
+기준 backup/2026-11-27-final-sync e8aa097415bda2a0727ee701b2cffb837a1ddbaa.
+- Ch1 Field_03 CatacombEntranceSafeZone.cs: 보급 상인, 파티 안내인, 치유사, 묘지 감시인 및 안전거점 활성. SafeZonePetServiceRollout.cs에 카타콤 포함, #110 실제 Main21 완료 후 펫 서비스 추가 확인.
+- Ch2 Chapter2IntroFlow.cs: Arbel 잡화 상인, 치유사, 파티 안내인, 펫 분양/관리, Portal 관리인(준비 중), PortalAnchor 및 safezone_arbel 활성. #119 포탈 이동 비활성 PASS.
+- Ch2 Field_09_ObsidianScar/Field_10_BurningPulse/Field_11_DeepCore 씬과 Chapter2Main19Flow.cs/Chapter2Main20Flow.cs에서 별도 서비스 NPC 생성/정비 거점 미확인. SafeZonePetServiceRollout 등록 목록은 서릿길/시작마을/아르벨/카타콤이며 Field09~11 없음. 확인 범위상 보스 직전 별도 정비 거점 미구성 가능성 높음. 최신 로컬 실제 Play 및 기타 공용 런타임 경로 미검증이므로 좁은 감사 후 확정. Field10→Field11(Main20 보스) 직전 보완 후보, 실제 추가는 별도 승인.
+
+## Ch3 F4 확장
+- F4 원정 쉼터를 최종 보스 전 정비 거점으로 확장. Main26 완료 후 서비스 이용 가능하게 하는 안을 기본 제안으로 하며 기존 위험·피난 서사/정령 조우/보상/체크포인트 보호. F4 전체 안전지대화 금지, 쉼터 국소 안전/저장/복귀는 기존 SafeZone 계약 확인 후 구현.
+- 보급 상인(기존 회복 및 냉기 대응 아이템/가격 계약), 치유사(기존 서비스 및 상태 처리 계약), 파티 관리인(편성/진형), 펫 관리인(보유 펫 교체). 기존 공용 서비스 코드 및 승인 NPC 외형 재사용 우선. 독립 4역할 기본안, 겸임은 기존 UI 계약상 가능할 경우만 검토. 신규 분양/은행/대형 상점/스킬 상점 확장 불필요.
+- 미래 멀티플레이 포탈 장치 및 필요시 관리인. 현재 비활성/준비 중, 매칭·네트워크·이동 기능 신규 구현 금지. 아르벨·서릿길 기존 비활성 포탈 정책 유지.
+- 승인 바람막이 v1/모닥불/주민 재사용 계획 보호. 남북 동선, 개구부, 휠체어 접근/회전/이탈 및 NPC 상호작용 가독성 확보. 실제 배치 화면 확인 후 필요한 자산만 메인 아트 발주. 초상화·애니메이션·전체 맵 재제작 금지.
+- 다음 Codex 통합 지시에 Ch2 보스 직전 거점 실제 확인과 F4 서비스 재사용 배치 계획 포함 권고. 진행 중인 바람막이 및 치유사 적용과 충돌 금지. 이번 문서화만, Unity/main/Save 변경 및 신규 아트/구현 발주 없음.
+- 향후 각 챕터 최종 보스 전 접근 가능한 정비 지점 확보를 공통 방향으로 삼되 기존 서비스 중복 배치 금지.
+
+---
+
 # PLANNING / 2026-11-30 — Chapter3 Main27~29 정식 연결 및 음성72/72 접수
 
 - [#130 진행 흐름](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7264653474), [#30 정식 보스 현장](https://github.com/HappyPaul812/Project-Limitless/issues/30#issuecomment-7264654430), [#125 음성31](https://github.com/HappyPaul812/Project-Limitless/issues/125#issuecomment-7264655224) 확인. 제품 `7991268e0de88e096b28d592fe5bfaf806ea37e8`, 음성 `6e5430253518131a46d2edcaaa4786814d5a58c1`, 종합 보고 `9df38561276c6bfa872b6e79e131327c3cd8a5b2`, `codex/chapter3-integration-20261130`, LOCAL_COMMITTED / REMOTE_NOT_PUSHED. F4→F5 남쪽→빙각 수호체→북쪽 폭군·화로→Main29 엔딩/저장/복귀, Unity6000.6.5f1 흐름114 및 저장·강타9 PASS/종료0. Main27~29 음성31/31 SHA/Voice/화자/원문/Runtime ID/PCM/실제 순서 및 샘플 진행, 마지막 하렌 '잘.했.어.' 및 무음 플레이어 확인. Chapter3 72/72 제작·청취·연결(격리), 승인234 보호. 실제 장치 청취/보스 전체 수동 플레이·난이도/태온 표정 원화/전역 스킬 상점 확대 미검증 또는 범위 밖. Main 스토리 연결 완료와 챕터 전체 출시 완료 구분. 원본 동기화/main 병합/Push 미실행.
