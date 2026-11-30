@@ -2931,13 +2931,17 @@ namespace ProjectLimitless.Battle
             string allyJobId = actor.Side == BattleSide.Allies ? actorJob?.JobId : null;
             if (actor.BasicRange == TargetRangeType.RangedPhysical)
             {
+                Sprite[] enemyFeather = actor.Side == BattleSide.Enemies && participantSetups.TryGetValue(actor, out var featherSetup)
+                    ? BattleEnemyFeatherVisuals.Find(featherSetup.MonsterDefinition?.MonsterId)
+                    : null;
+                var frames = enemyFeather is { Length: > 0 } ? enemyFeather : LoadProjectileFrames(
+                    allyJobId == "sharpshooter" ? "BattleProjectiles/Sharpshooter_Arrow" : "BattleProjectiles/GoldenArrow");
                 StartCoroutine(actionPresenter.PlayProjectileAttack(
                     actorView.ActionRoot,
                     targetView.ActionRoot,
                     targetView.SpriteImage,
                     battleFont,
-                    LoadProjectileFrames(allyJobId == "sharpshooter"
-                        ? "BattleProjectiles/Sharpshooter_Arrow" : "BattleProjectiles/GoldenArrow"),
+                    frames,
                     .08f,
                     .35f,
                     new Vector2(52f, 52f),
