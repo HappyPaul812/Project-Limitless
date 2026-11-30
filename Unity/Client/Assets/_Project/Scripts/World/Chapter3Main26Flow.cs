@@ -40,6 +40,8 @@ namespace ProjectLimitless.World
                 Place(tree, new Vector2(5.2f, -8 + 5 * i), .85f, 2);
                 Place(drift, new Vector2(i % 2 == 0 ? 3.8f : -3.8f, -11 + 5 * i), .85f, 1);
             }
+            AddWindbreak(field);
+
             void Place(Sprite sprite, Vector2 at, float scale, int order)
             {
                 if (sprite == null) return;
@@ -49,6 +51,32 @@ namespace ProjectLimitless.World
                 render.transform.localScale = Vector3.one * scale;
                 render.sprite = sprite;
                 render.sortingOrder = order;
+            }
+        }
+
+        private static void AddWindbreak(Transform field)
+        {
+            var sprite = Resources.Load<Sprite>("Main26F4/Windbreak");
+            if (sprite == null) return;
+
+            var shelter = new GameObject("F4 원정 쉼터 바람막이", typeof(SpriteRenderer));
+            shelter.transform.SetParent(field, false);
+            shelter.transform.position = new Vector2(-4f, -3.65f);
+            var renderer = shelter.GetComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            renderer.sortingOrder = 2;
+
+            // 양옆과 뒤쪽만 막아 남향 입구 1.34 WU를 열어 둡니다.
+            // 안내 표식과 남북 주동선에는 충돌체를 추가하지 않습니다.
+            AddWall(new Vector2(-.74f, .39f), new Vector2(.14f, .78f));
+            AddWall(new Vector2(.74f, .39f), new Vector2(.14f, .78f));
+            AddWall(new Vector2(0f, .82f), new Vector2(1.62f, .12f));
+
+            void AddWall(Vector2 offset, Vector2 size)
+            {
+                var wall = shelter.AddComponent<BoxCollider2D>();
+                wall.offset = offset;
+                wall.size = size;
             }
         }
 
