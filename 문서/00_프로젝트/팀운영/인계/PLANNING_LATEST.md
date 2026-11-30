@@ -1,3 +1,10 @@
+# PLANNING / 2026-11-30 — 전체 투사체 방향 감사 4건 수정 접수 / 후속 좁은 QA
+
+- [Codex 전체 방향 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268385128) 및 대표 제출 보고 확인. 제품 8e427d772cc86317fe5dc7ae6e771daaef8d55b5, 보고 a559a71d5d0e34a8bde31235f5f5b47ad0095972, codex/chapter3-integration-20261130, LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 마도사 기본 불/파이어볼, 치유사 기본 빛, 불씨망령 Fireball 4경로 대각선 선단 수평 FAIL. 공용 마법 분기의 화살 전용 회전 및 전용 파이어볼 X반전 전용 분기 두 렌더 위치에 기존 각도 공식 재사용, 표시만 수정 후 좌우 상하 대각 발사/중간/마지막 PASS 보고. 사수 기본/정조준/화살비 및 적 GoldenArrow 정상 보고, 눈보라 원형/폭군 숨결/고정 VFX PASS. 야수 10종 방향 확인, 숲거미/화열딱정벌레 머리 방향 판독 어려움 HOLD(오류 확정 아님), HealerMagicalProjectile 미사용, 독침벌/맹독뱀 이동 투사체 없음. Unity6회 종료0, #85 Search 예외 유지, 피해·상태·타이밍·AI·Save 보호. 실제 비교판은 로컬 Temp/AllProjectiles1130/이며 기획 미열람. 사수 방향 기술 재검수 PASS 접수, 대표 실제 비교판 확인 전 최종 승인 HOLD 유지. 정상 경로 전체 반복 금지.
+- 마도사 VFX5 ZIP 신규 후보 5계열의 실제 적용 전 격리 미술 비교, 무결성, 기능 QA는 이번 방향 보고만으로 완료 단정 금지. 기존 후보에 수정 방향 공식 적용 여부 확인, 미검수만 표적 QA. [적 깃털 2종 납품](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268379699) 접수, LIMITLESS_Issue124_EnemyFeather2_Original_20261130.zip SHA eb66dc17b5d4dfc3d6ae920e046f37fabb103908f8f3fc59bee7813786d30622, 실제 Windows 경로 미확인. 열풍매 실제 원화 비교 미완료, 실제 GameView 및 사용자 승인 대기. 확보된 ZIP만 격리 표적 QA, 두 몬스터 5행동 기존 피해/화상/한기/타이밍 유지. 야수 HOLD는 기존 실제 원화 및 좌우 표시 확대 비교로 우선 판독, 확실한 방향 결함만 표시 수정, 원화 재제작은 별도 승인. 신규 마도사/깃털 미술 승인 전 정식 적용 금지. Unity6000.6.5f1/main/Save/#85/#131/#132 보호.
+
+---
+
 # PLANNING / 2026-11-30 — 전체 투사체 방향 전수 검수 확대 및 적 깃털 2종 발주
 
 - 대표 지시 '모든 투사체 확인으로 확대해'. 기존 사수 방향 HOLD를 유지하면서 Ch1~3 실제 아군/적 기본·스킬·보스 투사체 전체 사용 경로 조사 및 실제 Battle 좌우/대각·상하 해당 방향 연속 화면 확인. 선단 방향과 이동 벡터 대조, 무방향 구체는 이동·꼬리 등 해당 요소만, 비행하지 않는 VFX는 별도 분류. 원화/rotation/flip/부모 transform/프레임 덮어쓰기 원인 분리, 문제 표시만 최소 수정. 실제 화면 증거 없이 PASS 금지, 기존 피해·시간·상태·AI·Save 보호. 전체 검수는 미완.
