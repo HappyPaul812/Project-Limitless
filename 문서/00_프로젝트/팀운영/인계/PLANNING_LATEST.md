@@ -1,3 +1,10 @@
+# PLANNING / 2026-11-30 — 사수 화살 방향 사용자 이의 / 최종 승인 HOLD
+
+- 대표 지적: 적이 왼쪽인데 실제 화살이 오른쪽을 향함. [Codex 방향 PASS 보고](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268062112)와 불일치. 대표 관찰을 접수하고 사수 방향 조건부 최종 승인 충족 판정을 철회, 제품 77af03605fc9889d449097270e240b57490193a1의 사수 신규 VFX 통합 HOLD. 첨부는 보고서 화면이며 실제 전투 캡처 자체는 기획 미확인. 원인 미확정.
+- Codex: 동일 안전 worktree 최신 상태 보존, 실제 정상 UI 전투에서 사수/적 좌표 및 화살촉·꼬리와 이동 벡터를 동일 GameView 연속 프레임으로 증명. 적 좌측/우측 및 상하 대각, 정조준/기본 공격/화살비 상승·낙하를 구분. 각 프레임의 실제 렌더러 local/world rotation, scale, flipX/Y 및 부모 변환, UV/스프라이트 방향과 재생 중 덮어쓰기 여부 조사. 화살촉이 실제 진행 방향과 일치하지 않으면 표시 변환만 최소 수정. 수치/도착 피해 1회/50ms/0.42초/기존 승인 PNG 및 적 GoldenArrow 경로 보호. 검수 코드의 기대값이나 로그만으로 PASS 금지. 실제 좌측/우측 비교판 및 비행 연속 프레임 제출, 대표 확인 전 병합·Push·최종 승인 금지. 기존 정상 기능/투사 KEEP 및 기타 승인 제품은 보존. Unity 6000.6.5f1, #85 예외 별도 유지. 원인 추측 확정 금지.
+
+---
+
 # PLANNING / 2026-11-30 — 적 GoldenArrow 외부 투사체 오리지널화 추가 승인
 
 - 대표 직접 지시: "확인하고 우리껄로 바꿔, 사수꺼랑 다른 투사체로." 11/27 최종 복구본 BattleSceneController.cs PlayBasicAttack 2885~2907 확인. actor.BasicRange == RangedPhysical에서 allyJobId==sharpshooter만 Sharpshooter_Arrow, 나머지는 BattleProjectiles/GoldenArrow(외부 Polar_34). 적 및 기타 비사수 fallback 참조 구조 확인, 최신 로컬 실제 몬스터별 사용 목록 미확인. 정조준/화살비 기존 별도 호출은 사수 조건부 승인 적용과 분리.
