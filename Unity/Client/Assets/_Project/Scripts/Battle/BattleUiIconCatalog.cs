@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ProjectLimitless.Battle
 {
     /// <summary>
-    /// 전투 UI에서 사용하는 아이콘 이름과 실제 Kenney Sprite 경로를 한곳에서 연결합니다.
+    /// 전투 UI에서 사용하는 아이콘 이름과 실제 Sprite 경로를 한곳에서 연결합니다.
     ///
     /// BattleSceneController가 PNG 파일명을 직접 알게 만들면 아이콘을 교체할 때 화면 구성 코드까지
     /// 찾아 고쳐야 합니다. 이 카탈로그를 사이에 두면 버튼과 HUD는 "공격", "방어" 같은 역할만 요청하고,
@@ -21,6 +21,8 @@ namespace ProjectLimitless.Battle
         public const string Cancel = "command.cancel";
         public const string Acting = "status.acting";
         public const string Taunt = "status.taunt";
+        public const string Silence = "status.silence";
+        public const string Incapacitated = "status.incapacitated";
         public const string CooldownStart = "status.cooldown.start";
         public const string CooldownProgress = "status.cooldown.progress";
         public const string CooldownEnd = "status.cooldown.end";
@@ -64,14 +66,14 @@ namespace ProjectLimitless.Battle
             // 취소는 X보다 "한 단계 뒤로 이동" 의미가 분명한 왼쪽 화살표를 사용합니다.
             // cross.png는 투사의 공격 스킬 '난도'에만 사용하고, 전투 자원 기세와 회심의 일격은 skull로 구분합니다.
             { Cancel, "BattleItemIcons/CancelButton_Original_128_RGBA" },
-            { Acting, "KenneyBattleIcons/arrowRight" },
-            // 도발은 조준점보다 "한 참가자가 특정 방향을 향하게 됨"을 보여 주는 pawn_right를 사용합니다.
-            // 실제 강제 대상 판정은 Combatant가 담당하고, 이 경로는 그 결과를 읽어 보여 주기만 합니다.
-            { Taunt, "KenneyBattleIcons/pawn_right" },
+            { Acting, "BattleStatusIcons/Status_Acting_Original_128_RGBA" },
+            { Taunt, "BattleStatusIcons/Status_Taunt_v3_128_RGBA" },
+            { Silence, "BattleStatusIcons/Status_Silence_Original_128_RGBA" },
+            { Incapacitated, "BattleStatusIcons/Status_Incapacitated_Original_128_RGBA" },
             { CooldownStart, "KenneyBattleIcons/hourglass_top" },
             { CooldownProgress, "KenneyBattleIcons/hourglass" },
             { CooldownEnd, "KenneyBattleIcons/hourglass_bottom" },
-            // 도발 스킬은 전용 원화를 사용하고, 적에게 남는 상태는 pawn_right를 사용합니다.
+            // 도발 스킬 버튼과 대상에 표시하는 상태 배지는 서로 다른 원화를 사용합니다.
             { GuardianTauntSkill, "BattleItemIcons/Guardian_Taunt_v1_KEEP_128_RGBA" },
             // 철벽 버튼과 상태 HUD는 같은 실제 성벽 아이콘을 사용해 두 화면의 의미를 일치시킵니다.
             // 성벽 실루엣으로 기본 방어 및 가이아 웰과 구분합니다.
@@ -96,10 +98,10 @@ namespace ProjectLimitless.Battle
             { MageFireballSkill, FireballIconPath },
             { Burn, FireballIconPath },
             { MageThunderboltSkill, "BattleItemIcons/Mage_Thunderbolt_v2_128_RGBA" },
-            { Shock, "KenneyBattleIcons/power" },
+            { Shock, "BattleStatusIcons/Status_Shock_Original_128_RGBA" },
             { MageGaiaWallSkill, GaiaWallIconPath },
             { GaiaWall, GaiaWallIconPath },
-            { Poison, string.Empty }
+            { Poison, "BattleStatusIcons/Status_Poison_v2_128_RGBA" }
         };
 
         private static readonly Dictionary<string, Sprite> Cache = new Dictionary<string, Sprite>();
@@ -130,17 +132,7 @@ namespace ProjectLimitless.Battle
                 return null;
             if (Cache.TryGetValue(iconId, out Sprite cached)) return cached;
 
-            Sprite sprite;
-            if (iconId == Poison)
-            {
-                // Venom Ward 16장 중 녹색 고리가 가장 조밀한 index 6을 고정 아이콘으로 사용합니다.
-                // 독 틱의 Acid Splash 재생과 분리해 HUD가 애니메이션처럼 깜박이지 않게 합니다.
-                sprite = BattlePoisonVisuals.LoadStatusIcon();
-            }
-            else
-            {
-                sprite = Resources.Load<Sprite>(resourcePath);
-            }
+            Sprite sprite = Resources.Load<Sprite>(resourcePath);
             Cache[iconId] = sprite;
             return sprite;
         }

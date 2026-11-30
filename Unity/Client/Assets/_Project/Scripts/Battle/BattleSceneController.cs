@@ -46,6 +46,7 @@ namespace ProjectLimitless.Battle
             public Text Name;
             public Image HpFill;
             public Text FallenStatus;
+            public Image FallenIcon;
             public List<BattleHudStatusBadge> StatusBadges;
         }
 
@@ -706,6 +707,9 @@ namespace ProjectLimitless.Battle
                      new Vector2(.5f, .19f), new Vector2(274, 13));
                 fallenStatus.color = focusGold;
                 fallenStatus.fontStyle = FontStyle.Bold;
+                var fallenIcon = MakeSpriteIcon(fallenStatus.transform, "FallenIcon",
+                    BattleUiIconCatalog.Load(BattleUiIconCatalog.Incapacitated), Vector2.one * .5f, Vector2.one * 12);
+                fallenIcon.color = Color.white;
                 fallenStatus.gameObject.SetActive(false);
                 combatantHpRows.Add(combatant, new CombatantHpRow
                 {
@@ -714,6 +718,7 @@ namespace ProjectLimitless.Battle
                     Name = name,
                     HpFill = hpFill,
                     FallenStatus = fallenStatus,
+                    FallenIcon = fallenIcon,
                     StatusBadges = CreateStatusBadgeSlots(row.transform, font)
                 });
             }
@@ -3392,10 +3397,17 @@ namespace ProjectLimitless.Battle
             if (!combatant.IsAlive)
             {
                 // 전투불능은 하나의 결과 상태이므로 도발·방어·행동 중·재사용 아이콘을 모두 끕니다.
-                // 실제 Combatant 상태와 화면이 어긋나지 않도록 별도의 회색 결과 텍스트만 남깁니다.
+                // 별도 결과 문구와 비입력 아이콘만 표시합니다. 확장 행에서는 아래 행의 가림을 피합니다.
                 HideStatusBadges(row);
                 row.FallenStatus.text = "전투불능";
                 row.FallenStatus.color = new Color(.62f, .65f, .7f, 1f);
+                bool expanded = row.Background.rectTransform.sizeDelta.y >= 80;
+                RectTransform label = row.FallenStatus.rectTransform;
+                label.anchorMin = label.anchorMax = new Vector2(.5f, expanded ? .29f : .19f);
+                float size = expanded ? 14f : 12f;
+                RectTransform icon = row.FallenIcon.rectTransform;
+                icon.sizeDelta = Vector2.one * size;
+                icon.anchoredPosition = new Vector2(-row.FallenStatus.preferredWidth * .5f - size * .5f - 3f, 0);
                 row.FallenStatus.gameObject.SetActive(true);
                 return;
             }
@@ -3414,6 +3426,7 @@ namespace ProjectLimitless.Battle
                     : marker.Id == "burn" ? BattleUiIconCatalog.Burn
                     : marker.Id == "poison" ? BattleUiIconCatalog.Poison
                     : marker.Id == "shock" ? BattleUiIconCatalog.Shock
+                    : marker.Id == "silence" ? BattleUiIconCatalog.Silence
                     : marker.Id == "gaia" ? BattleUiIconCatalog.GaiaWall
                     : marker.Id == "iron_wall" ? BattleUiIconCatalog.IronWall
                     : marker.Id == "guardian_cover" ? BattleUiIconCatalog.GuardianCover : null;
