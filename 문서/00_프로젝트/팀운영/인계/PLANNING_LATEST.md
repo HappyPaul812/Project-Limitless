@@ -1,3 +1,12 @@
+# PLANNING / 2026-11-30 — 공통 표시6 검수 접수 / 3종 조건 충족 승인 / 14px HUD 채택
+
+- [Codex 공통6/길5 실제 격리 QA](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7273810731), 보고 bae11598e183308ea78fac8c89d1ec56109fcd9c, 기준 제품 3622a12aa6c5a772355646595bfbdd0d72118406, codex/chapter3-integration-20261130. Unity6000.6.5f1 종료0, ZIP SHA/CRC113/Manifest111/SUMS112 PASS, 제품 변경0. 대표 추가 지시 전달 완료 보고. 기획 실제 로컬 비교판 미열람.
+- 대표 앞선 조건부 승인 위임(b592e299727b57c39c568fc7766cfaf196c1cba3)에 따라 침묵/행동 중/전투불능 3종 조건 충족, PLANNING_FINAL_APPROVED_UNDER_USER_CONDITION / PRODUCT_INTEGRATION_PENDING. 12/14px 컬러·흑백 PASS, 침묵 스킬 거절/미소비, KO 도발v3 구분 및 기존 문구/선택 차단/다른 배지 숨김 유지. KO 14px 약8px 상향 검수값 채택. 이미 대표 승인한 도발v3/독v2/감전 포함 6종 승인 적용 대상, 기존 PASS 반복 금지. 적용 완료 여부는 후속 보고로 확인.
+- 재사용 대기 시작/진행/마지막 3종은 14px PASS / 12px 흑백 즉시 판독 HOLD, 긴 문구 잘림 기존·후보 공통. 조건부 승인 유지, 전체 PASS로 변경 금지. 원화 재제작 발주하지 않음. 기획 권고: 실제 공통 쿨다운 표시 경로에 검수된 14px를 적용할 수 있는지, 긴 문구가 잘리지 않는 최소 배치 조정과 기존 숫자·단계·타이밍 보존 확인. 정상·확장 행에서 필요한 좁은 QA가 모두 PASS일 때만 위임 승인 성립 및 연결 가능, 아니면 해당 항목 HOLD. 불필요한 전체 HUD 변경 금지.
+- 길5 원 승인 ZIP SHA b2f468126e1880d39d2a487f347568b61d8cbbfaf460bcb44849dcda8923b5df의 PNG5 바이트 일치 완료. 14px 3+2 두 줄, 아이콘·글자 여백2px, 패턴 익히기 라벨13px, 최소 우측 간격 약6.7px의 실제 격리안 PASS를 기획 배치안으로 채택(대표 별도 수치 지정 아님). 기존 12px 밀집 FAIL 기록 유지. 기존 승인 Trait5 원화 재사용 및 배치안 연결 시 기존 상태/표시/입력 보호, 좁은 적용 검수만. 원화 재작화 금지. 과열 승인 HOLD, 전체 UI 리뉴얼 후속 논의 유지. 불씨망령 적용 완료 보호. F:\Downloads 없으면 F:\Downloads\Limitless_Sprites. main/Save/#85/#131/#132 보호, 병합/Push 별도 승인. 이번 문서화 및 기획 판정이며 제품 적용 아님.
+
+---
+
 # PLANNING / 2026-11-30 — 상태 아이콘3 최종 승인 / 공통 표시6 조건부 승인
 
 - 대표 직접 지시: '덱스씨한테 줬고 3아이콘 승인. 공통 상태 표시 6종 웹으로 봤는데 좋아 덱스씨가 별 문제 없다면 승인해줘.' 도발v3/독v2/감전 3종 USER_ART_APPROVED / PRODUCT_INTEGRATION_PENDING. [Codex 기술 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7273300975) 재사용, ZIP LIMITLESS_Issue124_StatusIcons_Pilot1_v3_SmallHUD_20261130.zip SHA256 e21cdf50a07ea572bbd442e461f90d65445923c623ca91f5e75593e7229e0129의 Art/승인3종만 연결. 기존 도발v3 d8a35c072a60fd69c7a9682e1e5f16431ff41860aa51575953e21b1902ea13a2, 독v2 985fadadaa1d2991edb8a192297105a246a82c97389f6d463c3e8ecd35076aa4, 감전 ca710347c0ddddf89ae4a72fed62e01afa2ce750f273ce3445ee4c2f4bb43fa1. 기존 12/14px PASS 반복 금지, 연결 후 좁은 표시 확인만. 상태명/숫자/배치/스킬·독피해 VFX 독립 참조 보호.
