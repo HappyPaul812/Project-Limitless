@@ -299,3 +299,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - Main28 설빙의 폭군: The Tyrant of the Last Frost (가제), 112~128BPM, 60~90s, 강한 현악/타악·2페이즈 압박·온기 대선율. 프롬프트 v1 준비, F5 원곡 청취 승인 후 생성만. 단일곡, 실제 페이즈 동기화 미확정.
 - 상세: 문서/00_프로젝트/Chapter3_F5_FrostTyrant_BGM_Production_Brief_20261130.md
 - 상용권 공식 Google 약관/도움말 재확인, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지. 실제 생성0/유료 API0/신규 결제0/Unity0/main0. F5_PROMPT_READY_MANUAL_GENERATION_PENDING / BOSS_PROMPT_PREPARED_F5_APPROVAL_GATE.
+
+
+## 2026-11-30 F5 신규 데모 수령 (#31)
+
+- Where_the_Ice_Rests.mp3 / 1,915,491bytes / SHA256 368f34a28288ddf6dd947da1d36adfc1f3eae3ce1b8d156f531e07d771c198be.
+- 79.490542s / 44.1kHz stereo / 전체 decode PASS / -13.0 LUFS / LRA 7.3 LU / true peak -0.1dBTP / sample peak -0.138dBFS / >1 samples0. 끝 저레벨 약1.11s(-50dBFS RMS/10ms).
+- F5 탐험곡 후보 유지 추천 / USER_LISTENING_PENDING. 승인 후 루프 A/B 및 헤드룸 검토. 실제 TTS/런타임/BPM/온기 동기 미검증. 보스 생성은 F5 원곡 승인 후.
+- 기존 승인5/WAV10 KEEP, 원본 수정0, 유료 API/결제0, Master/Unity/main0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 상세: 문서/00_프로젝트/Chapter3_F5_BGM_FirstDemo_QA_20261130.md
