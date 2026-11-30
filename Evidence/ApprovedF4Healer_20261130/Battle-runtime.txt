@@ -1,0 +1,25 @@
+mobility|appearance.external.v1.mobility.healer.female|Physical_Healer_Female_Frame_04
+Light|Adjusted|HealingLight|backdrop=BattleBG_Grassland|party=3
+Light|Adjusted|HealingLight|rect=(96.00, 96.00)|at=(0.00, -66.00)|alpha=0.72
+Light|Adjusted|HealingLight|result=55,0,0|MP=60|message=플레이어의 치유의 빛! 플레이어의 HP가 55 회복되었습니다.
+Light|Adjusted|HealingLight|UI=96|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13|targetFrames=0|duration=0.72
+Light|Adjusted|HealingWave|backdrop=BattleBG_Grassland|party=3
+Light|Adjusted|HealingWave|rect=(180.00, 180.00)|at=(0.00, -4.00)|alpha=0.96
+Light|Adjusted|HealingWave|result=33,56,42|MP=56|message=플레이어의 회복의 파동! 아군 3명의 HP가 총 131 회복되었습니다.
+Light|Adjusted|HealingWave|UI=180|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=14|duration=0.97
+Light|Adjusted|Cleanse|backdrop=BattleBG_Grassland|party=3
+Light|Adjusted|Cleanse|rect=(116.00, 116.00)|at=(0.00, -24.00)|alpha=0.76
+Light|Adjusted|Cleanse|result=0,0,0|MP=61|message=플레이어의 정화! 플레이어의 해로운 상태이상 1개를 제거했습니다.
+Light|Adjusted|Cleanse|UI=132|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=0|duration=0.97
+Dark|Adjusted|HealingLight|backdrop=BattleBG_Silent_Catacombs|party=3
+Dark|Adjusted|HealingLight|rect=(96.00, 96.00)|at=(0.00, -66.00)|alpha=0.72
+Dark|Adjusted|HealingLight|result=55,0,0|MP=60|message=플레이어의 치유의 빛! 플레이어의 HP가 55 회복되었습니다.
+Dark|Adjusted|HealingLight|UI=96|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13|targetFrames=0|duration=0.72
+Dark|Adjusted|HealingWave|backdrop=BattleBG_Silent_Catacombs|party=3
+Dark|Adjusted|HealingWave|rect=(180.00, 180.00)|at=(0.00, -4.00)|alpha=0.96
+Dark|Adjusted|HealingWave|result=33,56,42|MP=56|message=플레이어의 회복의 파동! 아군 3명의 HP가 총 131 회복되었습니다.
+Dark|Adjusted|HealingWave|UI=180|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=14|duration=0.97
+Dark|Adjusted|Cleanse|backdrop=BattleBG_Silent_Catacombs|party=3
+Dark|Adjusted|Cleanse|rect=(116.00, 116.00)|at=(0.00, -24.00)|alpha=0.76
+Dark|Adjusted|Cleanse|result=0,0,0|MP=61|message=플레이어의 정화! 플레이어의 해로운 상태이상 1개를 제거했습니다.
+Dark|Adjusted|Cleanse|UI=132|event=7|frames=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15|targetFrames=0|duration=0.97

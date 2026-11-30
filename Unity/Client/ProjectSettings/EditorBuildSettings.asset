@@ -80,5 +80,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/World_FrostwayVillage.unity
     guid: 42a253fb196cf584b89d837a04fb56db
+  - enabled: 1
+    path: Assets/_Project/Scenes/World_NorthF2_CANDIDATE.unity
+    guid: bcd0e6f38e69dc141b741fe5247855cf
+  - enabled: 1
+    path: Assets/_Project/Scenes/World_NorthF3.unity
+    guid: b952998b7b1a4964a99a700130c8c121
+  - enabled: 1
+    path: Assets/_Project/Scenes/World_NorthF4.unity
+    guid: 47d0f1a07dd84266b600ff65652d1fc7
+  - enabled: 1
+    path: Assets/_Project/Scenes/World_NorthF5.unity
+    guid: 5e05b09394554edaa787bdbf0a0c8967
   m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

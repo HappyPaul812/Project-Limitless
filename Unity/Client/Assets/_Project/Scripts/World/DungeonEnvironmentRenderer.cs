@@ -40,7 +40,7 @@ namespace ProjectLimitless.World
                     if (anchor.name == entry.anchorName && Vector3.Distance(anchor.transform.localPosition, entry.localPosition) < .001f)
                     { if (match != null) { Debug.LogWarning("환경 이름·좌표가 중복됩니다.", this); return; } match = anchor; }
                 bool needsSprite = entry.mode == DungeonEnvironmentDefinition.RenderMode.Tiled || entry.mode == DungeonEnvironmentDefinition.RenderMode.NativeSprite;
-                if (match == null || !used.Add(match) || (needsSprite && entry.sprite == null)) { Debug.LogWarning("환경 아트 대응이 불완전하여 기존 표시를 유지합니다.", this); return; }
+                if (match == null || !used.Add(match) || (needsSprite && entry.EnvironmentSprite == null)) { Debug.LogWarning("환경 아트 대응이 불완전하여 기존 표시를 유지합니다.", this); return; }
                 resolved.Add(match);
             }
             if (resolved.Count != anchors.Length) { Debug.LogWarning("환경 오브젝트 수가 달라 기존 표시를 유지합니다.", this); return; }
@@ -58,7 +58,7 @@ namespace ProjectLimitless.World
                 child.transform.rotation = anchor.transform.rotation;
                 var scale = visuals.transform.lossyScale;
                 child.transform.localScale = new Vector3(1 / scale.x, 1 / scale.y, 1 / scale.z);
-                var renderer = child.GetComponent<SpriteRenderer>(); renderer.sprite = entry.sprite;
+                var renderer = child.GetComponent<SpriteRenderer>(); renderer.sprite = entry.EnvironmentSprite;
                 renderer.sortingLayerID = anchor.sortingLayerID; renderer.sortingOrder = anchor.sortingOrder;
                 renderer.sharedMaterial = anchor.sharedMaterial; renderer.flipX = anchor.flipX; renderer.flipY = anchor.flipY; renderer.color = entry.color;
                 if (entry.mode == DungeonEnvironmentDefinition.RenderMode.Tiled) { renderer.drawMode = SpriteDrawMode.Tiled; renderer.size = entry.worldSize; }

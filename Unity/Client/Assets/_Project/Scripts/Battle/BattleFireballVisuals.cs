@@ -21,6 +21,11 @@ namespace ProjectLimitless.Battle
         private const string ExplosionResourcePath = "BattleSkillEffects/WarmExplosion/warm_explosion_sheet";
         private static Sprite[] chargeFrames;
         private static Sprite[] explosionFrames;
+        private static Sprite[] nonMageBurnTickFrames;
+
+        // 마도사의 전용 Fireball 시트와 분리해 다른 화상은 대상 위치에서 타오르는 원화를 사용합니다.
+        internal static Sprite[] LoadNonMageBurnTickFrames() => nonMageBurnTickFrames ??= SliceGrid(
+            Resources.Load<Texture2D>("BattleStatusEffects/NonMageBurnTick_Original"), 7, "NonMageBurnTick", 32, 4);
 
         public static Sprite[] LoadChargeFrames() => chargeFrames ??= SliceGrid(
             Resources.Load<Texture2D>(ChargeResourcePath), 2, "SolarShrapnelCharge");
@@ -39,18 +44,19 @@ namespace ProjectLimitless.Battle
         /// Unity Sprite 좌표는 왼쪽 아래가 원점이므로 행의 Y를 뒤집어야 같은 0→1→2 순서가 됩니다.
         /// 원본 시트를 수정하지 않고 런타임 Sprite만 만들기 때문에 ThirdParty 원본도 그대로 보존됩니다.
         /// </summary>
-        private static Sprite[] SliceGrid(Texture2D sheet, int frameCount, string namePrefix)
+        internal static Sprite[] SliceGrid(Texture2D sheet, int frameCount, string namePrefix,
+            int cellSize = CellSize, int columns = Columns)
         {
             if (sheet == null || frameCount <= 0) return System.Array.Empty<Sprite>();
             Sprite[] frames = new Sprite[frameCount];
             for (int index = 0; index < frameCount; index++)
             {
-                int column = index % Columns;
-                int rowFromTop = index / Columns;
-                float y = sheet.height - ((rowFromTop + 1) * CellSize);
+                int column = index % columns;
+                int rowFromTop = index / columns;
+                float y = sheet.height - ((rowFromTop + 1) * cellSize);
                 frames[index] = Sprite.Create(sheet,
-                    new Rect(column * CellSize, y, CellSize, CellSize), Vector2.one * .5f,
-                    CellSize, 0, SpriteMeshType.FullRect);
+                    new Rect(column * cellSize, y, cellSize, cellSize), Vector2.one * .5f,
+                    cellSize, 0, SpriteMeshType.FullRect);
                 frames[index].name = $"{namePrefix}_{index:00}";
             }
             return frames;

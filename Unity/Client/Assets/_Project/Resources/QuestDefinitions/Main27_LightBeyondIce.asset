@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Main27_LightBeyondIce
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: main_27_light_beyond_ice
+  displayName: 얼음 너머의 불빛
+  description: 동토의 균열을 지나 금빛의 근원을 찾아가세요.
+  questType: 0
+  objectives:
+  - objectiveId: main27_arrival
+    description: 동토의 균열에 들어가세요.
+    objectiveType: 1
+    targetId: main27_arrival
+    requiredCount: 1
+  - objectiveId: main27_trace
+    description: 얼음 사이의 금빛과 옛 시설 흔적을 조사하세요.
+    objectiveType: 3
+    targetId: main27_trace
+    requiredCount: 1
+  - objectiveId: main27_rime_sentinel
+    description: 빙각 수호체와의 단독 전투에서 승리하세요.
+    objectiveType: 2
+    targetId: main27_rime_sentinel
+    requiredCount: 1
+  - objectiveId: main27_light
+    description: 금빛 방향을 확인하세요.
+    objectiveType: 3
+    targetId: main27_light
+    requiredCount: 1
+  - objectiveId: main27_rest
+    description: 안전한 곳에서 결전을 준비하세요.
+    objectiveType: 3
+    targetId: main27_rest
+    requiredCount: 1
+  reward:
+    Experience: 160
+    Currency: 65
+    Items: []
+  prerequisiteQuestIds:
+  - main_26_vanishing_shelter
+  nextMainQuestId:
+  startNpcId:
+  turnInNpcId:
+  acceptanceDialogue:
+  insufficientDialogue:
+  completionDialogue:

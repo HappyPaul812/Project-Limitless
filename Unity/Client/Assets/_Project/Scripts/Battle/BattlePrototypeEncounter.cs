@@ -82,6 +82,24 @@ namespace ProjectLimitless.Battle
     public static class BattlePrototypeEncounterFactory
     {
         private const int SlimeBaseAttack = 10;
+        /// <summary>북부 지정 조우는 기존 파티를 유지하면서 승인된 몬스터 한 마리만 배치합니다.</summary>
+        public static BattleEncounterSetup CreateNorthStoryEncounter(string name,string job,string path,
+            int hp,int attack,int agility,MonsterDefinition monster)
+        {
+            var party=CreateThreeVsThree(name,job,path,hp,attack,agility,null,null,monster);
+            return new BattleEncounterSetup(party.Allies,new[]{CreateMonster(monster,monster.MonsterId,
+                monster.DisplayName,(monster.MonsterId == "frost_owl" || monster.MonsterId == "blizzard_wisp") ? FormationRow.Rear : FormationRow.Front,0,monster.BattleAgility)});
+        }
+        internal static BattleEncounterSetup CreateMain28(string name, string job, string path,
+            int hp, int attack, int agility, MonsterDefinition boss)
+        {
+            var party = CreateThreeVsThree(name, job, path, hp, attack, agility, null, null, boss);
+            return new BattleEncounterSetup(party.Allies.Take(3).ToArray(), new[]
+            {
+                CreateMonster(boss, boss.MonsterId, boss.DisplayName, FormationRow.Front, 0, boss.BattleAgility, true)
+            });
+        }
+
         public const string GraveWightOneValidationId = "validation_grave_wight_one";
         public const string GraveWightTwoValidationId = "validation_grave_wight_two";
 
@@ -426,8 +444,8 @@ namespace ProjectLimitless.Battle
             return new BattleParticipantSetup(fallbackId, name, string.Empty, BattleSide.Enemies,
                 new FormationSlot(row, column), monster?.MaxHp ?? 60, attack,
                 monster != null && monster.UseDefinitionBattleAgility ? monster.BattleAgility : agility, 0,
-                monster?.MonsterId == "heatwind_hawk" ? TargetRangeType.RangedPhysical
-                    : monster?.MonsterId == "ember_wraith" ? TargetRangeType.Magic
+                (monster?.MonsterId == "heatwind_hawk" || monster?.MonsterId == "frost_owl") ? TargetRangeType.RangedPhysical
+                    : (monster?.MonsterId == "ember_wraith" || monster?.MonsterId == "blizzard_wisp") ? TargetRangeType.Magic
                     : TargetRangeType.MeleePhysical,
                 false, BattleParticipantVisualType.EncounterMonster,
                 monsterDefinition: monster, isBoss: isBoss);

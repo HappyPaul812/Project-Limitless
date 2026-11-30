@@ -1,0 +1,53 @@
+{
+  "scenes": 29,
+  "visuals": 1137,
+  "media": 488,
+  "classes": {
+    "UNKNOWN": 560,
+    "ORIGINAL": 222,
+    "STORED_ONLY": 345,
+    "EXTERNAL": 10
+  },
+  "by_category": {
+    "기타 이미지": {
+      "UNKNOWN": 45,
+      "ORIGINAL": 24,
+      "STORED_ONLY": 46
+    },
+    "스킬·피격·공용 VFX": {
+      "ORIGINAL": 7,
+      "EXTERNAL": 8,
+      "STORED_ONLY": 6,
+      "UNKNOWN": 33
+    },
+    "아이템·인벤토리": {
+      "UNKNOWN": 18,
+      "ORIGINAL": 4,
+      "STORED_ONLY": 4
+    },
+    "전투·상태 아이콘": {
+      "ORIGINAL": 23,
+      "UNKNOWN": 31,
+      "STORED_ONLY": 6
+    },
+    "캐릭터·NPC·몬스터·보스·펫": {
+      "UNKNOWN": 147,
+      "ORIGINAL": 71,
+      "STORED_ONLY": 1
+    },
+    "타이틀·공용 UI": {
+      "UNKNOWN": 5,
+      "STORED_ONLY": 10
+    },
+    "투사체": {
+      "STORED_ONLY": 16,
+      "ORIGINAL": 32
+    },
+    "환경·타일·소품": {
+      "UNKNOWN": 281,
+      "ORIGINAL": 61,
+      "STORED_ONLY": 256,
+      "EXTERNAL": 2
+    }
+  }
+}

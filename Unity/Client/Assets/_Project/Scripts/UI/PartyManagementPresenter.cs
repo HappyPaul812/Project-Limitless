@@ -38,15 +38,27 @@ namespace ProjectLimitless.UI
         {
             // 향후 캠프는 같은 진입점의 안전지역 정책을 확장합니다. 필드 단축키는 제공하지 않습니다.
             if (safeAreaSource == null) return false;
-            string sceneName = safeAreaSource.gameObject.scene.name;
-            if (!IsAllowedScene(sceneName) || SceneManager.GetActiveScene().name != sceneName) return false;
+            if (!IsAllowedSource(safeAreaSource)) return false;
             if (Instance == null) new GameObject("PartyManagementSystem").AddComponent<PartyManagementPresenter>();
             return Instance.Open(safeAreaSource);
         }
 
         // 열기·유지·확정에 같은 안전지역 정책을 적용하여 허용 지역에서 화면이 닫히거나 확정이 막히지 않게 합니다.
-        private static bool IsAllowedScene(string sceneName) =>
-            sceneName == "World_StarterVillage" || sceneName == "Field_03" || sceneName == "Arbel" || sceneName == "World_FrostwayVillage";
+        private static bool IsAllowedSource(Transform facility)
+        {
+            if (facility == null || facility.gameObject.scene.name != SceneManager.GetActiveScene().name) return false;
+            string scene = facility.gameObject.scene.name;
+            if (scene == "World_StarterVillage" || scene == "Field_03" || scene == "Arbel" || scene == "World_FrostwayVillage")
+                return true;
+
+            if (scene == ProjectLimitless.World.Chapter2Main20Flow.Field)
+                return facility.GetComponent<ProjectLimitless.World.DeepCorePreparation>() is { IsPartyFacility: true };
+
+            // F4 전체가 아니라 피난 이후에 열린 원정대 관리 표식에서만 편성을 허용합니다.
+            var site = facility.GetComponent<ProjectLimitless.World.Main23Site>();
+            return scene == ProjectLimitless.World.Chapter3Main26Flow.SceneId &&
+                site != null && site.SiteKind == ProjectLimitless.World.Main23Site.Kind.F4Party && site.Available;
+        }
 
         private void Awake()
         {
@@ -86,9 +98,7 @@ namespace ProjectLimitless.UI
         {
             if (!IsOpen) return;
             // 허용 안전지역에서는 화면을 유지하고, source가 없는 Scene으로 이동하면 잠금도 해제합니다.
-            if (source == null ||
-                !IsAllowedScene(SceneManager.GetActiveScene().name) ||
-                SceneManager.GetActiveScene().name != source.gameObject.scene.name) { Close(); return; }
+            if (!IsAllowedSource(source)) { Close(); return; }
             if (Keyboard.current?.tabKey.wasPressedThisFrame == true)
             {
                 var usable = focus.Where(x => x.interactable).ToArray();
@@ -123,8 +133,7 @@ namespace ProjectLimitless.UI
 
         public void Confirm()
         {
-            if (!IsOpen || source == null || !IsAllowedScene(SceneManager.GetActiveScene().name)
-                || SceneManager.GetActiveScene().name != source.gameObject.scene.name) return;
+            if (!IsOpen || !IsAllowedSource(source)) return;
             if (!warning && !CompanionRosterService.HasOffensiveRole(GameSessionData.SelectedJobId, draft))
             {
                 warning = true; message.text = "공격 역할의 동료가 없습니다.\n전투 시간이 길어질 수 있습니다.";

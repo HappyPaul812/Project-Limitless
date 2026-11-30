@@ -51,13 +51,25 @@ public sealed class Main23GuidanceHud : MonoBehaviour
   if(EventSystem.current==null){var es=new GameObject("Main23EventSystem",typeof(EventSystem),typeof(InputSystemUIInputModule));es.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();}
   var panel=Rect(root.transform,"Panel",new Vector2(460,248),new Vector2(18,18));panel.anchorMin=panel.anchorMax=Vector2.zero;panel.pivot=Vector2.zero;panel.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(.035f,.055f,.08f,.96f);
   text=Text(panel,"CurrentGoal",new Vector2(428,144),new Vector2(16,98),17);text.alignment=TextAnchor.UpperLeft;
-  Button(panel,"Navigate","목표로 이동",new Vector2(205,42),new Vector2(16,50),()=>travel.GoTo(Chapter3Main23Flow.CurrentSite()));
+  Button(panel,"Navigate","목표로 이동",new Vector2(205,42),new Vector2(16,50),() =>
+  {
+   if (gameObject.scene.name == Main24F2Traversal.SceneId && Chapter3Main24Flow.Step == 5)
+    travel.GoToPoint(Main24FrostOwlCandidate.EncounterPosition);
+   else travel.GoTo(Chapter3Main23Flow.CurrentSite());
+  });
   action=Button(panel,"Interact","조사 / 선택",new Vector2(205,42),new Vector2(238,50),()=>Chapter3Main23Flow.NearestInRange()?.TryInteract());actionText=action.GetComponentInChildren<UnityEngine.UI.Text>();
   Button(panel,"CancelTravel","이동 취소",new Vector2(205,34),new Vector2(238,8),()=>travel.Cancel());
-  Button(panel,"ReturnRoute","마을 출구로 이동",new Vector2(205,34),new Vector2(16,8),()=>travel.GoTo(FindObjectsByType<Main23Site>(FindObjectsSortMode.None).FirstOrDefault(s=>s.SiteKind==Main23Site.Kind.SouthGate||s.SiteKind==Main23Site.Kind.Start)));
+  Button(panel,"ReturnRoute","마을 출구로 이동",new Vector2(205,34),new Vector2(16,8),()=>travel.GoTo(FindObjectsByType<Main23Site>(FindObjectsSortMode.None).FirstOrDefault(s=>s.SiteKind==Main23Site.Kind.SouthGate||s.SiteKind==Main23Site.Kind.Start||s.SiteKind==Main23Site.Kind.F2Return||s.SiteKind==Main23Site.Kind.F3South||s.SiteKind==Main23Site.Kind.F4South)));
  }
- void Update(){if(group==null)return;bool show=Chapter3Main22Flow.Completed&&!WorldModalState.IsOpen;group.alpha=show?1:0;group.blocksRaycasts=group.interactable=show;if(!show)return;var target=Chapter3Main23Flow.CurrentSite();var p=FindAnyObjectByType<PlayerController>();string direction="";if(target!=null&&p!=null){var diff=target.transform.position-p.transform.position;direction=$"{(diff.y>.5f?"북":diff.y<-.5f?"남":"")}{(diff.x>.5f?"동":diff.x<-.5f?"서":"")}쪽 · {diff.magnitude:0.0}m → {target.DisplayTitle}";}
+ void Update(){if(group==null)return;bool show=Chapter3Main22Flow.Completed&&!WorldModalState.IsOpen;group.alpha=show?1:0;group.blocksRaycasts=group.interactable=show;if(!show)return;var target=Chapter3Main23Flow.CurrentSite();var p=FindAnyObjectByType<PlayerController>();string direction="";if(gameObject.scene.name==Main24F2Traversal.SceneId&&Chapter3Main24Flow.Step==5&&p!=null){var dist=Vector2.Distance(p.transform.position,Main24FrostOwlCandidate.EncounterPosition);direction=$"동쪽 숲길 · {dist:0.0}m → 서리올빼미";}else if(target!=null&&p!=null){var diff=target.transform.position-p.transform.position;direction=$"{(diff.y>.5f?"북":diff.y<-.5f?"남":"")}{(diff.x>.5f?"동":diff.x<-.5f?"서":"")}쪽 · {diff.magnitude:0.0}m → {target.DisplayTitle}";}
   text.text=$"Main23 · 따뜻한 땅을 떠난 자들 {(Chapter3Main23Flow.Completed?"완료":$"{Mathf.Max(0,Chapter3Main23Flow.Step+1)}/5")}\n{Chapter3Main23Flow.Hint}\n{direction}\n표식 클릭: 이동·선택 / E·F: 상호작용\nEsc: 이동·창 취소 / 우클릭: 이동 취소";
+  if(gameObject.scene.name==Chapter3Main27Flow.SceneId)
+   text.text=$"{Chapter3Main27Flow.Title}\n{Chapter3Main27Flow.Hint}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
+  else if(gameObject.scene.name==Chapter3Main26Flow.SceneId)
+   text.text=$"Main26 · 사라지는 피난처\n{(Chapter3Main26Flow.Completed?"완료 · 쉼터에서 정비 후 북쪽으로 이동하세요.":QuestService.ActiveMainQuest?.CurrentObjective?.Description)}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
+  else if(gameObject.scene.name==Chapter3Main25Flow.SceneId)
+   text.text=$"Main25 · 끊어진 온맥\n{(Chapter3Main25Flow.Completed?(QuestService.ActiveMainQuest?.CurrentObjective?.Description ?? "완료 · 북쪽 백색 침엽림으로 이동할 수 있습니다."):QuestService.ActiveMainQuest?.CurrentObjective?.Description)}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
+  else if(Chapter3Main23Flow.Completed)text.text=$"Main24 · 첫눈 아래의 경고\n{Chapter3Main24Flow.Hint}\n{direction}\n표식 클릭: 이동·선택 / E·F: 상호작용\nK: 무료 스킬 장착 / Esc: 취소";
   action.interactable=Chapter3Main23Flow.NearestInRange()!=null;actionText.text=action.interactable?"가까운 표시 조사 / 선택":"표시 가까이 이동하세요";
  }
  static RectTransform Rect(Transform parent,string name,Vector2 size,Vector2 pos){var t=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();t.SetParent(parent,false);t.anchorMin=t.anchorMax=Vector2.zero;t.pivot=Vector2.zero;t.sizeDelta=size;t.anchoredPosition=pos;return t;}

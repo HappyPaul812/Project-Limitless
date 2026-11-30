@@ -1,0 +1,25 @@
+Initialize engine version: 6000.6.5f1 (3ff58d469c8a)
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+I26 PASS site F3North
+I26 PASS site F3North
+I26 PASS choice exists
+I26 PASS approved wheelchair visual
+I26 PASS south to shelter baseline route found
+I26 PASS south to shelter baseline body=(0.00, -4.56)
+I26 PASS 01_baseline.ActualGameViewResolution.1280
+I26 PASS 01_baseline.NoCameraRTSubstitution.1280
+I26 PASS product shelter registered
+I26 PASS product coordinate, PNG dimensions, PPU/pivot and three walls
+I26 PASS northbound route found
+I26 PASS northbound body=(0.00, 9.44)
+I26 PASS southbound route found
+I26 PASS southbound body=(0.00, -9.44)
+I26 PASS entrance approach route found
+I26 PASS entrance approach body=(-3.44, -5.00)
+I26 PASS aligned (-4.00, -5.00)
+I26 PASS entered product opening (-4.00, -3.48)
+I26 PASS 03_inside_proxy.ActualGameViewResolution.1280
+I26 PASS 03_inside_proxy.NoCameraRTSubstitution.1280
+I26 PASS exited product opening (-4.00, -4.52)
+I26 PASS 04_exit_proxy.ActualGameViewResolution.1280
+I26 PASS 04_exit_proxy.NoCameraRTSubstitution.1280

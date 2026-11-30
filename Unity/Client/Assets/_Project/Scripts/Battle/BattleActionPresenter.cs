@@ -183,7 +183,8 @@ namespace ProjectLimitless.Battle
         /// 완료 콜백은 모든 표시 상태가 복구된 뒤 호출되므로 다음 턴 진행 시점으로 사용할 수 있습니다.
         /// </summary>
         public IEnumerator PlayMeleeAttack(RectTransform attacker, RectTransform target, Image targetSprite, Font damageFont,
-            Func<int> applyImpact, Action<int> onImpact, Action onComplete)
+            Func<int> applyImpact, Action<int> onImpact, Action onComplete, Func<bool> isAttackVisualPlaying = null,
+            float impactSeconds = 0f)
         {
             if (attacker == null || target == null || targetSprite == null)
             {
@@ -199,8 +200,10 @@ namespace ProjectLimitless.Battle
             Vector2 direction = targetOrigin.x >= attackerOrigin.x ? Vector2.right : Vector2.left;
             Vector3 destination = targetOrigin - (Vector3)(direction * TargetGap);
 
+            float began = Time.time;
             yield return Move(attacker, attackerOrigin, destination, ApproachDuration);
-            yield return new WaitForSeconds(ImpactPause);
+            // 승인 프레임 타이밍이 있을 때만 공격 시작 시각을 기준으로 피해를 맞춥니다.
+            yield return new WaitForSeconds(impactSeconds > 0f ? Mathf.Max(0f, impactSeconds - (Time.time - began)) : ImpactPause);
 
             int damage = applyImpact == null ? 0 : applyImpact();
             onImpact?.Invoke(damage);
@@ -211,6 +214,9 @@ namespace ProjectLimitless.Battle
             attacker.localPosition = attackerOrigin;
             target.localPosition = targetOrigin;
             targetSprite.color = targetOriginalColor;
+            // 피해는 위에서 한 번만 적용합니다. 선택한 모션의 회수가 끝날 때까지 완료만 보류해
+            // 다음 턴이 Attack 뒷부분을 잘라 버리지 않도록 합니다. 미지정 호출의 시간은 그대로입니다.
+            while (isAttackVisualPlaying != null && isAttackVisualPlaying()) yield return null;
             onComplete?.Invoke();
         }
 
@@ -315,7 +321,7 @@ namespace ProjectLimitless.Battle
         public IEnumerator PlayProjectileAttack(RectTransform attacker, RectTransform target, Image targetSprite, Font damageFont,
             Sprite[] projectileFrames, float frameDuration, float travelDuration, Vector2 projectileSize, bool directional,
             Color projectileColor, BattleProjectileStyle projectileStyle, float preparationDuration,
-            Func<int> applyImpact, Action<int> onImpact, Action onComplete)
+            Func<int> applyImpact, Action<int> onImpact, Action onComplete, bool addArrowContrast = false, bool holdLastProjectileFrame = false)
         {
             if (attacker == null || target == null || targetSprite == null)
             {
@@ -336,6 +342,13 @@ namespace ProjectLimitless.Battle
             Image projectileImage = projectileObject.GetComponent<Image>();
             projectileImage.sprite = firstFrame != null ? firstFrame : projectileStyle == BattleProjectileStyle.Orb ? GetOrbSprite() : null;
             projectileImage.color = projectileColor;
+            if (addArrowContrast && firstFrame != null)
+            {
+                // 정조준 원화는 그대로 두고 밝은 전장에서만 묻히던 윤곽을 UI에서 보강합니다.
+                var outline = projectileObject.AddComponent<Outline>();
+                outline.effectColor = new Color(.09f, .055f, .035f, .84f);
+                outline.effectDistance = new Vector2(1.25f, -1.25f);
+            }
             projectileImage.raycastTarget = false;
             projectileImage.preserveAspect = true;
             RectTransform projectile = projectileImage.rectTransform;
@@ -345,11 +358,12 @@ namespace ProjectLimitless.Battle
             projectile.sizeDelta = firstFrame != null ? projectileSize : projectileStyle == BattleProjectileStyle.Orb ? new Vector2(30f, 30f) : new Vector2(46f, 8f);
             projectile.localPosition = start;
             projectile.localScale = directional && destination.x < start.x ? new Vector3(-1f, 1f, 1f) : Vector3.one;
-            projectile.localRotation = projectileStyle == BattleProjectileStyle.Arrow
+            // 윤곽과 꼬리가 있는 원화의 정면을 실제 비행 방향에 맞춥니다. 생성 원형 구체는 기존 자세를 유지합니다.
+            projectile.localRotation = projectileStyle == BattleProjectileStyle.Arrow || (directional && firstFrame != null)
                 ? Quaternion.Euler(0f, 0f, GetDirectionalAngle(direction))
                 : Quaternion.identity;
 
-            yield return MoveProjectile(projectile, projectileImage, projectileFrames, frameDuration, travelDuration, start, destination);
+            yield return MoveProjectile(projectile, projectileImage, projectileFrames, frameDuration, travelDuration, start, destination, holdLastProjectileFrame);
             Destroy(projectileObject);
 
             Color targetOriginalColor = targetSprite.color;
@@ -402,7 +416,10 @@ namespace ProjectLimitless.Battle
             projectile.anchorMin = projectile.anchorMax = projectile.pivot = Vector2.one * .5f;
             projectile.sizeDelta = BattleFireballVisuals.ProjectileSize;
             projectile.localPosition = start;
-            projectile.localScale = destination.x < start.x ? new Vector3(-1f, 1f, 1f) : Vector3.one;
+            Vector3 direction = destination - start;
+            projectile.localScale = direction.x < 0f ? new Vector3(-1f, 1f, 1f) : Vector3.one;
+            if (projectileFrames != null && projectileFrames.Length > 0)
+                projectile.localRotation = Quaternion.Euler(0f, 0f, GetDirectionalAngle(direction));
             yield return MoveProjectile(projectile, projectileImage, projectileFrames, .06f, .42f, start, destination);
             Destroy(projectileObject);
 
@@ -485,7 +502,7 @@ namespace ProjectLimitless.Battle
         }
 
         /// <summary>
-        /// 독 틱은 매 행동 종료마다 큰 지속 효과를 반복하지 않고 Acid Splash의 짧은 접촉 구간만 보여 줍니다.
+        /// 독 틱은 매 행동 종료마다 승인 시트의 짧은 접촉·확산 구간을 한 번 보여 줍니다.
         /// 중간 프레임에서 피해 숫자와 피격 반응을 시작하고, 모두 예약한 뒤 다음 상태 처리로 넘깁니다.
         /// </summary>
         public IEnumerator PlayPoisonTick(RectTransform target, Image targetSprite, Font damageFont,
@@ -667,8 +684,13 @@ namespace ProjectLimitless.Battle
             }
 
             Text callout = CreateSkillCallout(actor, font, "가이아 웰!");
+            // 암벽이 솟는 지면을 기존 발밑 기준점에 맞춥니다. 회복의 파동의 Arcane Parry는 독립 경로입니다.
+            Transform ground = actor.Find("GroundMarker");
+            float groundAlignedY = ground != null
+                ? ground.localPosition.y + BattleGaiaWallVisuals.EffectSize.y * (32f / 96f)
+                : -7f;
             Image barrier = CreateEffectImage(actor, "ArcaneParry", frames,
-                BattleGaiaWallVisuals.EffectSize, new Vector2(0f, 12f), BattleGaiaWallVisuals.EffectTint);
+                BattleGaiaWallVisuals.EffectSize, new Vector2(0f, groundAlignedY), BattleGaiaWallVisuals.EffectTint);
             bool applied = false;
             for (int frameIndex = 0; frameIndex < frames.Length; frameIndex++)
             {
@@ -724,10 +746,10 @@ namespace ProjectLimitless.Battle
         }
 
         /// <summary>
-        /// Frost Nova의 원형 중간 프레임을 금백색으로 낮게 재생해 파티 전체 보호 시작을 알립니다.
-        /// 넓은 그림은 즉시 제거하고 지속 상태는 HUD에 맡겨 인원이 늘어나도 전장을 계속 가리지 않습니다.
+        /// 보호 대상마다 금백색 파동을 발밑에서 동시에 재생합니다.
+        /// 짧은 파동은 즉시 제거하고 지속 상태는 HUD에 맡겨 인원이 늘어나도 전장을 계속 가리지 않습니다.
         /// </summary>
-        public IEnumerator PlayGuardianCover(RectTransform guardian, Font font, Sprite[] frames,
+        public IEnumerator PlayGuardianCover(RectTransform guardian, RectTransform[] protectedAllies, Font font, Sprite[] frames,
             Action applyEffect, Action onComplete)
         {
             if (guardian == null || frames == null || frames.Length == 0)
@@ -738,13 +760,23 @@ namespace ProjectLimitless.Battle
             }
 
             Text callout = CreateSkillCallout(guardian, font, $"{BattleSkillCatalog.GuardianOathDisplayName}!");
-            Image ring = CreateEffectImage(guardian, "GuardianCoverPartyRing", frames,
-                BattleGuardianCoverVisuals.PartyEffectSize, new Vector2(-95f, -20f),
-                BattleGuardianCoverVisuals.ProtectiveTint);
+            var rings = new Image[protectedAllies.Length];
+            for (int i = 0; i < protectedAllies.Length; i++)
+            {
+                Image ring = CreateEffectImage(protectedAllies[i], "GuardianOathAllyFootWave", frames,
+                    BattleGuardianCoverVisuals.AllyEffectSize, new Vector2(0f, -58f),
+                    BattleGuardianCoverVisuals.ProtectiveTint);
+                // 발밑 파동을 캐릭터 뒤에 두고 설원 대비를 위해 아래쪽에 얕은 그림자를 더합니다.
+                ring.rectTransform.SetAsFirstSibling();
+                var shadow = ring.gameObject.AddComponent<Shadow>();
+                shadow.effectColor = new Color(.24f, .15f, .06f, .82f);
+                shadow.effectDistance = new Vector2(0f, -2f);
+                rings[i] = ring;
+            }
             bool applied = false;
             for (int frameIndex = 0; frameIndex < frames.Length; frameIndex++)
             {
-                SetEffectSprite(ring, frames[frameIndex]);
+                foreach (Image ring in rings) SetEffectSprite(ring, frames[frameIndex]);
                 if (!applied && frameIndex >= BattleGuardianCoverVisuals.ApplyFrame)
                 {
                     applied = true;
@@ -753,7 +785,7 @@ namespace ProjectLimitless.Battle
                 yield return new WaitForSeconds(BattleGuardianCoverVisuals.FrameDuration);
             }
             if (!applied) applyEffect?.Invoke();
-            DestroyEffectImage(ring);
+            foreach (Image ring in rings) DestroyEffectImage(ring);
             if (callout != null) Destroy(callout.gameObject);
             onComplete?.Invoke();
         }
@@ -814,7 +846,8 @@ namespace ProjectLimitless.Battle
 
             Text callout = CreateSkillCallout(target, font, "정화!");
             Image effect = CreateEffectImage(target, "SpectralBloomCleanse", frames,
-                BattleCleanseVisuals.EffectSize, new Vector2(0f, -8f), BattleCleanseVisuals.EffectTint);
+                new Vector2(116f, 116f), new Vector2(0f, -24f), new Color(.60f, 1f, .94f, .76f));
+            PlaceHealerEffectBehind(effect, addContrastShadow: true);
             bool applied = false;
             for (int frameIndex = 0; frameIndex < frames.Length; frameIndex++)
             {
@@ -866,6 +899,18 @@ namespace ProjectLimitless.Battle
             rect.anchoredPosition = anchoredPosition;
             SetEffectSprite(image, FindFirstValidSprite(frames));
             return image;
+        }
+
+        private static void PlaceHealerEffectBehind(Image image, bool addContrastShadow = false)
+        {
+            if (image == null) return;
+            // 캐릭터와 바퀴 뒤에 배치하고, 파동·정화에만 기존 검수의 작은 대비 그림자를 더합니다.
+            image.rectTransform.SetAsFirstSibling();
+            if (!addContrastShadow) return;
+            var shadow = image.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(.06f, .16f, .23f, .64f);
+            shadow.effectDistance = new Vector2(2f, -2f);
+            shadow.useGraphicAlpha = true;
         }
 
         private static Sprite FindFirstValidSprite(Sprite[] frames)
@@ -1112,7 +1157,7 @@ namespace ProjectLimitless.Battle
             }
 
             Image effectImage = CreateEffectImage(target, "RadiantHealEffect", frames, effectSize,
-                new Vector2(0f, -42f));
+                new Vector2(0f, -66f), new Color(1f, 1f, 1f, .72f));
             if (effectImage == null)
             {
                 int fallbackHealing = applyHealing == null ? 0 : applyHealing();
@@ -1121,6 +1166,7 @@ namespace ProjectLimitless.Battle
                 onComplete?.Invoke();
                 yield break;
             }
+            PlaceHealerEffectBehind(effectImage);
             RectTransform effectRect = effectImage.rectTransform;
             effectRect.pivot = new Vector2(.5f, 29f / 96f);
 
@@ -1154,9 +1200,9 @@ namespace ProjectLimitless.Battle
         }
 
         /// <summary>
-        /// 회복의 파동 전체를 하나의 Coroutine으로 재생합니다. 중앙 Arcane Parry는 치유사 위치에서 한 번,
-        /// Radiant Heal은 대상 수만큼 동시에 만들기 때문에 아군이 3명에서 6명 이상으로 늘어나도 연출
-        /// 시간이 길어지지 않습니다. Radiant Heal의 peak에 계산 콜백을 딱 한 번 호출하여 모든 HP와
+        /// 회복의 파동 전체를 하나의 Coroutine으로 재생합니다. 시전자 파동은 한 번,
+        /// 치유의 빛과 공유하는 광채는 대상 수만큼 동시에 만들기 때문에 아군이 3명에서 6명 이상으로 늘어나도 연출
+        /// 시간이 길어지지 않습니다. 치유광의 index 7에 계산 콜백을 딱 한 번 호출하여 모든 HP와
         /// Bar가 같은 프레임에 바뀌고, 모든 이펙트가 끝난 뒤에만 완료를 알립니다.
         /// </summary>
         public IEnumerator PlayHealingWave(RectTransform actor,
@@ -1175,7 +1221,8 @@ namespace ProjectLimitless.Battle
             const int healPeakFrame = 7;
             Text callout = CreateSkillCallout(actor, font, "회복의 파동!");
             Image wave = CreateEffectImage(actor, "HealingWaveArcaneParry", waveFrames,
-                new Vector2(180f, 180f), new Vector2(0f, 12f), new Color(.72f, 1f, 1f, 1f));
+                new Vector2(180f, 180f), new Vector2(0f, -4f), new Color(.54f, .94f, 1f, .96f));
+            PlaceHealerEffectBehind(wave, addContrastShadow: true);
 
             List<Image> heals = new List<Image>();
             for (int index = 0; index < targets.Count; index++)
@@ -1188,12 +1235,13 @@ namespace ProjectLimitless.Battle
                 }
 
                 Image image = CreateEffectImage(target, $"RadiantHealWave_{index}", healFrames,
-                    new Vector2(78f, 78f), new Vector2(0f, -42f), new Color(1f, .94f, .62f, 1f));
+                    new Vector2(78f, 78f), new Vector2(0f, -64f), new Color(1f, .94f, .62f, .68f));
                 if (image == null)
                 {
                     heals.Add(null);
                     continue;
                 }
+                PlaceHealerEffectBehind(image);
                 RectTransform rect = image.rectTransform;
                 rect.pivot = new Vector2(.5f, 29f / 96f);
                 heals.Add(image);
@@ -1263,7 +1311,7 @@ namespace ProjectLimitless.Battle
             return direction.x < 0f ? -angle : angle;
         }
 
-        /// <summary>원본 golden_arrow Sprite는 그대로 두고 개별 UI 인스턴스의 회전만 바꿉니다.</summary>
+        /// <summary>오른쪽을 향하는 원본 화살 Sprite는 그대로 두고 개별 UI 인스턴스의 회전만 바꿉니다.</summary>
         private static Image CreateVolleyProjectile(RectTransform parent, Sprite[] frames, Vector3 position, float angle)
         {
             if (parent == null) return null;
@@ -1288,7 +1336,7 @@ namespace ProjectLimitless.Battle
         }
 
         private static IEnumerator MoveProjectile(RectTransform subject, Image image, Sprite[] frames, float frameDuration,
-            float travelDuration, Vector3 from, Vector3 to)
+            float travelDuration, Vector3 from, Vector3 to, bool holdLastFrame = false)
         {
             travelDuration = Mathf.Max(.01f, travelDuration);
             float elapsed = 0f;
@@ -1298,7 +1346,11 @@ namespace ProjectLimitless.Battle
                 float t = Mathf.Clamp01(elapsed / travelDuration);
                 subject.localPosition = Vector3.LerpUnclamped(from, to, 1f - Mathf.Pow(1f - t, 3f));
                 if (frames != null && frames.Length > 0 && frameDuration > 0f)
-                    image.sprite = frames[Mathf.FloorToInt(elapsed / frameDuration) % frames.Length];
+                {
+                    int frame = Mathf.FloorToInt(elapsed / frameDuration);
+                    // 정조준은 8장을 한 번 표시하고 0.42초 명중까지 마지막 그림을 유지합니다.
+                    image.sprite = frames[holdLastFrame ? Mathf.Min(frame, frames.Length - 1) : frame % frames.Length];
+                }
                 yield return null;
             }
             subject.localPosition = to;

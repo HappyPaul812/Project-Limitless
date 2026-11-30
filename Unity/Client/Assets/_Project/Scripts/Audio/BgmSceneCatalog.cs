@@ -12,6 +12,7 @@ namespace ProjectLimitless.Audio
         {
             public string sceneName;
             public AudioClip clip;
+            public AudioClip intro;
         }
         [SerializeField] private Entry[] scenes = Array.Empty<Entry>();
         [SerializeField] private AudioClip safeZoneClip;
@@ -20,6 +21,8 @@ namespace ProjectLimitless.Audio
         [SerializeField] private AudioClip chapter2BattleClip;
         [SerializeField] private AudioClip silentWardenClip;
         [SerializeField] private AudioClip veinfireColossusClip;
+        [SerializeField] private AudioClip frostTyrantClip;
+        [SerializeField] private AudioClip frostTyrantIntro;
         [SerializeField] private AudioClip westernIntroductionClip;
         [SerializeField] private AudioClip deepWestClip;
         public AudioClip WesternIntroductionClip => westernIntroductionClip;
@@ -27,8 +30,17 @@ namespace ProjectLimitless.Audio
         public AudioClip DeepWestClip => deepWestClip;
 
         /// <summary>전용 파수꾼 곡을 먼저 판정하고, 일반 서부 전투에만 Chapter2 공통곡을 배정합니다.</summary>
-        public AudioClip FindBattle(string originScene, string encounterId, bool isBoss)
+        public AudioClip FindBattle(string originScene, string encounterId, bool isBoss) =>
+            FindBattle(originScene, encounterId, isBoss, out _);
+
+        public AudioClip FindBattle(string originScene, string encounterId, bool isBoss, out AudioClip intro)
         {
+            intro = null;
+            if (encounterId == ProjectLimitless.World.Chapter3Main28Flow.EncounterId)
+            {
+                intro = frostTyrantIntro;
+                return frostTyrantClip;
+            }
             if (encounterId == ProjectLimitless.World.MainQuest11DungeonFlow.BossId) return silentWardenClip;
             if (encounterId == ProjectLimitless.World.Chapter2Main20Flow.EncounterId) return veinfireColossusClip;
             if (isBoss) return null;
@@ -51,10 +63,19 @@ namespace ProjectLimitless.Audio
             }
         }
 
-        public AudioClip Find(string sceneName)
+        public AudioClip Find(string sceneName) => Find(sceneName, out _);
+
+        public AudioClip Find(string sceneName, out AudioClip intro)
         {
+            intro = null;
+            // 아직 Scene이 없는 승인곡은 등록만 유지합니다.
+            if (string.IsNullOrEmpty(sceneName)) return null;
             foreach (Entry entry in scenes)
-                if (string.Equals(entry.sceneName, sceneName, StringComparison.Ordinal)) return entry.clip;
+            {
+                if (!string.Equals(entry.sceneName, sceneName, StringComparison.Ordinal)) continue;
+                intro = entry.intro;
+                return entry.clip;
+            }
             return null;
         }
     }

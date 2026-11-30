@@ -1,0 +1,32 @@
+chapter	runtimeId	speakerId	voice	SHA256	text
+Main27	main27_paul_001	companion_paul	Achird	9b8d567a667a0f3cb7e49d4ef9feb4866c732ead031a3b2cb1ad1be9a612f3ee	얼음 사이로 마력이 새어 나오고 있어요. 저 금빛이 온기의 근원인 것 같습니다.
+Main27	main27_serin_001	companion_serin	Erinome	f6a702dca419391ac877b7f5707989705ad2eca62368c0f547fce7ce9c662371	그 앞에 움직이는 구조물이 있어요.
+Main27	main27_taeon_001	companion_taeon	Algieba	036e4f6ff4e3026d4d4a8f27763535ee7355d2cb8e1a16b82fbcf46c076aae40	먼저 주변을 확인하고 접근하죠.
+Main27	main27_haren_001	story_haren	Alnilam	92d9e72a0a181f03e6ea15a25859b643748d0f0742301123e41c442e406883e0	팔을 들었어. 큰 공격이 오겠군.
+Main27	main27_taeon_002	companion_taeon	Algieba	ed42ac8733f2a85a2e5143dc628061bd8bd5c8042e798ac5ddbea000cf59d103	방어할 준비를 하세요.
+Main27	main27_haren_002	story_haren	Alnilam	6461bd56e413187214ebda84a3e652d3a62ae6e40c1f501dc99abaf3c407dace	태온. 이 길, 네 생각은 어때?
+Main27	main27_taeon_003	companion_taeon	Algieba	ae3a5762efafa4a4ff300f3113b54a7e92074e9e31fd6e1124b0c2c220a2836f	왼쪽으로 가는 게 낫겠어. 먼저 주변부터 확인하고 함께 들어가자.
+Main27	main27_haren_003	story_haren	Alnilam	ae84a11dd72cbd5f08a65a9cb55652ac441e98ac3ef2c38d336e59d49d3ff574	알았어. 네가 정한 대로 가자.
+Main27	main27_miel_001	companion_miel	Sulafat	030edb41b4f9561a01c27e7bfb3c9bc569ff5433ba1921b97114a41cd2e21bd9	폴 씨, 오늘은 제 몫까지 휴식 시간을 챙겨 두었어요.
+Main27	main27_paul_002	companion_paul	Achird	d91482fc3f291bafe178394c4acaaba759be4e1ca5e528d86ea35407ce311eb8	다행인데요. 제가 괜한 걱정을 한 건가요?
+Main27	main27_miel_002	companion_miel	Sulafat	8b9fc54aa2444eb165e776ecb24055880dcdfcd5833ccc6afa89f4bc1d4239b2	아뇨. 걱정해 주시는 게… 싫지는 않아요.
+Main27	main27_paul_003	companion_paul	Achird	117daa2cfb019a109f788eab1eafb3286f36f6c9b253d73cba518e7256ace7e7	그러면 저도 조금은 안심해도 되겠네요.
+Main27	main27_miel_003	companion_miel	Sulafat	8ab8ce22491a804a67510e2e0961f4a5750beaf00f2c00ff515c55ef03b7b586	이 일이 끝나면, 둘이서 따뜻한 차 한 잔 할까요?
+Main27	main27_paul_004	companion_paul	Achird	e4895326498a42b7c74ce49b1463257d72fe81539606b097ce03cc5db42a9d32	좋습니다. 그 약속은 꼭 지키겠습니다.
+Main28	main28_serin_001	companion_serin	Erinome	4f2b9f829e4c91ae0952b1b764fa727e6bcfcd545ea5d70eae3d2b6a71b892ef	화로에서 나오는 빛을 저 괴물의 냉기가 가로막고 있어요.
+Main28	main28_paul_001	companion_paul	Achird	e40d82cf159c5a59d36640185e2323a29f3103dbfcb866b19cfa3bf38f67f0c3	화로의 마력은 아직 살아 있습니다. 저 힘이라면 놈의 냉기를 걷어낼 수 있을 겁니다.
+Main28	main28_miel_001	companion_miel	Sulafat	dc3615649d58ab7a1f7ebc6257d4f21edcb91bf5ec4cbf6e88a703827c8f8e47	한 사람에게 동결괴사가 세 번 쌓이면 전투불능이 될 수 있어요. 두 번이라도 위험합니다.
+Main28	main28_haren_001	story_haren	Alnilam	d6f65f4439245be38858f97b87e0ca3f89904678f1a1ef311ee7967db4ed025c	태온, 어떻게 할까?
+Main28	main28_taeon_001	companion_taeon	Algieba	297d9a298d653878c9ceefe77e6c1a309e916bd94c518223f496e9f281c78846	저 화로를 이용하자. 누구든 위험해지면 서로 도와주면 돼.
+Main28	main28_serin_002	companion_serin	Erinome	a637bdc460e8948ea22280b6648f2cf36d7cde3e8f3d8603a3717995539e5301	눈발이… 잦아들고 있어요.
+Main28	main28_paul_002	companion_paul	Achird	631e773f61a0560dc1f28a835817ae2e7f3a1b5b72c30addde22e46d4389be3f	온기가 다시 흐르기 시작했습니다.
+Main28	main28_miel_002	companion_miel	Sulafat	67feb61258933f40f25d3254f64c4adaf4f5ef149b001139920b0f9d1822b8ed	다들 괜찮으세요? 우선 안전한 곳으로 가요.
+Main29	main29_paul_001	companion_paul	Achird	7b95e8c0ba2e57a0935c85532688bbe5bdd957a295f9588b6fab268d1f4d5808	마력의 흐름이 돌아오고 있습니다. 아직 시간이 좀 필요하겠어요.
+Main29	main29_serin_001	companion_serin	Erinome	97566c82033a0bc130f0ee7c2f5af745d69e23c22b1adba4a75d48caa7c3d56b	그래도 이제 마을에도 온기가 돌아가겠죠.
+Main29	main29_miel_001	companion_miel	Sulafat	798965216165b040125b983ec390cfe4cd9c7330a0832eafef8babd4b5bf1411	모두 무사해서 다행이에요.
+Main29	main29_paul_002	companion_paul	Achird	ffff9929be6bc383597fed3440a9b81c474a76693b93bbde03d88acede8e034f	미엘 씨, 차 약속은 잊지 않았습니다.
+Main29	main29_miel_002	companion_miel	Sulafat	857141e8ed454cf7567951ef46eb377e377c7dd0cc48a215292329fec055a8fc	저도요.
+Main29	main29_taeon_001	companion_taeon	Algieba	8bc34c29a91b312f6cf2794ca9748f8788db99e1ff63e6e4ceaad6646aecb7bc	형, 이제 돌아가도 되겠지?
+Main29	main29_haren_001	story_haren	Alnilam	957a871be588b83f65bc87f375e53e25ad594c10017708f1512596e6c63a6e4e	……그래.
+Main29	main29_taeon_002	companion_taeon	Algieba	c26a3f41766dda9ee1167ddb84461f8e77642ff508da3036e7a7d48dfe6813ab	왜? 또 뭐라고 할 거 있어?
+Main29	main29_haren_002	story_haren	Alnilam	7257d217530516aa2d9b15b430b42a913caf8e7de4e0ae19bd8479463a96fbbe	잘.했.어.

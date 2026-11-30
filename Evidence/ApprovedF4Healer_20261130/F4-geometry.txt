@@ -1,0 +1,4 @@
+aligned|(-4.00, -5.00)
+entered product opening|(-4.00, -3.48)
+exited product opening|(-4.00, -4.52)
+product opening=1.34WU; wheelchair body=1.00WU

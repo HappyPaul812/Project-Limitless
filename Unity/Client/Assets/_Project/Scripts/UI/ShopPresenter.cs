@@ -154,7 +154,9 @@ namespace ProjectLimitless.UI
                     ? $"{item.DisplayName}  ×{InventoryService.GetItemCount(item.ItemId)}"
                     : item.DisplayName;
                 Button row = CreateButton(itemList, "Item_" + item.ItemId, rowLabel, new Vector2(0f, -index * 92f), new Vector2(430f, 82f));
-                Image icon = CreateImage(row.transform, "Icon", item.Icon, item.IconTint, new Vector2(18f, 9f), new Vector2(64f, 64f));
+                Sprite itemIcon = item.Icon;
+                Color iconTint = item.IconTint;
+                Image icon = CreateImage(row.transform, "Icon", itemIcon, iconTint, new Vector2(18f, 9f), new Vector2(64f, 64f));
                 icon.raycastTarget = false;
                 Text label = row.GetComponentInChildren<Text>();
                 RectTransform labelRect = label.rectTransform;

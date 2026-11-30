@@ -68,6 +68,8 @@ namespace ProjectLimitless.Monster
         [SerializeField, Min(1)] private int attackFrameCount = 1;
         [SerializeField, Min(1f)] private float animationFramesPerSecond = 10f;
         [SerializeField, Min(.1f)] private float visualScale = 1f;
+        [SerializeField] private Vector2 sheetFramePivot = new Vector2(.5f, .5f);
+        [SerializeField] private bool useAttackForSkillAnimation;
         [SerializeField] private bool sourceFacesRight = true;
         [Header("명시적 Sprite Frame Animation")]
         [SerializeField] private Sprite[] explicitIdleFrames = System.Array.Empty<Sprite>();
@@ -96,6 +98,24 @@ namespace ProjectLimitless.Monster
         [SerializeField] private string directAreaAttackName;
         [SerializeField, Min(0)] private int directAreaAttackDamage;
 
+        [Header("선택적 모션별 타이밍")]
+        // 승인 포즈별 유지 시간이 있는 정의에만 적용합니다. 기존 정의는 공용 FPS를 그대로 사용합니다.
+        [SerializeField] private Texture2D hitSpriteSheet;
+        [SerializeField] private Texture2D defeatSpriteSheet;
+        [SerializeField] private float[] idleFrameSeconds;
+        [SerializeField] private float[] attackFrameSeconds;
+        [SerializeField] private float[] hitFrameSeconds;
+        [SerializeField] private float[] defeatFrameSeconds;
+        [SerializeField, Min(0f)] private float meleeImpactSeconds;
+
+        public Texture2D HitSpriteSheet => hitSpriteSheet;
+        public Texture2D DefeatSpriteSheet => defeatSpriteSheet;
+        public float[] IdleFrameSeconds => idleFrameSeconds;
+        public float[] AttackFrameSeconds => attackFrameSeconds;
+        public float[] HitFrameSeconds => hitFrameSeconds;
+        public float[] DefeatFrameSeconds => defeatFrameSeconds;
+        public float MeleeImpactSeconds => meleeImpactSeconds;
+
         public string MonsterId => monsterId;
         public string DisplayName => displayName;
         public int MonsterLevel => Mathf.Max(1, monsterLevel);
@@ -122,6 +142,8 @@ namespace ProjectLimitless.Monster
         public int AttackFrameCount => Mathf.Max(1, attackFrameCount);
         public float AnimationFramesPerSecond => Mathf.Max(1f, animationFramesPerSecond);
         public float VisualScale => Mathf.Max(.1f, visualScale);
+        public Vector2 SheetFramePivot => sheetFramePivot;
+        public bool UseAttackForSkillAnimation => useAttackForSkillAnimation;
         public bool SourceFacesRight => sourceFacesRight;
         public Sprite[] ExplicitIdleFrames => explicitIdleFrames ?? System.Array.Empty<Sprite>();
         public Sprite[] ExplicitWalkFrames => explicitWalkFrames ?? System.Array.Empty<Sprite>();

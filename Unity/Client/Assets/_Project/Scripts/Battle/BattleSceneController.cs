@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ProjectLimitless.Core;
 using ProjectLimitless.Monster;
+using ProjectLimitless.World;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -45,6 +46,7 @@ namespace ProjectLimitless.Battle
             public Text Name;
             public Image HpFill;
             public Text FallenStatus;
+            public Image FallenIcon;
             public List<BattleHudStatusBadge> StatusBadges;
         }
 
@@ -63,7 +65,11 @@ namespace ProjectLimitless.Battle
         private readonly Dictionary<Combatant, BattleParticipantSetup> participantSetups = new Dictionary<Combatant, BattleParticipantSetup>();
         private readonly BattleSkillCooldowns skillCooldowns = new BattleSkillCooldowns();
         private readonly BattleFighterResourceRuntime fighterResources = new BattleFighterResourceRuntime();
-        private readonly BattleStatusEffectRuntime statusEffects = new BattleStatusEffectRuntime();
+        // 승인된 F2 Owl 전투만 B 정책을 사용합니다. 다른 전투에는 냉기 부여 정책을 켜지 않습니다.
+        private readonly BattleStatusEffectRuntime statusEffects = new BattleStatusEffectRuntime(
+            Main28Encounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) :
+            Main26WispEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, frostbiteMaxHpPercent: 4) :
+            Main24FrostOwlCandidate.IsEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) : null);
         private readonly BattleMonsterAbilityRuntime monsterAbilities = new BattleMonsterAbilityRuntime();
         private readonly BattleDungeonMonsterRuntime dungeonMonsters = new BattleDungeonMonsterRuntime();
         private readonly BattleChapter2MonsterRuntime chapter2Monsters = new BattleChapter2MonsterRuntime();
@@ -143,6 +149,8 @@ namespace ProjectLimitless.Battle
             statusEffects.Chapter2Monsters = chapter2Monsters;
             CreateEventSystem();
             CreateInterface();
+            if (Main28Encounter) InitializeMain28();
+            owlChillProductionEnabled = Main24FrostOwlCandidate.IsEncounter;
             statusEffects.GuardianInterceptionOccurred += OnGuardianInterceptionOccurred;
             turnOrder = new TurnOrderQueue();
             turnOrder.InitializeBattle(AllCombatants);
@@ -153,7 +161,14 @@ namespace ProjectLimitless.Battle
 
         private void OnDestroy()
         {
+            if (Main28Encounter)
+            {
+                statusEffects.ColdStatusChanged -= HandleMain28ColdChange;
+                DestroyMain28Frames();
+            }
             statusEffects.ClearOverheat();
+            statusEffects.ClearColdStatuses();
+            ResetOwlFirstChillPattern();
             dungeonMonsters.Clear();
             statusEffects.GuardianInterceptionOccurred -= OnGuardianInterceptionOccurred;
             if (pathTraits != null) pathTraits.FeedbackOccurred -= OnPathFeedbackOccurred;
@@ -278,7 +293,16 @@ namespace ProjectLimitless.Battle
             MonsterDefinition guardian = monsterDefinitions.FirstOrDefault(item => item.MonsterId == "monster_seal_guardian");
             MonsterDefinition warden = monsterDefinitions.FirstOrDefault(item => item.MonsterId == "monster_silent_warden");
             BattleEncounterSetup setup;
-            if (BattleEncounterContext.StoryEncounterId == BattlePrototypeEncounterFactory.GraveWightOneValidationId
+            if (Main28Encounter)
+                setup = BattlePrototypeEncounterFactory.CreateMain28(playerName, GameSessionData.SelectedJobId,
+                    GameSessionData.SelectedPlayerPathId, CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth),
+                    playerAttack, agility, BattleEncounterContext.Monster);
+            else if (Main27SentinelEncounter || Main26WispEncounter || Main24FrostOwlCandidate.IsEncounter || BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
+                setup = BattlePrototypeEncounterFactory.CreateNorthStoryEncounter(playerName,
+                    GameSessionData.SelectedJobId,GameSessionData.SelectedPlayerPathId,
+                    CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId,growth),playerAttack,agility,
+                    BattleEncounterContext.Monster);
+            else if (BattleEncounterContext.StoryEncounterId == BattlePrototypeEncounterFactory.GraveWightOneValidationId
                 || BattleEncounterContext.StoryEncounterId == BattlePrototypeEncounterFactory.GraveWightTwoValidationId)
                 setup = BattlePrototypeEncounterFactory.CreateGraveWightValidation(
                     playerName, GameSessionData.SelectedJobId, GameSessionData.SelectedPlayerPathId,
@@ -383,7 +407,10 @@ namespace ProjectLimitless.Battle
                 string beastId = sharpshooterBeast ? BeastCompanionService.GetEquippedId(participant.Id) : string.Empty;
                 int participantMaxHp = BeastCompanionService.GetEffectiveMaxHp(participant.MaxHp, beastId);
                 int participantAgility = BeastCompanionService.GetEffectiveAgility(participant.Agility, beastId);
-                Combatant combatant = new Combatant(participant.Id, participant.DisplayName, participant.Side,
+                // 기존 후보 정의의 ID/수치는 유지하고 승인된 실전 Owl 표시 이름만 정리합니다.
+                string participantName = Main24FrostOwlCandidate.IsEncounter && Main24FrostOwlCandidate.IsDefinition(participant.MonsterDefinition)
+                    ? "서리올빼미" : participant.DisplayName;
+                Combatant combatant = new Combatant(participant.Id, participantName, participant.Side,
                     participant.Slot, participantMaxHp, participant.Attack, participantAgility,
                     participant.ActionPriority, participant.BasicRange, participant.IsPlayerControlled, participant.IsBoss,
                     CharacterGrowthCalculator.CalculateDefense(participant.JobId, participantGrowth),
@@ -426,6 +453,11 @@ namespace ProjectLimitless.Battle
             Image background = MakeImage(canvasObject.transform, "Background", navy); Stretch(background.rectTransform);
 
             Text title = MakeText(canvasObject.transform, "Title", "전투", font, 31, new Vector2(.5f, .965f), new Vector2(260, 42)); title.color = gold; title.fontStyle = FontStyle.Bold;
+            if (ProjectLimitless.World.Main24FrostOwlCandidate.IsEncounter)
+            {
+                title.text="서리올빼미";
+                title.fontSize=24;title.rectTransform.sizeDelta=new Vector2(1000,42);
+            }
             CreateTimeline(canvasObject.transform, font);
             Image battlefield = CreateBattlefield(canvasObject.transform);
             battlefieldTransform = battlefield.transform;
@@ -454,13 +486,27 @@ namespace ProjectLimitless.Battle
             // HP 정보는 바로 위의 전용 HUD가 맡습니다. 전장은 HUD 아래와 명령 패널 위에만 배치해
             // 참가자가 6명으로 늘어나도 HP 항목이 Sprite나 도발 표시 위에 그려지지 않게 합니다.
             Image battlefield = MakeImage(parent, "SideViewBattlefield", new Color(.045f, .08f, .12f, 1f)); SetRect(battlefield.rectTransform, new Vector2(.5f, .46f), new Vector2(1180, 320)); AddOutline(battlefield.gameObject, new Color(.28f, .37f, .5f, 1f), 2);
+            if (ProjectLimitless.World.Main24FrostOwlCandidate.IsEncounter)
+            {
+                // 새 후보의4:3 표시에서도 전장 테두리가 잘리지 않게 가로만 부모 폭에 맞춥니다.
+                // 다른 전투의 배치·판정·Sprite 크기는 그대로 두고 이 후보 Canvas에만 적용합니다.
+                battlefield.rectTransform.anchorMin=new Vector2(.04f,.46f);
+                battlefield.rectTransform.anchorMax=new Vector2(.96f,.46f);
+                battlefield.rectTransform.sizeDelta=new Vector2(0,320);
+            }
             Image sky = MakeImage(battlefield.transform, "NightSky", new Color(.055f, .105f, .16f, 1f)); sky.rectTransform.anchorMin = new Vector2(0, .42f); sky.rectTransform.anchorMax = Vector2.one; sky.rectTransform.offsetMin = Vector2.zero; sky.rectTransform.offsetMax = Vector2.zero;
             Image distance = MakeImage(battlefield.transform, "DistantField", new Color(.075f, .13f, .16f, 1f)); distance.rectTransform.anchorMin = new Vector2(0, .3f); distance.rectTransform.anchorMax = new Vector2(1, .55f); distance.rectTransform.offsetMin = Vector2.zero; distance.rectTransform.offsetMax = Vector2.zero;
             Image ground = MakeImage(battlefield.transform, "BattleGround", new Color(.055f, .095f, .105f, 1f)); ground.rectTransform.anchorMin = Vector2.zero; ground.rectTransform.anchorMax = new Vector2(1, .42f); ground.rectTransform.offsetMin = Vector2.zero; ground.rectTransform.offsetMax = Vector2.zero;
             Image horizon = MakeImage(battlefield.transform, "GoldenHorizon", new Color(.65f, .5f, .22f, .7f)); horizon.rectTransform.anchorMin = new Vector2(0, .415f); horizon.rectTransform.anchorMax = new Vector2(1, .425f); horizon.rectTransform.offsetMin = Vector2.zero; horizon.rectTransform.offsetMax = Vector2.zero;
+            // 승인 Chapter3만 독립 Catalog로 먼저 조회하고, 기존 Chapter1/2 우선순위는 그대로 유지합니다.
+            BattleBackgroundCatalog chapter3 = Resources.Load<BattleBackgroundCatalog>("BattleBackgrounds/Chapter3");
+            Sprite chapter3Backdrop = chapter3 != null ? chapter3.Find(BattleEncounterContext.FieldSceneName, BattleEncounterContext.StableEncounterId) : null;
             BattleBackgroundCatalog backgrounds = Resources.Load<BattleBackgroundCatalog>("BattleBackgrounds/Chapter1");
-            Sprite backdrop = backgrounds != null ? backgrounds.Find(BattleEncounterContext.FieldSceneName,
+            BattleBackgroundCatalog chapter2 = Resources.Load<BattleBackgroundCatalog>("BattleBackgrounds/Chapter2");
+            Sprite chapter2Backdrop = chapter2 != null ? chapter2.Find(BattleEncounterContext.FieldSceneName, BattleEncounterContext.StableEncounterId) : null;
+            Sprite backdrop = chapter3Backdrop != null ? chapter3Backdrop : chapter2Backdrop != null ? chapter2Backdrop : backgrounds != null ? backgrounds.Find(BattleEncounterContext.FieldSceneName,
                 BattleEncounterContext.StableEncounterId) : null;
+            if (Main28Encounter) backdrop = Resources.Load<Sprite>("Main28FrostTyrant/IceBackdrop");
             if (backdrop != null)
             {
                 // 얕은 전장 패널에 Fit하면 배경이 중앙에만 좁게 보입니다. 기존 전체 화면 Background에
@@ -511,9 +557,10 @@ namespace ProjectLimitless.Battle
             Image marker = MakeImage(hitObject.transform, "GroundMarker", Color.clear);
             SetRect(marker.rectTransform, new Vector2(.5f, .12f), new Vector2(104, 7));
             BattleParticipantSetup setup = participantSetups[combatant];
+            MonsterDefinition visualDefinition = BattleVisualResolver.ResolveMonsterPresentation(setup.MonsterDefinition);
             Sprite sprite = setup.VisualType == BattleParticipantVisualType.Player ? BattleEncounterContext.PlayerBattleSprite
                 : setup.VisualType == BattleParticipantVisualType.EncounterMonster
-                    ? BattleVisualResolver.ResolveMonsterIdleSprite(setup.MonsterDefinition, BattleEncounterContext.MonsterBattleSprite)
+                    ? BattleVisualResolver.ResolveMonsterIdleSprite(visualDefinition, BattleEncounterContext.MonsterBattleSprite)
                     : null;
             bool placeholder = setup.VisualType == BattleParticipantVisualType.PrototypeCompanion;
             if (setup.Id == ProjectLimitless.World.Chapter2IntroFlow.SerinId)
@@ -535,17 +582,17 @@ namespace ProjectLimitless.Battle
             // Sprite를 HitArea 중앙보다 조금 아래에 두어 위쪽 StatusAnchor와 시각적으로 분리합니다.
             Vector2 displaySize = characterAnimation != null ? new Vector2(145, 145) : placeholder ? new Vector2(82, 104) : combatant.Side == BattleSide.Allies
                 ? new Vector2(112, 126) : new Vector2(136, 112);
-            if (setup.MonsterDefinition != null && setup.MonsterDefinition.UsesSpriteSheetAnimation)
-                displaySize *= setup.MonsterDefinition.VisualScale;
+            if (visualDefinition != null && visualDefinition.UsesSpriteSheetAnimation)
+                displaySize *= visualDefinition.VisualScale;
             SetRect(spriteImage.rectTransform, new Vector2(.5f, .45f), displaySize);
             MonsterSpriteSheetAnimation monsterAnimation = null;
-            if (setup.MonsterDefinition != null && setup.MonsterDefinition.UsesSpriteSheetAnimation)
+            if (visualDefinition != null && visualDefinition.UsesSpriteSheetAnimation)
             {
                 monsterAnimation = spriteImage.gameObject.AddComponent<MonsterSpriteSheetAnimation>();
-                monsterAnimation.Configure(spriteImage, setup.MonsterDefinition);
+                monsterAnimation.Configure(spriteImage, visualDefinition);
                 // 적은 화면 왼쪽에서 오른쪽의 아군을 바라봅니다. Pilot Bee 원본이 우향이므로 그대로 두고,
                 // 반대 방향 원본인 새 몬스터만 X축을 런타임에 뒤집어 별도 PNG를 만들지 않습니다.
-                float direction = setup.MonsterDefinition.SourceFacesRight ? 1f : -1f;
+                float direction = visualDefinition.SourceFacesRight ? 1f : -1f;
                 spriteImage.rectTransform.localScale = new Vector3(direction, 1f, 1f);
             }
             if (placeholder)
@@ -660,6 +707,9 @@ namespace ProjectLimitless.Battle
                      new Vector2(.5f, .19f), new Vector2(274, 13));
                 fallenStatus.color = focusGold;
                 fallenStatus.fontStyle = FontStyle.Bold;
+                var fallenIcon = MakeSpriteIcon(fallenStatus.transform, "FallenIcon",
+                    BattleUiIconCatalog.Load(BattleUiIconCatalog.Incapacitated), Vector2.one * .5f, Vector2.one * 12);
+                fallenIcon.color = Color.white;
                 fallenStatus.gameObject.SetActive(false);
                 combatantHpRows.Add(combatant, new CombatantHpRow
                 {
@@ -668,9 +718,11 @@ namespace ProjectLimitless.Battle
                     Name = name,
                     HpFill = hpFill,
                     FallenStatus = fallenStatus,
+                    FallenIcon = fallenIcon,
                     StatusBadges = CreateStatusBadgeSlots(row.transform, font)
                 });
             }
+            if (statusHudExpanded) ReflowExpandedStatusHud();
         }
 
         /// <summary>
@@ -857,7 +909,8 @@ namespace ProjectLimitless.Battle
             skillButton = MakeCommandButton(commandPanel.transform, "SkillButton", BattleUiIconCatalog.Skill, "스킬", font, new Vector2(.29f, .42f), ShowSkillMenu);
             itemButton = MakeCommandButton(commandPanel.transform, "ItemButton", BattleUiIconCatalog.Item, "아이템", font, new Vector2(.48f, .42f), ShowItemMenu);
             defendButton = MakeCommandButton(commandPanel.transform, "DefendButton", BattleUiIconCatalog.Defend, "방어", font, new Vector2(.67f, .42f), Defend);
-            fleeButton = MakeCommandButton(commandPanel.transform, "FleeButton", BattleUiIconCatalog.Flee, "도망", font, new Vector2(.86f, .42f), Flee);
+            fleeButton = MakeCommandButton(commandPanel.transform, "FleeButton", BattleUiIconCatalog.Flee, Main28Encounter ? "화로 사용" : "도망", font, new Vector2(.86f, .42f),
+                Main28Encounter ? (Action)BeginMain28Hearth : Flee);
             cancelButton = MakeAuxiliaryButton(commandPanel.transform, "CancelButton", "취소", font,
                 new Vector2(.92f, .42f), BattleUiIconCatalog.Cancel, CancelCurrentSelection);
             cancelButton.gameObject.SetActive(false);
@@ -893,23 +946,28 @@ namespace ProjectLimitless.Battle
 
         private void AdvanceTurn()
         {
-            if (battleEnded) return;
+            // 같은 기회에서 취소/재진입으로 큐·쿨다운을 다시 소비하지 않습니다.
+            if (battleEnded || opportunityOpen) return;
             if (enemies.IsDefeated) { EndBattle("승리! 적을 모두 쓰러뜨렸습니다.", true); return; }
             if (allies.IsDefeated) { EndBattle("전투불능. 최근 안전지대로 복귀합니다.", false); return; }
 
             currentActor = turnOrder.TakeNext(AllCombatants);
             if (currentActor == null) return;
+            statusEffects.ExpireIceShell(currentActor);
+            opportunityOpen = true; activeOpportunityId++; activeOpportunityBlocked = false;
             currentActor.BeginTurn();
             skillCooldowns.BeginActorTurn(currentActor);
             // 수호의 맹세는 수호자가 새 행동을 시작하기 직전에 끝납니다. 사용 행동 종료나 다른 참가자의
             // 차례에는 제거하지 않아 적과 동료가 여러 번 행동해도 약속한 보호 시간을 온전히 보장합니다.
             statusEffects.BeginActorAction(currentActor);
+            if (TrySkipOwlChillOpportunity()) return; // 방어/맹세/CD는 차단 때도 이미 경과했습니다.
             if (!currentActor.IsPlayerControlled) chapter2Monsters.BeginActorAction(currentActor);
             pathTraits.BeginActorAction(currentActor);
             UpdateTimeline();
             RefreshCombatantViews(null);
             if (currentActor.IsPlayerControlled)
             {
+                if (Main28Encounter) RecordMain28HearthOpportunity();
                 SetCancelButtonVisible(false);
                 messageText.text = $"{currentActor.DisplayName}의 행동을 선택하세요.";
                 SetCommandButtons(true);
@@ -925,6 +983,7 @@ namespace ProjectLimitless.Battle
 
         private void BeginAttack()
         {
+            if (statusEffects.IsColdActionBlocked(currentActor)) return;
             if (actionPlaying || currentActor == null || !currentActor.IsPlayerControlled) return;
             Formation opponents = currentActor.Side == BattleSide.Allies ? enemies : allies;
             IReadOnlyList<Combatant> targets = TargetResolver.ResolveHostileTargets(currentActor, opponents, currentActor.BasicRange);
@@ -974,6 +1033,7 @@ namespace ProjectLimitless.Battle
 
         private void ShowSkillMenu()
         {
+            if (statusEffects.IsColdActionBlocked(currentActor)) return;
             if (actionPlaying || currentActor == null || !currentActor.IsPlayerControlled) return;
             // 버튼은 포커스와 클릭을 유지해 차단 이유를 읽을 수 있게 합니다. 실제 행동을 시작하기 전에
             // 여기서 거절하므로 침묵 1회, 턴, MP, 스킬 쿨타임 어느 것도 소비하지 않습니다.
@@ -998,6 +1058,7 @@ namespace ProjectLimitless.Battle
         /// <summary>공용 Inventory의 현재 수량만 목록에 표시합니다. 선택 단계에서는 아직 행동과 수량을 바꾸지 않습니다.</summary>
         private void ShowItemMenu()
         {
+            if (statusEffects.IsColdActionBlocked(currentActor)) return;
             if (battleEnded || actionPlaying || currentActor == null || !currentActor.IsPlayerControlled) return;
             choosingItem = true;
             SetCommandButtons(false);
@@ -1504,7 +1565,7 @@ namespace ProjectLimitless.Battle
             StartCoroutine(actionPresenter.PlayCleanse(
                 targetView.ActionRoot,
                 battleFont,
-                BattleCleanseVisuals.LoadFrames(),
+                BattleHealerVisuals.LoadCleanse(),
                 () =>
                 {
                     executed = skillExecutor.ExecuteSingleAllyCleanse(
@@ -1567,7 +1628,7 @@ namespace ProjectLimitless.Battle
             StartCoroutine(actionPresenter.PlayHealingEffect(
                 targetView.ActionRoot,
                 battleFont,
-                LoadProjectileFrames("BattleSkillEffects/RadiantHeal"),
+                BattleHealerVisuals.LoadHealingLight(),
                 .05f,
                 7,
                 new Vector2(96f, 96f),
@@ -1624,8 +1685,8 @@ namespace ProjectLimitless.Battle
                 actorView.ActionRoot,
                 targetRects,
                 battleFont,
-                BattleGaiaWallVisuals.LoadFrames(),
-                LoadProjectileFrames("BattleSkillEffects/RadiantHeal"),
+                BattleHealerVisuals.LoadHealingWave(),
+                BattleHealerVisuals.LoadHealingLight(),
                 () =>
                 {
                     executed = skillExecutor.ExecuteAreaAllyHeal(
@@ -1709,8 +1770,8 @@ namespace ProjectLimitless.Battle
                     targetView.ActionRoot,
                     targetView.SpriteImage,
                     battleFont,
-                    LoadProjectileFrames("BattleProjectiles/GoldenArrow"),
-                    .08f,
+                    LoadProjectileFrames("BattleProjectiles/Sharpshooter_AimedShot"),
+                    .05f,
                     .42f,
                     new Vector2(52f, 52f),
                     true,
@@ -1737,7 +1798,7 @@ namespace ProjectLimitless.Battle
                             ShowSkillMenu();
                             messageText.text = string.IsNullOrEmpty(failureMessage) ? "정조준을 사용할 수 없습니다." : failureMessage;
                         }
-                    }))));
+                    }, addArrowContrast: true, holdLastProjectileFrame: true))));
         }
 
         /// <summary>
@@ -1803,9 +1864,9 @@ namespace ProjectLimitless.Battle
                 targetView.ActionRoot,
                 targetView.SpriteImage,
                 battleFont,
-                LoadProjectileFrames("BattleProjectiles/Fireball"),
-                BattleFireballVisuals.LoadChargeFrames(),
-                BattleFireballVisuals.LoadExplosionFrames(),
+                BattleMageApprovedVisuals.Projectile,
+                BattleMageApprovedVisuals.Charge,
+                BattleMageApprovedVisuals.Explosion,
                 () =>
                 {
                     executed = skillExecutor.ExecuteSingleMagicAttackWithBurn(
@@ -2111,7 +2172,7 @@ namespace ProjectLimitless.Battle
                 targetRects,
                 targetSprites,
                 battleFont,
-                LoadProjectileFrames("BattleProjectiles/GoldenArrow"),
+                LoadProjectileFrames("BattleProjectiles/Sharpshooter_Arrow"),
                 .08f,
                 () =>
                 {
@@ -2179,7 +2240,7 @@ namespace ProjectLimitless.Battle
 
             StartCoroutine(actionPresenter.PlayThunderboltAttack(
                 actorView.ActionRoot, targetRects, targetSprites, battleFont,
-                BattleThunderboltVisuals.LoadImpactFrames(),
+                BattleMageApprovedVisuals.Thunderbolt,
                 () =>
                 {
                     // electric-impact가 가장 강한 index 1에 도달한 한 순간에 Executor를 한 번만 호출합니다.
@@ -2231,7 +2292,7 @@ namespace ProjectLimitless.Battle
             if (actionPresenter == null) actionPresenter = gameObject.AddComponent<BattleActionPresenter>();
             bool executed = false;
             StartCoroutine(actionPresenter.PlayGaiaWall(
-                actorView.ActionRoot, battleFont, BattleGaiaWallVisuals.LoadFrames(),
+                actorView.ActionRoot, battleFont, BattleMageApprovedVisuals.Gaia,
                 () =>
                 {
                     executed = skillExecutor.ExecuteSelfDamageReduction(actor, skill, out string result);
@@ -2329,8 +2390,11 @@ namespace ProjectLimitless.Battle
             actorView.CharacterAnimation?.PlaySkill();
             if (actionPresenter == null) actionPresenter = gameObject.AddComponent<BattleActionPresenter>();
             bool executed = false;
+            RectTransform[] protectedAllyRoots = combatantViews
+                .Where(pair => pair.Key != actor && pair.Key.Side == actor.Side && pair.Key.IsAlive)
+                .Select(pair => pair.Value.ActionRoot).ToArray();
             StartCoroutine(actionPresenter.PlayGuardianCover(
-                actorView.ActionRoot, battleFont, BattleGuardianCoverVisuals.LoadProtectionFrames(),
+                actorView.ActionRoot, protectedAllyRoots, battleFont, BattleGuardianCoverVisuals.LoadProtectionFrames(),
                 () =>
                 {
                     executed = skillExecutor.ExecuteGuardianCover(actor, skill, out string result);
@@ -2369,6 +2433,7 @@ namespace ProjectLimitless.Battle
 
         private void Defend()
         {
+            if (statusEffects.IsColdActionBlocked(currentActor)) return;
             if (actionPlaying) return;
             if (statusEffects.HasStrongerSelfDefense(currentActor))
             {
@@ -2386,19 +2451,97 @@ namespace ProjectLimitless.Battle
 
         private void Flee()
         {
+            if (statusEffects.IsColdActionBlocked(currentActor)) return;
             if (actionPlaying) return;
             if (enemies.Members.Any(item => item.IsBoss)) { messageText.text = "보스전에서는 도망칠 수 없습니다."; return; }
             RecordAllyResources();
             battleEnded = true;
             statusEffects.ClearOverheat();
+            statusEffects.ClearColdStatuses();
+            ResetOwlFirstChillPattern();
             SetCommandButtons(false);
             messageText.text = "도망에 성공했습니다. 조우했던 필드로 복귀합니다.";
             StartCoroutine(ReturnAfterDelay(false));
         }
 
+        private bool Main27SentinelEncounter =>
+            BattleEncounterContext.StableEncounterId == Chapter3Main27Flow.SentinelEncounter;
+        private int sentinelAction;
+        private Combatant sentinelMarkedTarget;
+
+        private IEnumerator PlayMain27SentinelAction(Combatant actor)
+        {
+            var targets = TargetResolver.ResolveHostileTargets(actor, allies, TargetRangeType.MeleePhysical);
+            int phase = sentinelAction++ % 3;
+            if (phase == 1)
+            {
+                // 예고 행동은 피해 없이 끝나며, 표시된 대상에게만 다음 강타가 닿습니다.
+                sentinelMarkedTarget = ChooseEnemyTarget(actor, targets);
+                if (sentinelMarkedTarget != null)
+                {
+                    bossTelegraphText.text = $"{sentinelMarkedTarget.DisplayName} 대상 · 다음 행동: 균열 강타";
+                    bossTelegraphText.gameObject.SetActive(true);
+                    messageText.text = $"빙각 수호체가 팔을 들어 올렸습니다. {sentinelMarkedTarget.DisplayName}이(가) 대상입니다.";
+                    yield return new WaitForSeconds(.65f);
+                }
+                FinishCurrentAction();
+                yield break;
+            }
+
+            if (phase == 2)
+            {
+                var marked = sentinelMarkedTarget;
+                sentinelMarkedTarget = null;
+                bossTelegraphText.gameObject.SetActive(false);
+                if (marked != null && marked.IsAlive)
+                    PlayBasicAttack(actor, marked, 180, "균열 강타");
+                else
+                    FinishCurrentAction();
+                yield break;
+            }
+
+            var target = ChooseEnemyTarget(actor, targets);
+            if (target != null) PlayBasicAttack(actor, target, 110, "얼음 주먹");
+            else FinishCurrentAction();
+        }
+
+        private int iceBeetleAction;
+
         private IEnumerator EnemyAction()
         {
             yield return new WaitForSeconds(.55f);
+            if (Main27SentinelEncounter)
+            {
+                yield return PlayMain27SentinelAction(currentActor);
+                yield break;
+            }
+            if (Main26WispEncounter)
+            {
+                PlayMain26WispAction(currentActor);
+                yield break;
+            }
+            if (Main28Encounter)
+            {
+                yield return PlayMain28Action(currentActor);
+                yield break;
+            }
+            if (BattleEncounterContext.StableEncounterId == Chapter3Main25Flow.EncounterId)
+            {
+                if (iceBeetleAction++ % 4 == 1)
+                {
+                    statusEffects.CloseIceShell(currentActor);
+                    messageText.text = "얼음갑충이 갑각을 닫았습니다. 다음 직접 피해를 한 번 줄입니다.";
+                    RefreshCombatantViews(null);
+                    yield return new WaitForSeconds(.65f);
+                    FinishCurrentAction();
+                    yield break;
+                }
+                var victim = ChooseEnemyTarget(currentActor,
+                    TargetResolver.ResolveHostileTargets(currentActor, allies, currentActor.BasicRange));
+                if (victim != null) PlayBasicAttack(currentActor, victim, 110, "갑각 밀치기");
+                else FinishCurrentAction();
+                yield break;
+            }
             if (currentActor == main20Boss.Boss)
             { yield return PlayMain20Action(currentActor, main20Boss.TakeAction()); yield break; }
             if (participantSetups.TryGetValue(currentActor, out BattleParticipantSetup chapter2Setup)
@@ -2418,6 +2561,8 @@ namespace ProjectLimitless.Battle
             Combatant target = ChooseEnemyTarget(currentActor, targets);
             if (target != null)
             {
+                if (CanUseOwlFirstChill(currentActor))
+                { yield return PlayOwlFirstChillAttack(currentActor, target); yield break; }
                 PlayBasicAttack(currentActor, target);
                 yield break;
             }
@@ -2763,6 +2908,10 @@ namespace ProjectLimitless.Battle
                             monsterAbilities.StartPoisonInflictionCooldown(actor, poisonCooldown);
                     }
                 }
+                ApplyOwlFirstChillAtImpact(actor, target, damage);
+                if (Main26WispEncounter) ApplyMain26FrostbiteAtImpact(actor, target);
+                if (Main28Encounter && actor.IsBoss && abilityName == "얼음 발톱" && damage > 0)
+                    ShowMain28DamageVfx(target);
                 if (inflictBurn && damage > 0 && target.IsAlive)
                     statusEffects.ApplyOrRefreshBurn(target,
                         (int)Math.Max(1L, ((long)actor.Attack * 30L + 99L) / 100L), 2);
@@ -2781,16 +2930,24 @@ namespace ProjectLimitless.Battle
             // 독침벌처럼 Attack 시트를 가진 몬스터만 실제 공격 프레임으로 전환합니다.
             // 피해 계산과 이동 연출은 기존 Presenter가 그대로 담당하므로 독 효과를 미리 만들지 않습니다.
             if (strongVisual) actorView.MonsterAnimation?.PlaySkill();
-            else actorView.MonsterAnimation?.PlayAttack();
+            else if (actorView.MonsterAnimation != null) actorView.MonsterAnimation.PlayAttack(actorView.MonsterAnimation.UsesApprovedAttackTiming);
 
+            // 직업 기본 공격만 고유 원화를 읽습니다. 적과 스킬의 공용 투사체 경로는 계속 사용합니다.
+            combatantJobs.TryGetValue(actor, out JobDefinition actorJob);
+            string allyJobId = actor.Side == BattleSide.Allies ? actorJob?.JobId : null;
             if (actor.BasicRange == TargetRangeType.RangedPhysical)
             {
+                Sprite[] enemyFeather = actor.Side == BattleSide.Enemies && participantSetups.TryGetValue(actor, out var featherSetup)
+                    ? BattleEnemyFeatherVisuals.Find(featherSetup.MonsterDefinition?.MonsterId)
+                    : null;
+                var frames = enemyFeather is { Length: > 0 } ? enemyFeather : LoadProjectileFrames(
+                    allyJobId == "sharpshooter" ? "BattleProjectiles/Sharpshooter_Arrow" : "BattleProjectiles/GoldenArrow");
                 StartCoroutine(actionPresenter.PlayProjectileAttack(
                     actorView.ActionRoot,
                     targetView.ActionRoot,
                     targetView.SpriteImage,
                     battleFont,
-                    LoadProjectileFrames("BattleProjectiles/GoldenArrow"),
+                    frames,
                     .08f,
                     .35f,
                     new Vector2(52f, 52f),
@@ -2806,18 +2963,30 @@ namespace ProjectLimitless.Battle
 
             if (actor.BasicRange == TargetRangeType.Magic)
             {
-                bool healerAttack = combatantJobs.TryGetValue(actor, out JobDefinition actorJob) && actorJob.JobId == "healer";
+                bool wispAttack = Main26WispEncounter && actor.Side == BattleSide.Enemies;
+                bool healerAttack = actorJob?.JobId == "healer";
+                string projectilePath = allyJobId == "healer" ? "BattleProjectiles/Healer_Light"
+                    : allyJobId == "mage" ? "BattleProjectiles/Mage_BasicFire"
+                    : healerAttack ? "BattleProjectiles/HealerMagicalProjectile" : "BattleProjectiles/Fireball";
+                Sprite[] frames = null;
+                if (!wispAttack && actor.Side == BattleSide.Enemies
+                    && participantSetups.TryGetValue(actor, out var magicSetup)
+                    && magicSetup.MonsterDefinition?.MonsterId == "ember_wraith")
+                {
+                    frames = BattleEnemyProjectileVisuals.LoadEmberWraithFireball();
+                }
+
                 StartCoroutine(actionPresenter.PlayProjectileAttack(
                     actorView.ActionRoot,
                     targetView.ActionRoot,
                     targetView.SpriteImage,
                     battleFont,
-                    healerAttack ? LoadProjectileFrames("BattleProjectiles/HealerMagicalProjectile") : LoadProjectileFrames("BattleProjectiles/Fireball"),
+                    wispAttack ? Array.Empty<Sprite>() : frames is { Length: > 0 } ? frames : LoadProjectileFrames(projectilePath),
                     healerAttack ? .05f : .06f,
                     healerAttack ? .24f : .35f,
                     healerAttack ? new Vector2(72f, 72f) : new Vector2(52f, 52f),
                     true,
-                    Color.white,
+                    wispAttack ? new Color(.62f, .82f, 1f, .92f) : Color.white,
                     BattleProjectileStyle.Orb,
                     .26f,
                     applyImpact,
@@ -2826,6 +2995,10 @@ namespace ProjectLimitless.Battle
                 return;
             }
 
+            // 타격 시점은 외형과 맞추고, 애니메이터가 없으면 기존 조우 설정을 사용합니다.
+            float impactSeconds = actorView.MonsterAnimation?.MeleeImpactSeconds
+                ?? (participantSetups.TryGetValue(actor, out BattleParticipantSetup meleeSetup)
+                    ? meleeSetup.MonsterDefinition?.MeleeImpactSeconds ?? 0f : 0f);
             StartCoroutine(actionPresenter.PlayMeleeAttack(
                 actorView.ActionRoot,
                 targetView.ActionRoot,
@@ -2833,7 +3006,9 @@ namespace ProjectLimitless.Battle
                 battleFont,
                 applyImpact,
                 onImpact,
-                onComplete));
+                onComplete,
+                actorView.MonsterAnimation == null || !actorView.MonsterAnimation.UsesApprovedAttackTiming ? null : (Func<bool>)(() => actorView.MonsterAnimation.IsAttackPlaying),
+                strongVisual ? 0f : impactSeconds));
         }
         /// <summary>파일명 순서로 추출된 Projectile 프레임을 불러와 공용 Presenter에 전달합니다.</summary>
         private static Sprite[] LoadProjectileFrames(string resourcesPath)
@@ -2843,6 +3018,9 @@ namespace ProjectLimitless.Battle
         /// <summary>공격 연출 뒤 필드 프레임이 아닌 진영별 전투 Idle Sprite를 다시 적용합니다.</summary>
         private static void RestoreBattleIdle(CombatantView view)
         {
+            // 치명타 HUD 갱신에서 시작한 몬스터 전투불능 프레임을 공격 종료 시 덮지 않습니다.
+            if (view?.MonsterAnimation != null && (view.LastHp <= 0 || view.MonsterAnimation.IsTimedHitPlaying)) return;
+
             if (view?.CharacterAnimation != null)
             {
                 view.CharacterAnimation.PlayIdle();
@@ -2853,6 +3031,9 @@ namespace ProjectLimitless.Battle
 
         private void FinishCurrentAction()
         {
+            if (activeOpportunityBlocked) return;
+            if (!TryStartOpportunityEnd(currentActor)) return;
+            int token = activeOpportunityId;
             // 행동 완료 뒤 기본 명령으로 돌아갈 때 이전 스킬의 Hover/포커스 정보가 되살아나지 않게 합니다.
             // 다음에 사용자가 스킬 메뉴를 다시 열고 버튼에 새로 포커스할 때만 설명이 표시됩니다.
             HideSkillDetailPopup();
@@ -2871,6 +3052,14 @@ namespace ProjectLimitless.Battle
             dungeonMonsters.CompleteActorAction(completedActor);
             dungeonMonsters.RemoveInvalidCombatants(AllCombatants);
             SetCommandButtons(false);
+            PlayOpportunityEndEffects(completedActor, false, token);
+        }
+
+        // 정상/차단이 기존 화상→독→KO 꼬리를 공유하되 행동 성공 부수효과는 위에서만 호출합니다.
+        private void PlayOpportunityEndEffects(Combatant completedActor, bool blocked, int token)
+        {
+            if (battleEnded || token != activeOpportunityId || completedOpportunityId == token || burnOpportunityId == token) return;
+            burnOpportunityId = token;
             // 화상은 "대상 행동 종료 시" 피해이므로 CompleteAction 직후 확인합니다. 작은 불꽃과 피격이
             // 끝나기 전에는 actionPlaying을 유지해 입력과 정보 팝업이 다음 턴보다 먼저 열리지 않게 합니다.
             if (completedActor != null && statusEffects.HasActiveBurn(completedActor) && combatantViews.TryGetValue(completedActor, out CombatantView burnedView))
@@ -2882,7 +3071,8 @@ namespace ProjectLimitless.Battle
                     burnedView.ActionRoot,
                     burnedView.SpriteImage,
                     battleFont,
-                    LoadProjectileFrames("BattleProjectiles/Fireball"),
+                    statusEffects.UsesMageFireballVisual(completedActor) ? BattleMageApprovedVisuals.Projectile
+                        : BattleFireballVisuals.LoadNonMageBurnTickFrames(),
                     () => pathTraits.ObserveHealthChange(completedActor,
                         () => statusEffects.ApplyBurnTickAtActionEnd(completedActor, out _)),
                     damage =>
@@ -2895,12 +3085,12 @@ namespace ProjectLimitless.Battle
                     () =>
                     {
                         RestoreBattleIdle(burnedView);
-                        ContinueEndOfActionEffects(completedActor);
+                        ContinueEndOfOpportunityEffects(completedActor, blocked, token);
                     }));
                 return;
             }
 
-            ContinueEndOfActionEffects(completedActor);
+            ContinueEndOfOpportunityEffects(completedActor, blocked, token);
         }
 
         /// <summary>
@@ -2908,8 +3098,10 @@ namespace ProjectLimitless.Battle
         /// 화상 처리 뒤 이 메서드를 다시 호출하므로 독을 건너뛰지 않으며, 어느 틱에서 전투불능이 되면
         /// RemoveInvalidPersistentEffects가 남은 해로운 상태와 UI를 즉시 지웁니다.
         /// </summary>
-        private void ContinueEndOfActionEffects(Combatant completedActor)
+        private void ContinueEndOfOpportunityEffects(Combatant completedActor, bool blocked, int token)
         {
+            if (battleEnded || token != activeOpportunityId || completedOpportunityId == token || poisonOpportunityId == token) return;
+            poisonOpportunityId = token;
             statusEffects.RemoveInvalidPersistentEffects(AllCombatants);
             if (completedActor != null && statusEffects.HasActivePoison(completedActor) &&
                 combatantViews.TryGetValue(completedActor, out CombatantView poisonedView))
@@ -2937,14 +3129,14 @@ namespace ProjectLimitless.Battle
                         RestoreBattleIdle(poisonedView);
                         actionPlaying = false;
                         RefreshCombatantViews(null);
-                        StartCoroutine(AdvanceAfterDelay());
+                        CompleteOpportunityEnd(completedActor, blocked, token);
                     }));
                 return;
             }
 
             actionPlaying = false;
             RefreshCombatantViews(null);
-            StartCoroutine(AdvanceAfterDelay());
+            CompleteOpportunityEnd(completedActor, blocked, token);
         }
 
         private IEnumerator AdvanceAfterDelay() { yield return new WaitForSeconds(.65f); AdvanceTurn(); }
@@ -2954,6 +3146,8 @@ namespace ProjectLimitless.Battle
             if (battleEnded) return;
             battleEnded = true;
             statusEffects.ClearOverheat();
+            statusEffects.ClearColdStatuses();
+            ResetOwlFirstChillPattern();
             dungeonMonsters.Clear();
             SetCommandButtons(false);
             if (defeatedEncounteredMonster)
@@ -2967,7 +3161,8 @@ namespace ProjectLimitless.Battle
                 MainQuest07EncounterBridge.NotifyVictory(BattleEncounterContext.StoryEncounterId);
                 // 도망·패배 분기는 여기에 들어오지 않습니다. Chapter 2 검증 편성도 실제 출현한 종의
                 // MonsterDefinition ID를 승리 후에만 기록하며, 분양 목록은 등록된 네 종만 보여 줍니다.
-                BeastCompanionService.RecordVictory(participantSetups
+                if (!ProjectLimitless.World.Main24FrostOwlCandidate.IsEncounter)
+                    BeastCompanionService.RecordVictory(participantSetups
                     .Where(pair => pair.Key.Side == BattleSide.Enemies && pair.Value.MonsterDefinition != null)
                     .Select(pair => pair.Value.MonsterDefinition.MonsterId));
                 RecordAllyResources();
@@ -3043,6 +3238,8 @@ namespace ProjectLimitless.Battle
                 StartCoroutine(ReturnAfterDefeatDelay());
             }
             messageText.text = message;
+            if (Main28Encounter) RefreshMain28Presentation();
+            if (Main26WispEncounter) RefreshMain26WispDisplay();
         }
 
         private void RecordAllyResources()
@@ -3106,7 +3303,9 @@ namespace ProjectLimitless.Battle
                     combatant, statusJob, statusSetup, skillCooldowns, fighterResources, statusEffects, pathTraits);
                 RefreshHpRow(combatant, statusModel);
             }
-            if (bossTelegraphText != null)
+            if (Main28Encounter) RefreshMain28Presentation();
+            else if (Main26WispEncounter) RefreshMain26WispDisplay();
+            else if (bossTelegraphText != null)
             {
                 string protectedNames = string.Join(", ", enemies.LivingMembers
                     .Where(item => !item.IsBoss && dungeonMonsters.IsProtected(item))
@@ -3128,6 +3327,7 @@ namespace ProjectLimitless.Battle
                     bossTelegraphText.gameObject.SetActive(true);
                 }
             }
+            SyncOwlChillVfx();
             RefreshHpRowHighlights(focusedCombatant ?? hoveredCombatant);
             if (!actionPlaying && detailCombatant != null) ShowDetailPopup(detailCombatant);
             if (messageText != null && !string.IsNullOrEmpty(pendingPathFeedback))
@@ -3198,10 +3398,17 @@ namespace ProjectLimitless.Battle
             if (!combatant.IsAlive)
             {
                 // 전투불능은 하나의 결과 상태이므로 도발·방어·행동 중·재사용 아이콘을 모두 끕니다.
-                // 실제 Combatant 상태와 화면이 어긋나지 않도록 별도의 회색 결과 텍스트만 남깁니다.
+                // 별도 결과 문구와 비입력 아이콘만 표시합니다. 확장 행에서는 아래 행의 가림을 피합니다.
                 HideStatusBadges(row);
                 row.FallenStatus.text = "전투불능";
                 row.FallenStatus.color = new Color(.62f, .65f, .7f, 1f);
+                bool expanded = row.Background.rectTransform.sizeDelta.y >= 80;
+                RectTransform label = row.FallenStatus.rectTransform;
+                label.anchorMin = label.anchorMax = new Vector2(.5f, expanded ? .29f : .19f);
+                float size = expanded ? 14f : 12f;
+                RectTransform icon = row.FallenIcon.rectTransform;
+                icon.sizeDelta = Vector2.one * size;
+                icon.anchoredPosition = new Vector2(-row.FallenStatus.preferredWidth * .5f - size * .5f - 3f, 0);
                 row.FallenStatus.gameObject.SetActive(true);
                 return;
             }
@@ -3210,6 +3417,7 @@ namespace ProjectLimitless.Battle
             // HUD는 전투 값을 변경하지 않고 읽기 전용 ViewModel의 결과에 Sprite와 짧은 글자를 붙입니다.
             // 아이콘만으로 뜻을 전달하지 않도록 한글을 함께 두며, 상세 팝업은 기존 텍스트 중심 설명을 유지합니다.
             List<(string IconId, Sprite DirectIcon, string Label)> summaries = new List<(string, Sprite, string)>();
+            if (statusEffects.HasIceShell(combatant)) summaries.Add((BattleUiIconCatalog.Defend, null, "갑각 닫힘"));
             if (combatant == currentActor) summaries.Add((BattleUiIconCatalog.Acting, null, "행동 중"));
             foreach (BattleStatusMarker marker in statusModel.Markers)
             {
@@ -3219,12 +3427,14 @@ namespace ProjectLimitless.Battle
                     : marker.Id == "burn" ? BattleUiIconCatalog.Burn
                     : marker.Id == "poison" ? BattleUiIconCatalog.Poison
                     : marker.Id == "shock" ? BattleUiIconCatalog.Shock
+                    : marker.Id == "silence" ? BattleUiIconCatalog.Silence
                     : marker.Id == "gaia" ? BattleUiIconCatalog.GaiaWall
                     : marker.Id == "iron_wall" ? BattleUiIconCatalog.IronWall
                     : marker.Id == "guardian_cover" ? BattleUiIconCatalog.GuardianCover : null;
-                // path.* 상태에는 Game-icons.net TraitIcon을 사용합니다. 아이콘이 없어도 한글 상태명은 남아
+                // path.* 상태에는 길 정의가 참조하는 승인 능력 원화를 씁니다. 아이콘이 없어도 한글 상태명은 남아
                 // 색상이나 그림만으로 전투 정보를 판단하지 않게 합니다.
                 Sprite traitIcon = marker.Id == "overheat" ? Resources.Load<Sprite>("Main18/UI/Status_Overheat")
+                    : BattleApprovedColdAssets.IsCold(marker.Id) ? BattleApprovedColdAssets.Icon(marker.Id)
                     : marker.Id.StartsWith("path.", StringComparison.Ordinal) ? PathPresentationResolver.FindTraitIcon(marker.Id) : null;
                 summaries.Add((iconId, traitIcon, marker.DisplayText));
             }
@@ -3232,8 +3442,13 @@ namespace ProjectLimitless.Battle
             // Sprite 파일이 빠진 경우 RefreshStatusBadges가 아이콘만 숨기고 같은 재사용 텍스트를 유지합니다.
             summaries.AddRange(statusModel.Cooldowns.Select(cooldown =>
                 (BattleUiIconCatalog.GetCooldownIconId(cooldown.RemainingTurns, cooldown.TotalTurns),
-                    (Sprite)null, cooldown.DisplayText)));
+                    (Sprite)null, $"{cooldown.SkillName} {cooldown.RemainingTurns}턴")));
             RefreshStatusBadges(row, summaries);
+            // 상세 팝업은 기존 전체 문구를 유지합니다. 배지는 스킬명과 남은 턴으로 폭을 줄이고
+            // 냉기·길 특성·재사용 대기는 14px 두 줄을 사용합니다.
+            bool hasExpandedStatus = statusModel.Cooldowns.Count > 0 || statusModel.Markers.Any(marker =>
+                BattleApprovedColdAssets.IsCold(marker.Id) || marker.Id.StartsWith("path.", StringComparison.Ordinal));
+            if (hasExpandedStatus || row.Background.rectTransform.sizeDelta.y >= 80) ApplyExpandedStatusRow(row);
         }
 
         /// <summary>
@@ -3276,6 +3491,7 @@ namespace ProjectLimitless.Battle
 
         private void SetCommandButtons(bool enabled)
         {
+            enabled = enabled && !statusEffects.IsColdActionBlocked(currentActor);
             // 두 줄 메뉴가 안내/실패 이유를 가리지 않도록 스킬 선택 중에는 안내를 패널 위로 올립니다.
             if (messageText != null)
             {
