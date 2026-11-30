@@ -1,3 +1,11 @@
+# PLANNING / 2026-11-30 — Field03 Rock B v2 대표 최종 승인 / 외부 감사 후속 접수
+
+- 대표 직접 지시: 'Field03 Rock B v2 내가 안했니? 미안, 승인.' 이전 최종 미술 승인 기록 미확인 상태를 이번 명시 승인으로 해소. USER_ART_APPROVED / PRODUCT_INTEGRATION_PENDING. [Codex 기존 실제 Unity 비교 및 기술 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276420934) 근거, 기존 승인 Rock B v2 원화만 Field03 RockNorth 외부 참조 대체에 연결. 동일 원화/기존 중심·크기·접지·정렬·충돌·동선 보존, 신규 제작 및 기존 PASS 반복 금지. 기존 실물과 납품 이력 해시 대조 후 적용 표적 확인. 기존 안전 작업브랜치 codex/chapter3-integration-20261130, Unity6000.6.5f1, main/Save 보호. 제품 적용 보고 전 완료 단정 금지.
+- 후속 감사 보고 9686947ead6eb2810795a29fdb7fa223a71e8d83: ORIGINAL394/EXTERNAL13/STORED_ONLY377/UNKNOWN353, 207개 재분류. 화폐 및 공용 소형 HP/MP 물약 외부 참조 추가 확인. 물약 기존 승인 원화 재사용 검토 우선, 신규 발주 미확정. B1 벽·단 기존 승인 아트 격리 기술 PASS(잠긴 상태), 해금 후 동선 추가 확인 필요, 제품 미적용. 과열 출처/표시 PASS, 최종 미술 승인 HOLD 유지. 이번 대표 승인 범위는 Rock B v2만.
+- [피해 틱 VFX2 납품](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276534047): 대표 전달 F:\Downloads\LIMITLESS_Issue124_DamageTickVFX2_Original_20261130.zip, 기대 SHA256 d438412d328190fac27c89b4c818f40f2cdc30efb3f939663fc1279e5dc3ac01. 기존 검수 지시 유지, 실제 QA/미술 승인 전 적용 금지. 독 96셀6(5x3 슬롯3~8)/50ms/52UI/offset(0,8)/재생 index3 피해1회, 비마도사 화상 32셀7/60ms/46UI/offset(0,12)/index3 피해1회 기존 복구본 계약 참고. 최신 실제 호출 검증 필요. 다른 원본 보호, F:\Downloads 없으면 F:\Downloads\Limitless_Sprites. 기획 실제 로컬 ZIP/비교판 미열람. 물리 삭제·main 병합/Push 금지, UI 리뉴얼 보류 유지.
+
+---
+
 # PLANNING / 2026-11-30 — 외부 애셋 감사 접수 / 잔여 피해 틱 VFX 2종 발주
 
 - [Codex 최종 감사 #124](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7274415291), [환경/NPC #57](https://github.com/HappyPaul812/Project-Limitless/issues/57#issuecomment-7274417094) 접수. 제품 b7d571ae3e24937b9439b44f2aae7c3b9bfd600e, 보고 bae159eeda51962f7d86484d7e5d21f4ee2bcce4, codex/chapter3-integration-20261130 LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 29 활성 씬/추적 이미지·영상1137: ORIGINAL222/EXTERNAL10/STORED_ONLY345/UNKNOWN560. 10 파일 분류와 2 신규 제작 계열 구분, UNKNOWN 외부 또는 고유로 단정 금지. 재사용 대기3 및 길5 제품 연결, 14px 단계/남은 턴/3+2/참가자 행 간격 PASS 보고, Unity6000.6.5f1 Battle·월드 종료0. 기존 PASS 반복 금지. 과열 Main18 원본 일치/미술 승인 HOLD 유지, 기존 원화 보호.
