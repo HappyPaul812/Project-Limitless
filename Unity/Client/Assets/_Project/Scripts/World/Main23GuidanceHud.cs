@@ -66,7 +66,7 @@ public sealed class Main23GuidanceHud : MonoBehaviour
   if(gameObject.scene.name==Chapter3Main27Flow.SceneId)
    text.text=$"{Chapter3Main27Flow.Title}\n{Chapter3Main27Flow.Hint}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
   else if(gameObject.scene.name==Chapter3Main26Flow.SceneId)
-   text.text=$"Main26 · 사라지는 피난처\n{(Chapter3Main26Flow.Completed?"완료 · 북쪽 동토의 균열로 이동할 수 있습니다.":QuestService.ActiveMainQuest?.CurrentObjective?.Description)}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
+   text.text=$"Main26 · 사라지는 피난처\n{(Chapter3Main26Flow.Completed?"완료 · 쉼터에서 정비 후 북쪽으로 이동하세요.":QuestService.ActiveMainQuest?.CurrentObjective?.Description)}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
   else if(gameObject.scene.name==Chapter3Main25Flow.SceneId)
    text.text=$"Main25 · 끊어진 온맥\n{(Chapter3Main25Flow.Completed?(QuestService.ActiveMainQuest?.CurrentObjective?.Description ?? "완료 · 북쪽 백색 침엽림으로 이동할 수 있습니다."):QuestService.ActiveMainQuest?.CurrentObjective?.Description)}\n{direction}\n표식 클릭 / E·F · Esc: 취소";
   else if(Chapter3Main23Flow.Completed)text.text=$"Main24 · 첫눈 아래의 경고\n{Chapter3Main24Flow.Hint}\n{direction}\n표식 클릭: 이동·선택 / E·F: 상호작용\nK: 무료 스킬 장착 / Esc: 취소";

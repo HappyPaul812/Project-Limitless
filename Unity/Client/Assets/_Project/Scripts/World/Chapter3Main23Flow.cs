@@ -56,6 +56,8 @@ public sealed class Chapter3Main23Flow : MonoBehaviour
   else if(gameObject.scene.name==Chapter3Main26Flow.SceneId)
   {
    Chapter3Main26Flow.AddEnvironment(transform);
+   Chapter3F4Preparation.InstallSites(Site);
+   Chapter3F4Preparation.AttachCampProps(transform);
    Site(Main23Site.Kind.F4South,new Vector2(0,-12),"남쪽 · 눈 덮인 고갯길");
    Site(Main23Site.Kind.F4Shelter,new Vector2(-1.2f,-4),"얼어붙은 원정 쉼터");
    Site(Main23Site.Kind.F4Wisp,new Vector2(1.2f,3),"눈보라 정령 · 단독 전투");
@@ -84,12 +86,13 @@ public sealed class Chapter3Main23Flow : MonoBehaviour
 /// <summary>선택한 표식 하나만 실행하며 대화를 끝낸 콜백에서 목표를 통지합니다. 취소는 Quest를 바꾸지 않습니다.</summary>
 public sealed class Main23Site:MonoBehaviour
 {
- public enum Kind{Start,TraceA,TraceB,NorthGate,SouthGate,Guide,Checkpoint,Rest,Party,LockedNorth,Skill,Supply,F2Return,F2Observe,F2North,F3South,F3MarkSouth,F3MarkNorth,F3Beetle,F3North,F4South,F4Shelter,F4Wisp,F4Evacuation,F4North,F5South,F5Trace,F5Sentinel,F5Light,F5Rest,F5Tyrant,F5Ending}
+ public enum Kind{Start,TraceA,TraceB,NorthGate,SouthGate,Guide,Checkpoint,Rest,Party,LockedNorth,Skill,Supply,F2Return,F2Observe,F2North,F3South,F3MarkSouth,F3MarkNorth,F3Beetle,F3North,F4South,F4Shelter,F4Wisp,F4Evacuation,F4North,F5South,F5Trace,F5Sentinel,F5Light,F5Rest,F5Tyrant,F5Ending,F4Healer,F4Party,F4Pets,F4Supply,F4Portal}
  public Kind SiteKind{get;private set;}public string Title{get;private set;}public const float Range=1.25f;
  UnityEngine.UI.Text label; Canvas labelCanvas; bool busy;
- public bool Available=>Chapter3Main27Flow.Available(SiteKind)&&(SiteKind!=Kind.F4Wisp||Chapter3Main26Flow.Step==3)&&(SiteKind!=Kind.F4Evacuation||Chapter3Main26Flow.Step==4)&&(SiteKind!=Kind.F3Beetle||Chapter3Main25Flow.Step==3)&&Chapter3Main22Flow.Completed&&(SiteKind!=Kind.Supply||Chapter3Main23Flow.Completed)&&(SiteKind!=Kind.Start||!Chapter3Main23Flow.Completed)&&(SiteKind!=Kind.TraceA&&SiteKind!=Kind.TraceB||Chapter3Main23Flow.Step==1&&!Main23Progress.HasClue(SiteKind==Kind.TraceA?0:1));
+ public bool Available=>Chapter3F4Preparation.Available(SiteKind)&&Chapter3Main27Flow.Available(SiteKind)&&(SiteKind!=Kind.F4Wisp||Chapter3Main26Flow.Step==3)&&(SiteKind!=Kind.F4Evacuation||Chapter3Main26Flow.Step==4)&&(SiteKind!=Kind.F3Beetle||Chapter3Main25Flow.Step==3)&&Chapter3Main22Flow.Completed&&(SiteKind!=Kind.Supply||Chapter3Main23Flow.Completed)&&(SiteKind!=Kind.Start||!Chapter3Main23Flow.Completed)&&(SiteKind!=Kind.TraceA&&SiteKind!=Kind.TraceB||Chapter3Main23Flow.Step==1&&!Main23Progress.HasClue(SiteKind==Kind.TraceA?0:1));
  public void Configure(Kind kind,string title){SiteKind=kind;Title=title;}
  GameObject encounterVisual;
+ SpriteRenderer preparationVisual;
  void RefreshEncounterVisual()
  {
   string path = SiteKind switch
@@ -119,6 +122,7 @@ public sealed class Main23Site:MonoBehaviour
  }
  // 어두운 바탕의 월드 안내판을 발 위치 위에 둡니다. 이동/Quest 판정 위치는 그대로 유지합니다.
  void Start(){
+  preparationVisual=Chapter3F4Preparation.AttachVisual(this);
   var panel=new GameObject("Main23_ReadableSite",typeof(RectTransform),typeof(Canvas),typeof(UnityEngine.UI.Image));
   panel.transform.SetParent(transform,false);panel.transform.localPosition=Vector3.up*2.2f;panel.transform.localScale=Vector3.one*.01f;
   var rect=panel.GetComponent<RectTransform>();rect.sizeDelta=new Vector2(310,58);
@@ -131,9 +135,9 @@ public sealed class Main23Site:MonoBehaviour
  public string DisplayTitle=>Chapter3Main23Flow.Completed&&Chapter3Main24Flow.SiteTitle(SiteKind)!=null?Chapter3Main24Flow.SiteTitle(SiteKind):SiteKind==Kind.TraceA&&Chapter3Main23Flow.Step==0?"① F1 심부로 이동":SiteKind==Kind.TraceA?"② 동물 흔적 조사":SiteKind==Kind.TraceB?"② 짐수레·장작 조사":SiteKind==Kind.Guide?"④ 주민 증언 · 임시 외형":SiteKind==Kind.Checkpoint?(Chapter3Main23Flow.Completed?"안전거점 · 저장":"⑤ 중앙 안전거점 등록"):SiteKind==Kind.NorthGate?"③ 서릿길 마을로":SiteKind==Kind.Start?"Main23 · 조사 시작":SiteKind==Kind.Rest?"여관 · 휴식 / 임시 표식":SiteKind==Kind.Party?"파티 관리 / 임시 표식":SiteKind==Kind.Skill?"스킬 판매 예정 · 구매 불가":Title;
  // 글자나 안내판을 클릭해도 같은 표식 소유자 하나에만 이동·상호작용을 전달합니다.
  public bool ContainsWorldPoint(Vector2 point){if(Vector2.Distance(transform.position,point)<.8f)return true;if(labelCanvas==null||!labelCanvas.gameObject.activeInHierarchy)return false;var rect=labelCanvas.GetComponent<RectTransform>();return rect.rect.Contains(rect.InverseTransformPoint(new Vector3(point.x,point.y,transform.position.z)));}
-  void Update(){RefreshEncounterVisual();if(busy&&!WorldModalState.IsOpen)busy=false;var player=FindAnyObjectByType<PlayerController>();bool target=Chapter3Main23Flow.CurrentSite()==this;bool near=player!=null&&Vector2.Distance(player.transform.position,transform.position)<4;labelCanvas.gameObject.SetActive(Available&&!WorldModalState.IsOpen&&(target||near));label.text=(target?"▶ ":"")+DisplayTitle+"\n클릭 / E·F · 취소: Esc";}
+  void Update(){RefreshEncounterVisual();if(preparationVisual!=null)preparationVisual.enabled=Available;if(busy&&!WorldModalState.IsOpen)busy=false;var player=FindAnyObjectByType<PlayerController>();bool target=Chapter3Main23Flow.CurrentSite()==this;bool near=player!=null&&Vector2.Distance(player.transform.position,transform.position)<4;labelCanvas.gameObject.SetActive(Available&&!WorldModalState.IsOpen&&(target||near));label.text=(target?"▶ ":"")+DisplayTitle+"\n클릭 / E·F · 취소: Esc";}
  public bool TryInteract(){var p=FindAnyObjectByType<PlayerController>();var d=DialoguePresenter.Instance;if(!Available||busy||WorldModalState.IsOpen||p==null||d==null||!d.CanBeginInteractionThisFrame||Vector2.Distance(p.transform.position,transform.position)>Range)return false;
-  if(Chapter3Main23Flow.Completed&&(Chapter3Main27Flow.TryInteract(this)||Chapter3Main26Flow.TryInteract(this)||Chapter3Main25Flow.TryInteract(this)||Chapter3Main24Flow.TryInteract(this)))return true;
+  if(Chapter3Main23Flow.Completed&&(Chapter3F4Preparation.TryInteract(this)||Chapter3Main27Flow.TryInteract(this)||Chapter3Main26Flow.TryInteract(this)||Chapter3Main25Flow.TryInteract(this)||Chapter3Main24Flow.TryInteract(this)))return true;
   if(SiteKind==Kind.Start){Main21ChoicePanel.Show("Main23 · 따뜻한 땅을 떠난 자들",new[]{"심부 조사 시작 / 이어가기","아직 머무른다"},choice=>{if(choice==0&&QuestService.GetState(Chapter3Main23Flow.QuestId)==QuestState.Available){QuestService.TryStart(Chapter3Main23Flow.QuestId);Chapter3Main23Flow.Save();}});return true;}
   if(SiteKind==Kind.NorthGate||SiteKind==Kind.SouthGate){bool toVillage=SiteKind==Kind.NorthGate;bool starter=gameObject.scene.name==Chapter3Main23Flow.Field&&!toVillage;Main21ChoicePanel.Show("이동하시겠습니까?",new[]{toVillage?"서릿길 마을로":starter?"초보 마을로":"F1로 돌아가기","머무른다"},choice=>{if(choice!=0)return;Chapter3Main23Flow.Save();SceneTransitionService.TryLoad(toVillage?Chapter3Main23Flow.Village:starter?Chapter3Main22Flow.Village:Chapter3Main23Flow.Field,toVillage?Chapter3Main23Flow.ArrivalSpawn:starter?Chapter3Main22Flow.ReturnSpawn:Chapter3Main23Flow.ReturnSpawn);});return true;}
   if(SiteKind==Kind.Checkpoint){if(Chapter3Main23Flow.Step!=4&&!Chapter3Main23Flow.Completed){d.ShowSequence("안전거점",new[]{"주민의 증언을 먼저 확인한 뒤 등록하세요."},null);return true;}Main21ChoicePanel.Show("안전거점을 등록하고 저장하시겠습니까?",new[]{"등록하고 저장","취소"},choice=>{if(choice!=0)return;
