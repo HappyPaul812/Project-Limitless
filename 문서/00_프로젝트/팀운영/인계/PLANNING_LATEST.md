@@ -1,3 +1,10 @@
+# PLANNING / 2026-11-30 — 전체 투사체 방향 전수 검수 확대 및 적 깃털 2종 발주
+
+- 대표 지시 '모든 투사체 확인으로 확대해'. 기존 사수 방향 HOLD를 유지하면서 Ch1~3 실제 아군/적 기본·스킬·보스 투사체 전체 사용 경로 조사 및 실제 Battle 좌우/대각·상하 해당 방향 연속 화면 확인. 선단 방향과 이동 벡터 대조, 무방향 구체는 이동·꼬리 등 해당 요소만, 비행하지 않는 VFX는 별도 분류. 원화/rotation/flip/부모 transform/프레임 덮어쓰기 원인 분리, 문제 표시만 최소 수정. 실제 화면 증거 없이 PASS 금지, 기존 피해·시간·상태·AI·Save 보호. 전체 검수는 미완.
+- [GoldenArrow 실제 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268153073), 보고 a3fe7afacf7ddb188fc6d489c516d08653989f92, 제품 기준 77af03605fc9889d449097270e240b57490193a1, LOCAL_COMMITTED / REMOTE_NOT_PUSHED. Ch1 0, Ch2 열풍매 기본/불꽃 깃털/잿바람 급습, Ch3 서리올빼미 기본/Main24 첫 서리 깃털. 5행동 격리 Battle 방향 확인 보고. GoldenArrow 기능상 대체 가능하나 기존 대표 오리지널화 승인에 따라 리뉴얼 후보 2종 발주: 열풍매 불꽃 깃털, 서리올빼미 서리 깃털. 사수 화살 단순 재색상 금지, 각 몬스터 승인 외형 참고. 우향 32x32 RGBA 8프레임, 실제 52x52 UI, 80ms/.35초에서 0~4 표시 확인 보고, 첫 5프레임 자체 가독성 확보, .20초 준비/도착 피해 및 기존 상태 계약 유지. 8장 원본 및 시트·52px 동배율 비교·Manifest/SHA/ZIP 납품. 신규 Unity 적용은 사용자 미술 승인 및 Codex 표적 QA 후. 기존 GoldenArrow 외부 원본 및 미확인 비사수 아군 fallback 보호. 적 Fireball/냉기 구체는 전체 방향 감사 범위이나 이번 신규 원화 2종과 분리. 마도사 VFX5 기존 납품 검수 유지. Unity6000.6.5f1, #85/#131/#132/main/Save 보호. 실제 로컬 화면·ZIP 기획 미열람.
+
+---
+
 # PLANNING / 2026-11-30 — 사수 화살 방향 사용자 이의 / 최종 승인 HOLD
 
 - 대표 지적: 적이 왼쪽인데 실제 화살이 오른쪽을 향함. [Codex 방향 PASS 보고](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268062112)와 불일치. 대표 관찰을 접수하고 사수 방향 조건부 최종 승인 충족 판정을 철회, 제품 77af03605fc9889d449097270e240b57490193a1의 사수 신규 VFX 통합 HOLD. 첨부는 보고서 화면이며 실제 전투 캡처 자체는 기획 미확인. 원인 미확정.
