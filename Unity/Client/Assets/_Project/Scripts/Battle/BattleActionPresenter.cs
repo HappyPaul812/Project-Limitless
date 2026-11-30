@@ -358,7 +358,8 @@ namespace ProjectLimitless.Battle
             projectile.sizeDelta = firstFrame != null ? projectileSize : projectileStyle == BattleProjectileStyle.Orb ? new Vector2(30f, 30f) : new Vector2(46f, 8f);
             projectile.localPosition = start;
             projectile.localScale = directional && destination.x < start.x ? new Vector3(-1f, 1f, 1f) : Vector3.one;
-            projectile.localRotation = projectileStyle == BattleProjectileStyle.Arrow
+            // 윤곽과 꼬리가 있는 원화의 정면을 실제 비행 방향에 맞춥니다. 생성 원형 구체는 기존 자세를 유지합니다.
+            projectile.localRotation = projectileStyle == BattleProjectileStyle.Arrow || (directional && firstFrame != null)
                 ? Quaternion.Euler(0f, 0f, GetDirectionalAngle(direction))
                 : Quaternion.identity;
 
@@ -415,7 +416,10 @@ namespace ProjectLimitless.Battle
             projectile.anchorMin = projectile.anchorMax = projectile.pivot = Vector2.one * .5f;
             projectile.sizeDelta = BattleFireballVisuals.ProjectileSize;
             projectile.localPosition = start;
-            projectile.localScale = destination.x < start.x ? new Vector3(-1f, 1f, 1f) : Vector3.one;
+            Vector3 direction = destination - start;
+            projectile.localScale = direction.x < 0f ? new Vector3(-1f, 1f, 1f) : Vector3.one;
+            if (projectileFrames != null && projectileFrames.Length > 0)
+                projectile.localRotation = Quaternion.Euler(0f, 0f, GetDirectionalAngle(direction));
             yield return MoveProjectile(projectile, projectileImage, projectileFrames, .06f, .42f, start, destination);
             Destroy(projectileObject);
 
