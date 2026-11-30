@@ -1,3 +1,11 @@
+# PLANNING / 2026-11-30 — 탈롄트 화폐 납품·시안 긍정 / 공용 물약 적용 완료 / 환경 후속
+
+- 대표 디자인 결정: 탈롄트(Talent) 화폐는 둥근 금화 중앙에 굵은 대문자 T 각인. 대표 제출 F:\Downloads\LIMITLESS_Issue124_TalentCurrency_Original_20261130.zip 및 '화폐 웹으로 보니 좋아.' 시안 긍정 확인, 디자인 유지. [리뉴얼 납품](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7277337360), 보고 51d1531775353eaad588c9ab8a41e8c6f05d21ed. ZIP 기대 SHA256 73cbb4df9e253a47788621f863087d05e2ca00ab48c57afc45d2f5ad20a62ed8, CRC26/Manifest24/SUMS25 PASS 보고. Art/TalentCurrency_Original_128_RGBA.png SHA256 8420e4cab7dcc5b29591278b9b1412b2e1e9f01ab212e8b5ea5288ff2344e1e8. 실제 화폐 참조 전체 및 표시 크기 확인, 현행/후보 동배율 격리 비교, T 판독·금화 의미·금액 문자 간격·밝고 어두운 배경 확인. 실제 사용처 검수 전 제품 적용 금지, 대표 웹 시안 긍정은 기록하되 명시적 최종 적용 승인과 구분. 가격·획득량·거래·저장·상점 기능 보호. F:\Downloads에 없으면 F:\Downloads\Limitless_Sprites 동일 파일명/SHA 확인.
+- [공용 HP/MP 물약 재연결 완료](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7279099095): 공용 ItemDefinition 기존 승인 Sprite, 인벤토리50px/상점64px 동일 원색, 24px 보조 비교 HP 둥근 붉은 병/MP 뾰족한 파란 병 구분. 기존 외부 GUID 직렬화 참조 제거, 원본 보존, HP+30/MP+12 및 ID/설명/획득·사용 로직 유지, Unity6000.6.5f1 종료0. 제품 85fe616866bf69a46bf34f9549a664890fd19b67, 보고 89aaef40edf5788255864c3b86dcb2a033173fe2. 신규 제작/재검수 금지.
+- [환경 진행](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7278968991): 과열 승인 감사표 갱신 완료, Rock B v2 RockNorth 참조 교체 및 기존 충돌 확인 당시 미커밋(후속 물약 커밋에 포함됐는지 실제 diff 확인 전 확정 금지). B1 해금 후 왕복 QA는 조우 중단 및 자동 승인 검토 사용량 한도로 재실행 불가, 제품 연결 대기. 한도 회복 후 정상 허가 범위에서 기존 PASS 제외하고 해금 왕복만 검수 후 적용. 독/비마도사 화상 피해 틱2 승인 적용 완료 보고 미확인; 최신 로컬 diff/참조 확인 후 미적용만 처리. UNKNOWN353은 마지막 보고 기준, 이번 교체 이후 전체 분류 수치 재산정 전 단정 금지. 기존 외부 원본 물리 삭제 금지, main 병합/Push 별도 승인, 전체 UI 리뉴얼 보류. Unity6000.6.5f1, Save/UserData/#85/#131/#132 보호. 기획 실제 로컬 ZIP/비교판 미열람, 이번 문서화 및 후속 검수 발주만.
+
+---
+
 # PLANNING / 2026-11-30 — 독·비마도사 화상 피해 틱 VFX2 대표 최종 승인
 
 - 대표 직접 승인: 두 피해 틱 검수 보고에 '승인.' 답변. 독 피해 틱 및 비마도사 화상 피해 틱 2종 USER_ART_APPROVED / PRODUCT_INTEGRATION_PENDING. [Codex 격리 검수](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276732226) 보고 737b68aa61c84288a32a47663e08f73ae690f804, 기준 제품 b7d571ae3e24937b9439b44f2aae7c3b9bfd600e, 종료0/0. ZIP LIMITLESS_Issue124_DamageTickVFX2_Original_20261130.zip SHA256 d438412d328190fac27c89b4c818f40f2cdc30efb3f939663fc1279e5dc3ac01. F:\Downloads 우선, 없으면 F:\Downloads\Limitless_Sprites 동일 파일명/SHA 확인.
