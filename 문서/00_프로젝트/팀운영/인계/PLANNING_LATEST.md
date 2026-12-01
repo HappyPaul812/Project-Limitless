@@ -1,3 +1,12 @@
+# PLANNING / 2026-12-01 — Unity 라이선스 해결 및 잔여 기술 검증 PASS
+
+- 대표 제출 화면 및 [돌진 검증 #124](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7299557740), [던전 생성 검증 #57](https://github.com/HappyPaul812/Project-Limitless/issues/57#issuecomment-7299653986) 접수. Unity6000.6.5f1 호스트 라이선스 정상 연결, Battle 및 격리 생성 종료0/0.
+- fd32f804 적용 후 숲거미·화열딱정벌레 좌우 실제 Battle 4/4 PASS, 눈/앞턱과 진행 방향 일치. 기존 정상 10종 반복 없음. 764e76e2 적용 후 격리 B1/B2 생성 승인 Floor Stone A 63/54 참조, 수정 전후 벽 충돌 크기/중심·월드 경계·스폰/출구/조우/복귀·퀘스트 앵커 일치. B1 남쪽 비교 화면의 캐릭터 표시 차이 있으나 스폰 및 충돌체 일치 보고. Main11 원본 정의/코드 보존, 전체 퀘스트 재실행 없음. 로컬 보고 91b9807b(단축 SHA), LOCAL_COMMITTED / REMOTE_NOT_PUSHED, 원본 씬·Save/UserData 보호. 기획 실제 로컬 비교판/코드 직접 미열람.
+- 두 수정의 표적 QA HOLD 해소. 검증된 수정 및 보고 커밋은 최종 통합 후보에 보존하고 기존 PASS 반복 금지. main 병합/Push/원본 동기화는 대표 별도 승인. UNKNOWN146 출처 감사, 구버전 정리, BGM 상업 이용권 별도 HOLD 유지. 확인된 런타임 외부 미술0·필수 신규 발주0 기준으로 리뉴얼 제작 마감 및 Chapter4 기획 전환 권고. 전체 외부 출처 확인 완료 선언 금지.
+- 대표 지시: 라이선스·로그인·권한 등 대표가 직접 해결 가능한 차단은 발견 즉시 대표에게 원인/필요 조치 보고, 불필요 반복 실행 금지. Unity6000.6.5f1/main/복구 브랜치 보호.
+
+---
+
 # PLANNING / 2026-12-01 — 생성기 수정 접수 / UNKNOWN146 / 리뉴얼 제작 마감 권고
 
 - 대표 제출 화면 및 [Codex #57 후속 보고](https://github.com/HappyPaul812/Project-Limitless/issues/57#issuecomment-7299149353) 접수. B1/B2 구형 Editor 생성기의 Kenney 석재 경로를 각 층 승인 Floor Stone A로 교체한 로컬 커밋 764e76e2, Unity6000.6.5f1 Roslyn Editor 컴파일 종료0, 정적 참조 검사 PASS 보고. 기존 씬·좌표·충돌 산식·퀘스트·GUID·fd32f804 보존. 실제 Editor 실행·씬 재생성 미검증. LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 라이선스 정상화 후 별도 격리 재생성 검증 필요. 숲거미·화열딱정벌레 실제 Battle HOLD 유지.
