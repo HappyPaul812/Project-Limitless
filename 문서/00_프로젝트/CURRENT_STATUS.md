@@ -1,3 +1,7 @@
+## 2026-12-01 · 전일 HOLD 표적 마감
+
+숲거미·화열딱정벌레 습격의 실제 Battle 역방향을 원본 프레임으로 확인하고 로컬 fd32f804e9c38946c8ea89984001134f4a74938c에서 X 반전만 수정했습니다. Unity 6000.6.5f1 Roslyn 컴파일 종료 0. Editor 라이선스 실패로 수정 후 좌우 Battle 화면 확인이 남았습니다. 보존 브랜치 6개와 통합 제외 후보를 대조했습니다. [보고와 후보 목록](HOLD_Closeout_20261201.md) · [PR #134 보고](https://github.com/HappyPaul812/Project-Limitless/pull/134#issuecomment-7298646783) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
 ## 2026-11-30 · 던전 폴백 외부 참조 마감
 
 제품 ad05382a6a57f8efa7cfaa2c0e797f72bce58d9e. B1·B2 폴백 117개 승인 석재 연결 및 Unity 6000.6.5f1 종료 0. [외부 감사](Issue124_57_FallbackAuditFinal_20261130.md).
