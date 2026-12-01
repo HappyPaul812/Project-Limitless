@@ -1,3 +1,13 @@
+# 2026-12-01 / Issue #135 게임 외관 리뉴얼 2단계 — 타이틀 파일럿 A
+
+- 최신 기획 [149b8438](https://github.com/HappyPaul812/Project-Limitless/commit/149b84389e19713028d41369a41d49c94628e954) 및 역할 [37df9b67](https://github.com/HappyPaul812/Project-Limitless/commit/37df9b674583b8286802e91ee1eb7d5461e75c7b) 수용. 확인된 런타임 외부 미술0/필수 교체 발주0, UNKNOWN146·상업권 별도 HOLD. 전 챕터 공용 기존 외관 품질 개선 담당, Chapter4 신규 콘텐츠는 신규 아트 담당.
+- 기준 main e750e4548bc402c5336caccfe94f0905caff2254의 BootstrapLoader.cs/OpeningIntroController.cs 및 접근성·인트로 계약 직접 확인. 사용자 기존 공모전 PPTX 실제 과거 저장슬롯 캡처 직접 추출, 최신 GameView 미확보. 최신 코드 재구성 별도 표기. 과거 구표기/최신 LIMITLESS 및 인트로 다시보기 차이 구분.
+- 시안 A '따뜻한 여정': 1280×720, 왼쪽 타이틀과 임시 벡터 풍경/오른쪽 아이보리 5슬롯. 제목 serif/한글 sans, 숲빛 #315E50/아이보리 #F6F1E5/황동 #AB7430/위험 #833C36, 선택 테두리+방향 표식. 별도 신규 타이틀 씬 추가/기능 변경 아님. 문구·배경·치수·폰트는 미승인 후보. 기존 캐릭터·아이콘·환경·몬스터·VFX 보호. 
+- 납품 Title_Comparison.png SHA256 00bdf119a7a22cc9491f9c7638d071a239c51aaa38ab94ef9560a430aef009a6, Title_Pilot_A.png SHA256 b6e1a1091b0c1ba0893650b3e46917e1a9ec7c7013a8d690e9c3da63c9696404, 코드 근사 및 SVG 포함. 대화 다운로드 실물, GitHub 바이너리/F: 자동 복사 아님. [상세 시각 감사·제안 커밋](https://github.com/HappyPaul812/Project-Limitless/commit/77a8ace78732e9330e9e6d84d65672904ff7a91f).
+- 상태 SOURCE_CODE_AUDIT_PASS / HISTORICAL_CAPTURE_CONFIRMED / LATEST_GAMEVIEW_NOT_VERIFIED / USER_DIRECTION_REVIEW_PENDING / NOT_UNITY_APPLIED. 다음: 대표 방향 승인/보완 → 타이틀 상세 원화/서체 및 상태별 UX 승인 → 별도 한도 여유 시 Unity QA. Codex 주간7% 보존, 호출0/Unity 실행0/제품 변경0/전체 화면 양산0/main 병합·제품 Push0. 기존 Save/UserData·슬롯·삭제 확인·입력/접근성·인트로 기능 보호.
+
+---
+
 ## 2026-11-30 / Issue #124 탈롄트 화폐 아이콘 검수 납품 (최신)
 
 - 최신 외부 감사 [7274415291](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7274415291), 후속 [7276420934](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276420934), 최신 PLANNING_LATEST 및 피해 틱 승인 [7276867293](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276867293) 확인. 현재 사용자 발주에 따라 화폐 1종만 제작. 소형 HP/MP 물약 및 기존 승인 아이템은 변경하지 않음. 최신 로컬 외부 화폐 실사용 확정은 Codex 감사 근거이며 정확한 현행 리소스 매핑/슬롯 배율/외부 원화 바이트는 직접 미확보.
