@@ -84,9 +84,10 @@ namespace ProjectLimitless.Battle
             float contactGroundOffset = target.rect.height * .5f - 2f;
             Vector3 contact = target.localPosition - new Vector3(moveDirection * contactSideGap, contactGroundOffset, 0f);
             beastRect.localPosition = start;
-            // 승인 야수 원본은 왼쪽을 향합니다. 향후 반대편 사수가 같은 Presenter를 사용하면 원본 PNG를
-            // 수정하지 않고 Transform만 뒤집어 실제 이동 방향을 바라보게 합니다.
-            bool sourceFacesRight = beast.Monster != null && beast.Monster.SourceFacesRight;
+            // 숲거미의 걷기 프레임과 화열딱정벌레의 대기 프레임은 머리가 왼쪽에 있습니다.
+            // 습격에서 사용하는 프레임에만 원본 방향을 지정하고, 다른 전투와 월드의 방향 설정은 공유합니다.
+            bool sourceFacesRight = beast.Monster != null && beast.Monster.SourceFacesRight
+                && beast.Id != "forest_spider" && beast.Id != "ember_beetle";
             bool flip = (moveDirection > 0f) != sourceFacesRight;
             beastRect.localScale = flip ? new Vector3(-1f, 1f, 1f) : Vector3.one;
             Text callout = CreateSkillCallout(actor, damageFont, "동료의 습격!");
