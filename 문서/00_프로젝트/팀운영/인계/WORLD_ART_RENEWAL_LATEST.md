@@ -1,3 +1,10 @@
+# 2026-12-01 / Issue #135 대표 피드백 — 독립 타이틀·저장 슬롯 분리 방향 수정
+
+- 대표 지적에 따라 제목+슬롯 동시 표시 A안을 첫 화면 후보에서 제외. A는 슬롯 화면의 색감·패널 참고용으로 보존. 독립 타이틀 → 입력(클릭/키/게임패드 확인, 자동 전환 여부 미확정) → 기존 5슬롯 구조 제안. 별도 로그인·중간 메뉴 추가 제안 없음. 타이틀 진입 입력의 슬롯 중복 실행 방지, 기존 저장/삭제 확인/인트로/접근성 보호. 강제 대기·시간 제한 없음 권고. 최종 디자인 및 전환 방식 승인 대기.
+- [수정 보고](https://github.com/HappyPaul812/Project-Limitless/commit/65b80733c2aaa03d461c805eb2ffe0232621ff55). REVISION_REQUIRED / USER_DIRECTION_REVIEW_PENDING / NOT_UNITY_APPLIED. 새 시안/원화 제작0, Unity/Codex 호출0, 제품/main 변경0, UNKNOWN146 및 상업권 별도 HOLD.
+
+---
+
 # 2026-12-01 / Issue #135 게임 외관 리뉴얼 2단계 — 타이틀 파일럿 A
 
 - 최신 기획 [149b8438](https://github.com/HappyPaul812/Project-Limitless/commit/149b84389e19713028d41369a41d49c94628e954) 및 역할 [37df9b67](https://github.com/HappyPaul812/Project-Limitless/commit/37df9b674583b8286802e91ee1eb7d5461e75c7b) 수용. 확인된 런타임 외부 미술0/필수 교체 발주0, UNKNOWN146·상업권 별도 HOLD. 전 챕터 공용 기존 외관 품질 개선 담당, Chapter4 신규 콘텐츠는 신규 아트 담당.
