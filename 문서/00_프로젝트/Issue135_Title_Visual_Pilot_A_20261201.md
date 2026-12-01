@@ -1,3 +1,13 @@
+# 2026-12-01 후속 대표 피드백 — 타이틀과 저장 슬롯 분리
+
+대표 지적: 첫 화면은 제목이 먼저 등장하고, 일정 시간 또는 사용자 입력 후 슬롯/로그인 화면으로 넘어가는 것이 일반적이라고 지적함. 기존 A안의 제목+5슬롯 동시 배치는 첫 화면 후보에서 제외하고 슬롯 화면의 색감·패널 참고자료로만 보존. 아래 기존 보고는 역사 기록. 상태 REVISION_REQUIRED / USER_DIRECTION_REVIEW_PENDING.
+
+수정 제안: ① 독립 타이틀(게임 로고·세계관 배경·BGM·시작 안내만, 저장 정보 없음) → ② 사용자 클릭/Enter/Space/게임패드 확인 입력 또는 검토된 자동 전환 → ③ 기존 5개 캐릭터 슬롯(이어하기/새 캐릭터/삭제/시작 이야기 다시 보기 유지). 중간 메뉴·로그인 추가는 제안하지 않음. 접근성상 강제 대기·시간 제한 없는 명시 입력 우선, 자동 전환은 대표 결정 전 미확정. 타이틀 진입 입력이 슬롯 선택으로 중복 전달되지 않게 하는 것은 후속 구현 검증 항목. 슬롯 상태·저장·인트로 계약 및 기존 접근성 유지. 예시 참고: [Final Fantasy IX 공식 지원](https://support.eu.square-enix.com/faqarticle.php?id=520&kid=74522&la=2&ret=main), [Dragon Quest XI S 흐름](https://gamefaqs.gamespot.com/pc/296431-dragon-quest-xi-echoes-of-an-elusive-age-definitive/faqs/76716/game-play). 모든 게임에 동일한 관행이라고 주장하지 않음.
+
+이번은 피드백 접수 및 방향 수정 기록만. 새 타이틀 원화·시안·구현0, 최종 스타일/전환 방식 승인 대기, Codex/Unity 호출0/main 변경0.
+
+---
+
 # Issue #135 / 게임 외관 리뉴얼 2단계 — 타이틀·첫 화면 시각 감사 및 파일럿 A (2026-12-01)
 
 **상태: SOURCE_CODE_AUDIT_PASS / HISTORICAL_CAPTURE_CONFIRMED / LATEST_GAMEVIEW_NOT_VERIFIED / OFFLINE_VISUAL_PILOT / USER_DIRECTION_REVIEW_PENDING / NOT_UNITY_APPLIED.** 본 문서는 제안이며 최종 디자인 승인 또는 제품 적용이 아니다.
