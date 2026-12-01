@@ -1,3 +1,12 @@
+# PLANNING / 2026-12-01 — 돌진 반전 오류 수정 접수 / 미승인 후보 정리 및 과열 승인 재확인
+
+- 대표 제출 화면 및 [Codex PR134 후속 보고](https://github.com/HappyPaul812/Project-Limitless/pull/134#issuecomment-7298646783) 접수. 기준 main 7f1587b83be3e6a3a214485f14c3b7bf42186f2e. 숲거미·화열딱정벌레 미반전 원화 머리 좌향, 실제 좌우 돌진에서 진행 방향 반대 확인 보고. 표시 반전만 수정 fd32f804e9c38946c8ea89984001134f4a74938c, 보고 e0ec1c58(대표 화면의 단축 SHA), LOCAL_COMMITTED / REMOTE_NOT_PUSHED. Unity6000.6.5f1 제공 Roslyn 컴파일 종료0, Editor 배치 라이선스 연결 오류로 수정 후 실제 Battle 재촬영 NOT_VERIFIED. 실제 검수 전 완료/통합 금지. 기존 비교판 Temp/HoldCloseout1201/Assault_Battle_before.png SHA256 d0e6004e2fe5daba1a5f726b857e07c6d0ad9e99e1e8214ee829c76ec39752f2. 기획 로컬 패치/PNG/후보 목록 실물 미열람.
+- 과열 승인 미확인 보고는 기존 [대표 승인 기록](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276814951) 및 [Codex 감사표 갱신](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7278968991), 기획 커밋 eea7a158882a101e6a99723082b404b6b752de5f로 해소. Main18 과열 USER_ART_APPROVED / KEEP_CURRENT_PRODUCT, 재승인/재작화/재적용/QA 반복 금지.
+- 후보 분류: F4 피난 주민·난로 시험 배치는 현재 승인 서비스/주민/야외 모닥불 유지 권고(제품 de0d730334f75e3cc5d89edfa649562fdb9bfd52, 41PASS), 추가 시안 채택 불필요 권고이며 신규 사용자 결정 아님. 폭군 신규 Chill/Frostbite는 [기존 공용 유지 승인](https://github.com/HappyPaul812/Project-Limitless/issues/30#issuecomment-7210870361) 준수. Attack4/Defeat4 초판, 직업 아이콘 초판, 도발·독 파일럿은 승인 대체본 적용된 보관 구버전으로 보고됨. F4 바람막이 v1, 치유사 VFX3, 폭군 Defeat4 FINAL, 재사용 대기 아이콘3은 승인 적용 확인되어 제외. 후보 삭제/신규 채택/재제작 금지. 현행 필요한 신규 발주 없음.
+- 다음: 기존 수정 커밋 보호, Unity 라이선스 정상 연결 확인 후 두 몬스터 좌우 실제 Battle 표적 재촬영 및 피해/기존 타이밍 유지 확인. 라이선스 문제 지속 시 재시도 반복/설정 임의 변경 금지, HOLD 유지하고 UNKNOWN191 및 Editor 도구 잔존 Kenney 읽기 전용 분류 감사로 전환 가능. 기존 승인 자산/Save/UserData/main/복구 브랜치 보호, Unity6000.6.5f1, 병합/Push 별도 승인. 이번 기획 기록은 보고 접수와 기존 승인 정정이며 Unity 실행/제품 변경 없음.
+
+---
+
 # PLANNING / 2026-11-30 — 전체 마감 완료 및 12월 1일 재개 우선사항
 
 - 대표 최종 마감 화면 및 [PR #134](https://github.com/HappyPaul812/Project-Limitless/pull/134) 접수. GitHub PR MERGED 직접 확인, 통합 제품 1586f47b4fa1ad73b1f72d4fd5a84d60f9c72c33, 원격 main 및 backup/2026-11-30-final-sync 모두 7f1587b83be3e6a3a214485f14c3b7bf42186f2e 직접 확인. 원본 로컬 main 동일 SHA, 보호 경로871 SHA256 일치, Unity6000.6.5f1 컴파일/F4/F5/B1/B2/음성 카탈로그 배치 종료0, 독립 checkout 복구 무결성 PASS는 Codex 보고 기준(기획 로컬 직접 미검증). 별도 검수 브랜치6개 로컬 복구 번들 보존 보고. 기존 복구 브랜치 보호.
