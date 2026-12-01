@@ -1,6 +1,6 @@
-## 2026-12-01 · 전일 HOLD 표적 마감
+## 2026-12-01 · HOLD 후속 및 잔여 감사
 
-숲거미·화열딱정벌레 습격의 실제 Battle 역방향을 원본 프레임으로 확인하고 로컬 fd32f804e9c38946c8ea89984001134f4a74938c에서 X 반전만 수정했습니다. Unity 6000.6.5f1 Roslyn 컴파일 종료 0. Editor 라이선스 실패로 수정 후 좌우 Battle 화면 확인이 남았습니다. 보존 브랜치 6개와 통합 제외 후보를 대조했습니다. [보고와 후보 목록](HOLD_Closeout_20261201.md) · [PR #134 보고](https://github.com/HappyPaul812/Project-Limitless/pull/134#issuecomment-7298646783) · LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+숲거미·화열딱정벌레 표시 수정 fd32f804 유지. Unity 6000.6.5f1 백그라운드 단일 확인에서 라이선스 오류가 재현되어 실제 Battle 좌우 재검증은 HOLD. 과열 11/30 최종 승인, F4 현행 배치와 폭군 공용 VFX 유지, 구버전 보관. UNKNOWN 191→149. Kenney 던전 생성기의 씬 재생성 시 재유입 경로 확인. [검증과 감사표](HOLD_Closeout_20261201.md) · [GitHub 보고](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7298901173).
 
 ## 2026-11-30 · 던전 폴백 외부 참조 마감
 
