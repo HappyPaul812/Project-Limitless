@@ -31,7 +31,7 @@ namespace ProjectLimitless.Editor
             GameObject playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(
                 "Assets/_Project/Prefabs/PlayerPlaceholder.prefab");
             stoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>(
-                "Assets/ThirdParty/Kenney/RPGBase/PNG/rpgTile152.png");
+                "Assets/_Project/Resources/Art/Environment/Dungeon01B2/V1/Ground/LL_C1_D01B2_Floor_Stone_A_128_v1.png");
             MonsterDefinition wight = LoadMonster("07_GraveWight");
             MonsterDefinition bat = LoadMonster("06_ShadeBat");
             MonsterDefinition echo = LoadMonster("08_SilentEcho");

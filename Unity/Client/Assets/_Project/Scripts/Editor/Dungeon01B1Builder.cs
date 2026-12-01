@@ -39,7 +39,7 @@ namespace ProjectLimitless.Editor
             {
                 SceneManager.SetActiveScene(dungeon);
                 environment = new GameObject("Dungeon01_Environment").transform;
-                stoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/ThirdParty/Kenney/RPGBase/PNG/rpgTile152.png");
+                stoneSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Environment/Dungeon01B1/V1/Ground/LL_C1_D01B1_Floor_Stone_A_128_v1.png");
                 if (stoneSprite == null) throw new InvalidOperationException("기존 밝은 석재 기본 Sprite를 찾지 못했습니다.");
                 // 기존 Main10 입구처럼 단순한 석재 형태를 쌓습니다. 새 이미지나 외부 Asset은 만들지 않습니다.
                 Rect("StoneBase", 0, 0, 33, 25, new Color(.40f, .42f, .42f), -20);
