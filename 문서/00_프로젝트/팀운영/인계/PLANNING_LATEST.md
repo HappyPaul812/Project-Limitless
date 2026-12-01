@@ -1,3 +1,11 @@
+# PLANNING / 2026-12-01 — 리뉴얼 잔여 수정 최종 통합 및 복구 완료
+
+- 대표 제출 최종 마감 화면 접수. 최종 승인 제품 e750e4548bc402c5336caccfe94f0905caff2254, GitHub main 및 backup/2026-12-01-final-sync 동일 SHA 직접 확인. 원본 로컬 main fast-forward 및 동일 SHA, 보호 경로871 전후 해시 일치, 원본과 겹치는 경로0, Git 객체 연결성/주요 코드·씬·버전 파일 대조 통과 및 기존 복구 브랜치 보존은 Codex 보고 기준. 기획 로컬 실물 직접 미검증. fd32f804 돌진 수정, 764e76e2 생성기 수정, 91b9807b 검증 보고 및 최신 감사표/기획 근거 포함. Unity6000.6.5f1 기존 검증 재사용, 전수 재검수 없음.
+- 대표 화면 기준 5시간 한도35%, 주간7%, 주간 리셋까지4일, 크레딧0. 기획 권고: 남은 Codex 한도 긴급 수정용 보존, 추가 구현/검수/정리 반복 중단. Chapter4 기획 및 신규 아트 준비는 별도 진행 가능. UNKNOWN146 출처 감사, 구버전 정리, BGM 상업 권리 HOLD 유지. 확인된 런타임 외부 미술0, 신규 필수 발주0. 전체 출처 검증 완료 선언 금지.
+- 오늘 최종 통합 이후 기획 인계만 docs/planning에 기록. 제품 main/원격 복구 브랜치/로컬 프로젝트 변경 없음.
+
+---
+
 # PLANNING / 2026-12-01 — Unity 라이선스 해결 및 잔여 기술 검증 PASS
 
 - 대표 제출 화면 및 [돌진 검증 #124](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7299557740), [던전 생성 검증 #57](https://github.com/HappyPaul812/Project-Limitless/issues/57#issuecomment-7299653986) 접수. Unity6000.6.5f1 호스트 라이선스 정상 연결, Battle 및 격리 생성 종료0/0.
