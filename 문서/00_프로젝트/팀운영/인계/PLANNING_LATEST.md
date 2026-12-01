@@ -1,3 +1,12 @@
+# PLANNING / 2026-12-01 — 생성기 수정 접수 / UNKNOWN146 / 리뉴얼 제작 마감 권고
+
+- 대표 제출 화면 및 [Codex #57 후속 보고](https://github.com/HappyPaul812/Project-Limitless/issues/57#issuecomment-7299149353) 접수. B1/B2 구형 Editor 생성기의 Kenney 석재 경로를 각 층 승인 Floor Stone A로 교체한 로컬 커밋 764e76e2, Unity6000.6.5f1 Roslyn Editor 컴파일 종료0, 정적 참조 검사 PASS 보고. 기존 씬·좌표·충돌 산식·퀘스트·GUID·fd32f804 보존. 실제 Editor 실행·씬 재생성 미검증. LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 라이선스 정상화 후 별도 격리 재생성 검증 필요. 숲거미·화열딱정벌레 실제 Battle HOLD 유지.
+- 구버전 조사: Temp/HoldCloseout1201 재생성 가능한 비추적 Roslyn 출력3개만 삭제 가능 확정 0.001393 GB. 보호 경로 제외 SHA 동일 중복 논리 상한 1.319438 GB, 경로별 참조·증거 역할 미확정으로 실제 확보 가능량 아님. Git 추적 Eldiran 구판12개 보존, 최종 승인 원본/납품 ZIP/유일본/라이선스/복구/Save/UserData/Discord 보호. 실제 삭제0. 기획 권고: 추가 용량 정리 전용 Codex 작업은 비용 대비 실익 부족으로 보류, 기존 목록 보존, 명시 승인 전 삭제 금지.
+- UNKNOWN149 중 승인 SHA 일치 F2 그루터기 v4 1개 ORIGINAL, 미배정/참조 부재 Chapter1 전투 배경2개 STORED_ONLY 재분류, UNKNOWN146 유지. 실제 CSV 및 로컬 수정 파일 직접 미열람. 현재 확인된 외부 런타임 미술0, 필수 신규 원화 발주0이라는 기존 감사 범위 유지. 전수 출처 확인 완료 주장 금지. 반복 감사에서 신규 분류3개에 그쳐 추가 조사 비용 대비 실익 낮으므로 기획은 리뉴얼 신규 제작 마감 및 UNKNOWN146 별도 HOLD, Chapter4 정본 인수·기획 전환을 권고(대표 최종 결정 전).
+- 다음 권고: Unity 라이선스 정상 연결 시 fd32f804 두 몬스터 실제 좌우 Battle와 764e76e2 생성기 격리 재생성만 좁게 검증, 기존 PASS 반복 금지. 라이선스 오류 반복 실행 금지. 제품/main/복구 브랜치 변경·병합·Push 별도 승인. 이번 기획 문서화만 수행.
+
+---
+
 # PLANNING / 2026-12-01 — UNKNOWN149 감사 접수 / 구형 생성기 재유입 방지 및 보관 구버전 정리 조사
 
 - 대표 전달 화면 및 [Codex 후속 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7298901173) 접수. 숲거미·화열딱정벌레 수정 fd32f804 유지, Unity6000.6.5f1 단일 배치 라이선스 연결 실패 재현, 반복 실행 없이 실제 좌우 Battle HOLD. Main18 과열 11/30 최종 승인 정정, F4 현행 주민·모닥불 및 폭군 공용 한기·동상 유지, 구버전 보관. 기존 PASS 반복 없음.
