@@ -1,0 +1,8 @@
+# Main21 접근 가능 마차 4방향 확장 — 두 필 견인 콘셉트 검토 (2026-12-01)
+
+대표 정정: 일반 탑승자4명 + 휠체어 이용자2명, 접이식 좌석 선호, 말 한 필 대신 두 필 견인 방향. 기존 Main21 변경 금지.
+- Library 기존 Art v1 ZIP SHA256 70869a9d49d203da50d8d11d22ac2ffa03abcb45056f266452285503a2c38a1c 및 Supplement v1 ZIP a03561aba30ad945efbc11282cb87557433e8496894dd2138d0487ea9bc1cd48 실제 회수/CRC PASS. [기존 등록 검수](https://github.com/HappyPaul812/Project-Limitless/blob/main/문서/00_프로젝트/Main21_Accessible_Wagon_Art_v1_Inspection_20261010.md) 확인. main Art/Story/Main21Carriage/V1의 닫힌 마차·열린 마차·말 원화 Git blob SHA1 047b56c8117b85e643bb1761808e31ab13e9bc9b / 731a6346990cad637c8c8ca8a2e38c9e40d4799c / a365f169dc1f023ef4d2e51fd01d733a6ceaa6a8, 기존 ZIP 실물과 3/3 일치. 등록 원화는 대각선 시점이며 확보한 두 ZIP 내 정규 4방향 세트 없음. 실제 최신 런타임 렌더 직접 미검증.
+- 기존 목재/크림색 천막/밧줄/짐/검은 갈기 갈색 말/후방 램프 계승 방향, 기존 3석+휠체어2자리 참고 도해 보존. 신규 목표 접이식 일반석4+휠체어2 고정 공간 및 별도 마부 자리. 내부 실측/램프 기울기/하중/견인 가능성 미검증; 두 필은 미술·설정 제안이지 안전 인증 아님.
+- 신규 생성 RAW 시안 1310×1200 RGBA 단일 4방향 비교 이미지 SHA256 b072a6fc747b846c5ccf622dfd53ade782b67b38392857cc68408afc41e7f286. 배경 알파 잔류, 동서 측면 각도 및 방향간 배율 불일치, 정식 1254×1254 개별 원화 조건 미충족. 억지 분할 확대/게임 PNG 생성 금지. 이전 후보 미채택. 새 그림은 콘셉트 검토만.
+- 검토용(게임용 아님) ZIP LIMITLESS_TwoHorse_Wagon_4Way_CONCEPT_HOLD_20261201.zip 9198346 bytes/7 entries SHA256 547d3e5304c5dc737218e3aca1d4d4887326c3dfeea57eff94e7d78d420c29a3, CRC PASS/SUMS6/6, 원본 참조4 byte KEEP, RAW 및 Manifest 포함. GitHub 바이너리 업로드0.
+**ORIGINAL_MAIN21_KEEP / TWO_HORSE_CONCEPT_REVIEW / FOUR_DIRECTION_GAME_EXPORT_HOLD / UNITY_NOT_APPLIED**. 개별 게임용 PNG0, Unity·Scene·Main21·코드·main 변경0. 최종 납품 승인 아님.
