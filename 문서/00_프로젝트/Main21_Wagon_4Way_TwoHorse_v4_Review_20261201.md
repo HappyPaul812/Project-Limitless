@@ -1,0 +1,7 @@
+# 접근 가능한 두 필 견인 마차 v4 검토 — 2026-12-01
+대표 재작업 및 조건부 검수 요청. 기존 Main21 원본 ZIP/등록 Git blob 3/3 일치 확인 기록(이전 작업 ccbe4d4a631fee689b09f87040bb83139d4ab048) 유지. 이번 Reference 4종은 기존 확보 실물 byte copy. 최신 Runtime 직접 검사 없음.
+- 신규 1254×1254 RGBA 개별 생성 원본 4장 byte KEEP. 북/남/동/서 방향 각각 말 2필. 후방 램프 닫힌 외형, 크림 천막/목재/밧줄/짐 계승.
+- Art 후보 4장: alpha<=8 제거, 투명 RGB0, 가시 bbox 중앙 x 및 하단 y1232 exclusive 평행 이동. 리사이즈/좌우반전/재작화0. 외곽 alpha0. 하단 실루엣 기준이며 바퀴/발굽 world anchor 실측 아님. 북 8c4e2d3392984e9e14a1ab32c33dae2432f77293d43ada587d78e7cc08f80e45, 남 b59255c2070377a628402141f5cedb70531eac22bac2a15151827be62ba2c1f8, 동 43ab11cd9a89e67a255645ca406654294f73728ad053c7dc048d0846b807413c, 서 ca1f4e00d75f6ed90c9012f76a6170414675ffd2e0beab0e4a8a38f64844f556.
+- 실제 4방향/기존 열린·닫힌 원화 비교판 밝고 어두운 2종. 동서 측면 카메라 고도가 북남보다 낮음, 실제 공통 투영배율/차체·견인부 비례/소품 일치 미완. 접이식 일반석4+휠체어2+마부 별도 자리 설계 목표이며 실제 내부 치수·하중 미검증.
+- ZIP LIMITLESS_TwoHorse_Wagon_4Way_v4_REVIEW_20261201.zip 12135989 bytes/17 entries SHA256 0c456582d994d4e866703fbb78437cf830a9788ea8b0dc44562ef3c440164d9c, CRC17/17/SUMS16/16 PASS. Manifest/QA/Art4/Source4/Reference4/비교2 포함. 실제 대화 다운로드. 검토용 후보이며 정식 게임 적용/최종 미술 승인 아님.
+**OFFLINE_FILE_QA_PASS / CAMERA_CONTINUITY_PARTIAL / GAME_IMPORT_HOLD / UNITY_NOT_APPLIED**. Codex 신규 검수 요청0. 기존 Main21/Unity/Scene/기능/main 변경0.
