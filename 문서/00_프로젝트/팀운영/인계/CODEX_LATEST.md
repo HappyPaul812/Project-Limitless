@@ -1,3 +1,7 @@
+## 2026-12-01 · 라이선스 해결 후 Unity 표적 검증
+
+Unity 6000.6.5f1 호스트 배치 종료 0. fd32f804 실제 Battle 좌우 4/4, 764e76e2 격리 B1·B2 재생성 및 승인 석재 63/54 참조와 기존 충돌·동선·연결 데이터 일치. 퀘스트 전체 플레이는 생략. 원본 씬·Save 보호 및 UNKNOWN146·구버전 보류. [비교판과 검증](../../Unity_HOLD_RuntimeVerification_20261201.md).
+
 ## 2026-12-01 · 외부 석재 재유입 방지 및 구버전 감사
 
 B1·B2 생성기 승인 석재 연결 764e76e2. Unity 6000.6.5f1 Roslyn Editor 컴파일 종료 0. 씬은 재생성하지 않았습니다. UNKNOWN 149→146. 삭제 가능 추정 0.001393 GB, 실제 삭제 0. [보고와 정리 근거](../../ExternalAssetReentry_CleanupAudit_20261201.md) · [GitHub](https://github.com/HappyPaul812/Project-Limitless/issues/57#issuecomment-7299149353).
