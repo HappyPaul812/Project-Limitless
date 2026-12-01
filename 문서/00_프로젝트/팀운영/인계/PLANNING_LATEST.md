@@ -1,3 +1,13 @@
+# PLANNING / 2026-12-01 — Chapter4 초안 기반 외부 연구 자료 조사
+
+- 대표 요청으로 Chapter4 기존 [스토리 초안](../../../03_스토리/Chapter4_폴의고향_부모의사랑과독립_초기방향_20261118.md), 장비·제작 초기안, Issue #133 재열람. 폴의 귀향/부모 사랑과 자기결정, 화로 제작 스승, 하렌 바이저 수리·상담, 동쪽 빛·마법 기계, 장비 및 기존 전리품 제작 확정 방향 보호. 세부 이름·사건·보스·레시피·수치 미확정.
+- 연구 참고: [당사자 참여 자립 연구(2024)](https://pubmed.ncbi.nlm.nih.gov/38591970/), [가족 관점 자립 연구](https://pubmed.ncbi.nlm.nih.gov/40985458/), [UN CRPD 제19조 일반논평 한국어](https://uhr.humanrights.go.kr/pub/uhrstd/pair/line/373), [WHO/UNICEF 보조기기 세계 보고서](https://www.who.int/publications/i/item/9789240049451). 가족의 걱정과 당사자 선택권을 함께 다루고 자립=무지원으로 설정하지 않음. 실제 개인 의료/가족 정보 반영 금지, 연구 참여자 경험 일반화 금지.
+- 세계관 참고: [테일즈 오브 베스페리아 공식 소개](https://www.bandainamcoent.com/news/tales-of-vesperia-definitive-edition-announced-for-xbox-one-ps4-switch-and-pc), [FF9 린드블룸 2차 자료](https://wiki-origin.giantbomb.com/wiki/Locations/Lindblum), [NPS 수력 기계 설비](https://www.nps.gov/lowe/learn/historyculture/water-power-in-the-mills.htm). 생활 기반 마법 기계·공방·동력 전달 등 구조적 원리 참고, 타 게임 설정/미술 직접 복제 금지. 따뜻한 빛/석조/황동/마력 결정은 기획 제안, 확정 아님.
+- 제작 참고: [DQ XI S 공식 제작 설명](https://www.square-enix-games.com/en_GB/news/what-makes-dragon-quest-xi-s-so-definitive), [Atelier Ryza 공식 합성 매뉴얼](https://www.koeitecmoamerica.com/manual/ryza/en/4100.html), [FF9 공식 합성 소개](https://www.square-enix-games.com/en_GB/games/final-fantasy-ix), [Xbox 접근성 가이드](https://learn.microsoft.com/en-us/xbox/accessibility/guidelines). 기존 전리품 활용/제작 전 재료와 결과 표시/고정 레시피·성공률100%·무료 교체·재획득 경로 등 기존 제안 검토. 타 게임 미니게임·무작위 특성·장비 스킬학습을 그대로 도입하지 않음. 기존 세이브/전투 및 경제 수치 보호.
+- 상태 RESEARCH_REFERENCE_ONLY / DETAILS_PROPOSAL. 다음 상세 기획은 지역 구조·가족/스승 사건·장비 제작을 연결하되 별도 대표 승인. 이번 신규 아트 발주/Codex/TTS/Unity/제품 변경 없음. 자료는 공개 초록 및 공식 소개 중심이며 연구 전체 결과의 체계적 검토/실제 게임 밸런스 실측 아님.
+
+---
+
 # PLANNING / 2026-12-01 — 리뉴얼 2단계: 게임 외관 개선 업무 전환
 
 - 대표 직접 지시: 외부 애셋 교체 이후 리뉴얼 담당을 게임 외관 리뉴얼로 전환. [Issue #135](https://github.com/HappyPaul812/Project-Limitless/issues/135) 등록, [담당 규정 갱신](https://github.com/HappyPaul812/Project-Limitless/commit/37df9b674583b8286802e91ee1eb7d5461e75c7b). 이전 리뉴얼 휴식 권고를 철회. 확인된 실사용 외부 미술0, 신규 교체 발주0, UNKNOWN146·상업권 별도 HOLD. 전수 출처 확인 완료 선언 금지.
