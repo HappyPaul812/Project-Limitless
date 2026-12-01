@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-01 / Chapter3 서릿길 마을 은행·장비 상인 2종 v1
+
+- 대표 직접 발주 및 [최신 통합설계](https://github.com/HappyPaul812/Project-Limitless/blob/docs/planning/문서/12_시스템/아이템_개인가방_은행_우편_경매장_통합설계_20261201.md) 확인. 기존 OGA16/17 승인 원화와 OGA10 v2/OGA03 실물 확인, 북부 방한복·전신 외형 차별화를 위한 신규 후보 2종. 기존 지역 원화 KEEP, F4 은행·장비상 추가 금지.
+- 은행 512 RGBA SHA256 9a7594e68220f26f6496cc40c2b5b020a0ed199081eb604f471d34d8820ecefc, 장비 512 RGBA SHA256 7bb34eb50b93e557b16713933952883fe831f3d31150233f5a319b66a7152529. 소스 1254 RGBA2 보존, 기존 Orna 실제 PNG SHA 일치 비교, 512/128/40 밝고 어두운 판. OGA10 v1 비교 참조/승인 v2는 원격 실물 열람. 스킬상인 실물·최신 GameView 미확보, 작은 표시에서 두 수염 남성의 역할 구분/실제 배율·PPU·Pivot 검수 필요.
+- ZIP LIMITLESS_Chapter3_Frostway_ServiceNPC2_v1_REVIEW_20261201.zip 4875426 bytes/19 entries SHA256 eb515b124f2f00301d6a91cefb71bf1a0a2984bb42bdf09e8013c7d0f395a8de, CRC19/19/SUMS18/18. [납품 보고](../../Chapter3_Frostway_ServiceNPC2_ArtPilot_20261201.md) commit 87b54f338b5e4cfed8584d0214b30909127a05d7.
+- **OFFLINE_FILE_QA_PASS / NEW_NPC2_USER_ART_REVIEW_PENDING / UNITY_NOT_APPLIED**. 초상화·애니메이션·TTS·Unity·기능·main 변경0, 신규 Codex 호출0, 기존 승인 원화/Save 보호. 실제 배치 및 서비스 기능 별도 승인.
+
+
 ## 2026-11-30 / Issue #130 — F4 임시 전진 거점 미술 범위
 
 - 대표 최신 지시: 바람막이·간이 서비스 지점·포탈 장치·소수 피난 주민. 정식 마을 규모 확장 금지. [바람막이 제품 적용](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7265688602) 제품88974527/보고fe9187d9, 기존 서쪽(-4,-3.65) 및 남향 개구부1.34WU/휠체어 통행 KEEP.
