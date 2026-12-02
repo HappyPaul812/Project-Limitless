@@ -1,3 +1,7 @@
+## 2026-12-02 · UI 리뉴얼 분리 부품 검수
+
+ZIP·승인 참고 6장·RGBA 70종·공식 길 문장 5종 PASS. 재구성 시각 차이 및 접근성 표적 PARTIAL. 기존 코드 고정 5행, 후보 스크롤 디자인 유지, 실제 패드·자동 스크롤·IME·Save 미검증. 본편 및 #85 HOLD. [검수 근거](../../UI_Components_Renewal_QA_20261202.md).
+
 ## 2026-12-02 · Main21 마차 Clearance v2 표적 검수
 
 무결성·Keep 보존 PASS. 실제 PNG 154px 평면 바닥 띠·178px 개구부, 고정점 이동 확인. 128px/WU 순차 평면 시험 East PASS·West FAIL. West 정확한 고정 중심 및 양 방향 실제 문턱·경사 미확인. 최종 승인 대기 보류, 본편과 #85 HOLD. [검수 기록](../../Main21_Wagon_Clearance_v2_QA_20261202.md).
