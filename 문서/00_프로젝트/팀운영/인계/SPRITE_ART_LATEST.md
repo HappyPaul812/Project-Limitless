@@ -1,5 +1,11 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-02 / Main21 Clearance v4 — 요청 납품일 20261203 / 작업 중지
+
+- 사용자 전달 v3 고정점175 PASS/West FAIL. 최신 v3 상세 충돌 로그 미확보. West 후방 좌석2만 국소 축소, 18363픽셀 변경/ROI 외0/alpha 동일. East·고정구·Keep9 보호. 자체 수동 추적 1WU 모델 v3 두 번째0/2→v4 2/2 연결, 역경로 성립, 최소 거리67/73px. 실제 Codex 모델/회전 애니메이션 미검증.
+- 램프 중심선 투영 East125/West127px, 실제 높이·수평거리·경사·문턱 HOLD. 1:12/무단차는 조건부 단면 설계 제안만. ZIP SHA256 4c681d199a71171786b9274ad0c89727888388c32ee7534a6d6c57a41bf7a507 CRC19/19/SUMS18/18. [보고](../../Main21_Wagon_Clearance_v4_TargetedReview_20261203.md) commit 8882014a3986e4342291e7cb2ac3b0a3ca068cf3.
+- **PARTIAL / OFFLINE_APPROXIMATE_MODEL_PASS / PHYSICAL_RAMP_HOLD / UNITY_NOT_APPLIED / STOP_AFTER_DELIVERY**. 추가 제작·Unity/main/Save 변경0.
+
 ## 2026-12-02 / Main21 Clearance v3 — West 고정구 보정
 
 - [Codex v2 검수](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7346009599) East PASS / West FAIL. 249cb5d7 원격 조회422. East PNG SHA 동일, West 두 번째 고정구 횡방향 국소 수정, 네 코너 평균176.4975→175.0025px, 경계 중심 간격175.0px. ROI 외 변경0/전체 alpha 동일, 기존154/178px 평면 픽셀 유지.
