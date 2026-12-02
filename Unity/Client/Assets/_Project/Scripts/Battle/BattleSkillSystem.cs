@@ -49,7 +49,7 @@ namespace ProjectLimitless.Battle
             int attackDamagePercent = 0, string iconId = null, string targetDescription = null,
             string effectDescription = null, string typeDescription = null, string durationDescription = null,
             IReadOnlyList<int> momentumDamagePercents = null, BattleSkillTargetRange targetRange = BattleSkillTargetRange.None,
-            int burnDamagePercent = 0, int mpCost = 0, int strength = 0)
+            int burnDamagePercent = 0, int mpCost = 0, int strength = 0, int exactMaxHpHealPercent = 0)
         {
             Id = id ?? string.Empty;
             DisplayName = displayName ?? string.Empty;
@@ -70,6 +70,7 @@ namespace ProjectLimitless.Battle
             BurnDamagePercent = Math.Max(0, burnDamagePercent);
             MpCost = Math.Max(0, mpCost);
             Strength = strength;
+            ExactMaxHpHealPercent = exactMaxHpHealPercent;
         }
 
         public string Id { get; }
@@ -109,6 +110,7 @@ namespace ProjectLimitless.Battle
         public int BurnDamagePercent { get; }
         public int MpCost { get; }
         public int Strength { get; }
+        public int ExactMaxHpHealPercent { get; }
     }
 
     /// <summary>
@@ -1137,7 +1139,10 @@ namespace ProjectLimitless.Battle
 
             // Ceiling은 소수점이 생겼을 때 항상 올림합니다. 예를 들어 최대 HP 101의 35%인 35.35는
             // 36으로 안정적으로 정수화하며, Combatant.RecoverHp가 남은 빈 HP보다 많이 채워지지 않게 막습니다.
-            int requestedHp = Math.Max(1, (int)Math.Ceiling(target.MaxHp * skill.MaxHpHealRatio));
+            // 정수 퍼센트로 승인된 치유의 빛 II는 부동소수점 오차로 정수 경계에서 1이 더해지지 않게 합니다.
+            int requestedHp = skill.ExactMaxHpHealPercent > 0
+                ? Math.Max(1, (int)(((long)target.MaxHp * skill.ExactMaxHpHealPercent + 99) / 100))
+                : Math.Max(1, (int)Math.Ceiling(target.MaxHp * skill.MaxHpHealRatio));
             actor.SpendMp(skill.MpCost);
             recoveredHp = target.RecoverHp(pathTraits?.ModifyDirectHealing(actor, target, requestedHp) ?? requestedHp);
             if (recoveredHp <= 0)

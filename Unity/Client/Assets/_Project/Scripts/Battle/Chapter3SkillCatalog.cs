@@ -23,14 +23,14 @@ namespace ProjectLimitless.Battle
             if (job == null) return Array.Empty<Chapter3SkillOffer>();
             var starters = GetSkills(job);
             Chapter3SkillOffer Upgrade(string id, int cooldown, string effect, int? damage = null, float? healing = null,
-                int? duration = null, int[] momentum = null, int strength = 0)
+                int? duration = null, int[] momentum = null, int strength = 0, int exactHealPercent = 0)
             {
                 var s = starters.First(x => x.Id == id);
                 return new Chapter3SkillOffer(new BattleSkillDefinition(id + "_ii", s.DisplayName + " II", effect,
                     true, s.EffectType, cooldown, duration ?? s.EffectDuration, healing ?? s.MaxHpHealRatio,
                     damage ?? s.AttackDamagePercent, s.IconId, s.TargetDescription, effect, s.TypeDescription,
                     s.DurationDescription, momentum ?? s.MomentumDamagePercents, s.TargetRange,
-                    s.BurnDamagePercent, s.MpCost, strength), 30, id);
+                    s.BurnDamagePercent, s.MpCost, strength, exactHealPercent), 30, id);
             }
             Chapter3SkillOffer New(string id, string name, BattleSkillEffectType type, int cooldown, int price,
                 string target, string effect, int damage = 0, int mp = 0, float heal = 0) =>
@@ -49,7 +49,7 @@ namespace ProjectLimitless.Battle
                 "healer" => new[] {
                     New("healer_revive", "부활", BattleSkillEffectType.Revive, 4, 50, "전투불능 아군 하나", "최대 HP 25%로 소생", mp: 12, heal: .25f),
                     New("healer_life_seed", "생명의 씨앗", BattleSkillEffectType.LifeSeed, 3, 40, "생존 아군 하나", "즉시 10%, 다음 자기 차례 시작 2회 각 15% 회복", mp: 8, heal: .10f),
-                    Upgrade(HealerHealingLightId, 0, "최대 HP의 40% 회복", healing: .40f),
+                    Upgrade(HealerHealingLightId, 0, "최대 HP의 40% 회복", healing: .40f, exactHealPercent: 40),
                     Upgrade(HealerHealingWaveId, 3, "각 최대 HP의 25% 회복", healing: .25f),
                     Upgrade(HealerCleanseId, 2, "독·화상·감전·침묵·과열·한기·동상 해제", strength: 1)
                 },
