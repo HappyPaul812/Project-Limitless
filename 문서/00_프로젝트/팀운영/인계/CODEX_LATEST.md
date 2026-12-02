@@ -1,3 +1,7 @@
+## 2026-12-02 · Main21 마차 국소 수정본 검수
+
+무결성 및 국소 편집 범위 PASS. 128px/WU·430px 표시 유지. 좌석 간격 표기 156/158px, 전체 유효 폭 PARTIAL. 172px 램프 개구부 미실측, 175px 고정점 미적용, 기존 고정점 블록아웃의 두 번째 고정 실패. 최종 기획 승인 전환 보류 및 본편 HOLD. #85 HOLD. [검수 기록](../../Main21_Wagon_Clearance_Targeted_QA_20261202.md).
+
 ## 2026-12-02 · Main21 마차 월드 축척 블록아웃
 
 1.00 WU 실제 충돌 규격. East/West 128px/WU 시험 후방 좌석 단면 FAIL, 80px/WU 대조 시험 양쪽 순서 순차 탑승·역순 하차 PASS. 후보 월드 축척·경사/문턱 미확정으로 PARTIAL/HOLD, 신규 아트 수정 요청 없음. [결과](../../Main21_Wagon_Boarding_Blockout_20261202.md).
