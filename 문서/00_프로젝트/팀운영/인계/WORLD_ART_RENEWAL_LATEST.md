@@ -1,3 +1,13 @@
+# 2026-12-02 / Issue #135 — 2단계 미술 승인 및 3단계 직업 선택 시안
+
+- 대표 직접 승인: "전임자가 2단계 했고 좋아 3단계 해봐." 2단계 USER_VISUAL_APPROVED, 제품 적용/실제 게임패드 검증은 미완료. 3단계 제작 승인 및 오프라인 시안 납품, USER_VISUAL_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 이전 2단계 HTML 실물 Library 회수(2949390 bytes), 배경·공식 길 문장 5종의 시안용 축소본 재사용. main e750e4548bc402c5336caccfe94f0905caff2254의 JobDefinitions 5종, PathDefinitions 5종, JobSelectionController, CharacterCreationStatsCalculator, BattleUiIconCatalog, 직업_선택.md 직접 읽기. 직업별 icon fileID 0으로 전용 직업 문장 없음. 신규 직업 문장을 임의 생성하지 않고 텍스트 카드로 구성, 공식 시작 스킬 PNG 실제 바이트는 미확보하여 텍스트로 표시. 향후 실제 카탈로그 Sprite 참조 권고. 5종 직업, 길별 추천2종, 15 시작 스킬명, 직업 고유 패시브 요약, 6능력치 기본10/직업 보너스 각 +2(총+4) 표시. 수호자 패시브는 현행 데이터의 1차 설계 문구 유지; 스킬 세부 수치 확정/변경하지 않음.
+- 시안에서 길 변경은 25조합 검수용 셀렉트이며 실제 제품은 이전 단계 선택값 유지. 실제 캐릭터 이름/외형/스프라이트 미연결. 이전/다음은 안내 팝업만; 실제 장면 전환·저장·물리 게임패드·Unity 검증 없음. 키보드/게임패드 API 입력 경로 제안 포함. 승인 후 실제 캐릭터 프리뷰와 원본 스킬 Sprite 연결, 4단계 최종 확인 후속.
+- 실물 HTML LIMITLESS_CharacterCreation_Step3_Offline.html 2951376 bytes SHA256 f294a318a6549c59c5d23d226c3c2e9fab2b9197a45299b1b20d3175e7cb0a4d; PNG LIMITLESS_CharacterCreation_Step3_Review.png 1648×928 1307997 bytes SHA256 b90d9d5728c5749bfbd2b4c19caaf753367d8b1e18864368e796ed791518196c. 대화 납품, GitHub 바이너리 업로드/F: 자동복사 아님.
+- Chromium 내용 주입 검수: 25/25 길×직업 선택, 각 추천2/선택1/시작스킬3/보너스2/길 이미지 로딩 PASS, 방향키·다음/Enter·Escape 팝업 PASS, JS 오류0, 패널 overflow0. 최종 문구 및 보너스 괄호 표기 소폭 보완 후 PNG 재캡처. 물리 게임패드 및 실제 제품 검증 별도. 기존 원화/Save/GUID/Unity6000.6.5f1/main 보호, Unity/Codex 호출0, #136 별도 승인 대기.
+
+---
+
 # 2026-12-02 / Issue #135 — 캐릭터 생성 2단계 공식 길 문장 오프라인 검수 시안
 
 - 상태: ART_PREVIEW / BROWSER_QA_PASS / USER_VISUAL_APPROVAL_PENDING / NOT_UNITY_APPLIED. 승인된 1단계 배경·타이틀 및 전임 브라우저 시안 레이아웃 재사용. 5종 선택 카드, 하단 상세·고유 능력 텍스트·비강제 추천 직업, 이전/다음 버튼. 기존 능력 설명은 전임 HTML 재사용, 최신 제품 수치 재검증 별도.
