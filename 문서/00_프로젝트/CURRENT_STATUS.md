@@ -1,3 +1,7 @@
+## 2026-12-02 · Chapter3 보상·서브퀘스트와 Chapter4 준비
+
+별도 codex worktree에서 Main22·23 보상 연결 663eb481, 서릿길 서브 6종 fc5dcf6b. Unity 6000.6.5f1 합성 Save에서 Main22~29·서브 6종 실제 지급과 복원, 기본 스킬 6슬롯 이동·해제 복원, 오르나 의뢰 수락 및 조사점 5개 비트리거 충돌 시험 PASS. 정식 배치 전에 의뢰 전체 동선 및 입력 장치 검증, 유료 스킬상점 구현·확대, 폭군 전투 밸런스 표본 보강이 남았습니다. NPC·마차 미술 최종 승인 HOLD, #85 HOLD. [상세](Chapter3_Closeout_Chapter4_Preflight_20261202.md).
+
 ## 2026-12-01 · 라이선스 해결 후 Unity 표적 검증
 
 Unity 6000.6.5f1 호스트 배치 종료 0. fd32f804 실제 Battle 좌우 4/4, 764e76e2 격리 B1·B2 재생성 및 승인 석재 63/54 참조와 기존 충돌·동선·연결 데이터 일치. 퀘스트 전체 플레이는 생략. 원본 씬·Save 보호 및 UNKNOWN146·구버전 보류. [비교판과 검증](Unity_HOLD_RuntimeVerification_20261201.md).

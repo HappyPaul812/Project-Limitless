@@ -1,3 +1,7 @@
+## 2026-12-02 · Chapter3 마감 점검 / Chapter4 개발 준비
+
+최신 main e750e454 기준 별도 `codex/ch3-closeout-ch4-preflight-20261202`. Main22·23 승인 지급 연결 663eb481, 서릿길 승인 서브 6종 fc5dcf6b. Unity 6000.6.5f1 숨김 Play Mode에서 메인 8·서브 6 지급·합성 Save와 기본 6슬롯 저장 PASS. 보상 합계 1850 EXP / 735T, 전투 보상 제외 Lv17+1750. 오르나 의뢰 수락과 조사점 5개 휠체어 반경 검사 PASS. 폭군 실전 Lv17 패배/Lv19 승리, 2페이즈 및 화로 2중첩 제거 확인. Chapter3 72개 GUID 및 최근 31개 승인 SHA 일치, 234 KEEP 유지. 유료 스킬 25종·강화 및 전체 거점 확대 미구현. NPC 2지역 카메라 82.3/86.6px, 마차 4방향 2필 확인·내부 4석 증거 미충족. 후보 본편 적용 HOLD. Chapter4 장비·가방·은행·제작·재도전·v1 Save 의존성 조사만 완료. #85 HOLD. [정리 및 검증](../../Chapter3_Closeout_Chapter4_Preflight_20261202.md).
+
 ## 2026-12-01 · 라이선스 해결 후 Unity 표적 검증
 
 Unity 6000.6.5f1 호스트 배치 종료 0. fd32f804 실제 Battle 좌우 4/4, 764e76e2 격리 B1·B2 재생성 및 승인 석재 63/54 참조와 기존 충돌·동선·연결 데이터 일치. 퀘스트 전체 플레이는 생략. 원본 씬·Save 보호 및 UNKNOWN146·구버전 보류. [비교판과 검증](../../Unity_HOLD_RuntimeVerification_20261201.md).
