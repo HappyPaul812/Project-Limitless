@@ -1,5 +1,11 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-02 / Main21 마차 동서 주행 외형 국소 보완 후보
+
+- 전임 EastFix HOLD ZIP 실물 확보. 동서 방향 유지, North/South SHA 동일. North 천막·닫힌 램프 원본 부분을 동서에 국소 합성, 기존 cutaway 별도 보존. 생성 시안 미채택.
+- ZIP LIMITLESS_Main21_Wagon_TravelState_Targeted_REVIEW_20261202.zip 18517660 bytes/19 entries SHA256 e940095b8d5e97489df4b3d9aa97066c3821254f2339a54701149aefb5cdf8a1, CRC19/19/SUMS18/18. [보고](../../Main21_Wagon_TravelState_Targeted_Review_20261202.md) commit 290243775caa27a4d22995c9e328048bdd146835.
+- **OFFLINE_CANDIDATE / USER_ART_REVIEW_PENDING / LOCAL_PRODUCT_REFERENCE_HOLD / NO_CODEX_REQUEST / NO_UNITY_IMPORT**. 실제 게임 원화 최신 로컬 SHA, 램프 통행·배율 미검증. 기존 승하차 개념도 유지. 사용자 미술 승인 전 적용 금지. Unity/Scene/main/Save 변경0.
+
 ## 2026-12-01 / Chapter3 서릿길 마을 은행·장비 상인 2종 v1
 
 - 대표 직접 발주 및 [최신 통합설계](https://github.com/HappyPaul812/Project-Limitless/blob/docs/planning/문서/12_시스템/아이템_개인가방_은행_우편_경매장_통합설계_20261201.md) 확인. 기존 OGA16/17 승인 원화와 OGA10 v2/OGA03 실물 확인, 북부 방한복·전신 외형 차별화를 위한 신규 후보 2종. 기존 지역 원화 KEEP, F4 은행·장비상 추가 금지.
