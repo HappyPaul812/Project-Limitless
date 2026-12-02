@@ -1,3 +1,9 @@
+# 2026-12-02 / Issue #135 — 캐릭터 생성 1단계 기본 정보 미술 승인
+
+- 대표 "좋아." 승인. 승인된 타이틀의 밝은 픽셀풍 배경과 남색·황금 프레임, 4단계 진행 표시, 남성/여성 카드, 이름 입력(한글/영문/숫자 1~12자), 다음 버튼의 미술 방향 승인. 시안은 GitHub 실제 Male/Female Base Walk 128 시트를 확인한 뒤 외형 참조로 그린 합성 시안이며 적용 시 기존 승인 Down Idle 원본 사용. 기존 성별+길+직업 자동 매핑 및 Save 보호. 실제 키보드/마우스/게임패드 입력·한글 IME·게임패드 이름 입력은 구현/검증 별도. 시안에는 이전 버튼이 없으므로 슬롯 복귀 경로는 후속 설계 검토. USER_VISUAL_APPROVED / PRODUCT_ASSET_PREPARATION_PENDING / NOT_UNITY_APPLIED. 다음 길 선택 5종, 기존 공식 PathSymbol/TraitIcon 및 비강제 추천 보존. Codex/Unity/main 변경0.
+
+---
+
 # 2026-12-01 / Issue #135 — 스크롤형 캐릭터 선택 게임패드 지원 조건부 승인
 
 - 대표 직접 승인 조건: "게임기로도 되면 승인,". 스크롤형 캐릭터 선택 디자인 방향은 게임패드로 전 과정 조작 가능하다는 조건으로 승인(USER_DIRECTION_CONDITIONALLY_APPROVED / GAMEPAD_QA_PENDING). 실제 구현/제품 적용 및 검증 완료 승인은 아님. 기존 마우스·키보드 지원도 보존.
