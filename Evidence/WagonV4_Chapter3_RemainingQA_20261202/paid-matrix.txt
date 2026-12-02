@@ -1,0 +1,27 @@
+Product 651ac5944dc1c6fb734c39bdade4eee27c192bc7 / Unity 6000.6.5f1
+Initial pass 21; four discrepant checks retested. Final pass 24, fail 1.
+PAID_MATRIX_PASS guardian_shield_bash mp=0 cd=2
+PAID_MATRIX_PASS guardian_emergency_cover mp=0 cd=3
+PAID_MATRIX_PASS guardian_taunt_ii mp=0 cd=2
+PAID_MATRIX_PASS guardian_iron_defense_ii mp=0 cd=4
+PAID_MATRIX_PASS guardian_intercept_ii mp=0 cd=4
+PAID_MATRIX_PASS healer_revive mp=12 cd=4
+PAID_MATRIX_PASS healer_life_seed mp=8 cd=3
+PAID_MATRIX_PASS healer_healing_wave_ii mp=10 cd=3
+PAID_MATRIX_PASS sharpshooter_finisher mp=0 cd=3
+PAID_MATRIX_PASS sharpshooter_coordination mp=0 cd=3
+PAID_MATRIX_PASS sharpshooter_aim_ii mp=0 cd=2
+PAID_MATRIX_PASS sharpshooter_companion_attack_ii mp=0 cd=3
+PAID_MATRIX_PASS fighter_fracture mp=0 cd=2
+PAID_MATRIX_PASS fighter_onslaught mp=0 cd=3
+PAID_MATRIX_PASS fighter_slash_stack_ii mp=0 cd=2
+PAID_MATRIX_PASS fighter_finishing_strike_ii mp=0 cd=0
+PAID_MATRIX_PASS fighter_whirlwind_ii mp=0 cd=0
+PAID_MATRIX_PASS mage_warmth mp=0 cd=2
+PAID_MATRIX_PASS mage_resonance mp=0 cd=2
+PAID_MATRIX_PASS mage_fireball_ii mp=0 cd=3
+PAID_MATRIX_PASS mage_gaia_wall_ii mp=0 cd=4
+PAID_MATRIX_FAIL healer_healing_light_ii light actual=401 fixture_actor의 치유의 빛 II! fixture_ally의 HP가 401 회복되었습니다.
+PAID_MATRIX_PASS healer_cleanse_ii mp=5 cd=2
+PAID_MATRIX_PASS sharpshooter_arrow_rain_ii mp=0 cd=2
+PAID_MATRIX_PASS mage_thunderbolt_ii mp=0 cd=3

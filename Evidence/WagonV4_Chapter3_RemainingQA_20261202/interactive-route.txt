@@ -1,0 +1,96 @@
+Original continuous run: Main22–27 complete with actual scene interactions and battle outcomes; stopped responding during Main28.
+INTERACTIVE_ROUTE World_StarterVillage
+INTERACTIVE_ROUTE World_NorthF1 main_22_northwind_signs 1
+INTERACTIVE_ROUTE World_NorthF1 main_22_northwind_signs 2
+INTERACTIVE_ROUTE World_NorthF1 main_22_northwind_signs 3
+INTERACTIVE_ROUTE Battle main_22_northwind_signs 3
+INTERACTIVE_ROUTE Battle main_22_northwind_signs 4
+INTERACTIVE_ROUTE World_NorthF1 main_22_northwind_signs 4
+INTERACTIVE_ROUTE World_NorthF1
+INTERACTIVE_ROUTE World_NorthF1 main_23_southbound_traces 0
+INTERACTIVE_ROUTE World_NorthF1 main_23_southbound_traces 1
+INTERACTIVE_ROUTE World_NorthF1 main_23_southbound_traces 2
+INTERACTIVE_ROUTE World_FrostwayVillage main_23_southbound_traces 3
+INTERACTIVE_ROUTE World_FrostwayVillage main_23_southbound_traces 4
+INTERACTIVE_ROUTE World_FrostwayVillage
+INTERACTIVE_ROUTE World_FrostwayVillage main_24_first_snow_warning 1
+INTERACTIVE_ROUTE World_FrostwayVillage main_24_first_snow_warning 2
+INTERACTIVE_ROUTE World_FrostwayVillage main_24_first_snow_warning 3
+INTERACTIVE_ROUTE World_NorthF2_CANDIDATE main_24_first_snow_warning 4
+INTERACTIVE_ROUTE World_NorthF2_CANDIDATE main_24_first_snow_warning 5
+INTERACTIVE_ROUTE Battle main_24_first_snow_warning 5
+INTERACTIVE_ROUTE Battle main_24_first_snow_warning 6
+INTERACTIVE_ROUTE World_NorthF2_CANDIDATE main_24_first_snow_warning 6
+INTERACTIVE_ROUTE World_NorthF2_CANDIDATE
+INTERACTIVE_ROUTE World_NorthF3 main_25_broken_warmth_flow 1
+INTERACTIVE_ROUTE World_NorthF3 main_25_broken_warmth_flow 2
+INTERACTIVE_ROUTE World_NorthF3 main_25_broken_warmth_flow 3
+INTERACTIVE_ROUTE Battle main_25_broken_warmth_flow 3
+INTERACTIVE_ROUTE Battle main_25_broken_warmth_flow 4
+INTERACTIVE_ROUTE World_NorthF3 main_25_broken_warmth_flow 4
+INTERACTIVE_ROUTE World_NorthF3
+INTERACTIVE_ROUTE World_NorthF3 main_26_vanishing_shelter 0
+INTERACTIVE_ROUTE World_NorthF3 main_26_vanishing_shelter 1
+INTERACTIVE_ROUTE World_NorthF4 main_26_vanishing_shelter 2
+INTERACTIVE_ROUTE World_NorthF4 main_26_vanishing_shelter 3
+INTERACTIVE_ROUTE Battle main_26_vanishing_shelter 3
+INTERACTIVE_ROUTE Battle main_26_vanishing_shelter 4
+INTERACTIVE_ROUTE World_NorthF4 main_26_vanishing_shelter 4
+INTERACTIVE_ROUTE World_NorthF4 main_26_vanishing_shelter 5
+INTERACTIVE_ROUTE World_NorthF4
+INTERACTIVE_ROUTE World_NorthF5 main_27_light_beyond_ice 1
+INTERACTIVE_ROUTE World_NorthF5 main_27_light_beyond_ice 2
+INTERACTIVE_ROUTE Battle main_27_light_beyond_ice 2
+INTERACTIVE_ROUTE Battle main_27_light_beyond_ice 3
+INTERACTIVE_ROUTE World_NorthF5 main_27_light_beyond_ice 3
+INTERACTIVE_ROUTE World_NorthF5 main_27_light_beyond_ice 4
+INTERACTIVE_ROUTE World_NorthF5
+INTERACTIVE_ROUTE World_NorthF5 main_28_frost_tyrant 1
+INTERACTIVE_ROUTE Battle main_28_frost_tyrant 1
+Resume from identical checkpoint, before any recovery:
+RESUME_ROUTE_CHECKPOINT Main28 step 1 from preserved synthetic disk
+INTERACTIVE_ROUTE World_NorthF5 main_28_frost_tyrant 1
+INTERACTIVE_ROUTE Battle main_28_frost_tyrant 1
+RESUME_ROUTE_ACTION 1 Synthetic Chapter3 route skill=True enemyHp=1800
+RESUME_ROUTE_ACTION 2 미엘 skill=True enemyHp=1653
+RESUME_ROUTE_ACTION 3 태온 skill=False enemyHp=1653
+RESUME_ROUTE_ACTION 4 Synthetic Chapter3 route skill=True enemyHp=1626
+RESUME_ROUTE_ACTION 5 미엘 skill=True enemyHp=1479
+RESUME_ROUTE_ACTION 6 태온 skill=False enemyHp=1479
+RESUME_ROUTE_ACTION 7 Synthetic Chapter3 route skill=True enemyHp=1452
+RESUME_ROUTE_ACTION 8 미엘 skill=False enemyHp=1305
+RESUME_ROUTE_ACTION 9 태온 skill=False enemyHp=1280
+Resume with in-game recovery at F4:
+RESUME_ROUTE_CHECKPOINT Main28 step 1 from preserved synthetic disk
+INTERACTIVE_ROUTE World_NorthF5 main_28_frost_tyrant 1
+INTERACTIVE_ROUTE World_NorthF4 main_28_frost_tyrant 1
+RESUME_REST_F4 healer choice
+INTERACTIVE_ROUTE World_NorthF5 main_28_frost_tyrant 1
+RESUME_REST_F4 returned to F5 with recovered session resources
+INTERACTIVE_ROUTE Battle main_28_frost_tyrant 1
+RESUME_ROUTE_ACTION 1 Synthetic Chapter3 route skill=True enemyHp=1800
+RESUME_ROUTE_ACTION 2 미엘 skill=True enemyHp=1653
+RESUME_ROUTE_ACTION 3 태온 skill=False enemyHp=1653
+RESUME_ROUTE_ACTION 4 Synthetic Chapter3 route skill=True enemyHp=1626
+RESUME_ROUTE_ACTION 5 미엘 skill=True enemyHp=1479
+RESUME_ROUTE_ACTION 6 태온 skill=False enemyHp=1479
+RESUME_ROUTE_ACTION 7 Synthetic Chapter3 route skill=True enemyHp=1452
+RESUME_ROUTE_ACTION 8 미엘 skill=False enemyHp=1305
+RESUME_ROUTE_ACTION 9 태온 skill=False enemyHp=1280
+RESUME_ROUTE_ACTION 10 Synthetic Chapter3 route skill=False enemyHp=1253
+RESUME_ROUTE_ACTION 11 미엘 skill=True enemyHp=1155
+RESUME_ROUTE_ACTION 12 태온 skill=False enemyHp=1155
+RESUME_ROUTE_ACTION 13 Synthetic Chapter3 route skill=False enemyHp=1128
+RESUME_ROUTE_ACTION 14 미엘 skill=False enemyHp=1030
+RESUME_ROUTE_ACTION 15 태온 skill=False enemyHp=1005
+RESUME_ROUTE_ACTION 16 Synthetic Chapter3 route skill=False enemyHp=978
+RESUME_ROUTE_ACTION 17 미엘 skill=False enemyHp=880
+RESUME_ROUTE_ACTION 18 태온 skill=False enemyHp=855
+RESUME_ROUTE_ACTION 19 미엘 skill=False enemyHp=828
+Post-victory path from prior Lv17 actual victory save; batch exit 0:
+RESUME_ROUTE_CHECKPOINT Main28 step 2 from existing Lv17 boss victory disk
+INTERACTIVE_ROUTE World_NorthF5 main_28_frost_tyrant 2
+INTERACTIVE_ROUTE World_NorthF5
+INTERACTIVE_ROUTE World_NorthF5 main_29_returning_warmth 0
+INTERACTIVE_ROUTE World_NorthF5 main_29_returning_warmth 1
+ENDING_ROUTE_PASS Main28–29; Lv17+613; 225T

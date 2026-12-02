@@ -1,3 +1,7 @@
+## 2026-12-02 · 마차 v4 보완본과 Chapter3 잔여 QA
+
+제품 651ac594 유지. 마차 ZIP/Manifest/SHA PASS, 도면상 2대·4석·별도 운전석 PASS. East/West 실제 PNG가 모두 왼쪽인 방향 FAIL, 제품 참고 원화 독립 PNG 미첨부와 램프 실측 PARTIAL, 적용 HOLD. 제품 원화를 이용한 430px 비교판 보관. Unity 6000.6.5f1 유료 스킬 24 PASS/1 FAIL(치유의 빛 II 400→401), 무료·거래·저장 회귀 35 PASS. Lv15 마도사·Lv17 사수 폭군 실전 승리. 실제 Main22~27 후 동일 저장의 Main28 전투 정지 재현. 기존 승리 Save에서 Main28~29 및 엔딩 저장 PASS. 단일 연속 완주 PARTIAL. #85 HOLD. [보고 및 증거](../../WagonV4_Chapter3_RemainingQA_20261202.md).
+
 ## 2026-12-02 · Chapter3 유료 스킬 상점
 
 제품 `651ac594`. 무료 시작 스킬 15종, 유료 신규 10종·강화 15종, 동료별 구매·자동 슬롯 승계·신규 미장착·6슬롯 무료 장착 유지. Main24 서릿길에서 시작하며 Main29 뒤 시작 마을·아르벨·지하묘지 안전 반경으로 확대. F4 제외. 구 v1은 보존하고 유료 파일을 원자 교체합니다. Unity 6000.6.5f1 거래·효과·입력·거점 표적 35 PASS, Lv19 투사 구매·복원 스킬을 사용한 폭군 실전 승리. 물리 입력 및 개별 효과·MP·쿨 전수 검증은 남았습니다. #85 HOLD, 원본 및 Chapter4 범위 보호. [구현·증거](../../Chapter3_SkillShop_Implementation_20261202.md).
