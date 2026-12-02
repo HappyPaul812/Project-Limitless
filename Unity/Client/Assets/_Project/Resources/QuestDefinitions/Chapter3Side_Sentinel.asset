@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter3Side_Sentinel
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: side_chapter3_sentinel
+  displayName: "\uc7a0\ub4e0 \uc218\ud638\uccb4\uc758 \uae30\ub85d"
+  description: "\ub3d9\ud1a0\uc758 \uade0\uc5f4\uc758 \uad6c\uc870\ubb3c\uc744 \uc870\uc0ac\ud574 \uc8fc\uc2dc\uaca0\uc2b5\ub2c8\uae4c? \uc548\uc804\ud574\uc9c4 \ub4a4 \ud754\uc801\ub9cc \uae30\ub85d\ud574 \uc624\uc138\uc694."
+  questType: 1
+  objectives:
+  - objectiveId: remains
+    description: "\ube59\uac01 \uc218\ud638\uccb4\uac00 \uc788\ub358 \uc790\ub9ac\uc758 \ud754\uc801\uc744 \uc870\uc0ac\ud558\uc138\uc694."
+    objectiveType: 3
+    targetId: northf5_side_sentinel_remains
+    requiredCount: 1
+  reward:
+    Experience: 145
+    Currency: 55
+    Items: []
+  prerequisiteQuestIds:
+  - main_26_vanishing_shelter
+  nextMainQuestId:
+  startNpcId: frostway-skill-shop
+  turnInNpcId: frostway-skill-shop
+  acceptanceDialogue: "\ub3d9\ud1a0\uc758 \uade0\uc5f4\uc758 \uad6c\uc870\ubb3c\uc744 \uc870\uc0ac\ud574 \uc8fc\uc2dc\uaca0\uc2b5\ub2c8\uae4c? \uc548\uc804\ud574\uc9c4 \ub4a4 \ud754\uc801\ub9cc \uae30\ub85d\ud574 \uc624\uc138\uc694."
+  insufficientDialogue: "\uc218\ud638\uccb4\uac00 \ud574\uacb0\ub41c \ub4a4 \ub0a8\uc740 \ud754\uc801\uc744 \ud655\uc778\ud574 \uc8fc\uc138\uc694."
+  completionDialogue: "\uc624\ub798\ub41c \uad6c\uc870\ubb3c\uc758 \uae30\ub85d\uc774\ub77c\u2026 \uadc0\ud55c \uc790\ub8cc\uad70\uc694. \uace0\ub9d9\uc2b5\ub2c8\ub2e4."
