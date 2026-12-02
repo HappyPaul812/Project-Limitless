@@ -1,3 +1,13 @@
+# 2026-12-02 / Issue #135 — 캐릭터 생성 2단계 공식 길 문장 오프라인 검수 시안
+
+- 상태: ART_PREVIEW / BROWSER_QA_PASS / USER_VISUAL_APPROVAL_PENDING / NOT_UNITY_APPLIED. 승인된 1단계 배경·타이틀 및 전임 브라우저 시안 레이아웃 재사용. 5종 선택 카드, 하단 상세·고유 능력 텍스트·비강제 추천 직업, 이전/다음 버튼. 기존 능력 설명은 전임 HTML 재사용, 최신 제품 수치 재검증 별도.
+- main e750e4548bc402c5336caccfe94f0905caff2254의 Unity/Client/Assets/_Project/Art/Characters/PathVisuals/ 실제 PNG 5종 직접 읽기·디코드: Symbols/PathSymbol_Vision.png c273d3dae605bca85edde7eaba8747ed530fdbed; Symbols/PathSymbol_Hearing.png d8c21bd15e34c24874e32942b15e984a1d740809; Intellectual/Path_Intellectual_Companion_Emblem.png 41177d9a44df784718029dfa1b31bf51b046fa48; Symbols/PathSymbol_Mobility.png 5abf7be0dc4f5d9a58738e975da55dc2a7484d23; EmotionalScar/Path_EmotionalScar_Heart.png 60cf9024c5cb769962fe72ec0ecabb9a7b3f38ef. 원화 재작화0. 시안 전용 80px 축소·64색 이내 양자화, 지적 비율 보정, 마음 외부 연결 검정 배경 마스킹. 제품 적용 시 기존 정본 Sprite 직접 참조 필수.
+- 실물: LIMITLESS_CharacterCreation_Step2_Offline.html 2949390 bytes SHA256 dc38b2a65a960b8b2304cd198cdd0ae571a2fbe9a9473f0507d2a2f3b1ae1ab7; LIMITLESS_CharacterCreation_Step2_Review.png 1648×928, 1424634 bytes SHA256 1a76d858d1e6a6613198c6978f385466e85b3f3551c042fd02172a9b7c13d74b. HTML 자체 이미지 포함. 대화 납품, GitHub 바이너리 업로드/F: 자동복사 아님.
+- Chromium HTML 내용 렌더 이미지5/5, 클릭 선택5/5, 좌우 선택/아래 다음 버튼 이동/Enter/ESC 안내 PASS, JS 오류0. 컨테이너 file:// 직접 열기 정책 차단으로 HTML 내용 주입 렌더로 검증. 물리 게임패드·Unity·실제 화면 전환/Save 미검증. 이전·다음은 시안 안내까지만.
+- 사용자 미술 승인 후 3단계 직업 선택. Codex 호출0/Unity 실행0/제품 적용0/main 변경0. 기존 원화/Save/입력·접근성 보호. #136 별도 승인 대기 유지.
+
+---
+
 # 2026-12-02 / Issue #135 — 캐릭터 생성 1단계 기본 정보 미술 승인
 
 - 대표 "좋아." 승인. 승인된 타이틀의 밝은 픽셀풍 배경과 남색·황금 프레임, 4단계 진행 표시, 남성/여성 카드, 이름 입력(한글/영문/숫자 1~12자), 다음 버튼의 미술 방향 승인. 시안은 GitHub 실제 Male/Female Base Walk 128 시트를 확인한 뒤 외형 참조로 그린 합성 시안이며 적용 시 기존 승인 Down Idle 원본 사용. 기존 성별+길+직업 자동 매핑 및 Save 보호. 실제 키보드/마우스/게임패드 입력·한글 IME·게임패드 이름 입력은 구현/검증 별도. 시안에는 이전 버튼이 없으므로 슬롯 복귀 경로는 후속 설계 검토. USER_VISUAL_APPROVED / PRODUCT_ASSET_PREPARATION_PENDING / NOT_UNITY_APPLIED. 다음 길 선택 5종, 기존 공식 PathSymbol/TraitIcon 및 비강제 추천 보존. Codex/Unity/main 변경0.
