@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
   questId: main_22_northwind_signs
   displayName: "\uBD81\uD48D\uC758 \uC9D5\uD6C4"
-  description: "Chapter3 \uCCAB \uD0D0\uD5D8. \uB300\uC0AC\uC640 \uC804\uD22C \uC218\uCE58\uB294 \uCCAB \uD50C\uB808\uC774 \uD504\uB85C\uD1A0\uD0C0\uC785\uC774\uBA70 \uC644\uB8CC \uBCF4\uC0C1\uC740 \uBBF8\uD655\uC815\uC73C\uB85C \uC9C0\uAE09\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
+  description: "\ubd81\ubd80 F1\uc5d0\uc11c \uc11c\ub9ac\uc640 \ub0a8\ud558 \ud754\uc801\uc744 \uc870\uc0ac\ud558\uace0 \uc548\uc804 \uc27c\ud130\uc5d0\uc11c \uacb0\uacfc\ub97c \uc815\ub9ac\ud558\uc138\uc694."
   questType: 0
   objectives:
   - objectiveId: enter_north_f1
@@ -43,8 +43,8 @@ MonoBehaviour:
     targetId: northf1_main22_shelter
     requiredCount: 1
   reward:
-    Experience: 0
-    Currency: 0
+    Experience: 110
+    Currency: 40
     Items: []
   prerequisiteQuestIds:
   - main_21_returning_warmth
