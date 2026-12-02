@@ -119,6 +119,16 @@ namespace ProjectLimitless.Battle
         /// 최대 HP보다 커지지 않도록 Math.Min으로 상한을 막으며, HP 0인 참가자는 부활 대상이 아니므로
         /// 0을 반환합니다. 피해·방어 계산은 TakeDamage에 그대로 남겨 회복 규칙과 서로 섞이지 않습니다.
         /// </summary>
+        internal bool Revive(float ratio)
+        {
+            if (IsAlive || ratio <= 0) return false;
+            CurrentHp = Math.Max(1, (int)Math.Ceiling(MaxHp * (double)ratio));
+            IsDefending = false;
+            ApplyTaunt(null, 0);
+            HpChanged?.Invoke();
+            return true;
+        }
+
         public int RecoverHp(int requestedAmount)
         {
             if (!IsAlive || requestedAmount <= 0) return 0;

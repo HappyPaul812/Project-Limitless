@@ -1,0 +1,6 @@
+Unity 6000.6.5f1
+Product 651ac5944dc1c6fb734c39bdade4eee27c192bc7
+Batch exit 0
+CH3_TYRANT_START Lv19 fighter purchased upgrades and fracture, recovery and hearth; allies=Synthetic Tyrant Test 208/0, 태온 258/0, 미엘 194/44; boss=1800
+CH3_TYRANT_HEARTH Synthetic Tyrant Test -> Synthetic Tyrant Test 2 to 0
+CH3_TYRANT_RESULT won=True bossHp=0 attacks=32 hearth=1 heals=2 fighterSkills=10 phaseTwo=True; Synthetic Tyrant Test HP116/MP0, 태온 HP230/MP0, 미엘 HP166/MP41

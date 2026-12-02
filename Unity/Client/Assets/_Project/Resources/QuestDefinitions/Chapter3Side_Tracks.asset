@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter3Side_Tracks
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: side_chapter3_tracks
+  displayName: "\ub3cc\uc544\uc624\uc9c0 \uc54a\ub294 \ubc1c\uc790\uad6d"
+  description: "\ub0a8\ucabd\uc73c\ub85c \ud5a5\ud55c \ubc1c\uc790\uad6d\uacfc \uba39\uc774 \ud754\uc801\uc744 \ucc3e\uc544\uc8fc\uc138\uc694."
+  questType: 1
+  objectives:
+  - objectiveId: tracks
+    description: "\ub0a8\ucabd\uc73c\ub85c \ud5a5\ud55c \ubc1c\uc790\uad6d\uc744 \uc870\uc0ac\ud558\uc138\uc694."
+    objectiveType: 3
+    targetId: northf1_side_tracks
+    requiredCount: 1
+  - objectiveId: food
+    description: "F2 \uc785\uad6c \uac00\uae4c\uc6b4 \uba39\uc774 \ud754\uc801\uc744 \uc870\uc0ac\ud558\uc138\uc694."
+    objectiveType: 3
+    targetId: northf2_side_food
+    requiredCount: 1
+  reward:
+    Experience: 95
+    Currency: 35
+    Items: []
+  prerequisiteQuestIds:
+  - main_23_southbound_traces
+  nextMainQuestId:
+  startNpcId: frostway-supply
+  turnInNpcId: frostway-supply
+  acceptanceDialogue: "\ub0a8\ucabd\uc73c\ub85c \ud5a5\ud55c \ubc1c\uc790\uad6d\uacfc \uba39\uc774 \ud754\uc801\uc744 \ucc3e\uc544\uc8fc\uc138\uc694."
+  insufficientDialogue: "\ub450 \ud754\uc801\uc744 \ubaa8\ub450 \ud655\uc778\ud574 \uc8fc\uc154\uc57c \ud574\uc694."
+  completionDialogue: "\uc9d0\uc2b9\ub4e4\uc774 \uc5b4\ub514\uc11c\ubd80\ud130 \ub0b4\ub824\uc624\ub294\uc9c0 \uc54c\uaca0\uad70\uc694. \uace0\ub9c8\uc6cc\uc694."

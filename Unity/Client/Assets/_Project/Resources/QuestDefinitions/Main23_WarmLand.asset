@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
   questId: main_23_southbound_traces
   displayName: "\uB530\uB73B\uD55C \uB545\uC744 \uB5A0\uB09C \uC790\uB4E4"
-  description: "\uCCAB \uD50C\uB808\uC774 \uC784\uC2DC \uB300\uC0AC\xB7\uBBF8\uD655\uC815 \uBCF4\uC0C1 \uBB34\uC9C0\uAE09. \uC815\uC2DD \uC218\uCE58\uC640 Voice ID\uB294 \uBCC4\uB3C4 \uC2B9\uC778."
+  description: "\ubd81\ud48d\uc758 \uc232 \uc2ec\ubd80\ub97c \uc870\uc0ac\ud558\uace0 \uc11c\ub9bf\uae38 \ub9c8\uc744\uc5d0 \ub3c4\ucc29\ud574 \uc548\uc804\uac70\uc810\uc744 \ub4f1\ub85d\ud558\uc138\uc694."
   questType: 0
   objectives:
   - objectiveId: reach_deep_north_f1
@@ -43,8 +43,8 @@ MonoBehaviour:
     targetId: frostway_main23_checkpoint
     requiredCount: 1
   reward:
-    Experience: 0
-    Currency: 0
+    Experience: 120
+    Currency: 45
     Items: []
   prerequisiteQuestIds:
   - main_22_northwind_signs

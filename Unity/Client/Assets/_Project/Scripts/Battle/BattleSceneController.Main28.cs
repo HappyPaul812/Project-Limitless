@@ -176,7 +176,7 @@ namespace ProjectLimitless.Battle
             }
             messageText.text = area ? "눈보라!" : "침묵하는 설원!";
             int percent = area ? 65 : 80;
-            int raw = statusEffects.ModifyOutgoingDamage(boss, (boss.Attack * percent + 99) / 100);
+            int raw = statusEffects.ModifyOutgoingDamage(boss, (boss.Attack * percent + 99) / 100, singleDirect: !area);
             foreach (var target in targets)
             {
                 int damage = pathTraits.ApplyDirectDamage(statusEffects, boss, target, raw, areaAttack: area);

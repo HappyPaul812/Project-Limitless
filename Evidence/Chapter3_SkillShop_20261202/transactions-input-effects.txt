@@ -1,0 +1,39 @@
+Unity 6000.6.5f1
+Product 651ac5944dc1c6fb734c39bdade4eee27c192bc7
+Batch exit 0
+SKILL_SHOP_PASS Main24 first village visit, level 1
+SKILL_SHOP_PASS approved product matrix
+SKILL_SHOP_PASS v1 default three free
+SKILL_SHOP_PASS zero balance
+SKILL_SHOP_PASS free Main24 guidance advances at zero currency
+SKILL_SHOP_PASS baseline v1 disk write
+SKILL_SHOP_PASS failed disk transaction
+SKILL_SHOP_PASS wallet/library/file unchanged after failure
+SKILL_SHOP_PASS new skill stays unequipped
+SKILL_SHOP_PASS upgrade inherits slot
+SKILL_SHOP_PASS duplicate purchase costs zero
+SKILL_SHOP_PASS paid writer uses distinct file
+SKILL_SHOP_PASS first transaction preserves v1 source
+SKILL_SHOP_PASS old writer cannot clobber paid Continue
+SKILL_SHOP_PASS Continue restores ownership, upgrade and wallet
+SKILL_SHOP_PASS independent recruited companion purchase
+SKILL_SHOP_PASS actual shop UI
+SKILL_SHOP_PASS formal Starter Village service after Main29
+SKILL_SHOP_PASS virtual keyboard J opens formal service
+SKILL_SHOP_PASS virtual gamepad RB closes shop
+SKILL_SHOP_PASS virtual mouse opens formal service
+SKILL_SHOP_PASS formal Arbel service after Main29
+SKILL_SHOP_PASS catacomb entrance safe radius
+SKILL_SHOP_PASS Field03 outside safe radius excluded
+SKILL_SHOP_PASS F4 excluded after Main29
+SKILL_SHOP_PASS shield bash 110 percent damage
+SKILL_SHOP_PASS shield bash overrides shock for one single direct hit and survives area calculation
+SKILL_SHOP_PASS emergency cover single 40 percent
+SKILL_SHOP_PASS life seed instant 10 percent
+SKILL_SHOP_PASS life seed two 15 percent ticks
+SKILL_SHOP_PASS revive 25 percent HP and MP12
+SKILL_SHOP_PASS fracture skill executes
+SKILL_SHOP_PASS finisher below half uses enhanced damage
+SKILL_SHOP_PASS onslaught rejects zero momentum
+SKILL_SHOP_PASS iron wall II 75 percent
+SKILL_SHOP_ALL_PASS

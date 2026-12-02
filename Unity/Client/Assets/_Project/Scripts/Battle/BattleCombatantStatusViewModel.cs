@@ -136,6 +136,7 @@ namespace ProjectLimitless.Battle
             // 아이콘 Asset이 없어도 `침묵 1` 텍스트가 HUD와 상세 팝업에 동일하게 남습니다.
             if (statusEffects?.HasSilence(combatant) == true)
                 markers.Add(new BattleStatusMarker("silence", "침묵", 1));
+            statusEffects?.AddChapter3StatusMarkers(combatant, markers);
             if (combatant.IsDefending) markers.Add(new BattleStatusMarker("defend", "방어"));
             if (combatant.ForcedTargetActionsRemaining > 0 && combatant.ForcedTarget != null && combatant.ForcedTarget.IsAlive)
                 markers.Add(new BattleStatusMarker("taunt", "도발", combatant.ForcedTargetActionsRemaining));

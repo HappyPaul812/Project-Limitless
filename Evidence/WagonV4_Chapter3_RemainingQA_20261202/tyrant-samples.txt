@@ -1,0 +1,8 @@
+[boss-mage] exit 0
+CH3_TYRANT_START Lv15 mage free skill and hearth; allies=Synthetic Tyrant Test 156/0, 태온 230/0, 미엘 174/44; boss=1800
+CH3_TYRANT_HEARTH 미엘 -> Synthetic Tyrant Test 2 to 0
+CH3_TYRANT_RESULT won=True bossHp=0 attacks=33 hearth=1 heals=2 fighterSkills=4 phaseTwo=True; Synthetic Tyrant Test HP105/MP0, 태온 HP202/MP0, 미엘 HP146/MP44
+[boss-ranged-retry] exit 0
+CH3_TYRANT_START Lv17 sharpshooter free skill and hearth; allies=Synthetic Tyrant Test 180/0, 태온 244/0, 폴 160/0; boss=1800
+CH3_TYRANT_HEARTH Synthetic Tyrant Test -> Synthetic Tyrant Test 2 to 0
+CH3_TYRANT_RESULT won=True bossHp=0 attacks=25 hearth=1 heals=0 fighterSkills=5 phaseTwo=True; Synthetic Tyrant Test HP44/MP0, 태온 HP244/MP0, 폴 HP160/MP0

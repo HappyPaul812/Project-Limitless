@@ -270,6 +270,16 @@ namespace ProjectLimitless.Core
                 ? "\n필요한 재료를 모두 모았습니다. 의뢰한 NPC에게 전달하세요." : "\n재료를 모아 의뢰한 NPC에게 전달하세요.");
         }
 
+        /// <summary>의뢰 선택 창에서는 선택한 조사 의뢰만 마칩니다. 같은 NPC의 메인 대화 목표는 진행하지 않습니다.</summary>
+        internal static bool TryTurnInInvestigation(string questId, string npcId)
+        {
+            if (!active.TryGetValue(questId, out var state) || state.Definition.QuestType != QuestType.Side ||
+                state.Definition.IsItemDelivery || state.CurrentObjective != null ||
+                string.IsNullOrEmpty(npcId) || state.Definition.TurnInNpcId != npcId) return false;
+            Complete(state);
+            return completed.Contains(questId);
+        }
+
         private static void Complete(QuestRuntimeState state)
         {
             // 보상을 먼저 원자적으로 지급해야 인벤토리 부족 시 완료 기록만 남는 손실을 피할 수 있습니다.

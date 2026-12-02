@@ -23,16 +23,19 @@ namespace ProjectLimitless.EditorTools
                 {
                     EditorGUILayout.LabelField($"슬롯 {slot}: {(File.Exists(path) ? Path.GetFileName(path) : "비어 있음")}");
                     using (new EditorGUI.DisabledScope(!File.Exists(path)))
-                        if (GUILayout.Button("삭제", GUILayout.Width(70)) && EditorUtility.DisplayDialog("저장 삭제", $"슬롯 {slot}을 삭제할까요?\n{path}", "삭제", "취소")) Delete(path);
+                        if (GUILayout.Button("삭제", GUILayout.Width(70)) && EditorUtility.DisplayDialog("저장 삭제", $"슬롯 {slot}을 삭제할까요?\n{path}", "삭제", "취소")) Delete(slot);
                 }
             }
             EditorGUILayout.Space();
             if (GUILayout.Button("모든 슬롯 삭제") && EditorUtility.DisplayDialog("모든 저장 삭제", "모든 캐릭터 슬롯의 저장 파일을 삭제할까요?", "모두 삭제", "취소"))
-                for (int slot = 1; slot <= GameSaveService.DefaultSaveSlotCount; slot++) Delete(GameSaveService.GetSaveFilePath(slot));
+                for (int slot = 1; slot <= GameSaveService.DefaultSaveSlotCount; slot++) Delete(slot);
             EditorGUILayout.HelpBox("기존 단일 저장 원본은 마이그레이션 확인을 위해 이 창에서 삭제하지 않습니다.", MessageType.Info);
         }
 
-        private static void Delete(string path) { if (!File.Exists(path)) return; File.Delete(path); Debug.Log($"테스트용 로컬 저장 파일을 삭제했습니다: {path}"); }
+        private static void Delete(int slot)
+        {
+            if (!GameSaveService.DeleteSlot(slot, out string error)) Debug.LogError(error);
+        }
     }
 }
 #endif

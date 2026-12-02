@@ -1,0 +1,155 @@
+using System;
+using System.Linq;
+using System.Reflection;
+using UnityEngine;
+using ProjectLimitless.Core;
+using ProjectLimitless.Battle;
+
+public static class Chapter3PaidMatrixAudit
+{
+    public static void Run()
+    {
+        string[] jobs = {"guardian","healer","sharpshooter","fighter","mage"};
+        int[][] mp = {new[]{0,0,0,0,0},new[]{12,8,6,10,5},new[]{0,0,0,0,0},new[]{0,0,0,0,0},new[]{0,0,0,0,0}};
+        int[][] cd = {new[]{2,3,2,4,4},new[]{4,3,0,3,2},new[]{3,3,2,2,3},new[]{2,3,2,0,0},new[]{2,2,3,3,4}};
+        int pass = 0, fail = 0;
+        var defs = Resources.LoadAll<JobDefinition>("JobDefinitions");
+        for(int j=0;j<jobs.Length;j++)
+        {
+            var job=defs.Single(x=>x.JobId==jobs[j]);
+            var offers=Chapter3SkillCatalog.ForJob(job);
+            if (BattleSkillCatalog.GetSkills(job).Count!=3 || offers.Count!=5) throw new Exception(jobs[j]);
+            for(int i=0;i<offers.Count;i++)
+            {
+                var skill=offers[i].Skill;
+                if (Environment.GetCommandLineArgs().Contains("-qaRetry") && !new[]{
+                    "healer_healing_light_ii","healer_cleanse_ii","sharpshooter_arrow_rain_ii","mage_thunderbolt_ii"}.Contains(skill.Id)) continue;
+                try
+                {
+                    Check(skill.MpCost==mp[j][i] && skill.CooldownTurns==cd[j][i],"approved MP/CD");
+                    Test(skill,mp[j][i],cd[j][i]);
+                    pass++;
+                    Debug.Log($"PAID_MATRIX_PASS {skill.Id} mp={mp[j][i]} cd={cd[j][i]}");
+                }
+                catch(Exception e){fail++;Debug.LogError($"PAID_MATRIX_FAIL {skill.Id} {e.GetBaseException().Message}");}
+            }
+        }
+        Debug.Log($"PAID_MATRIX_TOTAL pass={pass} fail={fail}");
+        if(fail!=0) throw new Exception("Paid matrix mismatches");
+    }
+
+    private static void Test(BattleSkillDefinition skill,int mp,int cd)
+    {
+        var statuses=new BattleStatusEffectRuntime(new ColdStatusCandidateRules(ColdReapplicationRule.RefreshToTwo, null, false));
+        var queue=new BattleSkillCooldowns();
+        var momentum=new BattleFighterResourceRuntime();
+        var executor=new BattleSkillExecutor(queue,statuses,momentum);
+        Combatant Unit(string n,BattleSide side,int column=0) => new Combatant(n,n,side,new FormationSlot(FormationRow.Front,column),1000,100,10,0,TargetRangeType.MeleePhysical,true,boss:side==BattleSide.Enemies,maxMp:80);
+        var own=Unit("fixture_actor",BattleSide.Allies);
+        var ally=Unit("fixture_ally",BattleSide.Allies,1);
+        var foe=Unit("fixture_enemy",BattleSide.Enemies);
+        var foes=new Formation(BattleSide.Enemies); foes.Place(foe);
+        var other=Unit("fixture_enemy2",BattleSide.Enemies,1);
+        var method=typeof(BattleSkillExecutor).GetMethod("ExecuteChapter3",BindingFlags.Instance|BindingFlags.NonPublic);
+        bool Cast(Combatant target)=>(bool)method.Invoke(executor,new object[]{own,target,skill,null});
+        int Damage()=>1000-foe.CurrentHp;
+        switch(skill.EffectType)
+        {
+            case BattleSkillEffectType.ShieldBash:
+                Check(Cast(foe)&&Damage()==110 && statuses.ModifyOutgoingDamage(foe,100,true)==80,"bash");break;
+            case BattleSkillEffectType.EmergencyCover:
+                Check(Cast(ally)&&statuses.ApplyIncomingDamage(ally,100,BattleDamageOrigin.DirectCombatAction)==60,"cover");break;
+            case BattleSkillEffectType.Taunt:
+                Check(executor.Execute(own,skill,foes,out _)&&foe.ForcedTarget==own&&foe.ForcedTargetActionsRemaining==2,"taunt");break;
+            case BattleSkillEffectType.GuardianIronWall:
+                Check(executor.ExecuteGuardianIronWall(own,skill,out _)&&statuses.ApplyIncomingDamage(own,100,BattleDamageOrigin.DirectCombatAction)==25,"iron");
+                executor.RegisterCooldownAfterSuccessfulUse(own,skill);break;
+            case BattleSkillEffectType.GuardianCoverAllies:
+                Check(executor.ExecuteGuardianCover(own,skill,out _)&&statuses.GetGuardianCoverMaximumBudget(own)==500,"vow");
+                executor.RegisterCooldownAfterSuccessfulUse(own,skill);break;
+            case BattleSkillEffectType.Revive:
+                ally.TakeDamage(1000);Check(Cast(ally)&&ally.CurrentHp==250,"revive");break;
+            case BattleSkillEffectType.LifeSeed:
+                ally.TakeDamage(600);Check(Cast(ally)&&ally.CurrentHp==500,"seed immediate");
+                statuses.BeginActorAction(ally);statuses.BeginActorAction(ally);statuses.BeginActorAction(ally);
+                Check(ally.CurrentHp==800,"seed two ticks");break;
+            case BattleSkillEffectType.SingleAllyHeal:
+                ally.TakeDamage(600);
+                bool healingOk = executor.ExecuteSingleAllyHeal(own,ally,skill,out int healed,out string healingMessage);
+                Check(healingOk && healed==400,"light actual="+healed+" "+healingMessage);break;
+            case BattleSkillEffectType.AreaAllyHeal:
+                ally.TakeDamage(600);own.TakeDamage(600);
+                Check(executor.ExecuteAreaAllyHeal(own,new[]{own,ally},skill,out var amounts,out _)&&amounts.SequenceEqual(new[]{250,250}),"wave");
+                executor.RegisterCooldownAfterSuccessfulUse(own,skill);break;
+            case BattleSkillEffectType.RemoveAllHarmfulStatuses:
+                statuses.ApplyOverheat(ally);statuses.ApplyOrRefreshShock(ally);statuses.TryApplyChill(ally);
+                statuses.TryApplyFrostbite(ally);statuses.ApplyFrozenNecrosis(foe,ally);
+                Check(executor.ExecuteSingleAllyCleanse(own,ally,skill,out _,out _)&&!statuses.HasShock(ally)&&
+                  statuses.GetChillRemaining(ally)==0&&statuses.GetFrostbiteRemaining(ally)==0&&statuses.GetOverheatStacks(ally)==0&&statuses.GetFrozenNecrosisStacks(ally)==1,"cleanse scope");
+                executor.RegisterCooldownAfterSuccessfulUse(own,skill);break;
+            case BattleSkillEffectType.FinisherShot:
+                Check(Cast(foe)&&Damage()==125,"finisher above 50");
+                var high=Unit("fixture_high",BattleSide.Enemies);high.TakeDamage(500);
+                Check(CastFresh(own,high,skill,statuses,momentum,method)&&high.CurrentHp==295,"finisher at 50");break;
+            case BattleSkillEffectType.CoordinationShot:
+                Check(Cast(foe)&&Damage()==130,"coordination");
+                var assault=Chapter3SkillCatalog.ForJob(Resources.LoadAll<JobDefinition>("JobDefinitions").Single(x=>x.JobId=="sharpshooter"))[4].Skill;
+                Check(executor.ExecuteSingleBeastPhysicalAttack(own,foe,assault,out int marked,out _)&&marked==260,"mark then assault");break;
+            case BattleSkillEffectType.SingleRangedPhysicalAttack:
+                Check(executor.ExecuteSingleRangedPhysicalAttack(own,foe,skill,out int aim,out _)&&aim==185,"aim");break;
+            case BattleSkillEffectType.AreaRangedPhysicalAttack:
+                Check(executor.ExecuteAreaRangedPhysicalAttack(own,new[]{foe,other},skill,out var arrows,out _)&&arrows.SequenceEqual(new[]{135,135}),"arrows");
+                executor.RegisterCooldownAfterSuccessfulUse(own,skill);break;
+            case BattleSkillEffectType.SingleBeastPhysicalAttack:
+                Check(executor.ExecuteSingleBeastPhysicalAttack(own,foe,skill,out int hit,out _)&&hit==200,"assault");break;
+            case BattleSkillEffectType.FractureSlash:
+                Check(Cast(foe)&&Damage()==130,"fracture");
+                var modifier=typeof(BattleStatusEffectRuntime).GetMethod("ApplyChapter3DirectModifiers",BindingFlags.Instance|BindingFlags.NonPublic);
+                int Apply()=> (int)modifier.Invoke(statuses,new object[]{own,foe,100,false,false});
+                Check(Apply()==115&&Apply()==100,"fracture single consumption");break;
+            case BattleSkillEffectType.Onslaught:
+                momentum.AddMomentum(own,2);Check(Cast(foe)&&Damage()==170&&momentum.GetMomentum(own)==1,"onslaught");break;
+            case BattleSkillEffectType.SingleMeleePhysicalAttackWithMomentumGain:
+                for(int n=0;n<3;n++)
+                {
+                    Check(executor.ExecuteSingleMeleePhysicalAttackWithMomentumGain(own,foe,skill,out int strike,out _)&&strike==165,"nando");
+                    Check(queue.GetRemaining(own,skill.Id)==(n==2?cd:0),"nando cooldown sequence");
+                }
+                Check(momentum.GetMomentum(own)==3,"nando momentum");break;
+            case BattleSkillEffectType.SingleMeleePhysicalAttackConsumingMomentum:
+                for(int n=0;n<4;n++)
+                {
+                    var target=Unit("fixture_crit",BattleSide.Enemies);momentum.AddMomentum(own,n);
+                    Check(executor.ExecuteSingleMeleePhysicalAttackConsumingMomentum(own,target,skill,out int crit,out int spent,out _) &&
+                        crit==new[]{110,145,180,220}[n]&&spent==n&&momentum.GetMomentum(own)==0,"critical tiers");
+                }break;
+            case BattleSkillEffectType.AreaMeleePhysicalAttackWithMomentumGain:
+                Check(executor.ExecuteAreaMeleePhysicalAttackWithMomentumGain(own,new[]{foe,other},skill,out var whirl,out int gain,out _)
+                    &&whirl.SequenceEqual(new[]{95,95})&&gain==2,"whirlwind");break;
+            case BattleSkillEffectType.Warmth:
+                statuses.TryApplyChill(ally);statuses.TryApplyFrostbite(ally);
+                Check(Cast(ally)&&statuses.GetChillRemaining(ally)==0&&statuses.GetFrostbiteRemaining(ally)>0,"warmth narrow scope");break;
+            case BattleSkillEffectType.ElementalResonance:
+                Check(Cast(foe)&&Damage()==125,"resonance raw");
+                statuses.ApplyOrRefreshShock(other);
+                Check(CastFresh(own,other,skill,statuses,momentum,method)&&other.CurrentHp==820,"resonance with shock");break;
+            case BattleSkillEffectType.SingleMagicAttackWithBurn:
+                Check(executor.ExecuteSingleMagicAttackWithBurn(own,foe,skill,out int fire,out _)&&fire==185&&statuses.GetBurnRemaining(foe)==2,"fire and two ticks");break;
+            case BattleSkillEffectType.AreaMagicAttackWithShock:
+                Check(executor.ExecuteAreaMagicAttackWithShock(own,new[]{foe,other},skill,out var thunder,out _)
+                    &&thunder.SequenceEqual(new[]{105,105})&&statuses.ModifyOutgoingDamage(foe,100)==85,"thunder and shock");
+                executor.RegisterCooldownAfterSuccessfulUse(own,skill);break;
+            case BattleSkillEffectType.SelfDamageReduction:
+                Check(executor.ExecuteSelfDamageReduction(own,skill,out _)&&statuses.ApplyIncomingDamage(own,100,BattleDamageOrigin.DirectCombatAction)==35,"gaia");
+                executor.RegisterCooldownAfterSuccessfulUse(own,skill);break;
+            default:throw new Exception("missing test path "+skill.Id);
+        }
+        Check(own.CurrentMp==80-mp,"actual MP change, remaining="+own.CurrentMp);
+        Check(queue.GetRemaining(own,skill.Id)==cd,"actual cooldown, remaining="+queue.GetRemaining(own,skill.Id));
+    }
+
+    private static bool CastFresh(Combatant a,Combatant t,BattleSkillDefinition s,BattleStatusEffectRuntime statuses,
+        BattleFighterResourceRuntime resource,MethodInfo method)=>(bool)method.Invoke(
+            new BattleSkillExecutor(new BattleSkillCooldowns(),statuses,resource),new object[]{a,t,s,null});
+    private static void Check(bool b,string label){if(!b)throw new Exception(label);}
+}

@@ -19,6 +19,7 @@ namespace ProjectLimitless.World
         private static readonly Vector2 Center = new Vector2(.55f, -3.65f);
         private const float ActivationRadius = 3.3f;
         private bool playerInside;
+        internal static bool Contains(Vector2 position) => (position - Center).sqrMagnitude <= ActivationRadius * ActivationRadius;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
@@ -63,8 +64,7 @@ namespace ProjectLimitless.World
         private void Update()
         {
             PlayerController player = FindAnyObjectByType<PlayerController>();
-            bool inside = player != null && Vector2.SqrMagnitude((Vector2)player.transform.position - Center)
-                <= ActivationRadius * ActivationRadius;
+            bool inside = player != null && Contains(player.transform.position);
             if (inside != playerInside)
                 ProjectLimitless.Audio.BgmPlaybackService.Instance?.SetSafeZoneMusic(inside);
             if (!inside) { playerInside = false; return; }

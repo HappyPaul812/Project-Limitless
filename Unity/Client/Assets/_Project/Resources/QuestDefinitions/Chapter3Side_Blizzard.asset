@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter3Side_Blizzard
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: side_chapter3_blizzard
+  displayName: "\ub208\ubcf4\ub77c \uc18d\uc758 \uae38\uc7a1\uc774"
+  description: "\ubc14\ub78c\uc758 \ubc29\ud5a5\uacfc \ube5b\uc744 \uc0b4\ud3b4\ubcfc \ud45c\uc2dd\uc5d0 \uc11c\ub9ac\uae43\uacfc \ub208\ud3ed\ud48d \uacb0\uc815\uc774 \ud558\ub098\uc529 \ud544\uc694\ud574\uc694."
+  questType: 1
+  objectives:
+  - objectiveId: feather
+    description: "\uc11c\ub9ac\uae43"
+    objectiveType: 5
+    targetId: material_frost_owl_frost_feather
+    requiredCount: 1
+  - objectiveId: crystal
+    description: "\ub208\ud3ed\ud48d \uacb0\uc815"
+    objectiveType: 5
+    targetId: material_blizzard_wisp_blizzard_crystal
+    requiredCount: 1
+  reward:
+    Experience: 135
+    Currency: 50
+    Items: []
+  prerequisiteQuestIds:
+  - main_26_vanishing_shelter
+  nextMainQuestId:
+  startNpcId: frostway-supply
+  turnInNpcId: frostway-supply
+  acceptanceDialogue: "\ubc14\ub78c\uc758 \ubc29\ud5a5\uacfc \ube5b\uc744 \uc0b4\ud3b4\ubcfc \ud45c\uc2dd\uc5d0 \uc11c\ub9ac\uae43\uacfc \ub208\ud3ed\ud48d \uacb0\uc815\uc774 \ud558\ub098\uc529 \ud544\uc694\ud574\uc694."
+  insufficientDialogue: "\ub450 \uc7ac\ub8cc\ub97c \ud558\ub098\uc529 \ubd80\ud0c1\ub4dc\ub824\uc694."
+  completionDialogue: "\uc774\uc81c \ub208\uc774 \ubab0\uc544\uccd0\ub3c4 \ubc29\ud5a5\uc744 \ud310\ub2e8\ud560 \uc790\ub8cc\uac00 \uc0dd\uacbc\uc5b4\uc694."

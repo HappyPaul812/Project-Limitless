@@ -23,7 +23,8 @@ namespace ProjectLimitless.Battle
         SelfDamageReduction,
         GuardianIronWall,
         GuardianCoverAllies,
-        RemoveAllHarmfulStatuses
+        RemoveAllHarmfulStatuses,
+        ShieldBash, EmergencyCover, Revive, LifeSeed, FinisherShot, CoordinationShot, FractureSlash, Onslaught, Warmth, ElementalResonance
     }
 
     /// <summary>
@@ -48,7 +49,7 @@ namespace ProjectLimitless.Battle
             int attackDamagePercent = 0, string iconId = null, string targetDescription = null,
             string effectDescription = null, string typeDescription = null, string durationDescription = null,
             IReadOnlyList<int> momentumDamagePercents = null, BattleSkillTargetRange targetRange = BattleSkillTargetRange.None,
-            int burnDamagePercent = 0, int mpCost = 0)
+            int burnDamagePercent = 0, int mpCost = 0, int strength = 0, int exactMaxHpHealPercent = 0)
         {
             Id = id ?? string.Empty;
             DisplayName = displayName ?? string.Empty;
@@ -68,6 +69,8 @@ namespace ProjectLimitless.Battle
             TargetRange = targetRange;
             BurnDamagePercent = Math.Max(0, burnDamagePercent);
             MpCost = Math.Max(0, mpCost);
+            Strength = strength;
+            ExactMaxHpHealPercent = exactMaxHpHealPercent;
         }
 
         public string Id { get; }
@@ -106,6 +109,8 @@ namespace ProjectLimitless.Battle
         /// <summary>화상 한 번이 명중 당시 공격력의 몇 %인지 나타냅니다. 30이면 당시 Attack의 30%입니다.</summary>
         public int BurnDamagePercent { get; }
         public int MpCost { get; }
+        public int Strength { get; }
+        public int ExactMaxHpHealPercent { get; }
     }
 
     /// <summary>
@@ -378,6 +383,14 @@ namespace ProjectLimitless.Battle
         /// 회심의 일격이 피해 배율을 정한 뒤 기세를 전부 소비할 때 사용합니다. 이 메서드는 난도 쿨타임이나
         /// 직접 사용 횟수를 건드리지 않으므로, 기세를 0으로 만들어도 이미 시작된 난도 쿨타임은 유지됩니다.
         /// </summary>
+        internal bool TrySpendMomentum(Combatant actor)
+        {
+            int current = GetMomentum(actor);
+            if (current <= 0) return false;
+            momentumByActor[actor] = current - 1;
+            return true;
+        }
+
         public int ConsumeAllMomentum(Combatant actor)
         {
             int consumed = GetMomentum(actor);
@@ -480,12 +493,14 @@ namespace ProjectLimitless.Battle
 
         private sealed class GaiaWallState
         {
+            public int Reduction;
             public int RemainingActions;
             public bool IgnoreCurrentActionCompletion;
         }
 
         private sealed class IronWallState
         {
+            public int Reduction;
             public int RemainingActions;
             public bool IgnoreCurrentActionCompletion;
         }
@@ -595,11 +610,12 @@ namespace ProjectLimitless.Battle
         /// 가이아 웰은 다른 아군을 대신 막거나 적의 대상을 바꾸는 기술이 아니라 마도사 자신에게만 붙는
         /// 피해 감소 상태입니다. Combatant를 키로 저장하므로 다른 참가자의 행동에는 남은 횟수가 줄지 않습니다.
         /// </summary>
-        public void ApplyGaiaWall(Combatant target, int protectedActions)
+        public void ApplyGaiaWall(Combatant target, int protectedActions, int reduction = 60)
         {
             if (target == null || !target.IsAlive || protectedActions <= 0) return;
             gaiaWalls[target] = new GaiaWallState
             {
+                Reduction = reduction,
                 RemainingActions = protectedActions,
                 // 상태를 건 현재 행동은 "다음 2회"에 포함되지 않으므로 첫 완료 알림만 건너뜁니다.
                 IgnoreCurrentActionCompletion = true
@@ -614,11 +630,12 @@ namespace ProjectLimitless.Battle
         /// 받아내는 탱커가 위험한 순간을 버티는 직업 고유 선택지이기 때문이며, 대신 4턴 재사용 제한을 둡니다.
         /// 사용한 현재 행동은 "다음 2회 행동"에 포함하지 않아 처음부터 철벽 2를 온전히 보장합니다.
         /// </summary>
-        public void ApplyIronWall(Combatant target, int protectedActions)
+        public void ApplyIronWall(Combatant target, int protectedActions, int reduction = 70)
         {
             if (target == null || !target.IsAlive || protectedActions <= 0) return;
             ironWalls[target] = new IronWallState
             {
+                Reduction = reduction,
                 RemainingActions = protectedActions,
                 IgnoreCurrentActionCompletion = true
             };
@@ -634,10 +651,10 @@ namespace ProjectLimitless.Battle
         /// 수호자와 이전 예산만 저장합니다. 보호 대상 배열이나 세 자리 슬롯을 저장하지 않으므로 실제 피격
         /// 순간 같은 진영·생존·수호자 자신 제외 조건을 판정하며 6명 이상 파티도 같은 코드로 처리합니다.
         /// </summary>
-        public bool ApplyGuardianCover(Combatant guardian)
+        public bool ApplyGuardianCover(Combatant guardian, int budgetPercent = 40)
         {
             if (guardian == null || !guardian.IsAlive) return false;
-            int budget = (int)Math.Max(1L, ((long)Math.Max(1, guardian.MaxHp) * 40L + 99L) / 100L);
+            int budget = (int)Math.Max(1L, ((long)Math.Max(1, guardian.MaxHp) * budgetPercent + 99L) / 100L);
             guardianCovers[guardian.Side] = new GuardianCoverState
             {
                 Guardian = guardian,
@@ -661,6 +678,7 @@ namespace ProjectLimitless.Battle
         public void BeginActorAction(Combatant actor)
         {
             if (actor == null) return;
+            TickLifeSeed(actor);
             if (guardianCovers.TryGetValue(actor.Side, out GuardianCoverState state) && state.Guardian == actor)
                 guardianCovers.Remove(actor.Side);
         }
@@ -728,6 +746,8 @@ namespace ProjectLimitless.Battle
                 }
             }
 
+            if (origin == BattleDamageOrigin.DirectCombatAction && !interception.HasValue && CanEmergencyCover(target) && emergencyCovers.Remove(target))
+                damageAfterCover = (int)(((long)damageAfterCover * 60 + 99) / 100);
             bool coveredByIceShell = origin == BattleDamageOrigin.DirectCombatAction && iceShellOwner == target;
             if (coveredByIceShell) damageAfterCover = damageAfterCover / 2 + damageAfterCover % 2;
             int appliedDamage = ApplyPersonalDefense(target, damageAfterCover);
@@ -749,19 +769,21 @@ namespace ProjectLimitless.Battle
                 // 철벽 70%와 공용 방어 50%를 곱하면 의도보다 지나치게 강해지고 UI 설명과 실제 결과도
                 // 달라집니다. 따라서 원시 피해의 30%만 기존 올림·최소 1 규칙으로 계산한 뒤,
                 // TakeDamage에는 공용 방어를 적용하지 말라고 알려 언제나 10→3 한 번만 감소시킵니다.
-                int ironWallDamage = (int)Math.Max(1L, ((long)Math.Max(1, rawDamage) * 30L + 99L) / 100L);
+                int ironWallDamage = (int)Math.Max(1L, ((long)Math.Max(1, rawDamage) * (100 - ironWalls[target].Reduction) + 99L) / 100L);
                 return target.TakeDamage(ironWallDamage, applyDefending: false);
             }
             if (GetGaiaWallRemaining(target) <= 0) return target.TakeDamage(rawDamage);
-            int reducedDamage = (int)Math.Max(1L, ((long)Math.Max(1, rawDamage) * 40L + 99L) / 100L);
+            int reducedDamage = (int)Math.Max(1L, ((long)Math.Max(1, rawDamage) * (100 - gaiaWalls[target].Reduction) + 99L) / 100L);
             return target.TakeDamage(reducedDamage, applyDefending: false);
         }
 
         /// <summary>감전된 행동자의 모든 공격 피해를 85%로 만든 뒤 기존 TakeDamage로 넘길 값입니다.</summary>
-        public int ModifyOutgoingDamage(Combatant source, int rawDamage)
+        public int ModifyOutgoingDamage(Combatant source, int rawDamage, bool singleDirect = false)
         {
-            if (rawDamage <= 0 || !HasShock(source)) return rawDamage;
-            return (int)Math.Max(1L, ((long)rawDamage * 85L + 99L) / 100L);
+            if (rawDamage <= 0) return rawDamage;
+            // 원시값에서 한 번만 반올림합니다. 방패 강타가 있으면 감전보다 큰 20%만 적용합니다.
+            int retained = singleDirect && source != null && shieldBashes.Remove(source) ? 80 : HasShock(source) ? 85 : 100;
+            return (int)Math.Max(1L, ((long)rawDamage * retained + 99L) / 100L);
         }
 
         /// <summary>
@@ -773,6 +795,7 @@ namespace ProjectLimitless.Battle
         {
             if (actor == null) return;
             shockedTargets.Remove(actor);
+            CompleteChapter3Action(actor);
             silencedTargets.Remove(actor);
 
             CompleteOpportunityDurations(actor, true);
@@ -979,7 +1002,7 @@ namespace ProjectLimitless.Battle
     }
 
     /// <summary>스킬 사용 가능 판정과 실제 효과 실행을 UI 코드 밖에서 처리합니다.</summary>
-    public sealed class BattleSkillExecutor
+    public sealed partial class BattleSkillExecutor
     {
         private readonly BattleSkillCooldowns cooldowns;
         private readonly BattleStatusEffectRuntime statusEffects;
@@ -1052,18 +1075,18 @@ namespace ProjectLimitless.Battle
             cooldowns.Start(actor, skill.Id, skill.CooldownTurns);
         }
 
-        private int CalculateOutgoingAttackDamage(Combatant actor, int damagePercent)
+        private int CalculateOutgoingAttackDamage(Combatant actor, int damagePercent, bool singleDirect = true)
         {
             long scaledDamage = (long)actor.Attack * damagePercent;
             int rawDamage = (int)Math.Max(1L, (scaledDamage + 99L) / 100L);
-            return statusEffects.ModifyOutgoingDamage(actor, rawDamage);
+            return statusEffects.ModifyOutgoingDamage(actor, rawDamage, singleDirect);
         }
 
-        private int ApplyDamage(Combatant actor, Combatant target, int rawDamage, bool areaAttack = false)
+        private int ApplyDamage(Combatant actor, Combatant target, int rawDamage, bool areaAttack = false, bool assault = false)
         {
             return pathTraits == null
-                ? statusEffects.ApplyIncomingDamage(target, rawDamage, BattleDamageOrigin.DirectCombatAction)
-                : pathTraits.ApplyDirectDamage(statusEffects, actor, target, rawDamage, areaAttack);
+                ? statusEffects.ApplyIncomingDamage(target, statusEffects.ApplyChapter3DirectModifiers(actor, target, rawDamage, areaAttack, assault), BattleDamageOrigin.DirectCombatAction, areaAttack)
+                : pathTraits.ApplyDirectDamage(statusEffects, actor, target, rawDamage, areaAttack, assault);
         }
 
         public bool Execute(Combatant actor, BattleSkillDefinition skill, Formation opponents, out string message)
@@ -1116,7 +1139,10 @@ namespace ProjectLimitless.Battle
 
             // Ceiling은 소수점이 생겼을 때 항상 올림합니다. 예를 들어 최대 HP 101의 35%인 35.35는
             // 36으로 안정적으로 정수화하며, Combatant.RecoverHp가 남은 빈 HP보다 많이 채워지지 않게 막습니다.
-            int requestedHp = Math.Max(1, (int)Math.Ceiling(target.MaxHp * skill.MaxHpHealRatio));
+            // 정수 퍼센트로 승인된 치유의 빛 II는 부동소수점 오차로 정수 경계에서 1이 더해지지 않게 합니다.
+            int requestedHp = skill.ExactMaxHpHealPercent > 0
+                ? Math.Max(1, (int)(((long)target.MaxHp * skill.ExactMaxHpHealPercent + 99) / 100))
+                : Math.Max(1, (int)Math.Ceiling(target.MaxHp * skill.MaxHpHealRatio));
             actor.SpendMp(skill.MpCost);
             recoveredHp = target.RecoverHp(pathTraits?.ModifyDirectHealing(actor, target, requestedHp) ?? requestedHp);
             if (recoveredHp <= 0)
@@ -1146,13 +1172,20 @@ namespace ProjectLimitless.Battle
                 message = "살아 있는 아군만 정화할 수 있습니다.";
                 return false;
             }
-            if (statusEffects.GetHarmfulStatuses(target).Count == 0)
+            if (statusEffects.GetHarmfulStatuses(target).Count == 0 &&
+                (skill.Strength == 0 || !statusEffects.HasChapter3Cleansable(target)))
             {
                 message = "정화할 해로운 상태가 없습니다.";
                 return false;
             }
 
             removedCount = statusEffects.RemoveAllHarmfulStatuses(target);
+            if (skill.Strength > 0)
+            {
+                if (statusEffects.RemoveOverheat(target)) removedCount++;
+                if (statusEffects.RemoveChill(target)) removedCount++;
+                if (statusEffects.RemoveFrostbite(target)) removedCount++;
+            }
             if (removedCount <= 0)
             {
                 message = "정화할 해로운 상태가 없습니다.";
@@ -1258,7 +1291,7 @@ namespace ProjectLimitless.Battle
                 && BeastCompanionService.GetEquippedId(actor.Id) == "heatwind_hawk"
                 && target.Slot.Row == FormationRow.Rear)
                 rawDamage = (int)Math.Max(1L, ((long)rawDamage * 110L + 99L) / 100L);
-            damage = ApplyDamage(actor, target, rawDamage);
+            damage = ApplyDamage(actor, target, rawDamage, assault: true);
 
             // 이 값은 다른 참가자의 행동에는 줄지 않고, 사수 자신의 행동 시작에만 3→2→1→0으로 감소합니다.
             cooldowns.Start(actor, skill.Id, skill.CooldownTurns);
@@ -1271,7 +1304,7 @@ namespace ProjectLimitless.Battle
             if (target.IsAlive && BeastCompanionService.IsSharpshooter(actor.Id)
                 && BeastCompanionService.GetEquippedId(actor.Id) == "soot_hound")
             {
-                statusEffects.ApplyOrRefreshBurn(target, CalculateOutgoingAttackDamage(actor, 30), 2);
+                statusEffects.ApplyOrRefreshBurn(target, CalculateOutgoingAttackDamage(actor, 30, singleDirect: false), 2);
                 message += " 화상을 적용했다.";
             }
             return true;
@@ -1300,7 +1333,7 @@ namespace ProjectLimitless.Battle
             // 즉발 피해로 쓰러진 대상에게는 이후 행동도 없으므로 화상을 남기지 않습니다.
             if (target.IsAlive)
             {
-                int storedBurnDamage = CalculateOutgoingAttackDamage(actor, skill.BurnDamagePercent);
+                int storedBurnDamage = CalculateOutgoingAttackDamage(actor, skill.BurnDamagePercent, singleDirect: false);
                 statusEffects.ApplyOrRefreshBurn(target, storedBurnDamage, skill.EffectDuration, useMageFireballVisual: true);
             }
 
@@ -1401,7 +1434,7 @@ namespace ProjectLimitless.Battle
                 return false;
             }
 
-            int rawDamage = CalculateOutgoingAttackDamage(actor, skill.AttackDamagePercent);
+            int rawDamage = CalculateOutgoingAttackDamage(actor, skill.AttackDamagePercent, singleDirect: false);
             int[] appliedDamages = new int[livingEnemies.Length];
             for (int index = 0; index < livingEnemies.Length; index++)
                 appliedDamages[index] = ApplyDamage(actor, livingEnemies[index], rawDamage, areaAttack: true);
@@ -1440,7 +1473,7 @@ namespace ProjectLimitless.Battle
 
             // 다른 퍼센트 공격과 같은 올림 정책입니다. 예를 들어 Attack 12는
             // (12×120+99)/100 = 15가 되며, TakeDamage가 방어 중 50% 감소를 그대로 담당합니다.
-            int rawDamage = CalculateOutgoingAttackDamage(actor, skill.AttackDamagePercent);
+            int rawDamage = CalculateOutgoingAttackDamage(actor, skill.AttackDamagePercent, singleDirect: false);
             int[] appliedDamages = new int[livingEnemies.Length];
             for (int index = 0; index < livingEnemies.Length; index++)
                 appliedDamages[index] = ApplyDamage(actor, livingEnemies[index], rawDamage, areaAttack: true);
@@ -1473,7 +1506,7 @@ namespace ProjectLimitless.Battle
                 return false;
             }
 
-            int rawDamage = CalculateOutgoingAttackDamage(actor, skill.AttackDamagePercent);
+            int rawDamage = CalculateOutgoingAttackDamage(actor, skill.AttackDamagePercent, singleDirect: false);
             int[] appliedDamages = new int[livingEnemies.Length];
             for (int index = 0; index < livingEnemies.Length; index++)
                 appliedDamages[index] = ApplyDamage(actor, livingEnemies[index], rawDamage, areaAttack: true);
@@ -1513,8 +1546,9 @@ namespace ProjectLimitless.Battle
                 return false;
             }
 
-            statusEffects.ApplyGaiaWall(actor, skill.EffectDuration);
-            message = $"{actor.DisplayName}의 {skill.DisplayName}! 다음 {skill.EffectDuration}회 행동 동안 받는 피해 60% 감소.";
+            int reduction = skill.Strength == 0 ? 60 : skill.Strength;
+            statusEffects.ApplyGaiaWall(actor, skill.EffectDuration, reduction);
+            message = $"{actor.DisplayName}의 {skill.DisplayName}! 다음 {skill.EffectDuration}회 행동 동안 받는 피해 {reduction}% 감소.";
             return true;
         }
 
@@ -1528,8 +1562,9 @@ namespace ProjectLimitless.Battle
                 return false;
             }
 
-            statusEffects.ApplyIronWall(actor, skill.EffectDuration);
-            message = $"{actor.DisplayName}의 {skill.DisplayName}! 다음 {skill.EffectDuration}회 행동 동안 받는 피해 70% 감소.";
+            int reduction = skill.Strength == 0 ? 70 : skill.Strength;
+            statusEffects.ApplyIronWall(actor, skill.EffectDuration, reduction);
+            message = $"{actor.DisplayName}의 {skill.DisplayName}! 다음 {skill.EffectDuration}회 행동 동안 받는 피해 {reduction}% 감소.";
             return true;
         }
 
@@ -1537,7 +1572,7 @@ namespace ProjectLimitless.Battle
         public bool ExecuteGuardianCover(Combatant actor, BattleSkillDefinition skill, out string message)
         {
             if (!CanUse(actor, skill, out message)) return false;
-            if (skill.EffectType != BattleSkillEffectType.GuardianCoverAllies || !statusEffects.ApplyGuardianCover(actor))
+            if (skill.EffectType != BattleSkillEffectType.GuardianCoverAllies || !statusEffects.ApplyGuardianCover(actor, skill.Strength == 0 ? 40 : skill.Strength))
             {
                 message = $"{BattleSkillCatalog.GuardianOathDisplayName}를 적용할 수 없습니다.";
                 return false;

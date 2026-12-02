@@ -67,6 +67,9 @@ namespace ProjectLimitless.Core
         public const int DefaultSaveSlotCount = 5;
         public const string LegacySaveFileName = "project_limitless_save.json";
         private const string SlotFilePattern = "save_slot_{0:D2}.json";
+        private const string PaidSlotFilePattern = "save_slot_{0:D2}.writer2.json";
+        private const int PaidVersion = 2;
+        private static string selectedDiskRecord;
 
         /// <summary>0은 아직 Bootstrap에서 슬롯을 고르지 않았다는 뜻입니다.</summary>
         public static int CurrentSlotIndex { get; private set; }
@@ -103,15 +106,25 @@ namespace ProjectLimitless.Core
         public static bool SelectSlot(int slotIndex)
         {
             if (!IsValidSlotIndex(slotIndex)) { Debug.LogWarning($"존재하지 않는 저장 슬롯입니다: {slotIndex}"); return false; }
-            CurrentSlotIndex = slotIndex;
-            return true;
+            try
+            {
+                selectedDiskRecord = ReadDiskRecord(GetSaveFilePath(slotIndex));
+                CurrentSlotIndex = slotIndex;
+                return true;
+            }
+            catch (IOException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
         }
 
         public static string GetSaveFilePath(int slotIndex)
         {
             if (!IsValidSlotIndex(slotIndex)) throw new ArgumentOutOfRangeException(nameof(slotIndex));
-            return Path.Combine(SaveDirectoryPath, string.Format(SlotFilePattern, slotIndex));
+            var paid = SlotPath(slotIndex, PaidSlotFilePattern);
+            return File.Exists(paid) ? paid : SlotPath(slotIndex, SlotFilePattern);
         }
+
+        private static string SlotPath(int slot, string pattern) => Path.Combine(SaveDirectoryPath, string.Format(pattern, slot));
+        private static string ReadDiskRecord(string path) => File.Exists(path) ? File.ReadAllText(path, Encoding.UTF8) : null;
 
         public static SaveSlotInfo InspectSlot(int slotIndex)
         {
@@ -124,10 +137,17 @@ namespace ProjectLimitless.Core
 
         /// <summary>
         /// 현재 실행 중인 Session과 각 시스템의 진행값을 안정적인 ID 중심 JSON으로 모읍니다.
-        /// 임시 파일을 먼저 쓴 뒤 선택 슬롯에 복사하므로 저장 도중 실패하면 기존 슬롯을 가능한 한 보존합니다.
+        /// 임시 파일 쓰기를 마친 뒤 선택 슬롯 전체를 원자 교체합니다. 교체 전 실패하면 기존 슬롯을 보존합니다.
         /// 슬롯을 선택하지 않은 Editor 직접 진입에서는 사용자 슬롯을 임의로 만들지 않고 저장을 건너뜁니다.
         /// </summary>
-        public static bool SaveCurrentSession(string sceneId = null, string spawnPointId = null)
+        public static bool SaveCurrentSession(string sceneId = null, string spawnPointId = null) =>
+            SaveSession(sceneId, spawnPointId, null, null);
+
+        internal static bool CommitSkillPurchase(ProjectLimitless.Battle.SkillLoadoutSaveData skills, int balance) =>
+            SaveSession(null, null, skills, balance);
+
+        private static bool SaveSession(string sceneId, string spawnPointId,
+            ProjectLimitless.Battle.SkillLoadoutSaveData skills, int? balance)
         {
             if (!IsValidSlotIndex(CurrentSlotIndex))
             {
@@ -136,7 +156,7 @@ namespace ProjectLimitless.Core
             }
             string resolvedScene = sceneId ?? GameSessionData.CurrentSceneId;
             string resolvedSpawn = spawnPointId ?? GameSessionData.LastSpawnPointId;
-            GameSessionData.RecordLocation(resolvedScene, resolvedSpawn);
+            if (skills == null) GameSessionData.RecordLocation(resolvedScene, resolvedSpawn);
             GameSaveData data = new GameSaveData
             {
                 PlayerName = GameSessionData.PlayerName,
@@ -155,28 +175,73 @@ namespace ProjectLimitless.Core
                 SavedPositionX = GameSessionData.SavedPositionX,
                 SavedPositionY = GameSessionData.SavedPositionY,
                 PartyResources = PartyResourceService.ExportSaveData()
-                ,Currency = EconomyService.GetCurrency()
+                ,Currency = balance ?? EconomyService.GetCurrency()
                 ,Inventory = InventoryService.ExportSaveData()
                 ,QuestProgress = QuestService.ExportSaveData()
                 ,CompanionRoster = CompanionRosterService.ExportSaveData()
                 ,BeastCompanions = BeastCompanionService.ExportSaveData()
-                ,SkillState = ProjectLimitless.Battle.SkillLoadoutService.ExportSaveData()
+                ,SkillState = skills ?? ProjectLimitless.Battle.SkillLoadoutService.ExportSaveData()
             };
+            string path = GetSaveFilePath(CurrentSlotIndex);
+            if (skills != null || path.EndsWith(".writer2.json", StringComparison.Ordinal))
+            {
+                // 이전 빌드는 원래 v1 파일만 기록하므로 유료 소유권이 있는 새 파일에는 덮어쓸 수 없습니다.
+                path = SlotPath(CurrentSlotIndex, PaidSlotFilePattern);
+                data.Version = PaidVersion;
+            }
             if (!Validate(data, out string validationError)) { Debug.LogError($"슬롯 {CurrentSlotIndex}을 저장하지 못했습니다: {validationError}"); return false; }
 
-            string path = GetSaveFilePath(CurrentSlotIndex);
             try
             {
                 Directory.CreateDirectory(SaveDirectoryPath);
-                string temporaryPath = path + ".tmp";
-                File.WriteAllText(temporaryPath, JsonUtility.ToJson(data, true), new UTF8Encoding(false));
-                File.Copy(temporaryPath, path, true);
-                File.Delete(temporaryPath);
+                if (!AtomicReplaceSlot(CurrentSlotIndex, path, JsonUtility.ToJson(data, true)))
+                    return false;
                 Debug.Log($"슬롯 {CurrentSlotIndex} 자동 저장 완료: {path}");
                 return true;
             }
             catch (Exception exception)
             { Debug.LogError($"슬롯 {CurrentSlotIndex}을 쓰지 못했습니다. 기존 파일은 삭제하지 않습니다: {exception.Message}"); return false; }
+        }
+
+#if UNITY_EDITOR
+        public static Action BeforeSlotReplaceForAudit;
+#endif
+        // 같은 슬롯을 쓰는 동안 파일 잠금을 유지합니다. 한 파일에 보유권·장착·잔액을 함께 교체합니다.
+        private static bool AtomicReplaceSlot(int slot, string path, string json)
+        {
+            using var writer = new FileStream(SlotPath(slot, SlotFilePattern) + ".writer.lock",
+                FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
+            if (!string.Equals(ReadDiskRecord(GetSaveFilePath(slot)), selectedDiskRecord, StringComparison.Ordinal))
+            {
+                Debug.LogWarning("외부에서 저장 파일이 변경되었습니다. 이어하기 후 다시 시도하세요.");
+                return false;
+            }
+            string candidate = path + ".pending-" + Guid.NewGuid().ToString("N");
+            try
+            {
+                using (var stream = new FileStream(candidate, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    byte[] bytes = Encoding.UTF8.GetBytes(json);
+                    stream.Write(bytes, 0, bytes.Length);
+                    stream.Flush(true);
+                }
+#if UNITY_EDITOR
+                if (!string.IsNullOrEmpty(AuditSaveDirectory)) BeforeSlotReplaceForAudit?.Invoke();
+#endif
+                if (File.Exists(path)) File.Replace(candidate, path, null);
+                else File.Move(candidate, path);
+                selectedDiskRecord = json;
+                return true;
+            }
+            finally
+            {
+                if (File.Exists(candidate))
+                {
+                    try { File.Delete(candidate); }
+                    catch (IOException) { }
+                    catch (UnauthorizedAccessException) { }
+                }
+            }
         }
 
         public static bool TryLoadSlot(int slotIndex, out GameSaveData data)
@@ -242,8 +307,12 @@ namespace ProjectLimitless.Core
             error = string.Empty;
             try
             {
-                string path = GetSaveFilePath(slotIndex);
-                if (File.Exists(path)) File.Delete(path);
+                if (!IsValidSlotIndex(slotIndex)) throw new ArgumentOutOfRangeException(nameof(slotIndex));
+                string legacy = SlotPath(slotIndex, SlotFilePattern);
+                string paid = SlotPath(slotIndex, PaidSlotFilePattern);
+                // 두 파일이 있으면 v1부터 지워야 실패 후 이미 삭제한 캐릭터가 옛 기록으로 되살아나지 않습니다.
+                if (File.Exists(legacy)) File.Delete(legacy);
+                if (File.Exists(paid)) File.Delete(paid);
                 if (CurrentSlotIndex == slotIndex) CurrentSlotIndex = 0;
                 return true;
             }
@@ -282,7 +351,9 @@ namespace ProjectLimitless.Core
             try
             {
                 data = JsonUtility.FromJson<GameSaveData>(File.ReadAllText(path, Encoding.UTF8));
-                if (Validate(data, out error)) return true;
+                if (path.EndsWith(".writer2.json", StringComparison.Ordinal) && data?.Version != PaidVersion)
+                    error = "유료 스킬 저장 형식이 손상되었습니다.";
+                else if (Validate(data, out error)) return true;
             }
             catch (Exception exception) { error = $"JSON이 손상되었거나 읽을 수 없습니다: {exception.Message}"; }
             data = null; return false;
@@ -294,7 +365,9 @@ namespace ProjectLimitless.Core
         {
             if (data == null) { error = "저장 내용이 비어 있습니다."; return false; }
             // Version은 옛 JSON을 잘못 해석하지 않고 향후 명시적인 형식 변환을 할 기준입니다.
-            if (data.Version != CurrentVersion) { error = $"지원하지 않는 저장 버전입니다. 파일 {data.Version}, 현재 {CurrentVersion}"; return false; }
+            if (data.Version != CurrentVersion && data.Version != PaidVersion) { error = $"지원하지 않는 저장 버전입니다. 파일 {data.Version}, 현재 {CurrentVersion}"; return false; }
+            if (data.Version == PaidVersion && !ProjectLimitless.Battle.SkillLoadoutService.ValidatePaidState(data.SkillState))
+            { error = "유료 스킬 저장의 보유권 또는 장착 상태가 올바르지 않습니다."; return false; }
             if (string.IsNullOrWhiteSpace(data.PlayerName)) { error = "캐릭터 이름이 없습니다."; return false; }
             if (!Enum.TryParse(data.PlayerVisualId, true, out PlayerVisualType visual) || !Enum.IsDefined(typeof(PlayerVisualType), visual)) { error = $"알 수 없는 Player Visual ID입니다: {data.PlayerVisualId}"; return false; }
             // 매우 오래된 Save의 미선택 값은 성별 기본 Sprite로 복원하되, 잘못된 비어 있지 않은 ID는 거부합니다.
