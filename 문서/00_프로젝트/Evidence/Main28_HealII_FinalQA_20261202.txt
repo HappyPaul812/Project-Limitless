@@ -1,0 +1,22 @@
+Unity 6000.6.5f1; source QA 37a91674; product 3ba46c1d
+7F5C655B7D1B8A255449134C646A8117CC0924B965DC6C89E07B925E5B407BDB
+trace.exit: TIMEOUT
+TRACE28 TakeNext end companion_taeon
+RESUME_ROUTE_ACTION 20 태온 skill=False enemyHp=730
+TRACE28 TakeNext begin
+TRACE28 TakeNext end frost_tyrant
+TRACE28 boss action=0 hp=703
+TRACE28 TakeNext begin
+TRACE28 TakeNext end companion_miel
+RESUME_ROUTE_ACTION 21 미엘 skill=False enemyHp=703
+deep.exit: 0
+RESUME_ROUTE_ALL_PASS Main22–29; Lv22+1690; 632T
+failed-order.exit: 0 (test controls opening tie order)
+RESUME_ROUTE_ALL_PASS Main22–29; Lv22+1690; 632T
+defeat-queue.exit: 0
+KO_AUDIT first player KO
+KO_AUDIT_PASS next=companion_miel playerHP=0 playerNecrosis=0
+heal.exit: 0
+HEAL_II_PASS HP 1000 restored 400 MP 6 cooldown 0
+HEAL_II_PASS HP 1001 restored 401 MP 6 cooldown 0
+HEAL_II_PASS HP 999 restored 400 MP 6 cooldown 0

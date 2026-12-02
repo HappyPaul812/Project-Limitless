@@ -1,3 +1,7 @@
+## 2026-12-02 · Main28 동일 저장 재검증과 치유의 빛 II 수정
+
+QA 기준 `37a91674`, 치유 수정 `3ba46c1d`. Unity 6000.6.5f1 배치에서 치유의 빛 II HP 1000 → 400, MP 6·쿨타임 0 PASS. 실패한 합성 저장 원본 보존. 동일 저장에서 실제 Main28 승리 → Main29 엔딩 → 디스크 완료 저장 PASS (Lv22, 레벨 경험치 1690, 632T). 간헐 정지 원인·수정 PARTIAL. 마지막 관찰 지점은 미엘 기본 공격 요청 직후이며, 시작 동률 순서 재현과 전투불능 후 턴 진행은 통과했습니다. #85 HOLD. [결과와 증거](../../Main28_HealII_FinalQA_20261202.md).
+
 ## 2026-12-02 · 마차 v4 보완본과 Chapter3 잔여 QA
 
 제품 651ac594 유지. 마차 ZIP/Manifest/SHA PASS, 도면상 2대·4석·별도 운전석 PASS. East/West 실제 PNG가 모두 왼쪽인 방향 FAIL, 제품 참고 원화 독립 PNG 미첨부와 램프 실측 PARTIAL, 적용 HOLD. 제품 원화를 이용한 430px 비교판 보관. Unity 6000.6.5f1 유료 스킬 24 PASS/1 FAIL(치유의 빛 II 400→401), 무료·거래·저장 회귀 35 PASS. Lv15 마도사·Lv17 사수 폭군 실전 승리. 실제 Main22~27 후 동일 저장의 Main28 전투 정지 재현. 기존 승리 Save에서 Main28~29 및 엔딩 저장 PASS. 단일 연속 완주 PARTIAL. #85 HOLD. [보고 및 증거](../../WagonV4_Chapter3_RemainingQA_20261202.md).
