@@ -1,3 +1,7 @@
+## 2026-12-02 · 전체 마감
+
+PR #137 main 207ff559 병합 및 원본 fast-forward PASS. Unity 6000.6.5f1, 로컬 변경 추적 295·미추적 550 SHA 보존. Chapter3·F4·치유사 검수 원격 복구 브랜치 확인, 과거 미검토 이력은 로컬 증분 bundle. Main28 원인 OPEN, 마차 Clearance v3·UI PARTIAL/HOLD, #85 HOLD. [마감과 다음 순서](../../Codex_EOD_20261202.md).
+
 ## 2026-12-02 · UI 리뉴얼 분리 부품 검수
 
 ZIP·승인 참고 6장·RGBA 70종·공식 길 문장 5종 PASS. 재구성 시각 차이 및 접근성 표적 PARTIAL. 기존 코드 고정 5행, 후보 스크롤 디자인 유지, 실제 패드·자동 스크롤·IME·Save 미검증. 본편 및 #85 HOLD. [검수 근거](../../UI_Components_Renewal_QA_20261202.md).
