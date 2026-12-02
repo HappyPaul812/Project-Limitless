@@ -1,3 +1,14 @@
+# 2026-12-02 / Issue #135 — 4단계 미술 승인·UI 제품용 분리 부품 검수 납품
+
+- 대표 직접 승인·발주: "좋아 이걸 게임에 적용할 수 있게 각 부품으로". 4단계 USER_VISUAL_APPROVED. 타이틀~캐릭터 선택~생성 1~4단계 승인 방향 보호. 이번은 분리 부품 제작 및 적용 계약 후보이며 Unity/Codex 실제 적용 승인으로 확대하지 않음.
+- Library 실제 원본 3종 회수: 타이틀 SHA256 2666631081591ad3fa12eab07d5e86820a6e5c686fc02e8a9190e7a90d4522f9(기존 승인 해시 일치), 슬롯 f0b3d37c44c0b16bf70023623cb43151e73d8d33e34ccac81f056a64e8a4d30c, 기본 정보 cf80888ac8c41dea9511ae215c5b1f59d1041181d3dc254f218491dd74351c4b. 2~4단계 HTML/PNG 검수 자료 활용. 원본3 1672×941 RGB 보존.
+- Art 70개 RGBA PNG(고정 배경3+로고 위치고정 패치3, 공용 UI64). 기존 합성 원화의 숨은 풍경은 미복원, 컷아웃 투명부는 실제 지정 좌표에서 Opaque_Cover/패널로 반드시 덮음. LogoRegion은 하늘 포함 직사각 패치이며 투명 로고 독립 활용 불가. 프레임·버튼·행·카드·선택/포커스/스크롤·입력·진행 단계 등 CSS 기반 독립 재구성 후보, 원안 장식/배치 차이 있어 미술 검수 필요. 글자·캐릭터·문장·스킬 아이콘을 UI 부품에 합성하지 않음. 기존 공식 Sprite 직접 연결, 50 외형 READY 계약 및 PathDefinition/JobDefinition 유지.
+- ZIP LIMITLESS_UI_Components_20261202_REVIEW.zip 27365655 bytes SHA256 6d2c8a45fe2fecb5fcb12b7cf51ea0442b11ccc8d1f1b8cc75ad76580840cfea. CRC89/89, Manifest87/87, SUMS88/88 검증 PASS. PNG70 decode/RGBA/크기 PASS, 고정 배경의 남긴 픽셀 원본 일치, 실제 PNG 조합 6화면 및 부품판 포함. Review는 오프라인 정적 합성판(슬롯 예시 데이터, Step1 실제 기본 Sprite 미연결, Step4 축소 검수 샘플1종). Unity 화면·실제 조작·50 원화·Save 검증 아님.
+- Docs/AssetContract.json(Import 후보 및 9-slice LBRT), Docs/Layout.json(고정 배경 컷아웃/정규화 좌표·레이어 순서·6화면 배치 후보), Docs/CODEX_Integration.md(기존 기능 유지·접근성·저장·표적 QA). Art만 제품 후보, Reference/Review import 금지. 신규 70개 도입 여부는 실제 검수 후 결정. 현행 5슬롯 저장 구조 확대 별도 기획 승인, 스크롤형 UI 조건 및 게임패드 실제 조작 보존.
+- 상태 COMPONENT_CANDIDATE / OFFLINE_ASSEMBLY_QA / USER_REVIEW_PENDING / NOT_UNITY_APPLIED. 실물은 대화 다운로드, GitHub 바이너리/F: 자동복사 아님. Unity6000.6.5f1/원본 Save/GUID/기승인 원화/#85/main 보호. Codex·Unity 실행/제품 변경/main 변경0. 다음: 분리 부품 미술 검수 후 Codex 읽기 전용 현행 계약 대조 및 격리 적용 승인, 전체 입력·저장 회귀 검증. #136 별도 승인 대기.
+
+---
+
 # 2026-12-02 / Issue #135 — 3단계 미술 승인 및 4단계 최종 확인 시안
 
 - 대표 직접 승인: "좋아. 다음." 3단계 USER_VISUAL_APPROVED / NOT_UNITY_APPLIED. 4단계 오프라인 시안 납품, USER_VISUAL_APPROVAL_PENDING / NOT_UNITY_APPLIED.
