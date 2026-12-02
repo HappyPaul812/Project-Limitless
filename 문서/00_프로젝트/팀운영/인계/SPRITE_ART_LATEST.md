@@ -1,5 +1,10 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-02 / Main21 Clearance v3 — West 고정구 보정
+
+- [Codex v2 검수](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7346009599) East PASS / West FAIL. 249cb5d7 원격 조회422. East PNG SHA 동일, West 두 번째 고정구 횡방향 국소 수정, 네 코너 평균176.4975→175.0025px, 경계 중심 간격175.0px. ROI 외 변경0/전체 alpha 동일, 기존154/178px 평면 픽셀 유지.
+- ZIP SHA256 14a18d0eaf93369c26ebf4af36969801fa218018d6f9792f04818dcbc821afc6, CRC19/19/SUMS18/18. [제작 보고](../../Main21_Wagon_Clearance_v3_TargetedReview_20261202.md) commit e63047066019bb09d2d8b2aae8c7776a5dee573b. **PARTIAL / WEST_RECHECK_PENDING / RAMP_GEOMETRY_HOLD / UNITY_NOT_APPLIED**. 실제 실패 로그/측벽 좌표·램프 수직 단면 미확보, 최종 PASS 아님. 기존 East PASS·Keep·Save/main 보호.
+
 ## 2026-12-02 / Main21 마차 국소 수정 v2
 
 - 실제 East/West PNG 통로·입구·고정구 편집. 평면 바닥154px/개구부178px, 실제 황색 고정점 중심 반올림 간격175px, 기존 앞뒤 위치 유지. 전체 alpha·ROI 외 픽셀 보존, 주행4방향 KEEP. a1720c34 원격 조회422, 실제 문턱 Z·경사·충돌 검증 HOLD.
