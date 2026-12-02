@@ -1,3 +1,14 @@
+# 2026-12-02 / Issue #135 — 3단계 미술 승인 및 4단계 최종 확인 시안
+
+- 대표 직접 승인: "좋아. 다음." 3단계 USER_VISUAL_APPROVED / NOT_UNITY_APPLIED. 4단계 오프라인 시안 납품, USER_VISUAL_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- main e750e4548bc402c5336caccfe94f0905caff2254의 최종_확인.md, Player_Appearance_선택_Save.md, FinalConfirmationController.cs 확인. 자동 Gender/Path/Job 매핑 READY50/BLOCKED0 최신 계약 우선. 이전 단계의 배경·공식 길 문장 축소본·5직업 정보 재사용. 좌측 캐릭터 이름/성별/미리보기, 중앙 선택한 길/실제 PassiveDescription 전문/직업 역할/패시브/시작 스킬3, 우측 6능력치 기본10+직업 보너스2개(+2씩), 추천 비강제. 게임 시작 황금색 강조·초기 포커스, 이전/다음 실제 기능 불변.
+- 공식 예시 원화 Unity/Client/Assets/_Project/Art/Characters/Player/Validated50/Vision/Visual_Marksman_Male.png, Git blob 998ae8e61c834ba06cfb7844daf6dc9af68b078a, 512×512 RGBA 직접 base64 열람/PNG 디코드. 첫 정면 128셀을 64px 최근접 샘플링/31색 양자화·알파 이진화한 미리보기용 데이터로 사용(원본 그대로가 아님). 나머지 49조합 원화 실제 연결 미완료로 명시적 빈 프리뷰 표시; 공식 TraitIcon 및 스킬 PNG 미연결(텍스트만). 원본 재작화0, 제품에서는 기존 정본 Sprite 자동 매핑 및 TraitIcon/SkillIcon 직접 참조 필요.
+- 실물 HTML LIMITLESS_CharacterCreation_Step4_Offline.html 2958194 bytes SHA256 21670f0473b971ced53b3f6c2ba44a2c0f65ac7b95dedaa296dc181e92896ef6; PNG LIMITLESS_CharacterCreation_Step4_Review.png 1648×928 1257656 bytes SHA256 805350d198cde57e289f4c707e1d3ef06440fa8265f1cae9d102bf5e5ea0f5bc. 대화 납품, GitHub 바이너리 업로드/F: 자동복사 아님.
+- Chromium 직접 URL 정책 차단으로 HTML 내용 주입 및 테스트 쿼리 대입 검수. 50/50 정보 표시/문장 이미지 로딩/6능력치/보너스2/스킬3/패널 넘침 없음, 예시 1종 원화 표시, 초기 게임 시작 포커스/Enter·Space/방향키/Escape 팝업 및 포커스 복귀 PASS, JS오류0. 물리 게임패드, 50종 실제 원화, Unity 런타임/이전·시작 실제 화면 전환/Save 미검증. URL 검수 파라미터는 이전 단계 선택값 전달 구현 아님. 게임 시작 버튼 시안은 안내 팝업만. 기존 승인 아트/Save/GUID/Unity6000.6.5f1/main 보호, Unity/Codex 호출0.
+- 다음: 4단계 미술 승인 후 타이틀부터 생성 4단계까지 통합 시각 검토·제품용 분리 자산 준비 및 Codex 적용 계약 제안. 사용자 별도 승인 전 실제 제품 적용 금지. #136 별도 승인 대기.
+
+---
+
 # 2026-12-02 / Issue #135 — 2단계 미술 승인 및 3단계 직업 선택 시안
 
 - 대표 직접 승인: "전임자가 2단계 했고 좋아 3단계 해봐." 2단계 USER_VISUAL_APPROVED, 제품 적용/실제 게임패드 검증은 미완료. 3단계 제작 승인 및 오프라인 시안 납품, USER_VISUAL_APPROVAL_PENDING / NOT_UNITY_APPLIED.
