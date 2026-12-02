@@ -106,6 +106,7 @@ namespace ProjectLimitless.Battle
         private bool commandMenuHidden;
         private bool targetSelectionReturnsToItemMenu;
         private bool choosingTarget;
+        private bool canSelectDefeated;
         private bool choosingSkill;
         // 기본 공격 대상 취소는 명령으로, 정조준·치유처럼 스킬이 연 대상 취소는 스킬 목록으로 돌아갑니다.
         // 같은 대상 선택 UI를 쓰되 돌아갈 화면만 기억하면 향후 아군 버프·다른 단일 공격도 이 흐름을 재사용할 수 있습니다.
@@ -996,7 +997,7 @@ namespace ProjectLimitless.Battle
         /// 사거리나 스킬 대상 규칙은 호출자가 계산하며 이 메서드는 UI 선택만 담당합니다.
         /// </summary>
         private void BeginTargetSelection(IReadOnlyList<Combatant> targets, Action<Combatant> onSelected, string prompt,
-            bool returnToSkillMenuOnCancel = false, bool returnToItemMenuOnCancel = false)
+            bool returnToSkillMenuOnCancel = false, bool returnToItemMenuOnCancel = false, bool includeDefeated = false)
         {
             if (targets == null || targets.Count == 0)
             {
@@ -1007,6 +1008,7 @@ namespace ProjectLimitless.Battle
             // 어떤 스킬이 이 메서드를 호출하더라도 상세 팝업을 다시 닫아, 전장과 대상 표시를 가리지 않게 합니다.
             HideSkillDetailPopup();
             choosingTarget = true;
+            canSelectDefeated = includeDefeated;
             targetSelectionReturnsToSkillMenu = returnToSkillMenuOnCancel;
             targetSelectionReturnsToItemMenu = returnToItemMenuOnCancel;
             selectableTargets = targets;
@@ -1020,7 +1022,7 @@ namespace ProjectLimitless.Battle
 
         private void SelectTarget(Combatant target)
         {
-            if (actionPlaying || !choosingTarget || target == null || !target.IsAlive || !selectableTargets.Contains(target)) return;
+            if (actionPlaying || !choosingTarget || target == null || (!target.IsAlive && !canSelectDefeated) || !selectableTargets.Contains(target)) return;
             Action<Combatant> selectedAction = targetSelectedAction;
             choosingTarget = false;
             targetSelectionReturnsToSkillMenu = false;
@@ -1396,6 +1398,7 @@ namespace ProjectLimitless.Battle
             // 여기부터는 정보를 살펴보는 단계가 끝났습니다. 이후 스킬 종류와 관계없이 대상 선택과 연출이
             // 같은 넓은 전장 화면을 사용하도록 메뉴와 상세 팝업을 공통으로 닫습니다.
             CloseSkillInspectionForAction();
+            if (BeginChapter3Skill(skill)) return;
             if (skill.EffectType == BattleSkillEffectType.SingleAllyHeal)
             {
                 BeginSingleAllyHealSelection(skill);
@@ -1544,7 +1547,8 @@ namespace ProjectLimitless.Battle
                 messageText.text = "살아 있는 아군만 정화할 수 있습니다.";
                 return;
             }
-            if (statusEffects.GetHarmfulStatuses(target).Count == 0)
+            if (statusEffects.GetHarmfulStatuses(target).Count == 0 &&
+                (skill.Strength == 0 || !statusEffects.HasChapter3Cleansable(target)))
             {
                 ShowSkillMenu();
                 messageText.text = "정화할 해로운 상태가 없습니다.";
@@ -2653,7 +2657,7 @@ namespace ProjectLimitless.Battle
             messageText.text = $"{actor.DisplayName}의 {label}!";
             yield return new WaitForSeconds(.35f);
             int raw = statusEffects.ModifyOutgoingDamage(actor,
-                (int)Math.Max(1L, ((long)actor.Attack * percent + 99L) / 100L));
+                (int)Math.Max(1L, ((long)actor.Attack * percent + 99L) / 100L), singleDirect: !wave);
             foreach (Combatant target in targets)
             {
                 int damage = pathTraits.ApplyDirectDamage(statusEffects, actor, target, raw, areaAttack: wave);
@@ -2891,7 +2895,7 @@ namespace ProjectLimitless.Battle
             // 다음 행동 1회 감소가 공격 종류와 관계없이 일관되게 적용됩니다.
             Func<int> applyImpact = () => pathTraits.ApplyDirectDamage(statusEffects, actor, target,
                 statusEffects.ModifyOutgoingDamage(actor,
-                    (int)Math.Max(1L, ((long)actor.Attack * damagePercent + 99L) / 100L)));
+                    (int)Math.Max(1L, ((long)actor.Attack * damagePercent + 99L) / 100L), singleDirect: true));
             Action<int> onImpact = damage =>
             {
                 // 기본 공격 피해는 매 행동 그대로 적용하고, 독 부여만 공격자 자신의 별도 대기시간을 확인합니다.
@@ -3276,11 +3280,12 @@ namespace ProjectLimitless.Battle
                 Combatant combatant = pair.Key;
                 CombatantView view = pair.Value;
                 bool targetSelection = attackable != null;
-                bool canAttack = targetSelection && attackable.Contains(combatant);
+                bool canAttack = targetSelection && attackable.Contains(combatant) && (combatant.IsAlive || canSelectDefeated);
                 bool canInspect = !battleEnded && !actionPlaying && currentActor != null && currentActor.IsPlayerControlled && !choosingSkill;
                 if (view.CharacterAnimation != null)
                 {
                     if (!combatant.IsAlive) view.CharacterAnimation.PlayDefeat();
+                    else if (view.LastHp == 0) view.CharacterAnimation.PlayIdle();
                     else if (combatant.CurrentHp < view.LastHp) view.CharacterAnimation.PlayHit();
                 }
                 if (view.MonsterAnimation != null)
@@ -3289,11 +3294,11 @@ namespace ProjectLimitless.Battle
                     else if (combatant.CurrentHp < view.LastHp) view.MonsterAnimation.PlayHit();
                 }
                 view.LastHp = combatant.CurrentHp;
-                view.HitArea.interactable = combatant.IsAlive && (targetSelection ? canAttack : canInspect);
+                view.HitArea.interactable = targetSelection ? canAttack : combatant.IsAlive && canInspect;
                 Color normalVisual = view.UsesPlaceholderVisual ? new Color(.12f, .3f, .48f, 1f) : view.SpriteImage.sprite == null ? Color.clear : Color.white;
                 view.SpriteImage.color = !combatant.IsAlive ? new Color(.35f, .35f, .4f, .45f) : targetSelection && !canAttack ? new Color(.42f, .45f, .5f, .42f) : normalVisual;
                 // 평상시 회색 발판은 완전히 숨기고, 대상 선택 중 공격 가능한 참가자에게만 얇은 금색 선을 보여 줍니다.
-                view.GroundMarker.gameObject.SetActive(canAttack && combatant.IsAlive);
+                view.GroundMarker.gameObject.SetActive(canAttack);
                 view.GroundMarker.color = new Color(1f, .78f, .28f, .92f);
                 view.TargetArrow.gameObject.SetActive(false);
                 view.TurnMarker.gameObject.SetActive(combatant == currentActor && combatant.IsAlive);

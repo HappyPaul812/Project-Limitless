@@ -47,7 +47,7 @@ namespace ProjectLimitless.World
         {
             switch (kind)
             {
-                case Main23Site.Kind.Skill: return "스킬상점 · 안내 / 무료 6칸 장착";
+                case Main23Site.Kind.Skill: return "스킬상점 · 구매 / 무료 6칸 장착";
                 case Main23Site.Kind.Supply: return "보급 안내 · 한기 해제 수단 준비";
                 case Main23Site.Kind.LockedNorth: return "북문 → F2 첫눈의 숲";
                 case Main23Site.Kind.F2Return: return "남쪽 출구 → 서릿길 마을 북문";
@@ -80,11 +80,12 @@ namespace ProjectLimitless.World
             switch (site.SiteKind)
             {
                 case Main23Site.Kind.Skill:
-                    Main21ChoicePanel.Show("스킬상점 · 상품 준비 중 / 구매 없음",
-                        new[] { "기본 스킬·장착 안내 듣기", "무료 스킬 장착 / 해제", "닫기" }, choice =>
+                    Main21ChoicePanel.Show("루덴 · 스킬 상점",
+                        new[] { "기본 스킬·장착 안내 듣기", "스킬 구매 / 강화", "무료 스킬 장착 / 해제", "닫기" }, choice =>
                         {
                             if (choice == 0) ShowSkillGuidance();
-                            else if (choice == 1) SkillManagementPresenter.Instance?.Open();
+                            else if (choice == 1) SkillManagementPresenter.Instance?.OpenShop();
+                            else if (choice == 2) SkillManagementPresenter.Instance?.Open();
                         });
                     return true;
                 case Main23Site.Kind.Supply:
@@ -142,7 +143,7 @@ namespace ProjectLimitless.World
             Show(new[] {
                 "직업의 기본 스킬 3개는 무료입니다. 전투에서 사용할 스킬은 최대 6칸까지 장착할 수 있습니다.",
                 "전투 밖에서는 어디서든 K 또는 화면의 스킬 버튼으로 무료로 장착·해제할 수 있습니다. 매번 상점으로 돌아올 필요는 없습니다.",
-                "강화 스킬은 기존 스킬을 대체하고 장착 칸을 이어받는 정책입니다. 현재 판매 상품은 준비 중이며 구매나 탈렌트 차감은 없습니다.",
+                "강화 스킬은 기존 스킬을 대체하고 장착 칸을 이어받는 정책입니다. 상품은 선택 구매이며 본편 진행에 필요하지 않습니다.",
                 "스킬을 구매하지 않아도 이야기를 진행할 수 있습니다. 남서쪽 보급 안내에서 한기의 위험을 확인한 뒤 중앙 길을 따라 북문으로 가세요."
             }, "main24_candidate_skill", () => {
                 // 끝까지 들은 뒤에만 시작·안내 목표를 함께 기록합니다. Esc 취소는 콜백을 호출하지 않습니다.

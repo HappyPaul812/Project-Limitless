@@ -39,7 +39,7 @@ namespace ProjectLimitless.Battle
                 var selected=ChooseEnemyTarget(actor,choices);targets=selected==null?Array.Empty<Combatant>():new[]{selected};
             }
             int percent=action=="injection"?90:action=="molten"?125:action=="core_wave"?80:action=="eruption"?60:55;
-            int raw=statusEffects.ModifyOutgoingDamage(actor,(int)Math.Max(1L,((long)actor.Attack*percent+99)/100));
+            int raw=statusEffects.ModifyOutgoingDamage(actor,(int)Math.Max(1L,((long)actor.Attack*percent+99)/100),singleDirect:!area);
             foreach(var target in targets)
             {
                 if(!target.IsAlive)continue;

@@ -88,11 +88,11 @@ namespace ProjectLimitless.Battle
         }
 
         /// <summary>길 배율을 먼저 한 번 계산한 뒤 기존 방어·상태 경로에 실제 피해를 한 번만 전달합니다.</summary>
-        public int ApplyDirectDamage(BattleStatusEffectRuntime statusEffects, Combatant source, Combatant target, int rawDamage, bool areaAttack = false)
+        public int ApplyDirectDamage(BattleStatusEffectRuntime statusEffects, Combatant source, Combatant target, int rawDamage, bool areaAttack = false, bool assault = false)
         {
             if (statusEffects == null) throw new ArgumentNullException(nameof(statusEffects));
             if (source == null || target == null) return 0;
-            int modified = rawDamage;
+            int modified = statusEffects.ApplyChapter3DirectModifiers(source, target, rawDamage, areaAttack, assault);
             TraitState sourceState = Find(source);
             bool consumeEcho = false;
             if (sourceState != null)

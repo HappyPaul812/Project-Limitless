@@ -4,6 +4,7 @@ using System.Linq;
 using ProjectLimitless.Battle;
 using ProjectLimitless.Core;
 using ProjectLimitless.Player;
+using ProjectLimitless.World;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -21,12 +22,15 @@ namespace ProjectLimitless.UI
         private RectTransform libraryContent;
         private ScrollRect libraryScroll;
         private Text detail;
-        private Button openButton;
+        private Button openButton, shopButton, equipButton, removeButton;
+        private Text title, notice, libraryTitle;
+        private bool shopping;
+        private string pendingPurchase;
         private readonly List<Button> focus = new List<Button>();
         private readonly List<Button> slotButtons = new List<Button>();
         private readonly List<Button> libraryButtons = new List<Button>();
         private readonly List<Button> characterButtons = new List<Button>();
-        private InputAction toggle;
+        private InputAction toggle, shopToggle;
         private string characterId;
         private JobDefinition job;
         private string selectedSkillId;
@@ -56,13 +60,24 @@ namespace ProjectLimitless.UI
             // 패드 South는 NPC 상호작용과 공용이므로 열기에는 아직 사용되지 않는 Menu/Start를 별도로 씁니다.
             toggle.AddBinding("<Gamepad>/start");
             toggle.performed += _ => { if (IsOpen) Close(); else Open(); };
+            shopToggle = new InputAction("ToggleChapter3SkillShop", InputActionType.Button, "<Keyboard>/j");
+            shopToggle.AddBinding("<Gamepad>/rightShoulder");
+            shopToggle.performed += _ =>
+            {
+                if (IsOpen && shopping) Close();
+                else if (!IsOpen && ShowStandaloneShop) OpenShop();
+            };
         }
-        private void OnEnable() => toggle?.Enable();
-        private void OnDisable() { toggle?.Disable(); Release(); }
-        private void OnDestroy() { toggle?.Dispose(); Release(); if (Instance == this) Instance = null; }
+        private void OnEnable() { toggle?.Enable(); shopToggle?.Enable(); }
+        private void OnDisable() { toggle?.Disable(); shopToggle?.Disable(); Release(); }
+        private void OnDestroy() { toggle?.Dispose(); shopToggle?.Dispose(); Release(); if (Instance == this) Instance = null; }
+        private static bool ShowStandaloneShop => Chapter3Main27Flow.EndingComplete &&
+            SceneManager.GetActiveScene().name != Chapter3Main23Flow.Village && Chapter3SkillShop.IsAvailable;
         private void Update()
         {
             openButton.interactable = !PlayerController.IsMovementLocked && !WorldModalState.IsOpen;
+            shopButton.gameObject.SetActive(ShowStandaloneShop);
+            shopButton.interactable = openButton.interactable;
             if (!IsOpen) return;
             if ((Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                 || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame)) { Close(); return; }
@@ -83,9 +98,17 @@ namespace ProjectLimitless.UI
                 else if (y + 54f > top + visible) libraryContent.anchoredPosition = new Vector2(0, y + 54f - visible);
             }
         }
-        public void Open()
+        public void Open() => OpenPanel(false);
+        public void OpenShop() { if (Chapter3SkillShop.IsAvailable) OpenPanel(true); }
+        private void OpenPanel(bool shop)
         {
             if (!IsWorldScene(SceneManager.GetActiveScene().name) || PlayerController.IsMovementLocked || !WorldModalState.TryAcquire(this)) return;
+            shopping = shop;
+            pendingPurchase = null;
+            title.text = shop ? "스킬 상점" : "스킬 관리 · 무료 (K / 패드 메뉴)";
+            libraryTitle.text = shop ? "직업 상품 (상하 스크롤)" : "습득 스킬 보관함 (상하 스크롤)";
+            equipButton.GetComponentInChildren<Text>().text = shop ? "구매 / 강화 선택" : "선택 슬롯에 장착";
+            removeButton.GetComponentInChildren<Text>().text = shop ? "구매 선택 취소" : "선택 슬롯 해제";
             characterId = PartyResourceService.PlayerCharacterId;
             job = FindJob(GameSessionData.SelectedJobId);
             selectedSlot = 0; selectedSkillId = null;
@@ -112,7 +135,7 @@ namespace ProjectLimitless.UI
         private static JobDefinition FindJob(string id) => Resources.LoadAll<JobDefinition>("JobDefinitions").FirstOrDefault(value => value.JobId == id);
         private void ChooseCharacter(string id, string jobId)
         {
-            characterId = id; job = FindJob(jobId); selectedSkillId = null; selectedSlot = 0; Refresh(); slotButtons[0].Select();
+            pendingPurchase = null; characterId = id; job = FindJob(jobId); selectedSkillId = null; selectedSlot = 0; Refresh(); slotButtons[0].Select();
         }
         // 화면 생성 이후 같은 지도에서 새 동료가 합류할 수 있어 열 때마다 최신 해금 명단을 다시 읽습니다.
         private void BuildCharacters()
@@ -143,16 +166,20 @@ namespace ProjectLimitless.UI
             foreach (Transform child in libraryContent) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
             foreach (Button old in libraryButtons) focus.Remove(old);
             libraryButtons.Clear();
-            foreach (BattleSkillDefinition skill in skills)
+            var offers = shopping ? Chapter3SkillCatalog.ForJob(job) : Array.Empty<Chapter3SkillOffer>();
+            var displayed = shopping ? offers.Select(x => x.Skill) : skills;
+            foreach (BattleSkillDefinition skill in displayed)
             {
-                string status = slots.Contains(skill.Id) ? "장착 중" : "보관함";
+                bool owned = skills.Any(x => x.Id == skill.Id);
+                string status = shopping ? owned ? "보유" : offers.First(x => x.Skill.Id == skill.Id).Price + "T"
+                    : slots.Contains(skill.Id) ? "장착 중" : "보관함";
                 Button row = ButtonAt(libraryContent, "Library_" + skill.Id, skill.DisplayName + " · " + status, Vector2.zero, new Vector2(500, 54));
                 LayoutElement layout = row.gameObject.AddComponent<LayoutElement>(); layout.preferredHeight = 54; layout.minHeight = 54;
                 string captured = skill.Id;
-                row.onClick.AddListener(() => { selectedSkillId = captured; ShowDetail(); });
+                row.onClick.AddListener(() => { if (selectedSkillId != captured) pendingPurchase = null; selectedSkillId = captured; ShowDetail(); });
                 EventTrigger trigger = row.gameObject.AddComponent<EventTrigger>();
                 EventTrigger.Entry entry = new EventTrigger.Entry { eventID = EventTriggerType.Select };
-                entry.callback.AddListener(_ => { selectedSkillId = captured; ShowDetail(); }); trigger.triggers.Add(entry);
+                entry.callback.AddListener(_ => { if (selectedSkillId != captured) pendingPurchase = null; selectedSkillId = captured; ShowDetail(); }); trigger.triggers.Add(entry);
                 libraryButtons.Add(row); focus.Add(row);
             }
             libraryScroll.verticalNormalizedPosition = 1f;
@@ -160,6 +187,18 @@ namespace ProjectLimitless.UI
         }
         private void ShowDetail()
         {
+            if (shopping)
+            {
+                notice.text = $"잔액 {EconomyService.GetCurrency()}T · 구매는 선택한 캐릭터에게 저장됩니다.";
+                var offer = Chapter3SkillCatalog.ForJob(job).FirstOrDefault(x => x.Skill.Id == selectedSkillId);
+                var before = BattleSkillCatalog.GetSkills(job).FirstOrDefault(x => x.Id == offer?.Replaces);
+                detail.text = offer == null ? "오른쪽 목록에서 상품을 선택하세요." :
+                    $"{offer.Skill.DisplayName} · {offer.Price}T\n{offer.Skill.Description}\nMP {offer.Skill.MpCost} · 재사용 {offer.Skill.CooldownTurns}턴 · {offer.Skill.TargetDescription}" +
+                    (before == null ? "" : $"\n강화 전: {before.DisplayName} · {before.EffectDescription}");
+                if (pendingPurchase != null) detail.text += "\n구매 / 강화 버튼을 다시 눌러 확정하세요.";
+                return;
+            }
+            notice.text = "장착·해제는 현재 캐릭터 슬롯에 자동 저장됩니다.";
             BattleSkillDefinition skill = SkillLoadoutService.GetLibrary(characterId, job).FirstOrDefault(value => value.Id == selectedSkillId);
             detail.text = skill == null ? "왼쪽 슬롯을 선택한 뒤 보관함 스킬을 골라 장착하세요.\n해제는 선택한 슬롯을 비웁니다."
                 : $"{skill.DisplayName}\n{skill.Description}\nMP {skill.MpCost} · 재사용 {skill.CooldownTurns}턴\n{skill.TargetDescription}";
@@ -167,11 +206,34 @@ namespace ProjectLimitless.UI
         private void Equip()
         {
             if (string.IsNullOrEmpty(selectedSkillId)) return;
+            if (shopping)
+            {
+                if (pendingPurchase != selectedSkillId)
+                {
+                    pendingPurchase = selectedSkillId;
+                    ShowDetail();
+                    return;
+                }
+                pendingPurchase = null;
+                var result = SkillLoadoutService.TryPurchase(characterId, job, selectedSkillId, this);
+                Refresh();
+                detail.text = result switch
+                {
+                    SkillPurchaseResult.Success => "구매했습니다. 새 상품은 보관함에서 무료로 장착할 수 있습니다.",
+                    SkillPurchaseResult.Owned => "이미 보유한 상품입니다.",
+                    SkillPurchaseResult.InsufficientFunds => "탈렌트가 부족합니다.",
+                    SkillPurchaseResult.SaveFailed => "저장에 실패했습니다. 잔액과 보유 스킬은 유지됩니다.",
+                    _ => "현재 이 상품을 구매할 수 없습니다."
+                };
+                equipButton.Select();
+                return;
+            }
             if (SkillLoadoutService.TrySetSlot(characterId, job, selectedSlot, selectedSkillId, this)) { Refresh(); slotButtons[selectedSlot].Select(); }
             else detail.text = "장착을 변경하지 못했습니다. 전투·다른 창의 잠금 또는 저장 상태를 확인해주세요. 이전 구성은 유지됩니다.";
         }
         private void Unequip()
         {
+            if (shopping) { pendingPurchase = null; ShowDetail(); return; }
             if (SkillLoadoutService.TrySetSlot(characterId, job, selectedSlot, null, this)) { Refresh(); slotButtons[selectedSlot].Select(); }
             else detail.text = "장착을 해제하지 못했습니다. 전투·다른 창의 잠금 또는 저장 상태를 확인해주세요. 이전 구성은 유지됩니다.";
         }
@@ -187,12 +249,15 @@ namespace ProjectLimitless.UI
             openButton.GetComponent<RectTransform>().anchorMin = openButton.GetComponent<RectTransform>().anchorMax = new Vector2(1, 1);
             openButton.GetComponent<RectTransform>().anchoredPosition = new Vector2(-200, -18);
             openButton.onClick.AddListener(Open);
+            shopButton = ButtonAt(canvasObject.transform, "OpenChapter3SkillShop", "스킬 상점 (J / RB)", new Vector2(18, -70), new Vector2(182, 42));
+            shopButton.onClick.AddListener(OpenShop);
+            shopButton.gameObject.SetActive(false);
             panel = new GameObject("SkillManagementPanel", typeof(Image)); panel.transform.SetParent(canvasObject.transform, false);
             panel.GetComponent<Image>().color = new Color(.035f, .055f, .09f, .98f);
             RectTransform rect = panel.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
             rect.sizeDelta = new Vector2(1040, 650);
-            Label(panel.transform, "Title", "스킬 관리 · 무료 (K / 패드 메뉴)", new Vector2(24, -16), new Vector2(550, 36), 26);
-            Label(panel.transform, "SessionNotice", "장착·해제는 현재 캐릭터 슬롯에 자동 저장됩니다. 스킬 상점·구매·강화는 아직 제공하지 않습니다.", new Vector2(24, -54), new Vector2(990, 36), 17);
+            title = Label(panel.transform, "Title", "스킬 관리 · 무료 (K / 패드 메뉴)", new Vector2(24, -16), new Vector2(550, 36), 26);
+            notice = Label(panel.transform, "SessionNotice", "장착·해제는 현재 캐릭터 슬롯에 자동 저장됩니다. 스킬 상점·구매·강화는 아직 제공하지 않습니다.", new Vector2(24, -54), new Vector2(990, 36), 17);
             slotHeading = Label(panel.transform, "SlotsTitle", "장착 슬롯 1~6", new Vector2(24, -148), new Vector2(445, 32), 21);
             for (int i = 0; i < 6; i++)
             {
@@ -201,7 +266,7 @@ namespace ProjectLimitless.UI
                 slot.onClick.AddListener(() => { selectedSlot = captured; slotHeading.text = $"장착 슬롯 1~6 (선택: {captured + 1})"; });
                 slotButtons.Add(slot); focus.Add(slot);
             }
-            Label(panel.transform, "LibraryTitle", "습득 스킬 보관함 (상하 스크롤)", new Vector2(494, -148), new Vector2(522, 32), 21);
+            libraryTitle = Label(panel.transform, "LibraryTitle", "습득 스킬 보관함 (상하 스크롤)", new Vector2(494, -148), new Vector2(522, 32), 21);
             GameObject scrollObject = new GameObject("LibraryScroll", typeof(Image), typeof(ScrollRect)); scrollObject.transform.SetParent(panel.transform, false);
             SetRect(scrollObject.GetComponent<RectTransform>(), new Vector2(494, -192), new Vector2(522, 340));
             scrollObject.GetComponent<Image>().color = new Color(.06f, .1f, .15f);
@@ -216,8 +281,8 @@ namespace ProjectLimitless.UI
             libraryScroll = scrollObject.GetComponent<ScrollRect>(); libraryScroll.viewport = viewport.GetComponent<RectTransform>(); libraryScroll.content = libraryContent;
             libraryScroll.horizontal = false; libraryScroll.movementType = ScrollRect.MovementType.Clamped;
             detail = Label(panel.transform, "Details", "", new Vector2(24, -388), new Vector2(440, 148), 18);
-            Button equip = ButtonAt(panel.transform, "Equip", "선택 슬롯에 장착", new Vector2(24, -556), new Vector2(280, 54)); equip.onClick.AddListener(Equip); focus.Add(equip);
-            Button remove = ButtonAt(panel.transform, "Unequip", "선택 슬롯 해제", new Vector2(326, -556), new Vector2(280, 54)); remove.onClick.AddListener(Unequip); focus.Add(remove);
+            equipButton = ButtonAt(panel.transform, "Equip", "선택 슬롯에 장착", new Vector2(24, -556), new Vector2(280, 54)); equipButton.onClick.AddListener(Equip); focus.Add(equipButton);
+            removeButton = ButtonAt(panel.transform, "Unequip", "선택 슬롯 해제", new Vector2(326, -556), new Vector2(280, 54)); removeButton.onClick.AddListener(Unequip); focus.Add(removeButton);
             Button close = ButtonAt(panel.transform, "Close", "닫기 / Esc · B", new Vector2(718, -556), new Vector2(298, 54)); close.onClick.AddListener(Close); focus.Add(close);
             panel.SetActive(false);
         }

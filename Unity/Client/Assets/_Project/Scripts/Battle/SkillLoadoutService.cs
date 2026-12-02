@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 
 namespace ProjectLimitless.Battle
 {
+    internal enum SkillPurchaseResult { Success, Owned, Unavailable, InsufficientFunds, SaveFailed }
+
     [Serializable]
     public sealed class SkillLoadoutSaveData
     {
@@ -19,6 +21,7 @@ namespace ProjectLimitless.Battle
         public string CharacterId;
         public string JobId;
         public string[] OwnedSkillIds;
+        public string[] PurchasedSkillIds;
         public string[] EquippedSlots;
     }
 
@@ -31,6 +34,7 @@ namespace ProjectLimitless.Battle
             public string CharacterId;
             public string JobId;
             public readonly List<BattleSkillDefinition> Library = new List<BattleSkillDefinition>();
+            public readonly List<string> Purchases = new();
             public readonly string[] Slots = new string[SlotCount];
         }
         private static readonly Dictionary<string, State> states = new Dictionary<string, State>(StringComparer.Ordinal);
@@ -84,7 +88,7 @@ namespace ProjectLimitless.Battle
         {
             Characters = states.Values.OrderBy(s => s.CharacterId, StringComparer.Ordinal).ThenBy(s => s.JobId, StringComparer.Ordinal)
                 .Select(s => new CharacterSkillLoadoutSaveData { CharacterId = s.CharacterId, JobId = s.JobId,
-                    OwnedSkillIds = s.Library.Select(skill => skill.Id).Distinct(StringComparer.Ordinal).ToArray(),
+                    PurchasedSkillIds = s.Purchases.ToArray(), OwnedSkillIds = s.Library.Select(skill => skill.Id).Distinct(StringComparer.Ordinal).ToArray(),
                     EquippedSlots = (string[])s.Slots.Clone() }).ToArray()
         };
         /// <summary>구버전 누락은 기본 3개, 명시적인 빈 칸은 해제 상태입니다. 손상은 해당 기록에만 제한합니다.</summary>
@@ -103,8 +107,10 @@ namespace ProjectLimitless.Battle
                     (companion == null || companion.JobId != row.JobId))) continue;
                 if (!seen.Add(row.CharacterId + ":" + row.JobId)) continue;
                 State state = Resolve(row.CharacterId, job);
-                // 현재 정본 카탈로그는 무료 기본 스킬입니다. 저장 ID를 새 정의/구매/강화 승인으로 사용하지 않습니다.
-                // 미등록 추가·강화판은 복원하지 않으며 기본 보유권은 항상 유지합니다. 상품/수치 확정은 별도입니다.
+                // 구매 ID는 해당 직업의 승인 상품과 일치할 때만 복원합니다. 옛 Save의 누락 필드는 무료 기본 상태입니다.
+                foreach (var offer in Chapter3SkillCatalog.ForJob(job))
+                    if (row.PurchasedSkillIds?.Contains(offer.Skill.Id) == true)
+                        ApplyOffer(state, offer);
                 var owned = new HashSet<string>(state.Library.Where(s => s.IsImplemented).Select(s => s.Id), StringComparer.Ordinal);
                 if (row.EquippedSlots == null) continue;
                 Array.Clear(state.Slots, 0, SlotCount);
@@ -116,22 +122,79 @@ namespace ProjectLimitless.Battle
                 }
             }
         }
-        /// <summary>미래 구매 계층이 직업/가격/영속 거래를 확정한 뒤 사용할 내부 계약입니다. 자동 장착은 하지 않습니다.</summary>
-        internal static bool RegisterApprovedDefinition(string characterId, JobDefinition job, BattleSkillDefinition definition, string replacesId = null)
+        internal static SkillPurchaseResult TryPurchase(string characterId, JobDefinition job, string skillId, object modalOwner)
         {
-            if (!CanManage() || definition == null || !definition.IsImplemented || string.IsNullOrEmpty(definition.Id)) return false;
-            State state = Resolve(characterId, job);
-            if (state == null || state.Library.Any(skill => skill.Id == definition.Id)) return false;
-            if (!string.IsNullOrEmpty(replacesId))
-            {
-                int old = state.Library.FindIndex(skill => skill.Id == replacesId);
-                if (old < 0) return false;
-                state.Library[old] = definition;
-                for (int i = 0; i < SlotCount; i++) if (state.Slots[i] == replacesId) state.Slots[i] = definition.Id;
-            }
-            else state.Library.Add(definition);
-            return true;
+            if (!CanManage(modalOwner) || job == null || GameSaveService.CurrentSlotIndex < 1 ||
+                !ProjectLimitless.World.Chapter3SkillShop.IsAvailable)
+                return SkillPurchaseResult.Unavailable;
+            if (characterId == PartyResourceService.PlayerCharacterId ? GameSessionData.SelectedJobId != job.JobId :
+                (!CompanionRosterService.IsUnlocked(characterId) || CompanionCatalog.Find(characterId)?.JobId != job.JobId))
+                return SkillPurchaseResult.Unavailable;
+
+            var offer = Chapter3SkillCatalog.ForJob(job).FirstOrDefault(x => x.Skill.Id == skillId);
+            var state = Resolve(characterId, job);
+            if (offer == null || state == null) return SkillPurchaseResult.Unavailable;
+            if (state.Purchases.Contains(skillId)) return SkillPurchaseResult.Owned;
+            if (!EconomyService.CanAfford(offer.Price)) return SkillPurchaseResult.InsufficientFunds;
+
+            // 메모리의 지갑·보관함은 변경하지 않고, 독립된 스냅샷 전체를 먼저 확정합니다.
+            var candidate = ExportSaveData();
+            var row = candidate.Characters.Single(x => x.CharacterId == characterId && x.JobId == job.JobId);
+            row.PurchasedSkillIds = row.PurchasedSkillIds.Append(skillId).ToArray();
+            row.OwnedSkillIds = row.OwnedSkillIds.Where(s => s != offer.Replaces).Append(skillId).ToArray();
+            if (offer.Replaces != null)
+                for (int i = 0; i < SlotCount; i++)
+                    if (row.EquippedSlots[i] == offer.Replaces) row.EquippedSlots[i] = skillId;
+            int balance = EconomyService.GetCurrency() - offer.Price;
+            if (!GameSaveService.CommitSkillPurchase(candidate, balance))
+                return SkillPurchaseResult.SaveFailed;
+            EconomyService.Import(balance);
+            ApplyOffer(state, offer);
+            return SkillPurchaseResult.Success;
         }
+
+        private static void ApplyOffer(State state, Chapter3SkillOffer offer)
+        {
+            if (offer.Replaces == null) state.Library.Add(offer.Skill);
+            else
+            {
+                int index = state.Library.FindIndex(x => x.Id == offer.Replaces);
+                if (index < 0) return;
+                state.Library[index] = offer.Skill;
+                for (int i = 0; i < SlotCount; i++)
+                    if (state.Slots[i] == offer.Replaces) state.Slots[i] = offer.Skill.Id;
+            }
+            state.Purchases.Add(offer.Skill.Id);
+        }
+
+        // 유료 파일이 손상되어도 빠진 소유권을 정상 구매로 간주하지 않습니다.
+        internal static bool ValidatePaidState(SkillLoadoutSaveData data)
+        {
+            if (data?.SchemaVersion != 1 || data.Characters == null) return false;
+            var jobs = UnityEngine.Resources.LoadAll<JobDefinition>("JobDefinitions");
+            var keys = new HashSet<(string, string)>();
+            foreach (var row in data.Characters)
+            {
+                if (row == null || string.IsNullOrEmpty(row.CharacterId) || !keys.Add((row.CharacterId, row.JobId)))
+                    return false;
+                var job = jobs.FirstOrDefault(x => x.JobId == row.JobId);
+                if (job == null || row.CharacterId != PartyResourceService.PlayerCharacterId &&
+                    CompanionCatalog.Find(row.CharacterId)?.JobId != row.JobId) return false;
+                var approved = Chapter3SkillCatalog.ForJob(job);
+                var bought = row.PurchasedSkillIds ?? Array.Empty<string>();
+                if (bought.Distinct().Count() != bought.Length || bought.Any(id => !approved.Any(x => x.Skill.Id == id)))
+                    return false;
+                var applicable = approved.Where(x => bought.Contains(x.Skill.Id)).ToArray();
+                var expected = BattleSkillCatalog.GetSkills(job).Select(x => x.Id)
+                    .Where(id => !applicable.Any(x => x.Replaces == id)).Concat(bought).ToHashSet();
+                if (row.OwnedSkillIds?.Length != expected.Count || !expected.SetEquals(row.OwnedSkillIds) ||
+                    row.EquippedSlots?.Length != SlotCount) return false;
+                var equipped = row.EquippedSlots.Where(id => !string.IsNullOrEmpty(id)).ToArray();
+                if (equipped.Distinct().Count() != equipped.Length || equipped.Any(id => !expected.Contains(id))) return false;
+            }
+            return data.Characters.Any(x => x.PurchasedSkillIds?.Length > 0);
+        }
+
         /// <summary>새 게임/다른 슬롯 로드 전에 호출하여 이전 캐릭터의 장착이 섞이지 않게 합니다.</summary>
         public static void Reset() => states.Clear();
     }
