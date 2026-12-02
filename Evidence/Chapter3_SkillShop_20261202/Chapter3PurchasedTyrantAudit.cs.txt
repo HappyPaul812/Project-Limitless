@@ -1,0 +1,199 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using ProjectLimitless.Core;
+using ProjectLimitless.Battle;
+using ProjectLimitless.Monster;
+using System.Reflection;
+using ProjectLimitless.Player;
+using ProjectLimitless.UI;
+using ProjectLimitless.World;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+[InitializeOnLoad]
+public static class Chapter3PurchasedTyrantAudit
+{
+    private const string Key = "Chapter3PurchasedTyrantAudit20261202";
+    private static IEnumerator routine;
+    private static double endTime;
+
+    static Chapter3PurchasedTyrantAudit() => EditorApplication.playModeStateChanged += state =>
+    {
+        if (!SessionState.GetBool(Key, false)) return;
+        if (state == PlayModeStateChange.EnteredPlayMode)
+        {
+            routine = Audit();
+            endTime = EditorApplication.timeSinceStartup + 90;
+            EditorApplication.update += Tick;
+        }
+        if (state == PlayModeStateChange.EnteredEditMode)
+        {
+            SessionState.EraseBool(Key);
+            EditorApplication.Exit(0);
+        }
+    };
+
+    public static void Run()
+    {
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        SessionState.SetBool(Key, true);
+        EditorApplication.EnterPlaymode();
+    }
+
+    private static void Tick()
+    {
+        try
+        {
+            if (EditorApplication.timeSinceStartup > endTime) throw new TimeoutException();
+            if (routine.MoveNext()) return;
+            EditorApplication.update -= Tick;
+            EditorApplication.ExitPlaymode();
+        }
+        catch (Exception error)
+        {
+            EditorApplication.update -= Tick;
+            SessionState.EraseBool(Key);
+            Debug.LogException(error);
+            EditorApplication.Exit(1);
+        }
+    }
+
+    private static IEnumerator Audit()
+    {
+        string resultDir = Directory.GetParent(Application.dataPath).Parent.Parent.Parent.FullName;
+        GameSaveService.AuditSaveDirectory = Path.Combine(resultDir, "SyntheticPurchasedTyrantWriter2Save-" + Guid.NewGuid().ToString("N"));
+        UserSettingsService.BeginAudit(Path.Combine(resultDir, "SyntheticPurchasedTyrantSettings"));
+        Application.runInBackground = true;
+        AudioListener.volume = 0;
+        UnityEngine.Random.InitState(20261202);
+        GameSessionData.Reset();
+        GameSessionData.ConfigurePlayer(PlayerVisualType.Male, "Synthetic Tyrant Test");
+        GameSessionData.SelectPlayerPath("path.mobility");
+        GameSessionData.SelectJob("fighter");
+        GameSessionData.ConfigureProgress(19, 0);
+        GameSessionData.RecordLocation(Chapter3Main27Flow.SceneId, Chapter3Main27Flow.EntrySpawn);
+        GameSessionData.SetPendingSpawnPoint(Chapter3Main27Flow.EntrySpawn);
+        GameSaveService.SelectSlot(1);
+        CompanionRosterService.UnlockIntroCompanions();
+        QuestService.ImportSaveData(new QuestProgressSaveData
+        {
+            CompletedQuestIds = new[] { Chapter3Main22Flow.QuestId, Chapter3Main23Flow.QuestId,
+                Chapter3Main26Flow.QuestId, Chapter3Main27Flow.QuestId }
+        });
+        GameSessionData.RecordLocation(Chapter3Main23Flow.Village, Chapter3Main23Flow.SafeSpawn);
+        GameSessionData.SetPendingSpawnPoint(Chapter3Main23Flow.SafeSpawn);
+        var village = SceneManager.LoadSceneAsync(Chapter3Main23Flow.Village);
+        while (!village.isDone) yield return null;
+        for (int i = 0; i < 12; i++) yield return null;
+        EconomyService.Import(240);
+        var fighter = Resources.LoadAll<JobDefinition>("JobDefinitions").Single(x => x.JobId == "fighter");
+        var buy = typeof(SkillLoadoutService).GetMethod("TryPurchase", BindingFlags.Static | BindingFlags.NonPublic);
+        string playerId = PartyResourceService.PlayerCharacterId;
+        foreach (string id in new[] { BattleSkillCatalog.FighterNandoId + "_ii", BattleSkillCatalog.FighterCriticalStrikeId + "_ii", "fighter_fracture" })
+            if (buy.Invoke(null, new object[] { playerId, fighter, id, null }).ToString() != "Success")
+                throw new Exception("Purchase failed " + id);
+        if (!SkillLoadoutService.TrySetSlot(playerId, fighter, 5, "fighter_fracture"))
+            throw new Exception("Fracture equip failed");
+        if (!GameSaveService.TryLoadSlot(1, out var bought)) throw new Exception("Purchased save could not load");
+        GameSaveService.RestoreSession(1, bought);
+        GameSessionData.RecordLocation(Chapter3Main27Flow.SceneId, Chapter3Main27Flow.EntrySpawn);
+        GameSessionData.SetPendingSpawnPoint(Chapter3Main27Flow.EntrySpawn);
+        if (!QuestService.TryStart(Chapter3Main28Flow.QuestId)) throw new Exception("Main28 not available");
+        QuestService.NotifyLocationReached(Chapter3Main28Flow.ArrivalId);
+        var load = SceneManager.LoadSceneAsync(Chapter3Main27Flow.SceneId);
+        while (!load.isDone) yield return null;
+        for (int i = 0; i < 15; i++) yield return null;
+        var spawn = Resources.Load<FieldMonsterSpawnDefinition>("Main27F5/FrostTyrant");
+        if (spawn == null || !BattleSceneFlow.EnterStoryBattle(Chapter3Main28Flow.EncounterId, spawn.Monster, spawn, spawn.Position))
+            throw new Exception("Could not enter actual boss battle");
+        BattleSceneController battle;
+        while ((battle = Object.FindAnyObjectByType<BattleSceneController>()) == null) yield return null;
+        Time.timeScale = 6;
+        for (int i = 0; i < 15; i++) yield return null;
+        var allies = Field<Formation>(battle, "allies");
+        var boss = Field<Formation>(battle, "enemies").Members.Single();
+        var statuses = Field<BattleStatusEffectRuntime>(battle, "statusEffects");
+        var targetMethod = typeof(BattleSceneController).GetMethod("SelectTarget", BindingFlags.Instance | BindingFlags.NonPublic);
+        int attacks = 0, hearth = 0, heals = 0, skills = 0;
+        bool phaseTwo = false;
+        Debug.Log("CH3_TYRANT_START Lv19 fighter purchased upgrades and fracture, recovery and hearth; allies=" + string.Join(", ", allies.Members.Select(a => a.DisplayName + " " + a.CurrentHp + "/" + a.CurrentMp)) + "; boss=" + boss.CurrentHp);
+        while (!Field<bool>(battle, "battleEnded"))
+        {
+            phaseTwo |= Field<bool>(battle, "main28PhaseTwo");
+            Button attack = GameObject.Find("AttackButton")?.GetComponent<Button>();
+            var actor = Field<Combatant>(battle, "currentActor");
+            if (actor != null && actor.IsPlayerControlled && attack != null && attack.interactable
+                && Field<bool>(battle, "opportunityOpen") && !Field<bool>(battle, "actionPlaying")
+                && !Field<bool>(battle, "choosingTarget"))
+            {
+                var toWarm = allies.LivingMembers.FirstOrDefault(a => statuses.GetFrozenNecrosisStacks(a) >= 2);
+                if (toWarm != null)
+                {
+                    var action = GameObject.Find("FleeButton")?.GetComponent<Button>();
+                    int before = statuses.GetFrozenNecrosisStacks(toWarm);
+                    int currency = EconomyService.GetCurrency();
+                    action.onClick.Invoke();
+                    if (!Field<bool>(battle, "choosingTarget")) throw new Exception("Hearth did not open target selection");
+                    targetMethod.Invoke(battle, new object[] { toWarm });
+                    if (statuses.GetFrozenNecrosisStacks(toWarm) != 0 || EconomyService.GetCurrency() != currency)
+                        throw new Exception("Hearth failed to clear actual stacks or spent currency");
+                    hearth++;
+                    Debug.Log($"CH3_TYRANT_HEARTH {actor.DisplayName} -> {toWarm.DisplayName} {before} to 0");
+                }
+                else
+                {
+                    var injured = allies.LivingMembers.OrderBy(a => a.CurrentHp / (float)a.MaxHp).First();
+                    if (actor.DisplayName == "미엘" && injured.CurrentHp < injured.MaxHp * .55f &&
+                        actor.CanSpendMp(CharacterGrowthCalculator.TemporaryHealingLightMpCost) &&
+                        ChooseSkill(battle, BattleSkillCatalog.HealerHealingLightId, injured, targetMethod))
+                        heals++;
+                    else if (actor.DisplayName == GameSessionData.PlayerName &&
+                        ChooseSkill(battle, attacks % 4 == 0 ? "fighter_fracture" : (attacks % 4 == 2 ? BattleSkillCatalog.FighterCriticalStrikeId : BattleSkillCatalog.FighterNandoId) + "_ii",
+                            boss, targetMethod))
+                    {
+                        skills++;
+                        attacks++;
+                    }
+                    else
+                    {
+                        attack.onClick.Invoke();
+                        if (Field<bool>(battle, "choosingTarget"))
+                        {
+                            targetMethod.Invoke(battle, new object[] { boss });
+                            attacks++;
+                        }
+                    }
+                }
+            }
+            yield return null;
+        }
+        Debug.Log($"CH3_TYRANT_RESULT won={!boss.IsAlive} bossHp={boss.CurrentHp} attacks={attacks} hearth={hearth} heals={heals} fighterSkills={skills} phaseTwo={phaseTwo}; " +
+            string.Join(", ", allies.Members.Select(a => $"{a.DisplayName} HP{a.CurrentHp}/MP{a.CurrentMp}")));
+        Time.timeScale = 1;
+        GameSaveService.FinishAudit();
+    }
+
+    private static bool ChooseSkill(BattleSceneController battle, string id, Combatant target, MethodInfo select)
+    {
+        GameObject.Find("SkillButton").GetComponent<Button>().onClick.Invoke();
+        GameObject.Find("Skill_" + id)?.GetComponent<Button>()?.onClick.Invoke();
+        if (Field<bool>(battle, "choosingTarget"))
+        {
+            select.Invoke(battle, new object[] { target });
+            return true;
+        }
+        if (Field<bool>(battle, "choosingSkill"))
+            typeof(BattleSceneController).GetMethod("CloseSkillMenu", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(battle, null);
+        return false;
+    }
+
+    private static T Field<T>(BattleSceneController battle, string field) =>
+        (T)typeof(BattleSceneController).GetField(field, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(battle);
+}

@@ -1,0 +1,239 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using ProjectLimitless.Core;
+using ProjectLimitless.Battle;
+using System.Reflection;
+using ProjectLimitless.Player;
+using ProjectLimitless.UI;
+using ProjectLimitless.World;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using Object = UnityEngine.Object;
+
+[InitializeOnLoad]
+public static class Chapter3SkillShopAudit
+{
+    private const string Key = "Chapter3SkillShopAudit20261202";
+    private static IEnumerator routine;
+    private static double endTime;
+
+    static Chapter3SkillShopAudit() => EditorApplication.playModeStateChanged += state =>
+    {
+        if (!SessionState.GetBool(Key, false)) return;
+        if (state == PlayModeStateChange.EnteredPlayMode)
+        {
+            routine = Audit();
+            endTime = EditorApplication.timeSinceStartup + 90;
+            EditorApplication.update += Tick;
+        }
+        if (state == PlayModeStateChange.EnteredEditMode)
+        {
+            SessionState.EraseBool(Key);
+            EditorApplication.Exit(0);
+        }
+    };
+
+    public static void Run()
+    {
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        SessionState.SetBool(Key, true);
+        EditorApplication.EnterPlaymode();
+    }
+
+    private static void Tick()
+    {
+        try
+        {
+            if (EditorApplication.timeSinceStartup > endTime) throw new TimeoutException();
+            if (routine.MoveNext()) return;
+            EditorApplication.update -= Tick;
+            EditorApplication.ExitPlaymode();
+        }
+        catch (Exception error)
+        {
+            EditorApplication.update -= Tick;
+            SessionState.EraseBool(Key);
+            Debug.LogException(error);
+            EditorApplication.Exit(1);
+        }
+    }
+
+    private static IEnumerator Audit()
+    {
+        string output = Directory.GetParent(Application.dataPath).Parent.Parent.Parent.FullName;
+        GameSaveService.AuditSaveDirectory = Path.Combine(output, "SyntheticSkillShopWriter2Save-" + Guid.NewGuid().ToString("N"));
+        UserSettingsService.BeginAudit(Path.Combine(output, "SyntheticSkillShopSettings"));
+        Application.runInBackground = true;
+        GameSessionData.Reset();
+        GameSessionData.ConfigurePlayer(PlayerVisualType.Male, "Synthetic Skill Shop");
+        GameSessionData.SelectPlayerPath("path.mobility");
+        GameSessionData.SelectJob("guardian");
+        GameSessionData.RecordLocation(Chapter3Main23Flow.Village, Chapter3Main23Flow.SafeSpawn);
+        GameSaveService.SelectSlot(1);
+        QuestService.ImportSaveData(new QuestProgressSaveData
+        {
+            CompletedQuestIds = new[] { Chapter3Main22Flow.QuestId, Chapter3Main23Flow.QuestId }
+        });
+        CompanionRosterService.UnlockIntroCompanions();
+        var load = SceneManager.LoadSceneAsync(Chapter3Main23Flow.Village);
+        while (!load.isDone) yield return null;
+        for (int i = 0; i < 12; i++) yield return null;
+        Check(Chapter3SkillShop.IsAvailable, "Main24 first village visit, level 1");
+        var jobs = Resources.LoadAll<JobDefinition>("JobDefinitions").ToDictionary(j => j.JobId);
+        var products = jobs.Values.SelectMany(Chapter3SkillCatalog.ForJob).ToArray();
+        Check(products.Length == 25 && products.Sum(p => p.Price) == 840 &&
+            products.Count(p => p.Replaces != null && p.Price == 30) == 15 &&
+            products.Select(p => p.Skill.Id).Distinct().Count() == 25, "approved product matrix");
+        var job = jobs["guardian"];
+        var player = PartyResourceService.PlayerCharacterId;
+        var stock = Chapter3SkillCatalog.ForJob(job);
+        var install = typeof(SkillLoadoutService).GetMethod("TryPurchase", BindingFlags.Static | BindingFlags.NonPublic);
+        string Buy(string character, JobDefinition j, string id) =>
+            install.Invoke(null, new object[] { character, j, id, null }).ToString();
+        Check(SkillLoadoutService.GetLibrary(player, job).Count == 3, "v1 default three free");
+        Check(Buy(player, job, stock[0].Skill.Id) == "InsufficientFunds", "zero balance");
+        var guidance = typeof(Chapter3Main24Flow).GetMethod("ShowSkillGuidance", BindingFlags.NonPublic | BindingFlags.Static);
+        guidance.Invoke(null, null);
+        for (int i = 0; i < 20 && DialoguePresenter.Instance.IsOpen; i++)
+        {
+            for (int f = 0; f < 4; f++) yield return null;
+            DialoguePresenter.Instance.Advance();
+        }
+        Check(Chapter3Main24Flow.Step == 1 && EconomyService.GetCurrency() == 0, "free Main24 guidance advances at zero currency");
+        EconomyService.Import(500);
+        Check(GameSaveService.SaveCurrentSession(), "baseline v1 disk write");
+        string old = File.ReadAllText(GameSaveService.GetSaveFilePath(1));
+        GameSaveService.BeforeSlotReplaceForAudit = () => throw new IOException("Synthetic pre-replace failure");
+        Check(Buy(player, job, stock[0].Skill.Id) == "SaveFailed", "failed disk transaction");
+        GameSaveService.BeforeSlotReplaceForAudit = null;
+        Check(EconomyService.GetCurrency() == 500 && SkillLoadoutService.GetLibrary(player, job).Count == 3 &&
+            File.ReadAllText(GameSaveService.GetSaveFilePath(1)) == old, "wallet/library/file unchanged after failure");
+        Check(Buy(player, job, stock[0].Skill.Id) == "Success" &&
+            !SkillLoadoutService.GetSlots(player, job).Contains(stock[0].Skill.Id), "new skill stays unequipped");
+        var upgraded = stock[2];
+        int index = Array.IndexOf(SkillLoadoutService.GetSlots(player, job).ToArray(), upgraded.Replaces);
+        Check(index >= 0 && Buy(player, job, upgraded.Skill.Id) == "Success" &&
+            SkillLoadoutService.GetSlots(player, job)[index] == upgraded.Skill.Id, "upgrade inherits slot");
+        Check(Buy(player, job, upgraded.Skill.Id) == "Owned" && EconomyService.GetCurrency() == 430, "duplicate purchase costs zero");
+        Check(GameSaveService.GetSaveFilePath(1).EndsWith(".writer2.json", StringComparison.Ordinal), "paid writer uses distinct file");
+        string legacy = Path.Combine(GameSaveService.AuditSaveDirectory, "save_slot_01.json");
+        Check(File.ReadAllText(legacy) == old, "first transaction preserves v1 source");
+        File.WriteAllText(legacy, old.Replace("Synthetic Skill Shop", "Legacy Writer"));
+        Check(GameSaveService.TryLoadSlot(1, out var save) && save.Version == 2 &&
+            save.PlayerName == "Synthetic Skill Shop", "old writer cannot clobber paid Continue");
+        GameSaveService.RestoreSession(1, save);
+        Check(EconomyService.GetCurrency() == 430 && SkillLoadoutService.GetSlots(player, job)[index] == upgraded.Skill.Id &&
+            SkillLoadoutService.GetLibrary(player, job).Count == 4, "Continue restores ownership, upgrade and wallet");
+        string ownedBeforeCompanion = SkillLoadoutService.GetLibrary(player, job).First().Id;
+        var member = CompanionCatalog.All.First(c => c.JobId == "healer" && CompanionRosterService.IsUnlocked(c.CharacterId));
+        var memberJob = jobs[member.JobId];
+        Check(Buy(member.CharacterId, memberJob, "healer_revive") == "Success" &&
+            SkillLoadoutService.GetLibrary(member.CharacterId, memberJob).Any(x => x.Id == "healer_revive") &&
+            SkillLoadoutService.GetLibrary(player, job).First().Id == ownedBeforeCompanion, "independent recruited companion purchase");
+        var ui = SkillManagementPresenter.Instance;
+        ui.OpenShop();
+        Check(ui.IsOpen && GameObject.Find("Library_" + upgraded.Skill.Id) != null, "actual shop UI");
+        ui.Close();
+        var progress = QuestService.ExportSaveData();
+        progress.CompletedQuestIds = progress.CompletedQuestIds.Append("main_29_returning_warmth").ToArray();
+        QuestService.ImportSaveData(progress);
+        load = SceneManager.LoadSceneAsync("World_StarterVillage");
+        while (!load.isDone) yield return null;
+        for (int i = 0; i < 15; i++) yield return null;
+        Check(Chapter3SkillShop.IsAvailable, "formal Starter Village service after Main29");
+        ui = SkillManagementPresenter.Instance;
+        InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+        InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        var keyboard = InputSystem.AddDevice<Keyboard>();
+        var gamepad = InputSystem.AddDevice<Gamepad>();
+        var mouse = InputSystem.AddDevice<Mouse>();
+        InputSystem.QueueStateEvent(keyboard, new KeyboardState(UnityEngine.InputSystem.Key.J));
+        for (int f = 0; f < 8; f++) yield return null;
+        Check(ui.IsOpen, "virtual keyboard J opens formal service");
+        InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+        InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.RightShoulder));
+        for (int f = 0; f < 8; f++) yield return null;
+        Check(!ui.IsOpen, "virtual gamepad RB closes shop");
+        InputSystem.QueueStateEvent(gamepad, new GamepadState());
+        var toolbar = GameObject.Find("OpenChapter3SkillShop").GetComponent<RectTransform>();
+        Vector2 click = RectTransformUtility.WorldToScreenPoint(null, toolbar.TransformPoint(toolbar.rect.center));
+        InputSystem.QueueStateEvent(mouse, new MouseState { position = click });
+        for (int f = 0; f < 4; f++) yield return null;
+        InputSystem.QueueStateEvent(mouse, new MouseState { position = click, buttons = 1 });
+        for (int f = 0; f < 6; f++) yield return null;
+        InputSystem.QueueStateEvent(mouse, new MouseState { position = click });
+        for (int f = 0; f < 8; f++) yield return null;
+        Check(ui.IsOpen, "virtual mouse opens formal service");
+        ui.Close();
+        load = SceneManager.LoadSceneAsync("Arbel");
+        while (!load.isDone) yield return null;
+        for (int f = 0; f < 15; f++) yield return null;
+        Check(Chapter3SkillShop.IsAvailable, "formal Arbel service after Main29");
+        load = SceneManager.LoadSceneAsync("Field_03");
+        while (!load.isDone) yield return null;
+        for (int f = 0; f < 15; f++) yield return null;
+        var fieldPlayer = Object.FindAnyObjectByType<PlayerController>();
+        fieldPlayer.transform.position = new Vector2(.55f, -3.65f);
+        Check(Chapter3SkillShop.IsAvailable, "catacomb entrance safe radius");
+        fieldPlayer.transform.position = new Vector2(.55f, 3);
+        Check(!Chapter3SkillShop.IsAvailable, "Field03 outside safe radius excluded");
+        load = SceneManager.LoadSceneAsync(Chapter3Main26Flow.SceneId);
+        while (!load.isDone) yield return null;
+        for (int f = 0; f < 10; f++) yield return null;
+        Check(!Chapter3SkillShop.IsAvailable, "F4 excluded after Main29");
+        CheckCombat(products.Select(x => x.Skill).ToDictionary(x => x.Id));
+        GameSaveService.FinishAudit();
+        Debug.Log("SKILL_SHOP_ALL_PASS");
+    }
+
+    private static void CheckCombat(System.Collections.Generic.Dictionary<string, BattleSkillDefinition> skills)
+    {
+        var statuses = new BattleStatusEffectRuntime();
+        var resources = new BattleFighterResourceRuntime();
+        var executor = new BattleSkillExecutor(new BattleSkillCooldowns(), statuses, resources);
+        var effects = typeof(BattleSkillExecutor).GetMethod("ExecuteChapter3", BindingFlags.Instance | BindingFlags.NonPublic);
+        Combatant Unit(string name, BattleSide side) => new Combatant(name, name, side,
+            new FormationSlot(FormationRow.Front, 0), 400, 100, 10, 0, TargetRangeType.MeleePhysical, true, maxMp: 60);
+        bool Cast(Combatant actor, Combatant target, string id) =>
+            (bool)effects.Invoke(executor, new object[] { actor, target, skills[id], null });
+        var caster = Unit("caster", BattleSide.Allies);
+        var friend = Unit("friend", BattleSide.Allies);
+        var enemy = Unit("enemy", BattleSide.Enemies);
+        Check(Cast(caster, enemy, "guardian_shield_bash") && enemy.CurrentHp == 290, "shield bash 110 percent damage");
+        statuses.ApplyOrRefreshShock(enemy);
+        Check(statuses.ModifyOutgoingDamage(enemy, 100) == 85 &&
+            statuses.ModifyOutgoingDamage(enemy, 100, singleDirect: true) == 80 &&
+            statuses.ModifyOutgoingDamage(enemy, 100, singleDirect: true) == 85,
+            "shield bash overrides shock for one single direct hit and survives area calculation");
+        Check(Cast(caster, friend, "guardian_emergency_cover") &&
+            statuses.ApplyIncomingDamage(friend, 100, BattleDamageOrigin.DirectCombatAction) == 60 &&
+            statuses.ApplyIncomingDamage(friend, 100, BattleDamageOrigin.DirectCombatAction) == 100, "emergency cover single 40 percent");
+        Check(Cast(caster, friend, "healer_life_seed") && friend.CurrentHp == 280, "life seed instant 10 percent");
+        statuses.BeginActorAction(friend);
+        statuses.BeginActorAction(friend);
+        Check(friend.CurrentHp == 400, "life seed two 15 percent ticks");
+        friend.TakeDamage(500);
+        int mp = caster.CurrentMp;
+        Check(Cast(caster, friend, "healer_revive") && friend.CurrentHp == 100 && caster.CurrentMp == mp - 12, "revive 25 percent HP and MP12");
+        Check(Cast(caster, enemy, "fighter_fracture"), "fracture skill executes");
+        var finisherTarget = Unit("finisher", BattleSide.Enemies);
+        finisherTarget.TakeDamage(200);
+        Check(Cast(caster, finisherTarget, "sharpshooter_finisher") && !finisherTarget.IsAlive, "finisher below half uses enhanced damage");
+        Check(!Cast(caster, enemy, "fighter_onslaught"), "onslaught rejects zero momentum");
+        Check(executor.ExecuteGuardianIronWall(caster, skills[BattleSkillCatalog.GuardianIronWallId + "_ii"], out _) &&
+            statuses.ApplyIncomingDamage(caster, 100, BattleDamageOrigin.DirectCombatAction) == 25, "iron wall II 75 percent");
+    }
+
+    private static void Check(bool result, string point)
+    {
+        if (!result) throw new Exception(point);
+        Debug.Log("SKILL_SHOP_PASS " + point);
+    }
+}
