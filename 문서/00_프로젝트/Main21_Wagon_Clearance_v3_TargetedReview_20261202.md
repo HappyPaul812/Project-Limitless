@@ -1,0 +1,7 @@
+# Main21 마차 Clearance v3 — 2026-12-02
+[Codex #130 v2 검수](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7346009599) 확인: East 두 순서 승하차 PASS, West FAIL, 독립 마스크 East175.03/West176.43px. 로컬 249cb5d7 원격 조회422, 상세 측벽/실패 로그 미확보.
+- v2 실제 PNG 기준 West 두 번째 휠체어·고정구 영역만 국소 횡방향 보정. 동일 마스크 네 코너 평균 간격176.4975→175.0025px, 외접 경계 중심 간격176.5→175.0px. 원본 x 좌표 유지, 횡방향 소수 픽셀 리샘플링(shift1.475/scale0.006). 독립 Codex 마스크 재검증 필요. 25415픽셀 변경, ROI [641,648,858,770) 외 변경0, 전체 alpha 동일. West SHA256 98104a35e78d7b7347a42b9d31fa3a469f10d8ae5a1f31a78b82745961b44a04.
+- East v2 바이트 동일 SHA256 974c65e23794b6a97a418eab9aab39f9c8015b5f6d97e4ff4a7d8dfdda67919a, 기존 Keep9개 보존. West 이전 154px/178px 평면 통로·개구부 픽셀 배열 동일. 128px/WU, 430px 표시 계약, 말2/휠체어2/일반석4/별도 운전석 유지. 신규 이미지 생성 및 전체 재제작0.
+- 양방향 램프 실제 PNG 평면 투영 비교판 및 단면 개념도 제공. 실제 상승높이/수평거리/문턱 단차/경사 미측정, 0단차 주장 금지. West 두 번째 고정 실패의 실제 측벽 충돌 원인 및 해결 여부 미확정. 기존 Codex 테스트와 동일한 국소 검수 필요.
+- ZIP LIMITLESS_Main21_Wagon_Clearance_v3_TARGETED_REVIEW_20261202.zip 17277029 bytes/19 entries SHA256 14a18d0eaf93369c26ebf4af36969801fa218018d6f9792f04818dcbc821afc6, CRC19/19, SHA18/18 PASS. 원본2/후보2/Keep9/비교판3/QA JSON/Manifest/SUMS.
+- **PARTIAL / ART_CANDIDATE / WEST_RECHECK_PENDING / RAMP_GEOMETRY_HOLD / UNITY_NOT_APPLIED**. East 재검수·원화 변경 불필요. Unity/Scene/Save/main 변경0.
