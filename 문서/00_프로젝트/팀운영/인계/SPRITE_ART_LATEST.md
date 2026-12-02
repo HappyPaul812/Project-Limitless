@@ -1,5 +1,12 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-02 / Main21 마차 후방 좌석 국소 수정 — 부분 납품
+
+- 전달 Codex c5e1621e(원격 조회422), 128px/WU·430px·기존 차체/말 크기 유지. East/West 전개 후보 후방 좌석 국소 보완, 명목 좌표 간격156/158px(전달 기준 대비 +58/+69px), 전체 alpha/ROI 외 픽셀 동일. 기존 주행4방향 및 원본 KEEP. 실제 연속 유효 통로 미검증.
+- 램프172px/하단 약200px, 고정점 -90/+85px(175px), 문턱/경사 계약 검수도 제출. 최신 실측 블록아웃·실제 개구부·고정점 원화 미확보, 램프/고정점 원화 변경0. 수납함/침구 간섭 가능성 HOLD.
+- ZIP LIMITLESS_Main21_Wagon_Clearance_Targeted_PARTIAL_REVIEW_20261202.zip SHA256 a5fdd28d9d0df114f483c1ef82dcbb00429385e7b213d967c734296474e8e85c, 17727232 bytes, CRC21/21/SUMS20/20. [보고](../../Main21_Wagon_Clearance_Targeted_PARTIAL_20261202.md) commit 511d0615af2b37e62c7ca190159e4746f6e071f1.
+- **PARTIAL_ART_CANDIDATE / USER_ART_REVIEW_PENDING / RAMP_AND_ANCHOR_HOLD / UNITY_NOT_APPLIED**. 기존 원화·Save 보호, 전체 재제작/확대/Unity/main 변경0. 실제 좌표 근거 확보 후 남은 국소 보완.
+
 ## 2026-12-02 / Main21 마차 동서 주행 외형 국소 보완 후보
 
 - 전임 EastFix HOLD ZIP 실물 확보. 동서 방향 유지, North/South SHA 동일. North 천막·닫힌 램프 원본 부분을 동서에 국소 합성, 기존 cutaway 별도 보존. 생성 시안 미채택.
