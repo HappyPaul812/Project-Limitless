@@ -1,5 +1,10 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-02 / Main21 마차 국소 수정 v2
+
+- 실제 East/West PNG 통로·입구·고정구 편집. 평면 바닥154px/개구부178px, 실제 황색 고정점 중심 반올림 간격175px, 기존 앞뒤 위치 유지. 전체 alpha·ROI 외 픽셀 보존, 주행4방향 KEEP. a1720c34 원격 조회422, 실제 문턱 Z·경사·충돌 검증 HOLD.
+- ZIP SHA256 db6ddcc0c376e42a635549b30eae50f40be39dbeb118875c91e0581f2aa527a4 CRC22/22/SUMS21/21. [보고](../../Main21_Wagon_Clearance_v2_TargetedReview_20261202.md) commit d14078ad1607a917e9992e55cc4d344e2e6326cc. **LOCAL_ART_CANDIDATE / PLAN_PIXEL_EDIT_COMPLETE / PHYSICAL_GEOMETRY_HOLD / UNITY_NOT_APPLIED**. 미술 검토 필요, 기존 승인 원화/Save/main 보호.
+
 ## 2026-12-02 / Main21 마차 후방 좌석 국소 수정 — 부분 납품
 
 - 전달 Codex c5e1621e(원격 조회422), 128px/WU·430px·기존 차체/말 크기 유지. East/West 전개 후보 후방 좌석 국소 보완, 명목 좌표 간격156/158px(전달 기준 대비 +58/+69px), 전체 alpha/ROI 외 픽셀 동일. 기존 주행4방향 및 원본 KEEP. 실제 연속 유효 통로 미검증.
