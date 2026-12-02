@@ -1,3 +1,7 @@
+## 2026-12-02 · Main21 마차 Clearance v2 표적 검수
+
+무결성·Keep 보존 PASS. 실제 PNG 154px 평면 바닥 띠·178px 개구부, 고정점 이동 확인. 128px/WU 순차 평면 시험 East PASS·West FAIL. West 정확한 고정 중심 및 양 방향 실제 문턱·경사 미확인. 최종 승인 대기 보류, 본편과 #85 HOLD. [검수 기록](../../Main21_Wagon_Clearance_v2_QA_20261202.md).
+
 ## 2026-12-02 · Main21 마차 국소 수정본 검수
 
 무결성 및 국소 편집 범위 PASS. 128px/WU·430px 표시 유지. 좌석 간격 표기 156/158px, 전체 유효 폭 PARTIAL. 172px 램프 개구부 미실측, 175px 고정점 미적용, 기존 고정점 블록아웃의 두 번째 고정 실패. 최종 기획 승인 전환 보류 및 본편 HOLD. #85 HOLD. [검수 기록](../../Main21_Wagon_Clearance_Targeted_QA_20261202.md).
