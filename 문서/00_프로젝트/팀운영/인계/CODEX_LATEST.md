@@ -1,3 +1,7 @@
+## 2026-12-02 · Main21 마차 최종 승하차 검증
+
+아르벨 게임 휠체어 지름 1.00 WU 확인. 후보 전개도 좌석 사이 약 89~98px. 월드 배율, 램프 높이·문턱 및 고정 후 둘째 휠체어의 물리 경로 미확정으로 PARTIAL/HOLD. 아트 수정 요청 없음. 승인 후 안내문의 일반석 3→4 정정 대기. [검수 근거](../../Main21_Wagon_Boarding_Clearance_QA_20261202.md).
+
 ## 2026-12-02 · Main21 마차 이동 상태 보완본
 
 방향·2필·North/South 보존, ZIP 및 제품 원화 SHA·치수 PASS. 도면상 휠체어 2대·일반석 4개·별도 운전석 PASS. 실측 승하차 PARTIAL, 적용 HOLD. 430px 제품 배율 비교판 제출. 치유의 빛 II PASS 유지, Main28 간헐 정지 원인 OPEN, #85 HOLD. [검수 근거](../../Main21_Wagon_TravelState_QA_20261202.md).
