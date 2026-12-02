@@ -1,3 +1,15 @@
+# 2026-12-02 / Issue #135 — UI 구성 요소 v2 표적 보완 납품
+
+- 대표 직접 발주: #135 및 Codex 27f1fab4 검수 근거, 슬롯 장식/정보·Step1 임시 캐릭터·완료/비활성 단계 구분·선택/완료/비활성 문자 및 체크. 기존 PASS/공식 길 문장5/스크롤 유지, 전체 재제작 및 Unity 적용 금지. Codex [#135 댓글 7346609199](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7346609199) 직접 확인. 27f1fab4는 LOCAL_COMMITTED/REMOTE_NOT_PUSHED로 GitHub 직접 조회 422; 로컬 보고 원문 미열람. 기존 ZIP SHA256 6d2c8a45fe2fecb5fcb12b7cf51ea0442b11ccc8d1f1b8cc75ad76580840cfea 일치 확인.
+- Art 기존70 중 SlotRow 7상태 + Step_Complete/Inactive 2종만 수정(9), 슬롯 전용 장식 패널/헤더 장식2 추가, 총72 RGBA. 나머지61 PNG byte SHA256 일치, 기존 승인 Reference6 byte 동일. 기존 Step_Active/Check/배경/로고/카드/버튼/스크롤바 보호. 공식 PathSymbol5 미변경/신규 제작0; 기존 Step2~4 합성판의 단계띠 밖 pixel diff0 (native 1672×941, diff bbox (234,214,1438,276)), 실제 제품 PathSymbol 직접 참조 계약 유지.
+- 슬롯 승인 참고에 맞춘 독립 9slice 프레임과 row LBRT24/전용 패널32, 좌측 캐릭터·레벨/이름·위치/직업/길 문장·선택 체크/문자. 사용 불가 및 빈 슬롯 예시와 스크롤 상/하 정적 비교. 저장일·플레이시간은 기존 제품 데이터 미확정으로 추가하지 않음. 실제 BootstrapLoader는 고정1~5행; ScrollRect 구현/포커스 자동 스크롤 후속 검증, 기존 저장1~5 및 기능 보호. 예시 이름/레벨은 실제 Save 아님. 전체 확대/재제작 없음.
+- Step1 실제 main e750e4548bc402c5336caccfe94f0905caff2254의 CharacterCreation.unity 및 두 Base Walk128 PNG/meta 직접 확인. 남성 Git blob 085de3a4a13d2215fe52bd3385d87f6e19988c9c GUID 67d92138ffadaac4ebc6cc295a7719f6 fileID 5249180244662576433, 여성 blob 899baab5c5c6a63c298365ff8309a805e9e4a914 GUID 08b87531155d89246b5290f0c8dc08c5 fileID -4202641690109842950. 원본 512 RGBA 디코드 후 좌상단 128셀 64px 최근접 샘플링/최대63색/alpha80 threshold의 검수용 이미지2(Reference). 실제 제품 기존 Sprite 참조, Review/Reference import 금지. 슬롯 예시는 기존 Step4 HTML의 시각 남성 사수 검수용 축소 이미지와 길 문장 반복 사용, 실제 50종 외형 구현 검증 아님.
+- 완료 solid double rim+기존 Check+완료, 진행 중 기존 Step_Active+번호/진행 중, 비활성 interrupted inner rail+번호/대기. 회색조 실제 부품 조합 정적 시각 검토 PASS, 색상 비의존. 선택 체크+선택됨 및 사용 불가 별도 문자. 포커스 별도 상태 유지. 실제 입력/스크롤/Unity/Save 미검증.
+- 실물 ZIP LIMITLESS_UI_Components_v2_Targeted_20261202_REVIEW.zip, 31450896 bytes, SHA256 4b03995a6a4372cf3ad892cf545777c8f53ebb78346f5254fd4294a1ad695a45; CRC100/100, Manifest98/98, SHA256SUMS99/99, Art72/72 RGBA decode PASS. Docs/TargetedDelta.json 변경전후 및 보호61 해시, QA_Targeted.json, AssetContract/Layout/CODEX_Integration 갱신, Review/Targeted_Before_After.png, StepStates_Color/Grayscale, Slots_Approved_vs_V2, Slots_ScrollBottom, All6 포함. 기존 ZIP 별도 보존. 대화 다운로드 Limitless_remodeling 별도 경로, 사용자 F: 자동복사/GitHub 바이너리 업로드 아님.
+- 상태 TARGETED_COMPONENT_CANDIDATE / OFFLINE_QA / USER_REVIEW_PENDING / NOT_UNITY_APPLIED. 가려진 풍경/위치 고정 로고 기존 제약 유지. 기존 Unity6000.6.5f1/Save/UserData/공식 원화/#85 HOLD/main 보호. Unity/Codex 실행/제품 적용0. 다음: 대표·기획 표적 검수 및 Codex 변경9/추가2/보호61 대조, 기존 PASS 반복 금지. 실제 게임 적용 별도 승인. #136 별도 승인 대기.
+
+---
+
 # 2026-12-02 / Issue #135 — 4단계 미술 승인·UI 제품용 분리 부품 검수 납품
 
 - 대표 직접 승인·발주: "좋아 이걸 게임에 적용할 수 있게 각 부품으로". 4단계 USER_VISUAL_APPROVED. 타이틀~캐릭터 선택~생성 1~4단계 승인 방향 보호. 이번은 분리 부품 제작 및 적용 계약 후보이며 Unity/Codex 실제 적용 승인으로 확대하지 않음.
