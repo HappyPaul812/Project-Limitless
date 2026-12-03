@@ -1,3 +1,12 @@
+# 2026-12-03 / Issue #135 — 싱글플레이 월드 HUD 외형 파일럿
+
+- 대표 후임 진행 지시. 이전 4ac6562e 기준의 실제 10/23 F1·서릿길 마을 Unity 캡처 2장을 GitHub에서 다시 직접 열람. 최신 로컬 GameView 미확보. 원본 이미지의 컨테이너 반입 실패로 원본 픽셀 유지 합성 비교판 미완료. 생성한 UI 외형 파일럿은 실제 GameView가 아니며 신규 월드 그림을 만들지 않음.
+- 후보 파일 `a_clean_flat_ui_mockup_hud_design_for_a_2d_jrpg.png`, 1672×941 RGB, 1349992 bytes, SHA256 `fdb5e624d51859b1ffc7877bd247aa58cc96738c98cab57801f22038c38e5ba0`, PNG decode PASS. 대화 이미지 생성 결과이며 GitHub 바이너리 업로드 없음. 독립 게임용 부품 아님.
+- 실제 1280×720 배치에서 상단 Lv/EXP 320×72 및 하단 목표 안내 460×248 범위 유지 필요. 원형 빈 영역에는 기존 공식 길 문장 적용. 상황별 안내/상호작용 및 비활성·포커스 표현, 원본 비교 및 조작 QA 미완료. 미술 승인 전 양산/Unity 적용 금지.
+- 상태 `VISUAL_STYLE_PILOT / EXACT_GAMEVIEW_COMPOSITE_HOLD / USER_REVIEW_PENDING / NOT_UNITY_APPLIED`. UI v2, 기존 자산, Save, #85, main 보호. 신규 제품 부품 ZIP/Unity 실행/제품 수정0.
+
+---
+
 # 2026-12-03 / Issue #135 — 싱글플레이 월드 HUD 재시안 기준
 
 - 대표 재시안 지시 "그려봐 그럼." main 207ff5598e23f09c0207acea3a2c26e409f6e901의 WorldExperienceHud, QuestHudPresenter, QuestNavigationPresenter, Main23GuidanceHud, NpcInteractionPrompt, InteractionSystem, InventoryPresenter, PartyManagementPresenter 확인. 실제 2026-10-23 Unity 캡처 두 장 직접 열람: Evidence/Main23FirstPlayable20261023/F1_TwoTraces_UnityCameraUI.png blob e4f7fac959600105bac4fb2a63d4b274d6b29183 및 Evidence/Main23Presentation20261023/Village_Presentation_1280x720.png blob 59669318638ff867a0f58cf12e62bd7b6fa85e74. 과거 캡처이며 최신 로컬 GameView 미확보. 현재 제품과 동일하다고 단정 금지.
