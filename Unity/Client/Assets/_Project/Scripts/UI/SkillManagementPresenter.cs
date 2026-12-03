@@ -75,6 +75,9 @@ namespace ProjectLimitless.UI
             SceneManager.GetActiveScene().name != Chapter3Main23Flow.Village && Chapter3SkillShop.IsAvailable;
         private void Update()
         {
+            // 월드 메뉴에서 같은 기능으로 진입할 수 있으므로 기존 중복 바로가기만 숨깁니다.
+            bool shortcutVisible = !WorldHudMenuPresenter.IsInstalled;
+            if (openButton.gameObject.activeSelf != shortcutVisible) openButton.gameObject.SetActive(shortcutVisible);
             openButton.interactable = !PlayerController.IsMovementLocked && !WorldModalState.IsOpen;
             shopButton.gameObject.SetActive(ShowStandaloneShop);
             shopButton.interactable = openButton.interactable;

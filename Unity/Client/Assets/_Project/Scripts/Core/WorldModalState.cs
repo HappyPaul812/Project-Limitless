@@ -4,12 +4,15 @@ namespace ProjectLimitless.Core
     public static class WorldModalState
     {
         private static object owner;
+        private static bool keepGuidance;
         public static bool IsOpen => owner != null;
+        public static bool HidesWorldGuidance => IsOpen && !keepGuidance;
         public static bool IsOwnedBy(object candidate) => candidate != null && ReferenceEquals(owner, candidate);
-        public static bool TryAcquire(object candidate)
+        public static bool TryAcquire(object candidate, bool keepWorldGuidance = false)
         {
             if (candidate == null || (owner != null && !ReferenceEquals(owner, candidate))) return false;
             owner = candidate;
+            keepGuidance = keepWorldGuidance;
             return true;
         }
         public static void Release(object candidate)

@@ -62,7 +62,7 @@ namespace ProjectLimitless.Player
         public void RefreshVisibility()
         {
             UpdateToastPosition();
-            if (canvasGroup != null) canvasGroup.alpha = toastActive && !WorldModalState.IsOpen ? 1f : 0f;
+            if (canvasGroup != null) canvasGroup.alpha = toastActive && !WorldModalState.HidesWorldGuidance ? 1f : 0f;
         }
 
         private void UpdateToastPosition()

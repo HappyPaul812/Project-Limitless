@@ -56,8 +56,10 @@ namespace ProjectLimitless.UI
         {
             Keyboard keyboard = Keyboard.current;
             Gamepad pad = Gamepad.current;
+            // 월드에서 Start는 기존 스킬 진입이 우선입니다. 열린 설정의 닫기와 F10은 유지합니다.
+            bool settingsOwnStart = IsOpen || SkillManagementPresenter.Instance == null;
             if ((keyboard != null && keyboard.f10Key.wasPressedThisFrame)
-                || (pad != null && pad.startButton.wasPressedThisFrame))
+                || (settingsOwnStart && pad != null && pad.startButton.wasPressedThisFrame))
             {
                 if (IsOpen) Close(); else Open();
                 return;

@@ -81,6 +81,7 @@ namespace ProjectLimitless.Player
         private void FixedUpdate()
         {
             // fixedDeltaTime을 곱하면 컴퓨터의 화면 갱신 속도와 관계없이 같은 속도로 이동합니다.
+            if (IsMovementLocked) return;
             body.MovePosition(body.position + movement * moveSpeed * Time.fixedDeltaTime);
         }
 

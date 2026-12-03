@@ -162,6 +162,8 @@ namespace ProjectLimitless.Player
             WorldExperienceHud.EnsureOn(overlayCanvasObject);
             QuestHudPresenter.EnsureOn(overlayCanvasObject);
             QuestNavigationPresenter.EnsureOn(overlayCanvasObject);
+            if (GetComponent<PlayerController>() != null)
+                ProjectLimitless.UI.WorldHudMenuPresenter.EnsureOn(overlayCanvasObject, GetComponent<ProjectLimitless.NPC.InteractionSystem>());
             RefreshName();
         }
 

@@ -129,6 +129,15 @@ namespace ProjectLimitless.NPC
         }
 
         /// <summary>현재 위치에서 가장 가까운 NPC를 찾아 현재 대상으로 갱신합니다.</summary>
+        internal RectTransform VisiblePrompt
+        {
+            get
+            {
+                Transform prompt = currentTarget != null ? currentTarget.transform.Find("InteractionPrompt") : null;
+                return prompt != null && prompt.gameObject.activeInHierarchy ? prompt as RectTransform : null;
+            }
+        }
+
         private void RefreshCurrentTarget()
         {
             bool questTargetInRange = MainQuest09Interactable.FindCurrentInRange(transform) != null
