@@ -1,3 +1,7 @@
+## 2026-12-03 · UI v2 및 Main21 마차 Clearance v4 적용
+
+제품 `6bee3b4baa89764d4b87fec1770fe590db71f242` (`codex/ui-wagon-apply-20261203`), 로컬 본편 작업 트리에 적용. Unity 6000.6.5f1 격리 실행에서 슬롯 스크롤·포커스, 합성 v1 Save/Continue, 한글 확정 문자와 IME Enter 가드, 마차 v4 열린 표시·기존 닫힘 전환 확인. 가상 키보드 Navigate 미재현으로 UI 이동 이벤트 사용. 실제 Windows IME·물리 입력·화면 품질, 마차 물리 경사/체결 미검증. 개인 Save/UserData·#85 HOLD 보호. [적용 보고](UI_Wagon_Apply_QA_20261203.md).
+
 ## 2026-12-02 · Chapter3 유료 스킬 상점
 
 제품 `651ac594`. 무료 시작 스킬 15종, 유료 신규 10종·강화 15종, 동료별 구매·자동 슬롯 승계·신규 미장착·6슬롯 무료 장착 유지. Main24 서릿길에서 시작하며 Main29 뒤 시작 마을·아르벨·지하묘지 안전 반경으로 확대. F4 제외. 구 v1은 보존하고 유료 파일을 원자 교체합니다. Unity 6000.6.5f1 거래·효과·입력·거점 표적 35 PASS, Lv19 투사 구매·복원 스킬을 사용한 폭군 실전 승리. 물리 입력 및 개별 효과·MP·쿨 전수 검증은 남았습니다. #85 HOLD, 원본 및 Chapter4 범위 보호. [구현·증거](Chapter3_SkillShop_Implementation_20261202.md).
