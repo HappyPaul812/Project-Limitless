@@ -1,3 +1,7 @@
+## 2026-12-03 · 저장 슬롯 휠체어 일러스트 v2 적용
+
+제품 417778a9, 로컬 codex/save-slot-wheelchair-v2-20261203. Manifest 기존 불일치 해결, v1 실측 SHA 일치. 캐릭터 선택 좌측만 교체하고 로고 중복을 방지했습니다. Unity 6000.6.5f1 표적 9 PASS, 16:9·4:3 오프스크린 비교로 휠체어 전신과 원본 비율 확인. 다음 실물 확인은 GameView 및 물리 장치입니다. 기존 원화·개인 Save·#85 HOLD 보호. [보고](SaveSlot_Wheelchair_V2_Final_QA_20261203.md).
+
 ## 2026-12-03 · 독립 타이틀 복구와 슬롯 하단 보완
 
 제품 87d73644, 로컬 codex/restore-title-20261203. 최초 타이틀/입력 해제 후 슬롯/취소 복귀, 슬롯 전체 하단 띠 제거. Unity 6000.6.5f1 표적 21 PASS, 16:9·4:3 오프스크린 비교, 가상 입력과 합성 Save 검증. 실제 GameView·물리 입력은 미확인. 다음 실제 장치 확인 및 휠체어 수정 ZIP 재검수. 신규 슬롯 원화 HOLD, #85 HOLD, 개인 Save 보호, 원격 Push 없음. [보고](TitleRestore_SlotFinal_QA_20261203.md).
