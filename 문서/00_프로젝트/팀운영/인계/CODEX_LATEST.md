@@ -1,3 +1,7 @@
+## 2026-12-03 · UI v2 및 Main21 마차 Clearance v4 적용
+
+제품 `6bee3b4baa89764d4b87fec1770fe590db71f242` (`codex/ui-wagon-apply-20261203`), 로컬 본편 작업 트리에 적용. Unity 6000.6.5f1 격리 실행에서 슬롯 스크롤·포커스, 합성 v1 Save/Continue, 한글 확정 문자와 IME Enter 가드, 마차 v4 열린 표시·기존 닫힘 전환 확인. 가상 키보드 Navigate 미재현으로 UI 이동 이벤트 사용. 실제 Windows IME·물리 입력·화면 품질, 마차 물리 경사/체결 미검증. 개인 Save/UserData·#85 HOLD 보호. [적용 보고](../../UI_Wagon_Apply_QA_20261203.md).
+
 ## 2026-12-03 · UI 리뉴얼 v2 및 Main21 마차 Clearance v4 표적 검수
 
 - **UI 원화 표적 PASS / Unity 기능 미검증.** 저장 슬롯 장식·정보 배치, 생성 1단계 남녀 프리뷰, 비색상 상태 단서 및 1~5번 스크롤 정적 구성 확인. 기존 Art 61·승인 참고 6 바이트 동일, 공식 길 문장 5 보호. 실제 스크롤·자동 포커스·입력·IME·저장 회귀는 후보 연결 후 검증.
