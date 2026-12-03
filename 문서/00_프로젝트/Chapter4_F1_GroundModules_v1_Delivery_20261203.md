@@ -1,0 +1,7 @@
+# Chapter4 F1 빛의 가로수길 — 지면 제작 2단계 v1 (2026-12-03)
+
+- 대표 직접 발주. [Codex 7542c134 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7371424969) 확인: 원격 commit 조회 422, 해당 댓글에 LOCAL_COMMITTED/REMOTE_NOT_PUSHED 명시. [기존 콘셉트 v1](Chapter4_F1_LightAvenue_EnvironmentPilot_v1_20261203.md) 유지. 서→동 흙→석재.
+- 실제 독립 128×128 RGBA PNG 18종(불투명 지면), 128PPU, 중앙 pivot 제안. 풀1은 Ch1 StarterVillage/V4 원본 Git blob e2525bd7a4e2418eeb18a9b3bccdd88d5ee676b2 실제 base64 복원 및 git blob 일치/바이트 그대로 재사용. Ch1 Path_Left 원본 blob 4c8d10dcf50074ffd46038d803024597de6d78ed 일치, 흙길은 해당 원본의 픽셀 색면 파생. 석재는 동일 4px 픽셀 격자/절제된 회갈색 신규 구성. 전환 3종, 흙/석재 북남 경계4종, 흙 포켓 경계8종. 기존 풀의 원본 반대 변 픽셀 불일치는 유지(완전 동일 seam 주장 금지); 반복무늬 시각 검수 필요.
+- 1280×768 조립판, 128PPU 기하 비교판, Ch1 실제 원본 2장 동배율 비교판. 지면 마스크에서 192px 직선 전 구간 PASS, 320px 원형 회전 공간 PASS, 본선 최소 336px(2.625WU). 실제 휠체어 Collider/역이동/Main31 트리거/Unity는 검증하지 않음. Ch2~3 원본 동배율 직접 비교 미실시, 화풍 최종 승인 보류. 기존 F3 경계석을 실제 재사용했다고 주장하지 않음.
+- ZIP LIMITLESS_Chapter4_F1_GroundModules_v1_REVIEW_20261203.zip, 151583 bytes, SHA256 bbfdcda3217c253311e776d8f5f160155ad389375b283a7a2a07fd002c51f18b. CRC26/26, SHA25/25, PNG23(타일18/참조2/비교3) 해독 및 규격 확인. Manifest에 PNG 해시/규격/제작 구분/조립행/QA 포함. 대화 첨부로 납품, GitHub 바이너리 업로드 없음.
+- 상태 **GROUND_MODULE_CANDIDATE / OFFLINE_GEOMETRIC_QA_PASS / USER_ART_REVIEW_PENDING / CH2_CH3_STYLE_COMPARISON_PENDING / UNITY_NOT_APPLIED**. 나무/건축/몬스터 제작0. 기존 승인 원본/Save/UserData/#85/Unity6000.6.5f1/main 변경0. 사용자 검수 및 필요한 표적 수정 후 다음 환경 단계.
