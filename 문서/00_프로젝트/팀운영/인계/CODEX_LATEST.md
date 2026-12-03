@@ -1,3 +1,7 @@
+## 2026-12-03 · HUD v2 및 F1 지면 모듈 검수
+
+- 각각 PARTIAL. HUD 계단·목표 가림 표적 PASS, v1 Art 33/33 일치, NPC 프롬프트·활성 퀘스트·실제 입력 확인 대기. F1 18종 무결성 및 128 PPU 통행·회전 마스크 PASS, 반복 패턴·Collider·역이동·Main31 미결. 두 ZIP 보고 전용. 417778a9, Unity 6000.6.5f1, 개인 Save와 #85 HOLD 유지. [상세](../../HUD_V2_F1_Ground_Integrated_QA_20261203.md).
+
 ## 2026-12-03 · 저장 슬롯 휠체어 일러스트 v2 적용
 
 - 제품 417778a9 로컬. Manifest 및 v1 SHA 동일 검증 후 슬롯 좌측만 교체. 기존 로고 파일 보존, 내장 로고 단독. Unity 6000.6.5f1 표적 9 PASS, 16:9·4:3 오프스크린 근거. GameView 창·물리 입력 미확인. 개인 Save 보호, #85 HOLD, 원격 Push 없음. [보고](../../SaveSlot_Wheelchair_V2_Final_QA_20261203.md).
