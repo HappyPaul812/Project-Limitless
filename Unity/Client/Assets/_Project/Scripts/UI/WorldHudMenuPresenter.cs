@@ -67,7 +67,8 @@ namespace ProjectLimitless.UI
             dock = Place(root, "Dock", BottomRight, new Vector2(500, 130), new Vector2(-14, 0));
             dock.pivot = BottomRight;
             dock.anchoredPosition = new Vector2(-14, 0);
-            toggle = MakeButton(dock, "Toggle", "MenuToggle", BottomRight, new Vector2(150, 48), new Vector2(-75, 36));
+            // 안내와 겹쳐 트레이가 이동해도 열고 닫는 버튼은 같은 화면 위치를 유지합니다.
+            toggle = MakeButton(root, "Toggle", "MenuToggle", BottomRight, new Vector2(150, 48), new Vector2(-89, 36));
             MakeText(toggle.transform, "메뉴", 19, Center, new Vector2(80, 40), Vector2.zero);
             MakeImage(Place(toggle.transform, "Icon", Center, new Vector2(28, 28), new Vector2(-50, 0)), "Symbol_menu");
             arrow = MakeImage(Place(toggle.transform, "Arrow", Center, new Vector2(26, 26), new Vector2(50, 0)), "Symbol_down");
@@ -168,7 +169,6 @@ namespace ProjectLimitless.UI
             tray.gameObject.SetActive(value);
             reason.gameObject.SetActive(value);
             arrow.sprite = Load(value ? "Symbol_up" : "Symbol_down");
-            toggle.image.sprite = Load(value ? "MenuToggle_Selected" : "MenuToggle_Normal");
             if (!value)
             {
                 dock.anchoredPosition = new Vector2(-14, 0);
@@ -180,6 +180,7 @@ namespace ProjectLimitless.UI
         {
             detail.gameObject.SetActive(false);
             dock.gameObject.SetActive(true);
+            toggle.gameObject.SetActive(true);
             SetExpanded(false);
             WorldModalState.Release(this);
             PlayerController.SetMovementLocked(this, false);
@@ -192,6 +193,7 @@ namespace ProjectLimitless.UI
             if (!detail.gameObject.activeSelf) { Close(); return; }
             detail.gameObject.SetActive(false);
             dock.gameObject.SetActive(true);
+            toggle.gameObject.SetActive(true);
             WorldModalState.TryAcquire(this, keepWorldGuidance: true);
             menuCanvas.sortingOrder = DockSortingOrder;
             detailOrigin.Select();
@@ -241,6 +243,7 @@ namespace ProjectLimitless.UI
             // 상세창은 NPC 이름표와 월드 Sprite보다 앞에 있어야 본문이 가려지지 않습니다.
             menuCanvas.sortingOrder = DetailSortingOrder;
             dock.gameObject.SetActive(false);
+            toggle.gameObject.SetActive(false);
             title.text = Labels[index];
             body.text = text;
             detail.gameObject.SetActive(true);
@@ -281,28 +284,35 @@ namespace ProjectLimitless.UI
                 if (area.width > 0f) protectedAreas[count++] = area;
             }
 
-            // 계단·목표·NPC 안내를 가리지 않는 위치가 있으면 메뉴 묶음 전체를 그곳으로 옮깁니다.
+            // 트레이와 장비 안내만 이동합니다. 고정 버튼과 겹치는 위치는 피합니다.
             float scale = Mathf.Clamp((root.rect.width - 28f) / 500f, .2f, 1f);
             dock.localScale = Vector3.one * scale;
             Vector2 best = new Vector2(-14, 0);
             float least = float.PositiveInfinity;
+            Rect toggleArea = ScreenRect((RectTransform)toggle.transform, canvasCamera);
             for (int i = 0; i < 6; i++)
             {
                 float x = i % 2 == 0 ? -14 : Mathf.Min(-14, -root.rect.width + 14 + 500 * scale);
                 dock.anchoredPosition = new Vector2(x, Mathf.Min(root.rect.height * .5f, (i / 2) * 140));
-                Rect r = ScreenRect(dock, canvasCamera);
+                Rect trayArea = ScreenRect(tray, canvasCamera);
+                Rect reasonArea = ScreenRect(reason.rectTransform, canvasCamera);
+                if (trayArea.Overlaps(toggleArea) || reasonArea.Overlaps(toggleArea)) continue;
                 float overlap = 0;
                 for (int j = 0; j < count; j++)
                 {
                     Rect other = protectedAreas[j];
-                    overlap += Mathf.Max(0, Mathf.Min(r.xMax, other.xMax + 8) - Mathf.Max(r.xMin, other.xMin - 8))
-                        * Mathf.Max(0, Mathf.Min(r.yMax, other.yMax + 8) - Mathf.Max(r.yMin, other.yMin - 8));
+                    other = Rect.MinMaxRect(other.xMin - 8, other.yMin - 8, other.xMax + 8, other.yMax + 8);
+                    overlap += Overlap(trayArea, other) + Overlap(reasonArea, other);
                 }
                 if (overlap < least) { least = overlap; best = dock.anchoredPosition; }
                 if (overlap == 0) break;
             }
             dock.anchoredPosition = best;
         }
+
+        private static float Overlap(Rect a, Rect b) =>
+            Mathf.Max(0, Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin)) *
+            Mathf.Max(0, Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin));
 
         private Rect ScreenRect(RectTransform rect, Camera camera)
         {
