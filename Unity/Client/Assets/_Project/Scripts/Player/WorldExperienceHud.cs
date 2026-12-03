@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using ProjectLimitless.Core;
+using ProjectLimitless.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,9 +15,6 @@ namespace ProjectLimitless.Player
         private const string ObjectName = "WorldExperienceHud";
         private const float LeftSafeMargin = 24f;
         private const float TopSafeMargin = 24f;
-        private static readonly Color PanelColor = new Color(0.055f, 0.065f, 0.09f, 0.94f);
-        private static readonly Color BorderColor = new Color(0.82f, 0.66f, 0.25f, 1f);
-        private static readonly Color FillColor = new Color(0.9f, 0.7f, 0.22f, 1f);
         private static readonly HashSet<Object> InteractionUiOwners = new HashSet<Object>();
 
         private CanvasGroup canvasGroup;
@@ -24,7 +22,6 @@ namespace ProjectLimitless.Player
         private Text experienceText;
         private Image pathSymbolImage;
         private Image fillImage;
-        private Sprite fillSprite;
         private string displayedName = string.Empty;
         private string displayedPathId = string.Empty;
         private int displayedLevel = -1;
@@ -112,14 +109,6 @@ namespace ProjectLimitless.Player
             }
         }
 
-        private void OnDestroy()
-        {
-            if (fillSprite != null)
-            {
-                Destroy(fillSprite);
-            }
-        }
-
         /// <summary>현재 슬롯에서 복원된 세션 값으로 숫자와 Bar를 함께 갱신합니다.</summary>
         public void Refresh()
         {
@@ -181,19 +170,17 @@ namespace ProjectLimitless.Player
             root.sizeDelta = new Vector2(320f, 72f);
 
             Image panel = GetOrAddImage(gameObject);
-            panel.color = PanelColor;
+            panel.sprite = WorldHudMenuPresenter.Load("PlayerStatusFrame");
+            panel.type = Image.Type.Sliced;
             panel.raycastTarget = false;
-            Outline panelOutline = GetOrAddOutline(gameObject);
-            panelOutline.effectColor = BorderColor;
-            panelOutline.effectDistance = new Vector2(2f, -2f);
 
-            GameObject pathSymbol = CreateRect("PathSymbol", new Vector2(12f, 34f), new Vector2(32f, 32f));
+            GameObject pathSymbol = CreateRect("PathSymbol", new Vector2(14f, 22f), new Vector2(38f, 38f));
             pathSymbolImage = GetOrAddImage(pathSymbol);
             pathSymbolImage.preserveAspect = true;
             pathSymbolImage.color = Color.white;
             // EXP HUD는 전투 상태가 아니라 플레이어의 고정 정체성을 보여 주므로 TraitIcon 대신
             // 선택한 길 자체의 공식 문장인 PathSymbol만 이름 왼쪽에 표시합니다.
-            identityText = CreateText("Identity", new Vector2(50f, 37f), new Vector2(150f, 26f), TextAnchor.MiddleLeft, 16);
+            identityText = CreateText("Identity", new Vector2(58f, 35f), new Vector2(144f, 26f), TextAnchor.MiddleLeft, 16);
             experienceText = CreateText("Experience", new Vector2(202f, 37f), new Vector2(106f, 26f), TextAnchor.MiddleRight, 14);
             // 좁아진 첫 줄에서도 이름과 EXP가 각자의 칸 안에서 글자 크기를 조절해 겹치지 않게 합니다.
             identityText.resizeTextForBestFit = true;
@@ -205,22 +192,18 @@ namespace ProjectLimitless.Player
             identityText.horizontalOverflow = HorizontalWrapMode.Wrap;
             experienceText.horizontalOverflow = HorizontalWrapMode.Wrap;
 
-            GameObject barBackground = CreateRect("BarBackground", new Vector2(20f, 11f), new Vector2(280f, 9f));
-            GetOrAddImage(barBackground).color = new Color(0.13f, 0.14f, 0.18f, 1f);
+            GameObject barBackground = CreateRect("BarBackground", new Vector2(59f, 15f), new Vector2(245f, 15f));
+            GetOrAddImage(barBackground).sprite = WorldHudMenuPresenter.Load("EXP_Track");
 
             GameObject fill = CreateRect("BarFill", Vector2.zero, Vector2.zero, barBackground.transform);
             RectTransform fillRect = fill.GetComponent<RectTransform>();
             fillRect.anchorMin = Vector2.zero;
             fillRect.anchorMax = Vector2.one;
-            fillRect.offsetMin = new Vector2(1f, 1f);
-            fillRect.offsetMax = new Vector2(-1f, -1f);
+            fillRect.offsetMin = new Vector2(4f, 3f);
+            fillRect.offsetMax = new Vector2(-4f, -3f);
             fillImage = GetOrAddImage(fill);
-            fillImage.color = FillColor;
-            // Sprite가 없는 uGUI Image는 단순 사각형 메시로 그려져 Filled 타입과 fillAmount를 무시합니다.
-            // 흰색 1픽셀 Sprite를 Source로 제공해 실제 메시가 왼쪽부터 진행률만큼 잘리게 합니다.
-            fillSprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
-            fillSprite.name = "WorldExperienceFillSprite";
-            fillImage.sprite = fillSprite;
+            // 진행률은 기존 경험치 계산값을 사용하고 납품 Fill을 왼쪽부터 잘라 표시합니다.
+            fillImage.sprite = WorldHudMenuPresenter.Load("EXP_Fill");
             fillImage.type = Image.Type.Filled;
             fillImage.fillMethod = Image.FillMethod.Horizontal;
             fillImage.fillOrigin = (int)Image.OriginHorizontal.Left;
@@ -297,12 +280,6 @@ namespace ProjectLimitless.Player
             }
             image.raycastTarget = false;
             return image;
-        }
-
-        private static Outline GetOrAddOutline(GameObject target)
-        {
-            Outline outline = target.GetComponent<Outline>();
-            return outline != null ? outline : target.AddComponent<Outline>();
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Text;
+using System.Collections.Generic;
 using ProjectLimitless.Battle;
 using ProjectLimitless.Core;
 using ProjectLimitless.NPC;
@@ -22,7 +23,8 @@ namespace ProjectLimitless.UI
         private static readonly string[] Labels = { "퀘스트", "스킬", "장비 · 잠김", "가방", "동료", "도움말" };
         private readonly Button[] items = new Button[6];
         private readonly Vector3[] corners = new Vector3[4];
-        private readonly Rect[] protectedAreas = new Rect[3];
+        private readonly Rect[] protectedAreas = new Rect[5];
+        private static readonly float[] TrayScales = { 1f, .94f, .88f, .82f, .76f };
         private RectTransform root, dock, tray, detail;
         private const int DockSortingOrder = 4;
         private const int DetailSortingOrder = 26;
@@ -42,6 +44,8 @@ namespace ProjectLimitless.UI
         private QuestNavigationPresenter navigation;
         private MainQuest10Interactable entrance;
         private SpriteRenderer[] stairs = Array.Empty<SpriteRenderer>();
+        private readonly List<SpriteRenderer> npcSprites = new List<SpriteRenderer>();
+        private readonly List<Rect> npcAreas = new List<Rect>();
 
         public static void EnsureOn(GameObject overlay, InteractionSystem interaction)
         {
@@ -158,6 +162,12 @@ namespace ProjectLimitless.UI
             if (expanded) { Close(); return; }
             if (PlayerController.IsMovementLocked || !WorldModalState.TryAcquire(this, keepWorldGuidance: true)) return;
             previousFocus = EventSystem.current?.currentSelectedGameObject;
+            npcSprites.Clear();
+            foreach (var npc in FindObjectsByType<NpcController>())
+            {
+                var sprite = npc.GetComponentInChildren<SpriteRenderer>();
+                if (sprite != null) npcSprites.Add(sprite);
+            }
             PlayerController.SetMovementLocked(this, true);
             SetExpanded(true);
             items[0].Select();
@@ -268,11 +278,14 @@ namespace ProjectLimitless.UI
             var rootCanvas = GetComponentInParent<Canvas>().rootCanvas;
             Camera canvasCamera = rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : rootCanvas.worldCamera;
             int count = 0;
+            var questHud = transform.parent.GetComponentInChildren<QuestHudPresenter>();
+            if (questHud?.VisibleMini != null) protectedAreas[count++] = ScreenRect(questHud.VisibleMini, canvasCamera);
             if (navigation?.VisibleMarker != null) protectedAreas[count++] = ScreenRect(navigation.VisibleMarker, canvasCamera);
             if (interaction?.VisiblePrompt != null) protectedAreas[count++] = ScreenRect(interaction.VisiblePrompt, camera);
             if (entrance != null)
             {
-                Rect area = entrance.VisibleMarker != null ? ScreenRect(entrance.VisibleMarker, camera) : default;
+                if (entrance.VisibleMarker != null) protectedAreas[count++] = ScreenRect(entrance.VisibleMarker, camera);
+                Rect area = default;
                 foreach (var sprite in stairs)
                 {
                     Vector2 min = camera.WorldToScreenPoint(sprite.bounds.min);
@@ -284,30 +297,42 @@ namespace ProjectLimitless.UI
                 if (area.width > 0f) protectedAreas[count++] = area;
             }
 
-            // 트레이와 장비 안내만 이동합니다. 고정 버튼과 겹치는 위치는 피합니다.
-            float scale = Mathf.Clamp((root.rect.width - 28f) / 500f, .2f, 1f);
-            dock.localScale = Vector3.one * scale;
-            Vector2 best = new Vector2(-14, 0);
-            float least = float.PositiveInfinity;
-            Rect toggleArea = ScreenRect((RectTransform)toggle.transform, canvasCamera);
-            for (int i = 0; i < 6; i++)
+            npcAreas.Clear();
+            foreach (var sprite in npcSprites)
             {
-                float x = i % 2 == 0 ? -14 : Mathf.Min(-14, -root.rect.width + 14 + 500 * scale);
-                dock.anchoredPosition = new Vector2(x, Mathf.Min(root.rect.height * .5f, (i / 2) * 140));
+                if (!sprite || !sprite.enabled || !sprite.gameObject.activeInHierarchy) continue;
+                Vector2 min = camera.WorldToScreenPoint(sprite.bounds.min);
+                Vector2 max = camera.WorldToScreenPoint(sprite.bounds.max);
+                npcAreas.Add(Rect.MinMaxRect(min.x, min.y, max.x, max.y + 20));
+            }
+
+            // 버튼 위의 간격과 오른쪽 정렬을 유지합니다. 안내가 가까우면 트레이만 한 단계씩 줄입니다.
+            float availableScale = Mathf.Clamp(root.rect.width * .56f / 500f, .2f, 1f);
+            float best = availableScale;
+            float least = float.PositiveInfinity;
+            foreach (float candidate in TrayScales)
+            {
+                float scale = Mathf.Min(candidate, availableScale);
+                SizeTray(scale);
                 Rect trayArea = ScreenRect(tray, canvasCamera);
-                Rect reasonArea = ScreenRect(reason.rectTransform, canvasCamera);
-                if (trayArea.Overlaps(toggleArea) || reasonArea.Overlaps(toggleArea)) continue;
                 float overlap = 0;
                 for (int j = 0; j < count; j++)
                 {
                     Rect other = protectedAreas[j];
-                    other = Rect.MinMaxRect(other.xMin - 8, other.yMin - 8, other.xMax + 8, other.yMax + 8);
-                    overlap += Overlap(trayArea, other) + Overlap(reasonArea, other);
+                    other = Rect.MinMaxRect(other.xMin - 4, other.yMin - 4, other.xMax + 4, other.yMax + 4);
+                    overlap += 10f * Overlap(trayArea, other);
                 }
-                if (overlap < least) { least = overlap; best = dock.anchoredPosition; }
+                foreach (Rect npcArea in npcAreas) overlap += Overlap(trayArea, npcArea);
+                if (overlap < least) { least = overlap; best = scale; }
                 if (overlap == 0) break;
             }
-            dock.anchoredPosition = best;
+            SizeTray(best);
+        }
+
+        private void SizeTray(float scale)
+        {
+            tray.localScale = Vector3.one * scale;
+            tray.anchoredPosition = new Vector2(-250f * scale, 64f + 33f * scale);
         }
 
         private static float Overlap(Rect a, Rect b) =>
@@ -330,7 +355,7 @@ namespace ProjectLimitless.UI
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
             button.transition = Selectable.Transition.SpriteSwap;
-            button.spriteState = new SpriteState { highlightedSprite = Load(art + "_Focus"), selectedSprite = Load(art + "_Focus"),
+            button.spriteState = new SpriteState { highlightedSprite = Load(art + "_Focus"), selectedSprite = Load(art == "MenuItem" ? "MenuItem_Selected" : art + "_Focus"),
                 pressedSprite = Load(art + "_Pressed"), disabledSprite = Load(art + "_Disabled") };
             return button;
         }
@@ -347,7 +372,7 @@ namespace ProjectLimitless.UI
             return label;
         }
 
-        private static Sprite Load(string name) => Resources.Load<Sprite>("WorldHudV2/" + name);
+        internal static Sprite Load(string name) => Resources.Load<Sprite>("WorldHudV2/" + name);
         private static Image MakeImage(RectTransform rect, string art)
         {
             var image = rect.gameObject.AddComponent<Image>();

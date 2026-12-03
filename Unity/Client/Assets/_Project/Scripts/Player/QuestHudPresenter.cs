@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ProjectLimitless.Core;
+using ProjectLimitless.UI;
 using ProjectLimitless.World;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,6 +18,13 @@ namespace ProjectLimitless.Player
         private readonly Queue<string> pendingNotifications = new Queue<string>();
         private CanvasGroup canvasGroup;
         private Text questText;
+        private RectTransform questMini;
+        private Image miniFrame;
+        private Text miniTitle, miniObjective;
+        private Sprite miniNormal, miniUpdated;
+        private bool hasMiniObjective;
+
+        internal RectTransform VisibleMini => questMini != null && questMini.gameObject.activeInHierarchy ? questMini : null;
         private double hideAtRealtime;
         private bool toastActive;
 
@@ -27,9 +35,9 @@ namespace ProjectLimitless.Player
             Transform existing = overlayCanvasObject.transform.Find(ObjectName);
             if (existing != null) return existing.GetComponent<QuestHudPresenter>() ?? existing.gameObject.AddComponent<QuestHudPresenter>();
             GameObject hud = new GameObject(ObjectName, typeof(RectTransform), typeof(CanvasGroup), typeof(CanvasRenderer),
-                typeof(UnityEngine.UI.Image), typeof(Outline), typeof(QuestHudPresenter));
+                typeof(UnityEngine.UI.Image), typeof(Outline));
             hud.transform.SetParent(overlayCanvasObject.transform, false);
-            return hud.GetComponent<QuestHudPresenter>();
+            return hud.AddComponent<QuestHudPresenter>();
         }
 
         private void Awake() { BuildIfNeeded(); CaptureSnapshot(); HideImmediately(); }
@@ -46,6 +54,12 @@ namespace ProjectLimitless.Player
             QuestService.Changed -= OnQuestChanged;
             toastActive = false;
             pendingNotifications.Clear();
+            if (questMini != null) questMini.gameObject.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (questMini != null) Destroy(questMini.gameObject);
         }
 
         private void Update()
@@ -63,6 +77,11 @@ namespace ProjectLimitless.Player
         {
             UpdateToastPosition();
             if (canvasGroup != null) canvasGroup.alpha = toastActive && !WorldModalState.HidesWorldGuidance ? 1f : 0f;
+            if (questMini == null) return;
+            questMini.gameObject.SetActive(hasMiniObjective && !WorldModalState.HidesWorldGuidance);
+            miniFrame.sprite = toastActive ? miniUpdated : miniNormal;
+            if (questMini.parent is RectTransform parent)
+                questMini.sizeDelta = new Vector2(Mathf.Min(350f, parent.rect.width * .37f), 80f);
         }
 
         private void UpdateToastPosition()
@@ -117,11 +136,27 @@ namespace ProjectLimitless.Player
         private void CaptureSnapshot()
         {
             knownActive.Clear(); knownObjectives.Clear();
+            RefreshMiniObjective();
             foreach (QuestRuntimeState state in QuestService.ActiveQuests)
             {
                 knownActive.Add(state.Definition.QuestId);
                 knownObjectives[state.Definition.QuestId] = state.CurrentObjectiveIndex;
             }
+        }
+
+        private void RefreshMiniObjective()
+        {
+            if (questMini == null) return;
+            var tracked = QuestService.GetTrackedQuest() ?? QuestService.ActiveMainQuest;
+            string objective = tracked?.CurrentObjective?.Description;
+            if (tracked?.Definition.IsItemDelivery == true) objective = QuestService.BuildItemProgress(tracked);
+            hasMiniObjective = !string.IsNullOrWhiteSpace(objective);
+            if (hasMiniObjective)
+            {
+                miniTitle.text = tracked.Definition.DisplayName;
+                miniObjective.text = objective;
+            }
+            RefreshVisibility();
         }
 
         private void ShowToast(string message)
@@ -158,9 +193,11 @@ namespace ProjectLimitless.Player
             root.anchorMin = new Vector2(0.5f, 1f); root.anchorMax = new Vector2(0.5f, 1f);
             root.pivot = new Vector2(0.5f, 1f); root.anchoredPosition = new Vector2(0f, -24f); root.sizeDelta = new Vector2(560f, 88f);
             UpdateToastPosition();
-            UnityEngine.UI.Image panel = GetComponent<UnityEngine.UI.Image>();
-            panel.color = new Color(0.055f, 0.065f, 0.09f, 0.96f); panel.raycastTarget = false;
-            Outline border = GetComponent<Outline>(); border.effectColor = new Color(0.82f, 0.66f, 0.25f, 1f); border.effectDistance = new Vector2(2f, -2f);
+            var panel = GetComponent<Image>();
+            panel.sprite = WorldHudMenuPresenter.Load("QuestMini_Updated");
+            panel.type = Image.Type.Sliced;
+            panel.raycastTarget = false;
+            GetComponent<Outline>().enabled = false;
 
             GameObject textObject = new GameObject("QuestText", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text), typeof(Outline));
             textObject.transform.SetParent(transform, false);
@@ -170,6 +207,55 @@ namespace ProjectLimitless.Player
             RectTransform rect = textObject.GetComponent<RectTransform>();
             rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = new Vector2(18f, 10f); rect.offsetMax = new Vector2(-18f, -10f);
             Outline textOutline = textObject.GetComponent<Outline>(); textOutline.effectColor = Color.black; textOutline.effectDistance = new Vector2(1f, -1f);
+            BuildMiniPanel();
+        }
+
+        private void BuildMiniPanel()
+        {
+            // 실제 진행 목표가 있는 동안만 기존 알림과 분리된 하단 요약을 표시합니다.
+            miniFrame = new GameObject("WorldQuestMini", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            questMini = miniFrame.rectTransform;
+            questMini.SetParent(transform.parent, false);
+            questMini.anchorMin = questMini.anchorMax = questMini.pivot = Vector2.zero;
+            questMini.anchoredPosition = new Vector2(16f, 14f);
+            miniNormal = WorldHudMenuPresenter.Load("QuestMini_Normal");
+            miniUpdated = WorldHudMenuPresenter.Load("QuestMini_Updated");
+            miniFrame.sprite = miniNormal;
+            miniFrame.type = Image.Type.Sliced;
+            miniFrame.raycastTarget = false;
+
+            var icon = new GameObject("QuestIcon", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            icon.transform.SetParent(questMini, false);
+            icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = new Vector2(0, 1);
+            icon.rectTransform.anchoredPosition = new Vector2(30, -24);
+            icon.rectTransform.sizeDelta = new Vector2(26, 26);
+            icon.sprite = WorldHudMenuPresenter.Load("Symbol_quest");
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            miniTitle = MakeMiniText("Title", 17, new Vector2(50, 43), new Vector2(-14, -9));
+            miniTitle.fontStyle = FontStyle.Bold;
+            miniObjective = MakeMiniText("Objective", 16, new Vector2(18, 8), new Vector2(-14, -36));
+            questMini.gameObject.SetActive(false);
+        }
+
+        private Text MakeMiniText(string name, int size, Vector2 min, Vector2 max)
+        {
+            var label = new GameObject(name, typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+            RectTransform rect = label.rectTransform;
+            rect.SetParent(questMini, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = min;
+            rect.offsetMax = max;
+            label.font = questText.font;
+            label.fontSize = size;
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 12;
+            label.resizeTextMaxSize = size;
+            label.color = Color.white;
+            label.alignment = TextAnchor.MiddleLeft;
+            label.raycastTarget = false;
+            return label;
         }
     }
 }
