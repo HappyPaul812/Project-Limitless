@@ -1,3 +1,13 @@
+# 2026-12-03 / Issue #135 — 월드 HUD v2 표적 배치 보완 납품
+
+- 대표 발주 및 [Codex 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7371424969) 확인. 로컬 보고 7542c134a7a42dca7e710faa16f19257efded735은 REMOTE_NOT_PUSHED로 직접 조회 422. v1 ZIP 실물 SHA256 d8e01e3ac9b1f3ba3480708502e3385f7a7fdb5c5620e4456e9b2b0aad47e927 일치.
+- v1 Art 33/33 byte identical. WorldMenuBarFrame_Compact_v2.png 1000×132 RGBA 1종만 추가(기존 프레임 파생 9-slice LBRT24). 1280×720 top-left tray (766,590,500,66), 버튼 (774+81*i,594,78,58), icon32px, 검수 글자16px, 토글 기존 위치 유지. 순서 퀘스트/스킬/장비/가방/동료/도움말. 기존 5상태 부품과 접힘·펼침 유지, 조작 안내 도움말 내부.
+- 실제 v1 1017×569 접힘 캡처를 동일 1280×720 확대 기반 합성. 계단 ROI (625,560)-(758,683), 목표 ROI (810,546)-(963,589)에서 v1 펼침-접힘 변경 픽셀 각각 13403/6579 → v2 0/0. tray/토글 외 변경0, 상단 HUD 변경0. 캡처별 표적 검증이며 모든 카메라 위치 보장 아님. 기존 캡처에 없는 퀘스트 미니 패널을 임의 삽입하지 않음. 실제 TMP, 공식 길 문장, 퀘스트 미니/목표/NPC 공존 및 마우스·키보드·물리 게임패드 입력/모달 소유권 QA HOLD. 기존 Start/South/F10 충돌 확인 필요. 장비 연동/사수2펫 미구현 HOLD.
+- ZIP `LIMITLESS_WorldHUD_v2_TARGETED_REVIEW_20261203.zip`, 8225576 bytes, SHA256 `ae50cf4c808fe71231d84f440333b16012595535dc7fb2405b8c47618443ec39`. CRC45/45, Manifest34/34 Art, SUMS44/44, PNG41/41 decode PASS. Art34 RGBA 규격 검증. 1280×720 접힘/펼침 각각 및 비교판, v1 펼침 참고, compact 상태 비교, QA_Targeted_v2.json/Integration/Manifest/SUMS 포함. Manifest Art만, SUMS 자체 제외 최종 Manifest 포함. 기존 33개 승인 후보 원본 변경0. 신규 생성 시안은 실제 캡처 증거로 사용하지 않음.
+- 상태 TARGETED_LAYOUT_REVIEW_CANDIDATE / OFFLINE_QA_PASS / CODEX_REVIEW_PENDING / NOT_UNITY_APPLIED. ZIP 대화 납품, GitHub 바이너리 업로드 아님. Unity 실행/제품/main 변경0, 기존 UI v2/Save/UserData/#85 보호.
+
+---
+
 # 2026-12-03 / Issue #135 — 저장 슬롯 휠체어 일러스트 v2 무결성 표적 수정
 
 - 대표 발주 및 [Codex 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7372075397) 확인. 로컬 보고 a578b4152297992c99b95e2d7dee4f92ffa56ab0은 REMOTE_NOT_PUSHED, GitHub 직접 조회 422; 댓글 및 기존 ZIP 실물로 불일치2 재현. 기존 ZIP SHA256 90b66c8d89037ef42be58e8abb2ce89ab7aa8ba1c961ec031ed61c7ddd07f824 일치.
