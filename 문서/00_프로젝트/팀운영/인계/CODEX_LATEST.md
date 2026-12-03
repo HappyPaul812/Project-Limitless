@@ -1,3 +1,7 @@
+## 2026-12-03 · F1 지면 모듈 v2 재검수
+
+- ZIP FAIL(SHA256SUMS 자기 참조 1건), 시각 표적 3종 PARTIAL. 본선 336px PASS. 납품 회전 원의 풀 침범 2,297px, 동일 조립 이동 좌표에서 0. 수정 재납품 및 Unity 적용 HOLD. [보고](../../Chapter4_F1_Ground_V2_Targeted_QA_20261203.md).
+
 ## 2026-12-03 · 월드 HUD v2 기능 연결
 
 - 제품 0bfa8e42 로컬, 승인 6종·기존 3개 Presenter·읽기 전용 동료/펫 연결. 장비 및 두 번째 펫 구현 없음. Field_03 오프스크린·가상 입력 표적 23 PASS. 실제 GameView와 물리 장치 및 기타 화면비는 후속. 개인 Save·417778a9·#85 HOLD 보호. [보고](../../World_HUD_V2_Integration_QA_20261203.md).
