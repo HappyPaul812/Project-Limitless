@@ -1,3 +1,7 @@
+# 2026-12-03 · Chapter4 F1 및 월드 HUD 검수
+
+- F1 PARTIAL, 월드 HUD PARTIAL. ZIP 무결성 PASS. F1 실제 배율·통행 미검증, HUD 펼침이 기존 목표 문구와 계단을 가림. 기존 메뉴·Save·입력 재사용 계약 및 충돌은 [검수 보고](../../Chapter4_F1_WorldHUD_Review_20261203.md). Unity 6000.6.5f1, #85 HOLD, 최종 승인 대기. 로컬 보고 브랜치 전용.
+
 ## 2026-12-02 · UI 리뉴얼 분리 부품 검수
 
 ZIP·승인 참고 6장·RGBA 70종·공식 길 문장 5종 PASS. 재구성 시각 차이 및 접근성 표적 PARTIAL. 기존 코드 고정 5행, 후보 스크롤 디자인 유지, 실제 패드·자동 스크롤·IME·Save 미검증. 본편 및 #85 HOLD. [검수 근거](../../UI_Components_Renewal_QA_20261202.md).
