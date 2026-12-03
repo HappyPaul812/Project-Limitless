@@ -1,5 +1,12 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-03 / Chapter4 F1 지면 제작 2단계 v1
+
+- 대표 직접 발주. [7542c134 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7371424969) 확인. 실제 독립 128×128 RGBA18종, 128PPU 제안, Ch1 풀 원본 byte KEEP 재사용, 흙길 승인 Path_Left 파생, 석재 신규, 북남 경계·전환·포켓 구성. 192px 통행/320px 회전 지면 마스크 PASS(본선 최소336px). 기존 풀 반복·Ch2~3 동배율 비교/실제 Collider·역이동·Main31 미검증.
+- ZIP LIMITLESS_Chapter4_F1_GroundModules_v1_REVIEW_20261203.zip 151583 bytes SHA256 bbfdcda3217c253311e776d8f5f160155ad389375b283a7a2a07fd002c51f18b CRC26/26/SHA25/25. 실제 대화 ZIP 납품, GitHub 바이너리 없음. [제작 보고](../../Chapter4_F1_GroundModules_v1_Delivery_20261203.md) commit caffe5a6c8690e6107ba1be545d377357e63038d.
+- **GROUND_MODULE_CANDIDATE / OFFLINE_GEOMETRIC_QA_PASS / USER_ART_REVIEW_PENDING / CH2_CH3_STYLE_COMPARISON_PENDING / UNITY_NOT_APPLIED**. 나무/건축/몬스터 제작0, 기존 승인 원본/Save/main 보호. 다음: 사용자 검수 및 필요시 표적 수정.
+
+
 ## 2026-12-03 / Chapter4 F1 빛의 가로수길 환경 파일럿 v1
 
 - [F1 승인](https://github.com/HappyPaul812/Project-Limitless/commit/57e9c81bef9eefad7dae8e96436c04f83393c46c) 및 [동선 보완](https://github.com/HappyPaul812/Project-Limitless/commit/9f4ba045aed30e74ec84e16a2da060f87c64b6ff) 확인. 땅/환경 우선. 서→동 초록 풀·흙길→석재, 정상/고장 마력 가로등 방향. 신규 컨셉1672×941 RGB 1장, 도식1600×1000 및 기존 비교판1600×1150, 소품 후보 목록. 관리인 안전 포켓·메인/서브 조사 분리. 기존 Ch1 풀 git blob 및 Ch3 F3 경계석 SHA 일치, Ch2 과거 비교판 참고. 실제 GameView/PPU/Collider/화풍 밀도 미검증. 가장자리 장식 석조물은 분위기 참고만.
