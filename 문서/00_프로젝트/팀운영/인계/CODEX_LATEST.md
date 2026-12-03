@@ -1,3 +1,7 @@
+## 2026-12-03 · 월드 HUD 메뉴 버튼 위치 고정
+
+- b0d7d3cf 로컬. 토글 고정·트레이만 회피. Field_03 1280×720 오프스크린 좌표 동일, 29 PASS. 실제 GameView·물리 입력 미확인. [보고](../../World_HUD_Fixed_Toggle_QA_20261203.md).
+
 ## 2026-12-03 · 월드 HUD v2 기능 연결
 
 - 제품 0bfa8e42 로컬, 승인 6종·기존 3개 Presenter·읽기 전용 동료/펫 연결. 장비 및 두 번째 펫 구현 없음. Field_03 오프스크린·가상 입력 표적 23 PASS. 실제 GameView와 물리 장치 및 기타 화면비는 후속. 개인 Save·417778a9·#85 HOLD 보호. [보고](../../World_HUD_V2_Integration_QA_20261203.md).
