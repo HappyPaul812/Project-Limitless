@@ -152,7 +152,7 @@ namespace ProjectLimitless.EditorTools
             Check(GameSaveService.SaveCurrentWorldPosition(at,scene),"Continue."+label+".Write");
             Check(GameSaveService.TryLoadSlot(1,out var saved)&&saved.Version==1,"Continue."+label+".Version1");
             SceneManager.LoadSceneAsync("Bootstrap");yield return Scene("Bootstrap");GameSessionData.Reset();
-            var button=GameObject.Find("StartMenuCanvas/Slot01/Action")?.GetComponent<Button>();Check(button!=null,"Continue."+label+".RealButton");button.onClick.Invoke();yield return Scene(scene);
+            var button=GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action")?.GetComponent<Button>();Check(button!=null,"Continue."+label+".RealButton");button.onClick.Invoke();yield return Scene(scene);
             Check(Vector2.Distance(UnityEngine.Object.FindAnyObjectByType<PlayerController>().transform.position,at)<.05f,"Continue."+label+".ScenePosition");
             Check(JsonUtility.ToJson(QuestService.ExportSaveData())==quest,"Continue."+label+".QuestCompleted");
             Check(JsonUtility.ToJson(CompanionRosterService.ExportSaveData())==party,"Continue."+label+".PartyFormationUnlock");

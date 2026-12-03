@@ -112,7 +112,7 @@ namespace ProjectLimitless.EditorTools
             Check(GameSaveService.TryLoadSlot(1,out var saved)&&saved.Version==1,"Continue."+label+".Version1");
             Check(!JsonUtility.ToJson(saved).ToLowerInvariant().Contains("voice"),"Continue."+label+".NoPlaybackSave");
             SceneManager.LoadSceneAsync("Bootstrap");yield return Scene("Bootstrap");GameSessionData.Reset();
-            var button=GameObject.Find("StartMenuCanvas/Slot01/Action")?.GetComponent<Button>();Check(button!=null,"Continue."+label+".RealButton");button.onClick.Invoke();yield return Scene(scene);
+            var button=GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action")?.GetComponent<Button>();Check(button!=null,"Continue."+label+".RealButton");button.onClick.Invoke();yield return Scene(scene);
             Check(Vector2.Distance(UnityEngine.Object.FindAnyObjectByType<PlayerController>().transform.position,at)<.05f,"Continue."+label+".ScenePosition");
             Check(snapshot==JsonUtility.ToJson(new Snapshot{Quest=QuestService.ExportSaveData(),Party=CompanionRosterService.ExportSaveData(),Beast=BeastCompanionService.ExportSaveData(),Resources=PartyResourceService.ExportSaveData()}),"Continue."+label+".QuestPartyFormationBeastHPMP");
             Check(DialoguePresenter.Instance==null||!DialoguePresenter.Instance.IsOpen,"Continue."+label+".NoAutoDialogue");NoResidual("Continue."+label);

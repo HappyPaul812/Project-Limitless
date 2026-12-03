@@ -120,7 +120,7 @@ namespace ProjectLimitless.EditorTools
             int level=GameSessionData.Level,exp=GameSessionData.CurrentExperience;string path=GameSessionData.SelectedPlayerPathId;
             Check(GameSaveService.SaveCurrentWorldPosition(p,scene),"Continue.Write."+label);
             SceneManager.LoadSceneAsync("Bootstrap");yield return Scene("Bootstrap");GameSessionData.Reset();
-            var button=GameObject.Find("StartMenuCanvas/Slot01/Action")?.GetComponent<Button>();Check(button!=null,"Continue.BootstrapButton."+label);button.onClick.Invoke();yield return Scene(scene);
+            var button=GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action")?.GetComponent<Button>();Check(button!=null,"Continue.BootstrapButton."+label);button.onClick.Invoke();yield return Scene(scene);
             Check(quest==JsonUtility.ToJson(QuestService.ExportSaveData())&&money==EconomyService.GetCurrency()&&Vector2.Distance(Object.FindAnyObjectByType<PlayerController>().transform.position,p)<.05f,"Continue.ExactQuestMoneyPosition."+label);
             Check(party==JsonUtility.ToJson(CompanionRosterService.ExportSaveData())&&beast==JsonUtility.ToJson(BeastCompanionService.ExportSaveData()),"Continue.PartyFormationBeast."+label);
             Check(inventory==JsonUtility.ToJson(new InventorySnapshot{Entries=InventoryService.ExportSaveData()})&&resources==JsonUtility.ToJson(new ResourceSnapshot{Entries=PartyResourceService.ExportSaveData()})&&level==GameSessionData.Level&&exp==GameSessionData.CurrentExperience&&path==GameSessionData.SelectedPlayerPathId,"Continue.InventoryHpMpGrowthPath."+label);

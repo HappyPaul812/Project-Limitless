@@ -222,7 +222,7 @@ namespace ProjectLimitless.EditorTools
             Check(GameSaveService.SaveCurrentSession(), "Completed.Save");
             string expected = JsonUtility.ToJson(BeastCompanionService.ExportSaveData());
             yield return Load("Bootstrap"); GameSessionData.Reset();
-            Button continueButton = GameObject.Find("StartMenuCanvas/Slot01/Action")?.GetComponent<Button>();
+            Button continueButton = GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action")?.GetComponent<Button>();
             Check(continueButton != null, "Continue.RealBootstrapButton");
             continueButton.onClick.Invoke();
             float end = Time.realtimeSinceStartup + 30;
@@ -242,7 +242,7 @@ namespace ProjectLimitless.EditorTools
                 "OtherJob.OwnedSharpshooterAllowed");
             Check(File.ReadAllText(GameSaveService.GetSaveFilePath(1)) == slot1, "OtherSlot.CompletedSaveUnchanged");
             yield return Load("Bootstrap"); GameSessionData.Reset();
-            Button incompleteContinue = GameObject.Find("StartMenuCanvas/Slot02/Action")?.GetComponent<Button>();
+            Button incompleteContinue = GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot02/Action")?.GetComponent<Button>();
             Check(incompleteContinue != null, "IncompleteContinue.RealBootstrapButton");
             incompleteContinue.onClick.Invoke();
             end = Time.realtimeSinceStartup + 30;

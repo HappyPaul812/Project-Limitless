@@ -48,9 +48,10 @@ namespace ProjectLimitless.UI
         private Outline startButtonOutline;
         private PlayerVisualType selectedVisual = PlayerVisualType.Male;
         private bool isStarting;
+        private Keyboard imeKeyboard;
+        private bool isComposingName;
+        private int compositionUpdatedFrame = -1;
         private readonly System.Collections.Generic.List<Selectable> navigationControls = new System.Collections.Generic.List<Selectable>();
-        private Image appearancePreview;
-        private Text appearanceLabel;
 
         /// <summary>Editor 생성 도구가 미리보기 Sprite와 입장할 월드 Scene을 연결합니다.</summary>
         public void Configure(Sprite maleSprite, Sprite femaleSprite, string targetNextSceneName)
@@ -80,7 +81,15 @@ namespace ProjectLimitless.UI
                 return;
             }
 
+            if (imeKeyboard != Keyboard.current)
+            {
+                if (imeKeyboard != null) imeKeyboard.onIMECompositionChange -= OnNameComposition;
+                imeKeyboard = Keyboard.current;
+                imeKeyboard.onIMECompositionChange += OnNameComposition;
+                isComposingName = false;
+            }
             bool isEditingName = nameInputField != null && nameInputField.isFocused;
+            if (isEditingName && (isComposingName || compositionUpdatedFrame == Time.frameCount)) return;
             if (Keyboard.current.tabKey.wasPressedThisFrame)
             {
                 MoveToNextControl(Keyboard.current.shiftKey.isPressed ? -1 : 1);
@@ -104,6 +113,18 @@ namespace ProjectLimitless.UI
             }
         }
 
+        private void OnNameComposition(UnityEngine.InputSystem.LowLevel.IMECompositionString composition)
+        {
+            // IME에서 Enter로 음절을 확정하는 프레임은 캐릭터 생성 완료로 처리하지 않습니다.
+            isComposingName = composition.Count > 0;
+            compositionUpdatedFrame = Time.frameCount;
+        }
+
+        private void OnDestroy()
+        {
+            if (imeKeyboard != null) imeKeyboard.onIMECompositionChange -= OnNameComposition;
+        }
+
         /// <summary>성별 초안을 바꾸고 글자와 테두리로 현재 상태를 알립니다. 저장값은 아직 바꾸지 않습니다.</summary>
         private void SelectVisual(PlayerVisualType visualType)
         {
@@ -115,7 +136,6 @@ namespace ProjectLimitless.UI
             selectionLabel.text = $"현재 선택: {(isMale ? "남성" : "여성")}";
             SetChoiceAppearance(maleBackground, maleOutline, isMale);
             SetChoiceAppearance(femaleBackground, femaleOutline, !isMale);
-            RefreshAppearancePreview();
         }
 
         /// <summary>선택한 성별과 이름을 확정한 뒤 다음 Path Selection Scene을 한 번만 불러옵니다.</summary>
@@ -174,6 +194,7 @@ namespace ProjectLimitless.UI
         /// <summary>선택된 버튼은 색상뿐 아니라 굵은 테두리로도 구분합니다.</summary>
         private void SetChoiceAppearance(Image background, Outline outline, bool isSelected)
         {
+            BootstrapLoader.ApplyArt(background, isSelected ? "Card_Selected" : "Card_Normal");
             background.color = isSelected ? selectedButtonColor : normalButtonColor;
             outline.effectColor = isSelected ? accentColor : mutedBorderColor;
             outline.effectDistance = isSelected ? new Vector2(4f, -4f) : new Vector2(2f, -2f);
@@ -224,15 +245,22 @@ namespace ProjectLimitless.UI
             scaler.matchWidthOrHeight = 0.5f;
 
             CreateLayeredBackground(canvasObject.transform);
+            Image backdrop = CreateImage(canvasObject.transform, "RenewalBackdrop", Color.white);
+            Stretch(backdrop.rectTransform);
+            BootstrapLoader.ApplyArt(backdrop, "creation_Base");
+            Image logo = CreateImage(canvasObject.transform, "RenewalLogo", Color.white);
+            BootstrapLoader.ApplyArt(logo, "creation_LogoRegion");
+            BootstrapLoader.SetNormalizedRect(logo.rectTransform, 337, 0, 162, 106);
+            AddBackdropCover(canvasObject.transform, "HeaderCover", 507, 106, 660, 84);
+            AddBackdropCover(canvasObject.transform, "PanelCover", 147, 191, 1378, 594);
+            AddBackdropCover(canvasObject.transform, "FooterCover", 26, 803, 1634, 118);
             Image contentPanel = CreateImage(canvasObject.transform, "ContentPanel", new Color(0.025f, 0.045f, 0.08f, 0.78f));
-            SetRect(contentPanel.rectTransform, new Vector2(0.5f, 0.49f), new Vector2(900f, 650f));
+            SetRect(contentPanel.rectTransform, new Vector2(0.5f, 0.48f), new Vector2(1050f, 538f));
+            BootstrapLoader.ApplyArt(contentPanel, "Panel_Main");
             Outline contentOutline = contentPanel.gameObject.AddComponent<Outline>();
             contentOutline.effectColor = new Color(0.25f, 0.35f, 0.5f, 0.55f);
             contentOutline.effectDistance = new Vector2(2f, -2f);
 
-            Text title = CreateText(canvasObject.transform, "Title", "LIMITLESS", font, 44, new Vector2(0.5f, 0.915f), new Vector2(760f, 58f));
-            title.color = new Color(0.95f, 0.82f, 0.5f, 1f);
-            title.fontStyle = FontStyle.Bold;
             Text subtitle = CreateText(canvasObject.transform, "Subtitle", "캐릭터 생성", font, 25, new Vector2(0.5f, 0.845f), new Vector2(520f, 42f));
             subtitle.color = new Color(0.82f, 0.88f, 0.96f, 1f);
             CreateDivider(canvasObject.transform, new Vector2(0.5f, 0.805f), 460f);
@@ -241,26 +269,25 @@ namespace ProjectLimitless.UI
             femaleButton = CreateChoiceButton(canvasObject.transform, "FemaleButton", "여성", femalePreviewSprite, font, new Vector2(0.65f, 0.615f), out femaleLabel, out femaleBackground, out femaleOutline);
             maleButton.onClick.AddListener(() => SelectVisual(PlayerVisualType.Male));
             femaleButton.onClick.AddListener(() => SelectVisual(PlayerVisualType.Female));
-            // 실제 선택 대상인 성별 버튼과 자동 결과 미리보기를 분리합니다.
-            CompactGenderCard(maleButton, maleLabel, new Vector2(.39f, .735f));
-            CompactGenderCard(femaleButton, femaleLabel, new Vector2(.61f, .735f));
-            CreateCharacterPreview(canvasObject.transform, font);
+            // 검수용 축소본 대신 씬의 기존 남녀 기본 Sprite를 카드에서 직접 표시합니다.
+            SetRect(maleButton.GetComponent<RectTransform>(), new Vector2(.235f, .495f), new Vector2(178f, 258f));
+            SetRect(femaleButton.GetComponent<RectTransform>(), new Vector2(.39f, .495f), new Vector2(178f, 258f));
 
             selectionLabel = CreateText(canvasObject.transform, "SelectionLabel", "현재 선택: 남성", font, 21, new Vector2(0.5f, 0.405f), new Vector2(500f, 34f));
             selectionLabel.color = new Color(0.76f, 0.84f, 0.94f, 1f);
-            SetRect(selectionLabel.rectTransform, new Vector2(.5f, .786f), new Vector2(800, 20));
+            SetRect(selectionLabel.rectTransform, new Vector2(.315f, .715f), new Vector2(800, 20));
             selectionLabel.fontSize = 14;
 
             Image namePanel = CreateImage(canvasObject.transform, "NamePanel", new Color(0.055f, 0.08f, 0.13f, 0.96f));
-            SetRect(namePanel.rectTransform, new Vector2(0.5f, 0.263f), new Vector2(560f, 122f));
+            SetRect(namePanel.rectTransform, new Vector2(.66f, .495f), new Vector2(465f, 258f));
             Outline namePanelOutline = namePanel.gameObject.AddComponent<Outline>();
             namePanelOutline.effectColor = new Color(0.28f, 0.38f, 0.52f, 0.9f);
             namePanelOutline.effectDistance = new Vector2(2f, -2f);
-            Text nameLabel = CreateText(canvasObject.transform, "NameLabel", "캐릭터 이름", font, 22, new Vector2(0.5f, 0.31f), new Vector2(460f, 34f));
+            Text nameLabel = CreateText(canvasObject.transform, "NameLabel", "캐릭터 이름", font, 22, new Vector2(.66f, .579f), new Vector2(460f, 34f));
             nameLabel.fontStyle = FontStyle.Bold;
             nameLabel.color = new Color(0.94f, 0.83f, 0.57f, 1f);
-            nameInputField = CreateNameInputField(canvasObject.transform, font, new Vector2(0.5f, 0.25f), out nameInputOutline);
-            nameErrorLabel = CreateText(canvasObject.transform, "NameError", string.Empty, font, 18, new Vector2(0.5f, 0.2f), new Vector2(700f, 28f));
+            nameInputField = CreateNameInputField(canvasObject.transform, font, new Vector2(.66f, .505f), out nameInputOutline);
+            nameErrorLabel = CreateText(canvasObject.transform, "NameError", string.Empty, font, 18, new Vector2(.66f, .438f), new Vector2(445f, 28f));
             nameErrorLabel.color = new Color(1f, 0.65f, 0.62f, 1f);
             nameInputField.onValueChanged.AddListener(_ => nameErrorLabel.text = string.Empty);
             startButton = CreateTextButton(canvasObject.transform, "StartButton", "다음", font, new Vector2(0.5f, 0.125f), new Vector2(380f, 68f), out startButtonOutline);
@@ -275,23 +302,27 @@ namespace ProjectLimitless.UI
         }
 
         /// <summary>전체 4단계 중 현재 화면이 1단계임을 텍스트와 테두리로 함께 표시합니다.</summary>
-        private static void CreateStepIndicator(Transform parent, Font font, int currentStep)
+        private static void AddBackdropCover(Transform parent, string name, int x, int y, int width, int height)
         {
-            string[] steps = { "1 기본 정보", "2 길", "3 직업", "4 확인" };
+            Image image = CreateImage(parent, name, new Color(.035f, .065f, .11f, 1f));
+            BootstrapLoader.SetNormalizedRect(image.rectTransform, x, y, width, height);
+        }
+
+        internal static void CreateStepIndicator(Transform parent, Font font, int currentStep)
+        {
+            string[] steps = { "기본 정보", "길", "직업", "확인" };
             for (int index = 0; index < steps.Length; index++)
             {
-                bool isCurrent = index + 1 == currentStep;
-                Image stepPanel = CreateImage(parent, $"Step{index + 1}", isCurrent
-                    ? new Color(0.18f, 0.25f, 0.34f, 0.98f)
-                    : new Color(0.04f, 0.065f, 0.11f, 0.88f));
-                // 4:3 화면에서는 비율 Anchor 사이가 패널 폭보다 좁아집니다. 중앙 기준 간격도 같은 Canvas 단위로 유지합니다.
-                SetRect(stepPanel.rectTransform, new Vector2(0.5f, 0.975f), new Vector2(122f, 28f));
-                stepPanel.rectTransform.anchoredPosition = new Vector2((index - 1.5f) * 128f, 0f);
-                Outline outline = stepPanel.gameObject.AddComponent<Outline>();
-                outline.effectColor = isCurrent ? new Color(0.95f, 0.76f, 0.36f, 1f) : new Color(0.25f, 0.32f, 0.42f, 1f);
-                outline.effectDistance = isCurrent ? new Vector2(2f, -2f) : Vector2.one;
-                Text label = CreateText(stepPanel.transform, "Label", isCurrent ? $"{steps[index]} · 현재" : steps[index], font, 15, Vector2.one * 0.5f, new Vector2(118f, 26f));
-                label.color = isCurrent ? new Color(1f, 0.88f, 0.58f, 1f) : new Color(0.63f, 0.7f, 0.79f, 1f);
+                int step = index + 1;
+                bool complete = step < currentStep;
+                bool active = step == currentStep;
+                string state = active ? "진행 중" : complete ? "완료" : "대기";
+                Image panel = CreateImage(parent, $"Step{step}", new Color(.08f, .13f, .22f, 1));
+                SetRect(panel.rectTransform, new Vector2(.5f, currentStep == 1 ? .761f : .975f), new Vector2(148f, 32f));
+                panel.rectTransform.anchoredPosition = new Vector2((index - 1.5f) * 154f, 0f);
+                BootstrapLoader.ApplyArt(panel, active ? "Step_Active" : complete ? "Step_Complete" : "Step_Inactive");
+                CreateText(panel.transform, "Label", $"{(complete ? "✓" : step.ToString())} {steps[index]} · {state}",
+                    font, 14, Vector2.one * .5f, new Vector2(140f, 30f));
             }
         }
 
@@ -308,38 +339,6 @@ namespace ProjectLimitless.UI
                 navigationControls[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
                     selectOnLeft = previous, selectOnUp = previous, selectOnRight = next, selectOnDown = next };
             }
-        }
-
-        private static void CompactGenderCard(Button button, Text label, Vector2 anchor)
-        {
-            SetRect(button.GetComponent<RectTransform>(), anchor, new Vector2(240, 52));
-            foreach (Transform child in button.transform)
-                if (child != label.transform) child.gameObject.SetActive(false);
-            SetRect(label.rectTransform, Vector2.one * .5f, new Vector2(220, 50));
-            label.fontSize = 18;
-        }
-
-        /// <summary>성별·길·직업 선택 결과만 보여 줍니다. 외형을 직접 고르는 버튼은 없습니다.</summary>
-        private void CreateCharacterPreview(Transform parent, Font font)
-        {
-            Image frame = CreateImage(parent, "CharacterPreviewFrame", normalButtonColor);
-            SetRect(frame.rectTransform, new Vector2(.5f, .515f), new Vector2(200, 178));
-            appearancePreview = CreateImage(frame.transform, "CharacterPreview", Color.white);
-            appearancePreview.preserveAspect = true;
-            SetRect(appearancePreview.rectTransform, Vector2.one * .5f, new Vector2(168, 168));
-            appearanceLabel = CreateText(parent, "CharacterPreviewLabel", "캐릭터 미리보기", font, 18,
-                new Vector2(.5f, .365f), new Vector2(780, 40));
-        }
-
-        private void RefreshAppearancePreview()
-        {
-            var entry = PlayerAppearanceCatalog.ForCombination(selectedVisual,
-                GameSessionData.SelectedPlayerPathId, GameSessionData.SelectedJobId);
-            appearancePreview.sprite = entry != null && entry.RuntimeReady ? entry.frames[0]
-                : selectedVisual == PlayerVisualType.Female ? femalePreviewSprite : malePreviewSprite;
-            appearanceLabel.text = entry != null && entry.RuntimeReady
-                ? "캐릭터 미리보기 · " + PlayerAppearanceCatalog.DisplayName(entry)
-                : "캐릭터 미리보기 · 임시 fallback (기본 성별 Sprite)";
         }
 
         /// <summary>키보드 Focus를 선택 상태와 별도로 밝은 금색 테두리로 보여 줍니다.</summary>
@@ -385,23 +384,24 @@ namespace ProjectLimitless.UI
             buttonObject.transform.SetParent(parent, false);
             SetRect(buttonObject.GetComponent<RectTransform>(), anchor, new Vector2(300f, 270f));
             background = buttonObject.GetComponent<Image>();
+            BootstrapLoader.ApplyArt(background, "Card_Normal");
             Button button = buttonObject.GetComponent<Button>();
             button.targetGraphic = background;
             button.colors = CreateSelectableColors(new Color(0.11f, 0.16f, 0.24f, 1f), new Color(0.18f, 0.25f, 0.35f, 1f));
             outline = buttonObject.GetComponent<Outline>();
 
             Image previewBackground = CreateImage(buttonObject.transform, "PreviewBackground", new Color(0.035f, 0.06f, 0.1f, 0.85f));
-            SetRect(previewBackground.rectTransform, new Vector2(0.5f, 0.61f), new Vector2(212f, 202f));
+            SetRect(previewBackground.rectTransform, new Vector2(0.5f, 0.61f), new Vector2(142f, 142f));
             Outline previewOutline = previewBackground.gameObject.AddComponent<Outline>();
             previewOutline.effectColor = new Color(0.26f, 0.34f, 0.46f, 0.75f);
             previewOutline.effectDistance = new Vector2(1f, -1f);
             Image preview = CreateImage(buttonObject.transform, "Preview", Color.white);
             preview.sprite = previewSprite;
             preview.preserveAspect = true;
-            SetRect(preview.rectTransform, new Vector2(0.5f, 0.62f), new Vector2(194f, 194f));
+            SetRect(preview.rectTransform, new Vector2(0.5f, 0.62f), new Vector2(136f, 136f));
             Image divider = CreateImage(buttonObject.transform, "CardDivider", new Color(0.72f, 0.57f, 0.27f, 0.8f));
-            SetRect(divider.rectTransform, new Vector2(0.5f, 0.245f), new Vector2(220f, 2f));
-            labelText = CreateText(buttonObject.transform, "Label", label, font, 25, new Vector2(0.5f, 0.115f), new Vector2(270f, 58f));
+            SetRect(divider.rectTransform, new Vector2(0.5f, 0.245f), new Vector2(132f, 2f));
+            labelText = CreateText(buttonObject.transform, "Label", label, font, 25, new Vector2(0.5f, 0.115f), new Vector2(170f, 52f));
             labelText.fontStyle = FontStyle.Bold;
             return button;
         }
@@ -411,16 +411,16 @@ namespace ProjectLimitless.UI
         {
             GameObject inputObject = new GameObject("NameInputField", typeof(Image), typeof(InputField), typeof(Outline));
             inputObject.transform.SetParent(parent, false);
-            SetRect(inputObject.GetComponent<RectTransform>(), anchor, new Vector2(500f, 54f));
+            SetRect(inputObject.GetComponent<RectTransform>(), anchor, new Vector2(420f, 54f));
             Image background = inputObject.GetComponent<Image>();
             background.color = new Color(0.025f, 0.045f, 0.08f, 1f);
             outline = inputObject.GetComponent<Outline>();
             outline.effectColor = new Color(0.36f, 0.52f, 0.7f, 1f);
             outline.effectDistance = new Vector2(2f, -2f);
 
-            Text inputText = CreateText(inputObject.transform, "Text", string.Empty, font, 23, Vector2.one * 0.5f, new Vector2(454f, 44f));
+            Text inputText = CreateText(inputObject.transform, "Text", string.Empty, font, 23, Vector2.one * 0.5f, new Vector2(386f, 44f));
             inputText.alignment = TextAnchor.MiddleLeft;
-            Text placeholder = CreateText(inputObject.transform, "Placeholder", "이름을 입력하세요", font, 22, Vector2.one * 0.5f, new Vector2(454f, 44f));
+            Text placeholder = CreateText(inputObject.transform, "Placeholder", "이름을 입력하세요", font, 22, Vector2.one * 0.5f, new Vector2(386f, 44f));
             placeholder.alignment = TextAnchor.MiddleLeft;
             placeholder.color = new Color(0.62f, 0.69f, 0.78f, 1f);
 

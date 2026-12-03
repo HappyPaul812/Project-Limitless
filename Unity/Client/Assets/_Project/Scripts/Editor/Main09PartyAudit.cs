@@ -105,8 +105,8 @@ namespace ProjectLimitless.Editor
             var player = Object.FindAnyObjectByType<PlayerController>();
             Check(GameSaveService.SaveCurrentWorldPosition(player.transform.position,scene),label+" Save");
             SceneManager.LoadSceneAsync("Bootstrap"); var wait=WaitScene("Bootstrap"); while(wait.MoveNext()) yield return null;
-            Check(GameObject.Find("StartMenuCanvas/Slot01/Action") != null,label+" Bootstrap");
-            GameObject.Find("StartMenuCanvas/Slot01/Action").GetComponent<Button>().onClick.Invoke();
+            Check(GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action") != null,label+" Bootstrap");
+            GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action").GetComponent<Button>().onClick.Invoke();
             wait=WaitScene(scene); while(wait.MoveNext()) yield return null;
             Check(RosterJson()==roster && JsonUtility.ToJson(QuestService.ExportSaveData())==quest,label+" Continue 명단·진형·목표 일치");
             if(QuestService.ActiveMainQuest?.Definition.QuestId==MainQuest09FieldFlow.QuestId)

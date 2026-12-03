@@ -168,7 +168,7 @@ namespace ProjectLimitless.EditorTools
             wait = Exit("Transition_west_to_field07", Chapter2Main16Flow.Field, "Where_the_Earth_Breathes"); while (wait.MoveNext()) yield return null;
             var p = Object.FindAnyObjectByType<PlayerController>(); Check(GameSaveService.SaveCurrentWorldPosition(p.transform.position, Chapter2Main16Flow.Field), "Field07 Save");
             SceneManager.LoadSceneAsync("Bootstrap"); wait = Scene("Bootstrap", "Before_the_First_Light"); while (wait.MoveNext()) yield return null;
-            GameObject.Find("StartMenuCanvas/Slot01/Action").GetComponent<Button>().onClick.Invoke();
+            GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action").GetComponent<Button>().onClick.Invoke();
             wait = Scene(Chapter2Main16Flow.Field, "Where_the_Earth_Breathes"); while (wait.MoveNext()) yield return null;
             Check(GameSessionData.SelectedPlayerPathId == "path.hearing", "Continue Path 유지");
             var normal = Object.FindObjectsByType<MonsterFieldController>().First(m => m.SpawnDefinition != null && m.SpawnDefinition.SceneName == Chapter2Main16Flow.Field);

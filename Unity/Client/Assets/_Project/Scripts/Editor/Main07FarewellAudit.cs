@@ -103,7 +103,7 @@ namespace ProjectLimitless.EditorTools
             Check(GameSaveService.TryLoadSlot(1,out var data)&&data.Version==1,"Continue.Version1."+label);
             Check(!JsonUtility.ToJson(data).ToLowerInvariant().Contains("voice"),"Continue.NoVoiceState."+label);
             SceneManager.LoadSceneAsync("Bootstrap");yield return Scene("Bootstrap");GameSessionData.Reset();
-            GameObject.Find("StartMenuCanvas/Slot01/Action").GetComponent<Button>().onClick.Invoke();yield return Scene("Field_02");
+            GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action").GetComponent<Button>().onClick.Invoke();yield return Scene("Field_02");
             Check(expected==Snap(),"Continue.QuestPartyFormationBeastHPMP."+label);
             Check(Vector2.Distance(UnityEngine.Object.FindAnyObjectByType<PlayerController>().transform.position,at)<.05f,"Continue.Position."+label);
             Check(!D.IsOpen&&V.Clip==null&&!V.IsPlaying,"Continue.NoAutoVoice."+label);

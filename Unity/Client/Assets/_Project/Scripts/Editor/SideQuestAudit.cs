@@ -285,7 +285,7 @@ namespace ProjectLimitless.EditorTools
             int money = EconomyService.GetCurrency(), level = GameSessionData.Level, exp = GameSessionData.CurrentExperience;
             Check(GameSaveService.SaveCurrentSession(scene), "Runtime.Continue.Write." + label);
             SceneManager.LoadSceneAsync("Bootstrap"); yield return Scene("Bootstrap"); GameSessionData.Reset();
-            var button = GameObject.Find("StartMenuCanvas/Slot01/Action")?.GetComponent<UnityEngine.UI.Button>();
+            var button = GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action")?.GetComponent<UnityEngine.UI.Button>();
             Check(button != null, "Runtime.Continue.RealBootstrapButton." + label); button.onClick.Invoke(); yield return Scene(scene);
             Check(quest == JsonUtility.ToJson(QuestService.ExportSaveData()) && items == JsonUtility.ToJson(new Snapshot { Inventory = InventoryService.ExportSaveData() })
                 && money == EconomyService.GetCurrency() && level == GameSessionData.Level && exp == GameSessionData.CurrentExperience, "Runtime.Continue.StateExact." + label);

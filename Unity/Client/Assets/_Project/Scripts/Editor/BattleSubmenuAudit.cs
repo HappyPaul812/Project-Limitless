@@ -139,7 +139,7 @@ namespace ProjectLimitless.EditorTools
         {
             var player=Object.FindAnyObjectByType<PlayerController>();Check(GameSaveService.SaveCurrentWorldPosition(player.transform.position,scene),"save/write","격리 실제 Save");
             string beast=JsonUtility.ToJson(BeastCompanionService.ExportSaveData()),party=JsonUtility.ToJson(CompanionRosterService.ExportSaveData());int level=GameSessionData.Level;
-            yield return Load("Bootstrap");GameSessionData.Reset();GameObject.Find("StartMenuCanvas/Slot01/Action").GetComponent<Button>().onClick.Invoke();yield return Wait(2);
+            yield return Load("Bootstrap");GameSessionData.Reset();GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action").GetComponent<Button>().onClick.Invoke();yield return Wait(2);
             Check(SceneManager.GetActiveScene().name==scene&&GameSessionData.Level==level&&JsonUtility.ToJson(BeastCompanionService.ExportSaveData())==beast&&JsonUtility.ToJson(CompanionRosterService.ExportSaveData())==party,"save/continue","실제 Bootstrap Continue→Scene/성장/Party/Beast 보존");
         }
         static IEnumerator Flow()
