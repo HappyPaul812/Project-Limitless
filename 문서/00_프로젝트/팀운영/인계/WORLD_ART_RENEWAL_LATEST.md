@@ -1,3 +1,13 @@
+# 2026-12-03 / Issue #135 — 월드 HUD 시안 보류 및 2D Top-Down 원칙 재확정
+
+- 대표 직접 결정: "이건 멀티 플레이 지원할 때 그때 쓰고. 그리고 우리는 2d 탑다운 게임이라는거 잊지 말아줄래?" 기존 설원 마을 HUD 생성 비교판은 **FUTURE_MULTIPLAYER_REFERENCE / SINGLEPLAYER_REJECTED / HOLD**. 현재 싱글플레이 제품 적용·부품 양산 금지. 멀티플레이 구현이나 사양 승인으로 해석하지 않는다.
+- 앞선 생성 비교판의 '현재 화면'은 실제 Unity 캡처가 아닌 생성 이미지였으며, 등장 캐릭터·HP/MP·퀘스트·버튼·필드 원근은 현행 제품 근거로 검증되지 않았다. 실제 비교 증빙으로 사용 금지.
+- LIMITLESS는 **2D Top-Down + 턴제 JRPG**. 월드 리뉴얼은 실제 현행 게임 카메라·타일/스프라이트·싱글플레이 필드 표시와 기능 계약을 기준으로 한다. 파티 전원 동행 연출, 새 초상화·버튼·정보·기능을 임의 추가하지 않는다. 남색·황금 UI 계승, 실제 휠체어 이동 동선과 필드 시야 보호. 마우스/키보드/게임패드 접근성 유지. 다음 시안 전 현행 코드와 실제 GameView 확보·대조 필수. 실제 자료 없으면 비교판 HOLD.
+- #135 최신 Codex [적용 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7364267287) 확인: UI v2 승인 부품 및 슬롯1~5 ScrollRect 로컬 제품 6bee3b4baa89764d4b87fec1770fe590db71f242 적용, 원격 제품 Push/병합 없음. 격리 가상 입력/합성 IME/Save 검증과 실제 물리 입력·Windows IME·화면 품질 미검증 구분. UI v2 추가 수정 금지.
+- 이번은 사용자 방향 정정 및 문서 인계만. 신규 원화/Unity 실행·적용/제품/main 변경0. 전투 HUD·상점·대화창 제외 유지.
+
+---
+
 # 2026-12-02 / Issue #135 — UI 구성 요소 v2 표적 보완 납품
 
 - 대표 직접 발주: #135 및 Codex 27f1fab4 검수 근거, 슬롯 장식/정보·Step1 임시 캐릭터·완료/비활성 단계 구분·선택/완료/비활성 문자 및 체크. 기존 PASS/공식 길 문장5/스크롤 유지, 전체 재제작 및 Unity 적용 금지. Codex [#135 댓글 7346609199](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7346609199) 직접 확인. 27f1fab4는 LOCAL_COMMITTED/REMOTE_NOT_PUSHED로 GitHub 직접 조회 422; 로컬 보고 원문 미열람. 기존 ZIP SHA256 6d2c8a45fe2fecb5fcb12b7cf51ea0442b11ccc8d1f1b8cc75ad76580840cfea 일치 확인.
