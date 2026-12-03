@@ -1,3 +1,8 @@
+## 2026-12-03 Chapter4 F1 지면 v3
+
+- PARTIAL. 무결성·128PPU·본선 336px·회전 (384,320) PASS. 전환 점묘 띠 보완 대기.
+- [검수 내역](../../Chapter4_F1_Ground_V3_Targeted_QA_20261203.md) · GitHub #135 · Unity 적용 없음.
+
 ## 2026-12-03 · 월드 HUD 전체 리뉴얼
 
 - ebbd9362 로컬. 34개 원본 확인, 31개 연결. 버튼 바로 위 4px·우측 정렬. 16:9 및 4:3 오프스크린, 표적 46 PASS. GameView 창과 물리 입력은 후속 확인. [대조표와 검증](../../World_HUD_Full_Renewal_QA_20261203.md).
