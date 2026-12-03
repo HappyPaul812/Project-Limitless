@@ -1,3 +1,7 @@
+## 2026-12-03 · 독립 타이틀 복구와 슬롯 하단 보완
+
+제품 87d73644, 로컬 codex/restore-title-20261203. 최초 타이틀/입력 해제 후 슬롯/취소 복귀, 슬롯 전체 하단 띠 제거. Unity 6000.6.5f1 표적 21 PASS, 16:9·4:3 오프스크린 비교, 가상 입력과 합성 Save 검증. 실제 GameView·물리 입력은 미확인. 다음 실제 장치 확인 및 휠체어 수정 ZIP 재검수. 신규 슬롯 원화 HOLD, #85 HOLD, 개인 Save 보호, 원격 Push 없음. [보고](TitleRestore_SlotFinal_QA_20261203.md).
+
 ## 2026-12-03 · 저장 슬롯 UI 보완 및 휠체어 원화 검수
 
 제품 a0f97dd7, 로컬 브랜치 codex/save-slot-ui-20261203. Unity 6000.6.5f1 합성 슬롯에서 마지막 행 자동 스크롤·포커스, 휠/드래그 UI 이벤트, 가상 D-pad, 기존 생성 화면 진입·삭제·이어하기 PASS. 키보드 UI 이벤트 경로 확인, 물리 입력과 실제 GameView 캡처 미확보. 신규 원화 ZIP은 Manifest 2건 불일치로 적용 HOLD. 다음 재납품 검수와 실제 GameView·물리 입력 확인. #85 HOLD, 개인 Save 보호, 원격 Push 없음. [보고](SaveSlot_Wheelchair_UI_QA_20261203.md).
