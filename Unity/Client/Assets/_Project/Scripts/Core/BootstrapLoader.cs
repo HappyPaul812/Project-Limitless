@@ -3,6 +3,7 @@ using System.Linq;
 using UnityEngine;
 using ProjectLimitless.Player;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -19,6 +20,12 @@ namespace ProjectLimitless.Core
         private readonly List<Button> slotButtons = new List<Button>();
         private GameObject startMenuCanvas;
         private ScrollRect slotScroll;
+        private GameObject titleCanvas;
+        private Button deleteCancel;
+        private InputAction titleAdvance;
+        private InputAction slotCancel;
+        private bool titleAdvancePending;
+        private bool slotCancelPending;
 
         public void ConfigureStartScene(string sceneName) { characterCreationSceneName = sceneName; }
 
@@ -26,7 +33,130 @@ namespace ProjectLimitless.Core
         {
             GameSessionData.Reset();
             GameSaveService.TryMigrateLegacySaveToSlotOne();
-            CreateStartInterface();
+            CreateCameraAndEventSystem();
+            titleAdvance = new InputAction("TitleAdvance", InputActionType.Button);
+            titleAdvance.AddBinding("<Keyboard>/anyKey");
+            titleAdvance.AddBinding("<Mouse>/leftButton");
+            titleAdvance.AddBinding("<Gamepad>/buttonSouth");
+            titleAdvance.AddBinding("<Gamepad>/start");
+            titleAdvance.performed += _ => titleAdvancePending = true;
+            slotCancel = new InputAction("SlotCancel", InputActionType.Button);
+            slotCancel.AddBinding("<Keyboard>/escape");
+            slotCancel.AddBinding("<Gamepad>/buttonEast");
+            slotCancel.performed += _ => slotCancelPending = true;
+
+            if (OpeningIntroLaunchContext.ConsumeReplayReturn())
+            {
+                // 시작 이야기 다시 보기를 마치면 원래 목록으로 돌아옵니다.
+                CreateStartInterface();
+            }
+            else ShowTitle();
+        }
+
+        private void LateUpdate()
+        {
+            // 누른 입력을 뗀 뒤 EventSystem 처리까지 끝나야 새 화면에 첫 포커스를 줍니다.
+            if (titleAdvancePending && !titleAdvance.IsPressed())
+            {
+                titleAdvancePending = false;
+                titleAdvance.Disable();
+                titleCanvas.SetActive(false);
+                Destroy(titleCanvas);
+                CreateStartInterface();
+            }
+            if (slotCancelPending && !slotCancel.IsPressed())
+            {
+                slotCancelPending = false;
+                if (deleteCancel != null) deleteCancel.onClick.Invoke();
+                else ShowTitle();
+            }
+        }
+
+        private void OnDestroy()
+        {
+            titleAdvance?.Dispose();
+            slotCancel?.Dispose();
+        }
+
+        private void ShowTitle()
+        {
+            slotCancelPending = false;
+            slotCancel.Disable();
+            EventSystem.current.SetSelectedGameObject(null);
+            if (startMenuCanvas != null)
+            {
+                startMenuCanvas.SetActive(false);
+                Destroy(startMenuCanvas);
+                startMenuCanvas = null;
+            }
+            slotButtons.Clear();
+            titleCanvas = CreateCanvas("TitleCanvas");
+            RectTransform art = CreateArtRegion(titleCanvas.transform, "TitleArt", Vector2.zero, Vector2.one, 1672f / 941f, Vector2.one * .5f);
+            Image landscape = MakeImage(art, "Landscape", Color.white);
+            ApplyArt(landscape, "title_Base");
+            Stretch(landscape.rectTransform);
+            Image logo = MakeImage(art, "Logo", Color.white);
+            ApplyArt(logo, "title_LogoRegion");
+            SetNormalizedRect(logo.rectTransform, 431, 15, 802, 360);
+
+            Image prompt = MakeImage(art, "TitlePrompt", new Color(.04f, .065f, .11f, 1f));
+            ApplyArt(prompt, "TitlePrompt_Opaque");
+            SetNormalizedRect(prompt.rectTransform, 386, 838, 882, 69);
+            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Text hint = MakeText(prompt.transform, "Label", "아무 키나 누르거나 화면을 클릭하세요 · 패드 확인",
+                font, 22, Vector2.one * .5f, Vector2.zero);
+            Stretch(hint.rectTransform);
+            titleAdvance.Enable();
+        }
+
+        private static GameObject CreateCanvas(string name)
+        {
+            GameObject root = new GameObject(name, typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            root.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            CanvasScaler scaler = root.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1280, 720);
+            Stretch(MakeImage(root.transform, "Background", new Color(.035f, .055f, .085f, 1f)).rectTransform);
+            return root;
+        }
+
+        private static RectTransform CreateArtRegion(Transform parent, string name, Vector2 min, Vector2 max, float ratio, Vector2 pivot)
+        {
+            RectTransform area = new GameObject(name + "Area", typeof(RectTransform)).GetComponent<RectTransform>();
+            area.SetParent(parent, false);
+            area.anchorMin = min;
+            area.anchorMax = max;
+            area.offsetMin = area.offsetMax = Vector2.zero;
+            RectTransform art = new GameObject(name, typeof(RectTransform), typeof(AspectRatioFitter)).GetComponent<RectTransform>();
+            art.SetParent(area, false);
+            art.pivot = pivot;
+            art.anchoredPosition = Vector2.zero;
+            AspectRatioFitter fitter = art.GetComponent<AspectRatioFitter>();
+            fitter.aspectRatio = ratio;
+            fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            return art;
+        }
+
+        private static void CreateSlotLandscape(Transform canvas)
+        {
+            const float leftWidth = 783f;
+            const float pictureHeight = 827f;
+            const float sourceHeight = 941f;
+            RectTransform art = CreateArtRegion(canvas, "SlotArt", Vector2.zero, new Vector2(leftWidth / 1672f, 1f),
+                leftWidth / pictureHeight, new Vector2(.5f, 0f));
+            // 승인 PNG에서 그림이 있는 좌측만 표시합니다. 하단 투명 띠와 우측 패널 구멍은 샘플링하지 않습니다.
+            RawImage landscape = new GameObject("Landscape", typeof(RawImage)).GetComponent<RawImage>();
+            landscape.transform.SetParent(art, false);
+            landscape.texture = LoadArt("slots_Base")?.texture;
+            landscape.uvRect = new Rect(0f, (sourceHeight - pictureHeight) / sourceHeight, leftWidth / 1672f, pictureHeight / sourceHeight);
+            landscape.raycastTarget = false;
+            Stretch(landscape.rectTransform);
+
+            Image logo = MakeImage(art, "Logo", Color.white);
+            ApplyArt(logo, "slots_LogoRegion");
+            logo.rectTransform.anchorMin = new Vector2(213f / leftWidth, 1f - 260f / pictureHeight);
+            logo.rectTransform.anchorMax = new Vector2(670f / leftWidth, 1f - 34f / pictureHeight);
+            logo.rectTransform.offsetMin = logo.rectTransform.offsetMax = Vector2.zero;
         }
 
         private void StartNewGame(int slotIndex)
@@ -57,18 +187,10 @@ namespace ProjectLimitless.Core
 
         private void CreateStartInterface(int focusedSlot = 1)
         {
-            CreateCameraAndEventSystem();
             Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            GameObject canvasObject = new GameObject("StartMenuCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            GameObject canvasObject = CreateCanvas("StartMenuCanvas");
             startMenuCanvas = canvasObject;
-            canvasObject.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1280, 720);
-            Stretch(MakeImage(canvasObject.transform, "Background", new Color(.018f, .03f, .06f, 1)).rectTransform);
-            ApplyArt(MakeImage(canvasObject.transform, "Landscape", Color.white), "slots_Base");
-            Stretch(canvasObject.transform.Find("Landscape").GetComponent<RectTransform>());
-            Image logo = MakeImage(canvasObject.transform, "Logo", Color.white);
-            ApplyArt(logo, "slots_LogoRegion");
-            SetNormalizedRect(logo.rectTransform, 213, 34, 457, 226);
+            CreateSlotLandscape(canvasObject.transform);
             Image frame = MakeImage(canvasObject.transform, "SlotPanel", new Color(.055f, .08f, .13f, 1));
             SetNormalizedRect(frame.rectTransform, 783, 12, 889, 844);
             Image ornamentFrame = MakeImage(frame.transform, "OrnateFrame", Color.white);
@@ -85,21 +207,28 @@ namespace ProjectLimitless.Core
             RectTransform content = CreateSlotScroll(frame.transform);
             for (int slot = 1; slot <= GameSaveService.DefaultSaveSlotCount; slot++)
                 CreateSlotRow(content, font, GameSaveService.InspectSlot(slot));
-            Image footer = MakeImage(canvasObject.transform, "Footer", new Color(.04f, .065f, .11f, 1));
-            SetNormalizedRect(footer.rectTransform, 0, 861, 1672, 80);
-            // 버튼과 조작 안내를 같은 바에 놓고 바의 중앙선에 맞춥니다.
-            Button replay = MakeButton(footer.transform, "ReplayOpening", "시작 이야기 다시 보기", font, new Vector2(.17f, .5f), 244);
+            Transform artArea = canvasObject.transform.Find("SlotArtArea");
+            Button replay = MakeButton(artArea, "ReplayOpening", "시작 이야기 다시 보기", font, new Vector2(.29f, 0f), 244);
+            ((RectTransform)replay.transform).anchoredPosition = new Vector2(0f, 32f);
             ((RectTransform)replay.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 40f);
             SetSingleLineLabel(replay, "시작 이야기 다시 보기");
             replay.onClick.AddListener(() => { OpeningIntroLaunchContext.BeginReplay(); SceneManager.LoadSceneAsync(openingIntroSceneName, LoadSceneMode.Single); });
             slotButtons.Add(replay);
+
+            Button back = MakeButton(artArea, "BackToTitle", "타이틀로", font, new Vector2(.75f, 0f), 144);
+            ((RectTransform)back.transform).anchoredPosition = new Vector2(0f, 32f);
+            ((RectTransform)back.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 40f);
+            SetSingleLineLabel(back, "타이틀로");
+            back.onClick.AddListener(ShowTitle);
+            slotButtons.Add(back);
             LinkVerticalNavigation();
             Canvas.ForceUpdateCanvases();
             Button slotFocus = content.Find($"Slot{focusedSlot:00}/Action")?.GetComponent<Button>();
             if (slotFocus == null || !slotFocus.interactable) slotFocus = slotButtons[0];
             EventSystem.current.SetSelectedGameObject(slotFocus.gameObject);
-            Text help = MakeText(footer.transform, "Help", "방향키 / 패드 방향: 이동   Enter / Space / 패드 확인: 선택",
-                font, 15, new Vector2(.68f, .5f), new Vector2(650, 28));
+            Text help = MakeText(frame.transform, "Help", "방향키 / 패드 방향: 이동   Enter / 패드 확인: 선택   Esc / 패드 취소: 뒤로",
+                font, 15, new Vector2(.5f, .051f), new Vector2(600, 28));
+            slotCancel.Enable();
             help.color = new Color(.78f, .84f, .91f, 1f);
         }
 
@@ -259,13 +388,20 @@ namespace ProjectLimitless.Core
             MakeText(panel.transform, "Character", $"{info.Data.PlayerName}\n{GetJobName(info.Data.JobId)} · Lv.{info.Data.Level}\n\n삭제한 저장 데이터는 복구할 수 없습니다.", font, 19, new Vector2(.5f, .53f), new Vector2(500, 125));
             Button cancel = MakeButton(panel.transform, "Cancel", "취소", font, new Vector2(.32f, .17f), 170);
             Button delete = MakeButton(panel.transform, "ConfirmDelete", "삭제", font, new Vector2(.68f, .17f), 170); delete.GetComponent<Image>().color = new Color(.55f, .12f, .15f, 1);
-            cancel.onClick.AddListener(() => { Destroy(overlay); EventSystem.current.SetSelectedGameObject(origin.gameObject); });
+            deleteCancel = cancel;
+            cancel.onClick.AddListener(() =>
+            {
+                deleteCancel = null;
+                Destroy(overlay);
+                EventSystem.current.SetSelectedGameObject(origin.gameObject);
+            });
             delete.onClick.AddListener(() => DeleteSlot(info.SlotIndex, overlay));
             EventSystem.current.SetSelectedGameObject(cancel.gameObject);
         }
 
         private void DeleteSlot(int slotIndex, GameObject confirmation)
         {
+            deleteCancel = null;
             if (!GameSaveService.DeleteSlot(slotIndex, out string error))
             {
                 Debug.LogError($"캐릭터 삭제 실패: {error}");

@@ -164,7 +164,12 @@ namespace ProjectLimitless.UI
             if (sequence != null) StopCoroutine(sequence);
             voicePlayback.Stop();
             // Esc/버튼은 이번 재생만 끝냅니다. 체크 설정은 Toggle callback에서만 저장합니다.
-            SceneManager.LoadSceneAsync(OpeningIntroLaunchContext.IsReplay ? "Bootstrap" : "CharacterCreation", LoadSceneMode.Single);
+            if (OpeningIntroLaunchContext.IsReplay)
+            {
+                OpeningIntroLaunchContext.ReturnFromReplay();
+                SceneManager.LoadSceneAsync("Bootstrap", LoadSceneMode.Single);
+            }
+            else SceneManager.LoadSceneAsync("CharacterCreation", LoadSceneMode.Single);
         }
 
         private void OnDisable()
