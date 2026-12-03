@@ -1,0 +1,9 @@
+# Chapter4 F1 빛의 가로수길 환경 파일럿 v1 — 2026-12-03
+
+대표 발주: 땅·환경 우선, 몬스터 후속. [전체/F1 승인](https://github.com/HappyPaul812/Project-Limitless/commit/57e9c81bef9eefad7dae8e96436c04f83393c46c), [자체검수 보완 승인](https://github.com/HappyPaul812/Project-Limitless/commit/9f4ba045aed30e74ec84e16a2da060f87c64b6ff), 최신 PLANNING_LATEST 확인.
+- 신규 환경 컨셉 1장 1672×941 RGB PNG, SHA256 5b2f33ef1728685e9a23198b425d11c73936cb3ebf27dea6f2dc6ab684770e5d. 서쪽 초록 풀·흙길→동쪽 평탄 석재, 가로수, 낮은 기단, 정상 발광 코어/파손된 기울어진 가로등 형태 차이. 인물/몬스터 없음. 파일럿의 동쪽 가장자리 장식 석조물은 분위기 참고만; 본격 도시 건축 승인 아님. 시안은 기존 Ch1 128px 픽셀 색면보다 세밀/고채도이며 생산용 축척·화풍 정합은 후속 검수.
+- 배치 개념도 1600×1000: 지상 서→동, 메인 정상/고장 조사 위치 및 지정전투1회, 관리인 측면 안전 포켓과 서브 조사2·별도 전투/짧은 순환, 선택 탐험 분리. 입구·조사점·NPC 일반 스폰 금지, 서브 미완료 출구 차단 금지, 최초 Main31 전이 조건 유지. 1.5WU/2.5WU 기획 검증 목표만, 실제 좌표/PPU/Collider/Sorting/휠체어 통행 미검증.
+- 비교판 1600×1150: 기존 Ch1 StarterVillage V4 풀 원본 Git blob e2525bd7a4e2418eeb18a9b3bccdd88d5ee676b2 실제 바이트 대조 일치, Ch3 F3 경계석 v2 실물 SHA256 e4d6af0f3aa854eeeef591091312ae593e2c928ed31123f4ca83cfe049b704b3 일치. 기존 Field04 v2 검토판/Field09 오프라인 합성/과거 서릿길 레이아웃 Library 자료 확보; 최신 실제 GameView 또는 동배율 비교 아님. Ch2 합성판 자체 최종 승인 여부 독립 확인 안 됨. 실제 Ch1 Field01 나무/돌 원화도 GitHub에서 직접 열람.
+- 신규 소품 후보: 마력 가로등 정상/고장 동일 구조 우선, 흙-돌 접합·저상 기단·외측 배선은 기존 원화 재사용 감사 후 필요시, 가로수·풀·돌·목책은 재사용 우선. 규격은 제안만. 독립 게임용 소품 PNG/타일 양산/몬스터 제작0.
+- ZIP LIMITLESS_Chapter4_F1_LightAvenue_EnvironmentPilot_v1_REVIEW_20261203.zip, 11358488 bytes, SHA256 ce5b983b7ac1fdd0d4f3920bb90ee8f3a264bce000b44ef9ae400103b8594e9e. CRC11/11, Manifest9/9, SHA10/10 PASS. 독립 컨셉/배치/비교 PNG3, 원본 참고5, 후보 목록/Manifest/SHA.
+- **ENVIRONMENT_CONCEPT_CANDIDATE / USER_ART_REVIEW_PENDING / PRODUCTION_SCALE_NOT_VERIFIED / UNITY_NOT_APPLIED**. 기존 승인 원화·Save/UserData·#85·Unity6000.6.5f1 보호. 전체 맵/타일셋/Unity/Scene/main 변경0. 파일럿 승인 전 신규 몬스터 제작 금지.
