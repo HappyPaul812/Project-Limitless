@@ -139,24 +139,14 @@ namespace ProjectLimitless.Core
 
         private static void CreateSlotLandscape(Transform canvas)
         {
-            const float leftWidth = 783f;
-            const float pictureHeight = 827f;
-            const float sourceHeight = 941f;
-            RectTransform art = CreateArtRegion(canvas, "SlotArt", Vector2.zero, new Vector2(leftWidth / 1672f, 1f),
-                leftWidth / pictureHeight, new Vector2(.5f, 0f));
-            // 승인 PNG에서 그림이 있는 좌측만 표시합니다. 하단 투명 띠와 우측 패널 구멍은 샘플링하지 않습니다.
-            RawImage landscape = new GameObject("Landscape", typeof(RawImage)).GetComponent<RawImage>();
-            landscape.transform.SetParent(art, false);
-            landscape.texture = LoadArt("slots_Base")?.texture;
-            landscape.uvRect = new Rect(0f, (sourceHeight - pictureHeight) / sourceHeight, leftWidth / 1672f, pictureHeight / sourceHeight);
-            landscape.raycastTarget = false;
-            Stretch(landscape.rectTransform);
+            const float leftColumn = 783f / 1672f;
+            RectTransform art = CreateArtRegion(canvas, "SlotArt", Vector2.zero, new Vector2(leftColumn, 1f),
+                777f / 807f, new Vector2(.5f, 0f));
 
-            Image logo = MakeImage(art, "Logo", Color.white);
-            ApplyArt(logo, "slots_LogoRegion");
-            logo.rectTransform.anchorMin = new Vector2(213f / leftWidth, 1f - 260f / pictureHeight);
-            logo.rectTransform.anchorMax = new Vector2(670f / leftWidth, 1f - 34f / pictureHeight);
-            logo.rectTransform.offsetMin = logo.rectTransform.offsetMax = Vector2.zero;
+            // 새 원화에 로고가 포함되어 있으므로 이 화면에서는 별도 로고를 겹치지 않습니다.
+            Image landscape = MakeImage(art, "Landscape", Color.white);
+            ApplyArt(landscape, "SaveSlot_LeftIllustration_Wheelchair");
+            Stretch(landscape.rectTransform);
         }
 
         private void StartNewGame(int slotIndex)
@@ -208,15 +198,17 @@ namespace ProjectLimitless.Core
             for (int slot = 1; slot <= GameSaveService.DefaultSaveSlotCount; slot++)
                 CreateSlotRow(content, font, GameSaveService.InspectSlot(slot));
             Transform artArea = canvasObject.transform.Find("SlotArtArea");
+            // 버튼의 기존 스타일과 동작을 유지하며, 휠체어 바퀴 앞의 여유를 확보합니다.
+            const float artworkButtonCenterY = 24f;
             Button replay = MakeButton(artArea, "ReplayOpening", "시작 이야기 다시 보기", font, new Vector2(.29f, 0f), 244);
-            ((RectTransform)replay.transform).anchoredPosition = new Vector2(0f, 32f);
+            ((RectTransform)replay.transform).anchoredPosition = new Vector2(0f, artworkButtonCenterY);
             ((RectTransform)replay.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 40f);
             SetSingleLineLabel(replay, "시작 이야기 다시 보기");
             replay.onClick.AddListener(() => { OpeningIntroLaunchContext.BeginReplay(); SceneManager.LoadSceneAsync(openingIntroSceneName, LoadSceneMode.Single); });
             slotButtons.Add(replay);
 
             Button back = MakeButton(artArea, "BackToTitle", "타이틀로", font, new Vector2(.75f, 0f), 144);
-            ((RectTransform)back.transform).anchoredPosition = new Vector2(0f, 32f);
+            ((RectTransform)back.transform).anchoredPosition = new Vector2(0f, artworkButtonCenterY);
             ((RectTransform)back.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 40f);
             SetSingleLineLabel(back, "타이틀로");
             back.onClick.AddListener(ShowTitle);
