@@ -1,3 +1,12 @@
+# 2026-12-03 / Issue #135 — 저장 슬롯 휠체어 일러스트 v2 무결성 표적 수정
+
+- 대표 발주 및 [Codex 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7372075397) 확인. 로컬 보고 a578b4152297992c99b95e2d7dee4f92ffa56ab0은 REMOTE_NOT_PUSHED, GitHub 직접 조회 422; 댓글 및 기존 ZIP 실물로 불일치2 재현. 기존 ZIP SHA256 90b66c8d89037ef42be58e8abb2ce89ab7aa8ba1c961ec031ed61c7ddd07f824 일치.
+- 수정 파일 오직 Docs/Manifest.json 및 SHA256SUMS.txt. Manifest 파일 목록에서 자기 자신과 SUMS 제외, integrity_policy 명시. 최종 Manifest를 포함한 6개 파일을 SUMS에서 검증, SUMS 자체는 외부 ZIP SHA256 및 CRC로 검증. 순환 자기 참조 없음.
+- 납품 `LIMITLESS_SaveSlot_Wheelchair_Art_v2_TARGETED_REVIEW_20261203.zip` 3715322 bytes, SHA256 `2e97c89f8ba5b0deec171040242efb3eb8ff9fc1c416396310443d142f7dfa9c`. 자체 재개봉 CRC7/7, Manifest5/5, SUMS6/6, PNG4/4 규격·디코드 PASS. 나머지 payload5/5 byte identical, PNG4종 decoded pixels 변경0. 제품 후보 777×807 RGBA SHA256 c435079deb1bb426ac0b614c0e9ce26b31847880828ec9a1576b24046c5c369f 유지. Manifest SHA256 51d0809ec717a1e63512cf7a7e22facb4a9a862e91290cb17315a617519bc787 (2412 bytes), SUMS SHA256 ee33bae7c47d4393e5d5eb5a16b0a019b086ba3c672dc2d91b375829343e6bdc (568 bytes).
+- 상태 TARGETED_INTEGRITY_FIX / OFFLINE_QA_PASS / CODEX_REVIEW_PENDING / NOT_UNITY_APPLIED. 기존 PNG/리뷰/Integration 원본 모두 보호. 그림 재제작·픽셀 변경·Unity 실행/적용·제품/main 변경0. 기존 화면비/로고 중복 등 제품 적용 검수는 별도. ZIP 대화 납품, GitHub 바이너리 업로드 아님.
+
+---
+
 # 2026-12-03 / Issue #135 — 저장 슬롯 좌측 일러스트 휠체어 보완 (대표 정정)
 
 - 대표가 실제 캐릭터 선택 GameView를 제공하며 바위 때문에 좌측 메인 일러스트에 휠체어가 보이지 않는 점을 지적. 이전 50조합 슬롯 행 검수 계약은 지적을 잘못 해석한 것으로 이번 작업 범위에서 철회/보류. 별도 지시 없이 실행 금지.
