@@ -127,7 +127,7 @@ namespace ProjectLimitless.EditorTools
             Check(JsonUtility.ToJson(CompanionRosterService.ExportSaveData()) == party && JsonUtility.ToJson(BeastCompanionService.ExportSaveData()) == beast, "Reward.PartyBeastPreserved");
             Check(GameSaveService.SaveCurrentWorldPosition(player.transform.position, Chapter2Main17Flow.Field), "Reward.SavedCompletion");
             SceneManager.LoadSceneAsync("Bootstrap"); for (int i = 0; i < 15; i++) yield return null;
-            GameSessionData.Reset(); GameObject.Find("StartMenuCanvas/Slot01/Action").GetComponent<Button>().onClick.Invoke();
+            GameSessionData.Reset(); GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action").GetComponent<Button>().onClick.Invoke();
             for (int i = 0; i < 20; i++) yield return null;
             Check(SceneManager.GetActiveScene().name == Chapter2Main17Flow.Field && QuestService.GetState(quest.QuestId) == QuestState.Completed, "Reward.ContinueCompleted");
             Check(GameSessionData.Level == expected.Level && GameSessionData.CurrentExperience == expected.CurrentExperience && EconomyService.GetCurrency() == currency + 50, "Reward.ContinueNoGrantAgain");

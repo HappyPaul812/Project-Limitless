@@ -1,3 +1,35 @@
+## 2026-12-03 · 승인 제품 일일 마감
+
+타이틀·저장 슬롯 제품 417778a9, 월드 HUD 전체 리뉴얼 ebbd9362, Main21 마차 Clearance v4 6bee3b4b를 승인 통합 대상으로 확정했습니다. Unity 6000.6.5f1과 #85 HOLD 유지. Chapter4 F1 지면 v3는 PARTIAL이며 검수 문서만 보존합니다. 원격 수신·로컬 동기화 최종 SHA 및 보호 검증은 마감 Issue에 기록합니다.
+
+## 2026-12-03 · 월드 HUD 전체 리뉴얼
+
+제품 ebbd9362. 승인 PNG 34개 대조(31 연결·3 보존), 상단 상태/길 문장/EXP·설정·하단 퀘스트·메뉴 적용. 트레이가 버튼 바로 위 4px에서 오른쪽 끝 정렬. 시작 마을·Field_01·Field_03에서 Unity 6000.6.5f1 표적 46 PASS. 실제 GameView·물리 입력 미확인. 개인 저장과 #85 HOLD 보호. [대조표와 검증](World_HUD_Full_Renewal_QA_20261203.md).
+
+## 2026-12-03 · 월드 HUD 메뉴 버튼 위치 고정
+
+제품 b0d7d3cf. 우하단 중심 (1191,684)으로 접힘·펼침 고정, 화살표만 상태 변경. Unity 6000.6.5f1에서 같은 좌표 두 번 클릭 및 기존 23건 포함 29 PASS. 계단·퀘스트·NPC 확인. 실제 GameView·물리 장치 및 다른 화면비 미검증. 개인 저장·#85 HOLD 보호. [보고](World_HUD_Fixed_Toggle_QA_20261203.md).
+
+## 2026-12-03 · 월드 HUD v2 기능 연결
+
+제품 0bfa8e42, 로컬 codex/world-hud-v2-20261203. 메뉴 6종과 기존 퀘스트·스킬·가방, 동료·펫 조회, 잠긴 장비·도움말 연결. Unity 6000.6.5f1 실제 Field_03 오프스크린 표적 23 PASS. 계단/활성 목표/NPC 프롬프트, Start·F10·South·이동 잠금 확인. 실제 GameView·물리 입력·다른 화면비는 후속 표적 QA. 417778a9, 개인 Save, #85 HOLD 보호. [보고](World_HUD_V2_Integration_QA_20261203.md).
+
+## 2026-12-03 · 저장 슬롯 휠체어 일러스트 v2 적용
+
+제품 417778a9, 로컬 codex/save-slot-wheelchair-v2-20261203. Manifest 기존 불일치 해결, v1 실측 SHA 일치. 캐릭터 선택 좌측만 교체하고 로고 중복을 방지했습니다. Unity 6000.6.5f1 표적 9 PASS, 16:9·4:3 오프스크린 비교로 휠체어 전신과 원본 비율 확인. 다음 실물 확인은 GameView 및 물리 장치입니다. 기존 원화·개인 Save·#85 HOLD 보호. [보고](SaveSlot_Wheelchair_V2_Final_QA_20261203.md).
+
+## 2026-12-03 · 독립 타이틀 복구와 슬롯 하단 보완
+
+제품 87d73644, 로컬 codex/restore-title-20261203. 최초 타이틀/입력 해제 후 슬롯/취소 복귀, 슬롯 전체 하단 띠 제거. Unity 6000.6.5f1 표적 21 PASS, 16:9·4:3 오프스크린 비교, 가상 입력과 합성 Save 검증. 실제 GameView·물리 입력은 미확인. 다음 실제 장치 확인 및 휠체어 수정 ZIP 재검수. 신규 슬롯 원화 HOLD, #85 HOLD, 개인 Save 보호, 원격 Push 없음. [보고](TitleRestore_SlotFinal_QA_20261203.md).
+
+## 2026-12-03 · 저장 슬롯 UI 보완 및 휠체어 원화 검수
+
+제품 a0f97dd7, 로컬 브랜치 codex/save-slot-ui-20261203. Unity 6000.6.5f1 합성 슬롯에서 마지막 행 자동 스크롤·포커스, 휠/드래그 UI 이벤트, 가상 D-pad, 기존 생성 화면 진입·삭제·이어하기 PASS. 키보드 UI 이벤트 경로 확인, 물리 입력과 실제 GameView 캡처 미확보. 신규 원화 ZIP은 Manifest 2건 불일치로 적용 HOLD. 다음 재납품 검수와 실제 GameView·물리 입력 확인. #85 HOLD, 개인 Save 보호, 원격 Push 없음. [보고](SaveSlot_Wheelchair_UI_QA_20261203.md).
+
+## 2026-12-03 · UI v2 및 Main21 마차 Clearance v4 적용
+
+제품 `6bee3b4baa89764d4b87fec1770fe590db71f242` (`codex/ui-wagon-apply-20261203`), 로컬 본편 작업 트리에 적용. Unity 6000.6.5f1 격리 실행에서 슬롯 스크롤·포커스, 합성 v1 Save/Continue, 한글 확정 문자와 IME Enter 가드, 마차 v4 열린 표시·기존 닫힘 전환 확인. 가상 키보드 Navigate 미재현으로 UI 이동 이벤트 사용. 실제 Windows IME·물리 입력·화면 품질, 마차 물리 경사/체결 미검증. 개인 Save/UserData·#85 HOLD 보호. [적용 보고](UI_Wagon_Apply_QA_20261203.md).
+
 ## 2026-12-02 · Chapter3 유료 스킬 상점
 
 제품 `651ac594`. 무료 시작 스킬 15종, 유료 신규 10종·강화 15종, 동료별 구매·자동 슬롯 승계·신규 미장착·6슬롯 무료 장착 유지. Main24 서릿길에서 시작하며 Main29 뒤 시작 마을·아르벨·지하묘지 안전 반경으로 확대. F4 제외. 구 v1은 보존하고 유료 파일을 원자 교체합니다. Unity 6000.6.5f1 거래·효과·입력·거점 표적 35 PASS, Lv19 투사 구매·복원 스킬을 사용한 폭군 실전 승리. 물리 입력 및 개별 효과·MP·쿨 전수 검증은 남았습니다. #85 HOLD, 원본 및 Chapter4 범위 보호. [구현·증거](Chapter3_SkillShop_Implementation_20261202.md).

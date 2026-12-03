@@ -49,7 +49,20 @@ namespace ProjectLimitless.Core
     public static class OpeningIntroLaunchContext
     {
         public static bool IsReplay { get; private set; }
+        private static bool returnToCharacterSelection;
+
         public static void BeginNewCharacter() => IsReplay = false;
         public static void BeginReplay() => IsReplay = true;
+
+        public static void ReturnFromReplay() => returnToCharacterSelection = true;
+
+        public static bool ConsumeReplayReturn()
+        {
+            // 다시 보기 종료가 요청한 다음 Bootstrap에서만 목록을 직접 표시합니다.
+            bool returning = returnToCharacterSelection;
+            returnToCharacterSelection = false;
+            IsReplay = false;
+            return returning;
+        }
     }
 }

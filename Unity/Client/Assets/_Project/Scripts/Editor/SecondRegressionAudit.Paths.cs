@@ -94,7 +94,7 @@ namespace ProjectLimitless.EditorTools
                 Vector2 at=Object.FindAnyObjectByType<PlayerController>().transform.position;
                 Check(GameSaveService.SaveCurrentWorldPosition(at,"World_StarterVillage"),"Creation",i+"/position-save","실제 월드 위치 Save");
                 yield return Load("Bootstrap");
-                GameObject.Find("StartMenuCanvas/Slot01/Action").GetComponent<Button>().onClick.Invoke();yield return WaitScene("World_StarterVillage");
+                GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action").GetComponent<Button>().onClick.Invoke();yield return WaitScene("World_StarterVillage");
                 Check(GameSessionData.SelectedAppearanceId==entry.appearanceId&&GameSessionData.SelectedPlayerVisual==gender&&GameSessionData.SelectedPlayerPathId==paths[i]&&GameSessionData.SelectedJobId==jobs[i]&&Object.FindAnyObjectByType<PlayerVisualController>().ActiveDefaultSprite==entry.frames[0],"Creation",i+"/continue","Bootstrap 실제 Continue/성별·길·직업·외형");
                 var visual=Object.FindAnyObjectByType<PlayerVisualController>();var animator=Get<Animator>(visual,"visualAnimator");
                 BattleEncounterContext.Set(null,null,animator.runtimeAnimatorController,visual.ActiveDefaultSprite,at,Vector2.zero);yield return Load("Battle");
@@ -129,7 +129,7 @@ namespace ProjectLimitless.EditorTools
             GameSaveService.TryLoadSlot(1,out var saved);
             string quest=JsonUtility.ToJson(saved.QuestProgress),roster=JsonUtility.ToJson(saved.CompanionRoster),inventory=JsonUtility.ToJson(new InventoryBox{entries=saved.Inventory}),resources=JsonUtility.ToJson(new ResourceBox{entries=saved.PartyResources}),beast=JsonUtility.ToJson(saved.BeastCompanions);
             yield return Load("Bootstrap");GameSessionData.Reset();
-            GameObject.Find("StartMenuCanvas/Slot01/Action").GetComponent<Button>().onClick.Invoke();yield return WaitScene(scene);
+            GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action").GetComponent<Button>().onClick.Invoke();yield return WaitScene(scene);
             Check(GameSessionData.SelectedPlayerPathId==saved.PathId&&GameSessionData.SelectedJobId==saved.JobId&&GameSessionData.SelectedAppearanceId==saved.AppearanceId&&GameSessionData.Level==saved.Level&&GameSessionData.CurrentExperience==saved.CurrentExperience&&EconomyService.GetCurrency()==saved.Currency,"Save",label+"/identity-growth","Gender/Path/Job/Appearance/EXP/Talent 저장 복원");
             Check(Vector2.Distance(Object.FindAnyObjectByType<PlayerController>().transform.position,position)<.1f&&GameSessionData.LastSafeZoneSceneId==saved.LastSafeZoneSceneId,"Save",label+"/position-safe","Dungeon/World 실제 좌표 및 최근 안전지대 복원");
             Check(JsonUtility.ToJson(QuestService.ExportSaveData())==quest&&JsonUtility.ToJson(CompanionRosterService.ExportSaveData())==roster,"Save",label+"/quest-party","Quest/Party/Formation 정확 복원; before="+quest+"/"+roster+" after="+JsonUtility.ToJson(QuestService.ExportSaveData())+"/"+JsonUtility.ToJson(CompanionRosterService.ExportSaveData()));

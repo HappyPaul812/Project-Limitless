@@ -90,7 +90,7 @@ namespace ProjectLimitless.EditorTools
             string expected=JsonUtility.ToJson(QuestService.ExportSaveData());Vector2 pos=player.transform.position;
             Check(GameSaveService.SaveCurrentWorldPosition(pos,scene),"Continue.Write."+label);
             SceneManager.LoadSceneAsync("Bootstrap");yield return Scene("Bootstrap");GameSessionData.Reset();
-            var button=GameObject.Find("StartMenuCanvas/Slot01/Action")?.GetComponent<UnityEngine.UI.Button>();Check(button!=null,"Continue.RealButton."+label);
+            var button=GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action")?.GetComponent<UnityEngine.UI.Button>();Check(button!=null,"Continue.RealButton."+label);
             button.onClick.Invoke();yield return Scene(scene);
             if(label!="LoadedBeforeSpawn")Check(JsonUtility.ToJson(QuestService.ExportSaveData())==expected&&Vector2.Distance(Object.FindAnyObjectByType<PlayerController>().transform.position,pos)<.1f,"Continue.Exact."+label);
         }

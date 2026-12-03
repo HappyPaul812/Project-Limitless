@@ -127,6 +127,7 @@ namespace ProjectLimitless.World
         private string label;
         private InputAction interact;
         private GameObject marker;
+        internal RectTransform VisibleMarker => marker != null && marker.activeInHierarchy ? marker.transform as RectTransform : null;
         private static int completedFrame = -1;
         private Transform markerPlayer;
         private bool IsEntrance => TargetId == MainQuest10FieldFlow.EntranceId;
@@ -158,7 +159,7 @@ namespace ProjectLimitless.World
             if (markerPlayer == null) markerPlayer = FindAnyObjectByType<PlayerController>()?.transform;
             float distance = markerPlayer == null ? float.PositiveInfinity : Vector2.Distance(markerPlayer.position, transform.position);
             // 먼 곳은 기존 Navigation HUD가 안내하고, 가까이서는 작은 조작 안내만 계단 옆에 표시합니다.
-            marker.SetActive((IsCurrent || IsCompletedEntrance) && !WorldModalState.IsOpen && (!IsEntrance || distance <= 3f));
+            marker.SetActive((IsCurrent || IsCompletedEntrance) && !WorldModalState.HidesWorldGuidance && (!IsEntrance || distance <= 3f));
             if (IsEntrance)
                 marker.GetComponentInChildren<Text>().text = "지하묘지 계단 입구\n" +
                     (distance <= InteractionRadius ? "[E/F · 게임패드 A] " + (IsCompletedEntrance ? "들어가기" : "확인") : "입구 앞으로 이동");

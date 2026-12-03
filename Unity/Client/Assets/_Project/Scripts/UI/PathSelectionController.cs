@@ -114,6 +114,7 @@ namespace ProjectLimitless.UI
             Image background = MakeImage(canvas.transform, "Background", new Color(.018f, .03f, .06f, 1f)); Stretch(background.rectTransform);
             Text title = MakeText(canvas.transform, "Title", "길 선택", font, 34, new Vector2(.5f, .94f), new Vector2(600, 44)); title.color = gold; title.fontStyle = FontStyle.Bold;
             MakeText(canvas.transform, "Guide", "당신이 걸어갈 길을 선택하세요.\n길은 전투 특성에 영향을 주지만, 직업 선택을 제한하지 않습니다.", font, 17, new Vector2(.5f, .865f), new Vector2(900, 58));
+            CharacterCreationController.CreateStepIndicator(canvas.transform, font, 2);
             CreateCards(canvas.transform, font);
             CreateDetail(canvas.transform, font);
             previousButton = MakeButton(canvas.transform, "PreviousButton", "[ 이전 ]", font, new Vector2(.35f, .055f), () => SceneManager.LoadSceneAsync(previousSceneName, LoadSceneMode.Single));

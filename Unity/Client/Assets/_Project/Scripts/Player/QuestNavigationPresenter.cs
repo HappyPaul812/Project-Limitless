@@ -26,6 +26,7 @@ namespace ProjectLimitless.Player
         public float PlayerDistance { get; private set; }
         public bool IsTargetOnScreen { get; private set; }
 
+        internal RectTransform VisibleMarker => group != null && group.alpha > 0 ? marker : null;
         public bool HasTarget => hasTarget;
         public string TargetLabel => hasTarget ? target.Label : string.Empty;
 
@@ -59,7 +60,7 @@ namespace ProjectLimitless.Player
             string id = tracked?.Definition.IsItemDelivery == true && QuestService.CanDeliverItems(tracked.Definition)
                 ? tracked.Definition.TurnInNpcId : tracked?.CurrentObjective?.TargetId;
             hasTarget = QuestNavigationTargetRegistry.TryGet(id, out target);
-            if (group != null) group.alpha = hasTarget && !WorldModalState.IsOpen ? 1f : 0f;
+            if (group != null) group.alpha = hasTarget && !WorldModalState.HidesWorldGuidance ? 1f : 0f;
         }
 
         private void LateUpdate()
@@ -69,7 +70,7 @@ namespace ProjectLimitless.Player
             if (!hasTarget || target.Transform == null) { RefreshTarget(); return; }
             Camera camera = Camera.main;
             if (camera == null) { group.alpha = 0f; return; }
-            if (WorldModalState.IsOpen) { group.alpha = 0f; return; }
+            if (WorldModalState.HidesWorldGuidance) { group.alpha = 0f; return; }
 
             bool main09 = Main09QuestGuidance.Applies(tracked);
             var entranceSite = target.Transform.GetComponentInParent<MainQuest10Interactable>();

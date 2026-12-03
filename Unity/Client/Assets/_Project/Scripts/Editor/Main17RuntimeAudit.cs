@@ -302,7 +302,7 @@ namespace ProjectLimitless.EditorTools
             if (integrated && label == "entry") { MonsterEncounterService.MarkDefeated(general); Check(!MonsterEncounterService.IsSpawnAvailable(general), "Save.GeneralRespawnProtocolBefore"); }
             Check(GameSaveService.SaveCurrentWorldPosition(at, scene), "Save." + label + ".WriteIsolated");
             SceneManager.LoadSceneAsync("Bootstrap"); yield return WaitScene("Bootstrap"); GameSessionData.Reset();
-            var action = GameObject.Find("StartMenuCanvas/Slot01/Action")?.GetComponent<Button>();
+            var action = GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action")?.GetComponent<Button>();
             Check(action != null, "Save." + label + ".ContinueButton"); action.onClick.Invoke(); yield return WaitScene(scene);
             player = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
             Check(player != null && Vector2.Distance(player.transform.position, at) < .05f, "Save." + label + ".ScenePosition");

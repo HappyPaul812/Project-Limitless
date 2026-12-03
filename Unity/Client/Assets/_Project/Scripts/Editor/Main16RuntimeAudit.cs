@@ -153,7 +153,7 @@ namespace ProjectLimitless.Editor
             string path = GameSessionData.SelectedPlayerPathId;
             Check(GameSaveService.SaveCurrentWorldPosition(at, scene), description + " Save");
             SceneManager.LoadSceneAsync("Bootstrap"); var wait = WaitScene("Bootstrap"); while (wait.MoveNext()) yield return null;
-            var button = GameObject.Find("StartMenuCanvas/Slot01/Action")?.GetComponent<Button>(); Check(button != null, "Bootstrap Continue 버튼");
+            var button = GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action")?.GetComponent<Button>(); Check(button != null, "Bootstrap Continue 버튼");
             button.onClick.Invoke(); wait = WaitScene(scene); while (wait.MoveNext()) yield return null;
             Check(JsonUtility.ToJson(QuestService.ExportSaveData()) == quest && JsonUtility.ToJson(CompanionRosterService.ExportSaveData()) == roster,
                 description + " Quest/count/Party 복원");

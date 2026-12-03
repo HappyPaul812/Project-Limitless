@@ -209,7 +209,7 @@ namespace ProjectLimitless.EditorTools
                 GameSaveService.RestoreSession(1, save); visual.SetVisual(genders[sample]);
                 Check(GameSaveService.SaveCurrentWorldPosition(Object.FindAnyObjectByType<PlayerController>().transform.position, "World_StarterVillage"), "Continue 전 Save");
                 wait = Load("Bootstrap"); while (wait.MoveNext()) yield return null;
-                Click("StartMenuCanvas/Slot01/Action"); wait = WaitScene("World_StarterVillage"); while (wait.MoveNext()) yield return null;
+                Click("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action"); wait = WaitScene("World_StarterVillage"); while (wait.MoveNext()) yield return null;
                 visual = Object.FindAnyObjectByType<PlayerVisualController>();
                 Check(GameSessionData.SelectedAppearanceId == entry.appearanceId && visual.ActiveDefaultSprite == expected, "실제 Bootstrap Continue " + entry.appearanceId);
                 var animator = Value<Animator>(visual, "visualAnimator");

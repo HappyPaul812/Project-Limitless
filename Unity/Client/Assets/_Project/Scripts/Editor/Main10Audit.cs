@@ -87,7 +87,7 @@ namespace ProjectLimitless.Editor
             var player = Object.FindAnyObjectByType<PlayerController>();
             Check(GameSaveService.SaveCurrentWorldPosition(player.transform.position, "Field_03"), label + " Save");
             SceneManager.LoadSceneAsync("Bootstrap"); var wait = WaitScene("Bootstrap"); while (wait.MoveNext()) yield return null;
-            var action = GameObject.Find("StartMenuCanvas/Slot01/Action")?.GetComponent<Button>();
+            var action = GameObject.Find("StartMenuCanvas/SlotPanel/SlotScroll/Viewport/Content/Slot01/Action")?.GetComponent<Button>();
             Check(action != null, label + " Bootstrap");
             action.onClick.Invoke();
             wait = WaitScene("Field_03"); while (wait.MoveNext()) yield return null;

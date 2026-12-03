@@ -1,3 +1,44 @@
+## 2026-12-03 · 승인 제품 일일 마감
+
+타이틀·저장 슬롯 제품 417778a9, 월드 HUD 전체 리뉴얼 ebbd9362, Main21 마차 Clearance v4 6bee3b4b를 승인 통합 대상으로 확정했습니다. Unity 6000.6.5f1과 #85 HOLD 유지. Chapter4 F1 지면 v3는 PARTIAL이며 검수 문서만 보존합니다. 원격 수신·로컬 동기화 최종 SHA 및 보호 검증은 마감 Issue에 기록합니다.
+
+## 2026-12-03 Chapter4 F1 지면 v3
+
+- PARTIAL. 무결성·128PPU·본선 336px·회전 (384,320) PASS. 전환 점묘 띠 보완 대기.
+- [검수 내역](../../Chapter4_F1_Ground_V3_Targeted_QA_20261203.md) · GitHub #135 · Unity 적용 없음.
+
+## 2026-12-03 · 월드 HUD 전체 리뉴얼
+
+- ebbd9362 로컬. 34개 원본 확인, 31개 연결. 버튼 바로 위 4px·우측 정렬. 16:9 및 4:3 오프스크린, 표적 46 PASS. GameView 창과 물리 입력은 후속 확인. [대조표와 검증](../../World_HUD_Full_Renewal_QA_20261203.md).
+
+## 2026-12-03 · 월드 HUD 메뉴 버튼 위치 고정
+
+- b0d7d3cf 로컬. 토글 고정·트레이만 회피. Field_03 1280×720 오프스크린 좌표 동일, 29 PASS. 실제 GameView·물리 입력 미확인. [보고](../../World_HUD_Fixed_Toggle_QA_20261203.md).
+
+## 2026-12-03 · 월드 HUD v2 기능 연결
+
+- 제품 0bfa8e42 로컬, 승인 6종·기존 3개 Presenter·읽기 전용 동료/펫 연결. 장비 및 두 번째 펫 구현 없음. Field_03 오프스크린·가상 입력 표적 23 PASS. 실제 GameView와 물리 장치 및 기타 화면비는 후속. 개인 Save·417778a9·#85 HOLD 보호. [보고](../../World_HUD_V2_Integration_QA_20261203.md).
+
+## 2026-12-03 · HUD v2 및 F1 지면 모듈 검수
+
+- 각각 PARTIAL. HUD 계단·목표 가림 표적 PASS, v1 Art 33/33 일치, NPC 프롬프트·활성 퀘스트·실제 입력 확인 대기. F1 18종 무결성 및 128 PPU 통행·회전 마스크 PASS, 반복 패턴·Collider·역이동·Main31 미결. 두 ZIP 보고 전용. 417778a9, Unity 6000.6.5f1, 개인 Save와 #85 HOLD 유지. [상세](../../HUD_V2_F1_Ground_Integrated_QA_20261203.md).
+
+## 2026-12-03 · 저장 슬롯 휠체어 일러스트 v2 적용
+
+- 제품 417778a9 로컬. Manifest 및 v1 SHA 동일 검증 후 슬롯 좌측만 교체. 기존 로고 파일 보존, 내장 로고 단독. Unity 6000.6.5f1 표적 9 PASS, 16:9·4:3 오프스크린 근거. GameView 창·물리 입력 미확인. 개인 Save 보호, #85 HOLD, 원격 Push 없음. [보고](../../SaveSlot_Wheelchair_V2_Final_QA_20261203.md).
+
+## 2026-12-03 · 독립 타이틀 및 슬롯 하단 마감
+
+- 제품 87d73644 로컬. 승인 타이틀 최초 표시, 슬롯 전환 입력 중복 방지, 취소 복귀, 전체 하단 띠 제거. Unity 6000.6.5f1 표적 21 PASS. 실제 GameView 및 물리 입력 미확인. 휠체어 수정 ZIP 및 #85 HOLD. [보고](../../TitleRestore_SlotFinal_QA_20261203.md).
+
+## 2026-12-03 · 저장 슬롯 UI 보완 및 휠체어 원화 검수
+
+- a0f97dd7 로컬 제품. 오프스크린 16:9·4:3, 마지막 행/휠·드래그/가상 패드 및 합성 생성·삭제·이어하기 확인. 물리 입력과 GameView 실캡처는 미확인. ZIP Manifest 실패로 신규 일러스트 적용 HOLD. #85 HOLD, 개인 Save 및 원화 보호. [상세](../../SaveSlot_Wheelchair_UI_QA_20261203.md).
+
+## 2026-12-03 · UI v2 및 Main21 마차 Clearance v4 적용
+
+제품 `6bee3b4baa89764d4b87fec1770fe590db71f242` (`codex/ui-wagon-apply-20261203`), 로컬 본편 작업 트리에 적용. Unity 6000.6.5f1 격리 실행에서 슬롯 스크롤·포커스, 합성 v1 Save/Continue, 한글 확정 문자와 IME Enter 가드, 마차 v4 열린 표시·기존 닫힘 전환 확인. 가상 키보드 Navigate 미재현으로 UI 이동 이벤트 사용. 실제 Windows IME·물리 입력·화면 품질, 마차 물리 경사/체결 미검증. 개인 Save/UserData·#85 HOLD 보호. [적용 보고](../../UI_Wagon_Apply_QA_20261203.md).
+
 ## 2026-12-02 · UI 리뉴얼 분리 부품 검수
 
 ZIP·승인 참고 6장·RGBA 70종·공식 길 문장 5종 PASS. 재구성 시각 차이 및 접근성 표적 PARTIAL. 기존 코드 고정 5행, 후보 스크롤 디자인 유지, 실제 패드·자동 스크롤·IME·Save 미검증. 본편 및 #85 HOLD. [검수 근거](../../UI_Components_Renewal_QA_20261202.md).
