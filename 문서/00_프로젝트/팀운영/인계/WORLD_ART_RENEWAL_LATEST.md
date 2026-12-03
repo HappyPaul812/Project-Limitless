@@ -1,3 +1,11 @@
+# 2026-12-03 / Issue #135 — 싱글플레이 월드 HUD 재시안 기준
+
+- 대표 재시안 지시 "그려봐 그럼." main 207ff5598e23f09c0207acea3a2c26e409f6e901의 WorldExperienceHud, QuestHudPresenter, QuestNavigationPresenter, Main23GuidanceHud, NpcInteractionPrompt, InteractionSystem, InventoryPresenter, PartyManagementPresenter 확인. 실제 2026-10-23 Unity 캡처 두 장 직접 열람: Evidence/Main23FirstPlayable20261023/F1_TwoTraces_UnityCameraUI.png blob e4f7fac959600105bac4fb2a63d4b274d6b29183 및 Evidence/Main23Presentation20261023/Village_Presentation_1280x720.png blob 59669318638ff867a0f58cf12e62bd7b6fa85e74. 과거 캡처이며 최신 로컬 GameView 미확보. 현재 제품과 동일하다고 단정 금지.
+- 실제 Main23 예시의 기존 상단 좌측 길 문장/Lv·이름/EXP(320×72), 우측 설정 F10, 상황별 목표 알림·월드 상호작용/캐릭터 머리 위 이름, 하단 좌측 목표 안내(460×248)/목표로 이동·조사/선택·마을 출구로 이동·이동 취소 유지. 화면 중앙 단일 플레이어, 직교 2D 탑다운 카메라·타일·원화 규모 보존. 파티 HP/MP 카드, 상시 가방/메뉴 버튼, 초상화, 미니맵, 동료 필드 동행 등 미확인 신규 표시 금지. 제안은 기존 패널 안의 남색/금색 테두리·문자 대비·간격·포커스 개선에 한정. 원화 재작화 금지.
+- 시안은 미술 검토용이며 실제 캡처와 신규 생성 그림을 혼동하지 않는다. 최신 로컬 GameView 및 실제 공식 원화와 픽셀 일치 검증, 입력/동선/해상도 QA는 별도. UI v2, Save/UserData, main, #85 보호. 부품 양산/Unity 적용 금지. 이전 멀티플레이 참고 시안 HOLD 유지.
+ 
+---
+
 # 2026-12-03 / Issue #135 — 월드 HUD 시안 보류 및 2D Top-Down 원칙 재확정
 
 - 대표 직접 결정: "이건 멀티 플레이 지원할 때 그때 쓰고. 그리고 우리는 2d 탑다운 게임이라는거 잊지 말아줄래?" 기존 설원 마을 HUD 생성 비교판은 **FUTURE_MULTIPLAYER_REFERENCE / SINGLEPLAYER_REJECTED / HOLD**. 현재 싱글플레이 제품 적용·부품 양산 금지. 멀티플레이 구현이나 사양 승인으로 해석하지 않는다.
