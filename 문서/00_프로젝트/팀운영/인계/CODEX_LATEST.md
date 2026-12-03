@@ -1,3 +1,7 @@
+## 2026-12-03 · 월드 HUD v2 기능 연결
+
+- 제품 0bfa8e42 로컬, 승인 6종·기존 3개 Presenter·읽기 전용 동료/펫 연결. 장비 및 두 번째 펫 구현 없음. Field_03 오프스크린·가상 입력 표적 23 PASS. 실제 GameView와 물리 장치 및 기타 화면비는 후속. 개인 Save·417778a9·#85 HOLD 보호. [보고](../../World_HUD_V2_Integration_QA_20261203.md).
+
 ## 2026-12-03 · HUD v2 및 F1 지면 모듈 검수
 
 - 각각 PARTIAL. HUD 계단·목표 가림 표적 PASS, v1 Art 33/33 일치, NPC 프롬프트·활성 퀘스트·실제 입력 확인 대기. F1 18종 무결성 및 128 PPU 통행·회전 마스크 PASS, 반복 패턴·Collider·역이동·Main31 미결. 두 ZIP 보고 전용. 417778a9, Unity 6000.6.5f1, 개인 Save와 #85 HOLD 유지. [상세](../../HUD_V2_F1_Ground_Integrated_QA_20261203.md).

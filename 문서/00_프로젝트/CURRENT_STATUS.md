@@ -1,3 +1,7 @@
+## 2026-12-03 · 월드 HUD v2 기능 연결
+
+제품 0bfa8e42, 로컬 codex/world-hud-v2-20261203. 메뉴 6종과 기존 퀘스트·스킬·가방, 동료·펫 조회, 잠긴 장비·도움말 연결. Unity 6000.6.5f1 실제 Field_03 오프스크린 표적 23 PASS. 계단/활성 목표/NPC 프롬프트, Start·F10·South·이동 잠금 확인. 실제 GameView·물리 입력·다른 화면비는 후속 표적 QA. 417778a9, 개인 Save, #85 HOLD 보호. [보고](World_HUD_V2_Integration_QA_20261203.md).
+
 ## 2026-12-03 · 저장 슬롯 휠체어 일러스트 v2 적용
 
 제품 417778a9, 로컬 codex/save-slot-wheelchair-v2-20261203. Manifest 기존 불일치 해결, v1 실측 SHA 일치. 캐릭터 선택 좌측만 교체하고 로고 중복을 방지했습니다. Unity 6000.6.5f1 표적 9 PASS, 16:9·4:3 오프스크린 비교로 휠체어 전신과 원본 비율 확인. 다음 실물 확인은 GameView 및 물리 장치입니다. 기존 원화·개인 Save·#85 HOLD 보호. [보고](SaveSlot_Wheelchair_V2_Final_QA_20261203.md).
