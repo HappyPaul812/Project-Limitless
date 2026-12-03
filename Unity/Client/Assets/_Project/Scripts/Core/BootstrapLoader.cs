@@ -14,6 +14,8 @@ namespace ProjectLimitless.Core
     {
         [SerializeField] private string characterCreationSceneName = "CharacterCreation";
         [SerializeField] private string openingIntroSceneName = "OpeningIntro";
+        private const float SlotRowPitch = 96f;
+        private const float SlotRowHeight = 88f;
         private readonly List<Button> slotButtons = new List<Button>();
         private GameObject startMenuCanvas;
         private ScrollRect slotScroll;
@@ -53,7 +55,7 @@ namespace ProjectLimitless.Core
             catch (System.Exception exception) { Debug.LogWarning($"슬롯 {slotIndex} 이어하기 준비에 실패했습니다: {exception.Message}"); }
         }
 
-        private void CreateStartInterface()
+        private void CreateStartInterface(int focusedSlot = 1)
         {
             CreateCameraAndEventSystem();
             Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -68,7 +70,7 @@ namespace ProjectLimitless.Core
             ApplyArt(logo, "slots_LogoRegion");
             SetNormalizedRect(logo.rectTransform, 213, 34, 457, 226);
             Image frame = MakeImage(canvasObject.transform, "SlotPanel", new Color(.055f, .08f, .13f, 1));
-            SetNormalizedRect(frame.rectTransform, 783, 12, 889, 778);
+            SetNormalizedRect(frame.rectTransform, 783, 12, 889, 844);
             Image ornamentFrame = MakeImage(frame.transform, "OrnateFrame", Color.white);
             Stretch(ornamentFrame.rectTransform);
             ApplyArt(ornamentFrame, "SlotPanel_Ornate");
@@ -84,22 +86,31 @@ namespace ProjectLimitless.Core
             for (int slot = 1; slot <= GameSaveService.DefaultSaveSlotCount; slot++)
                 CreateSlotRow(content, font, GameSaveService.InspectSlot(slot));
             Image footer = MakeImage(canvasObject.transform, "Footer", new Color(.04f, .065f, .11f, 1));
-            SetNormalizedRect(footer.rectTransform, 0, 827, 1672, 114);
-            // 하단 Outline까지 16:9 기준 화면 안에 들어오도록 버튼 반높이보다 충분한 여백을 둡니다.
-            Button replay = MakeButton(canvasObject.transform, "ReplayOpening", "시작 이야기 다시 보기", font, new Vector2(.17f, .055f), 260);
+            SetNormalizedRect(footer.rectTransform, 0, 861, 1672, 80);
+            // 버튼과 조작 안내를 같은 바에 놓고 바의 중앙선에 맞춥니다.
+            Button replay = MakeButton(footer.transform, "ReplayOpening", "시작 이야기 다시 보기", font, new Vector2(.17f, .5f), 244);
+            ((RectTransform)replay.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 40f);
+            SetSingleLineLabel(replay, "시작 이야기 다시 보기");
             replay.onClick.AddListener(() => { OpeningIntroLaunchContext.BeginReplay(); SceneManager.LoadSceneAsync(openingIntroSceneName, LoadSceneMode.Single); });
             slotButtons.Add(replay);
             LinkVerticalNavigation();
             Canvas.ForceUpdateCanvases();
-            if (slotButtons.Count > 0) EventSystem.current.SetSelectedGameObject(slotButtons[0].gameObject);
-            MakeText(canvasObject.transform, "Help", "방향키: 이동   Enter / Space: 선택", font, 15, new Vector2(.58f, .035f), new Vector2(620, 26)).color = new Color(.7f, .77f, .86f, 1);
+            Button slotFocus = content.Find($"Slot{focusedSlot:00}/Action")?.GetComponent<Button>();
+            if (slotFocus == null || !slotFocus.interactable) slotFocus = slotButtons[0];
+            EventSystem.current.SetSelectedGameObject(slotFocus.gameObject);
+            Text help = MakeText(footer.transform, "Help", "방향키 / 패드 방향: 이동   Enter / Space / 패드 확인: 선택",
+                font, 15, new Vector2(.68f, .5f), new Vector2(650, 28));
+            help.color = new Color(.78f, .84f, .91f, 1f);
         }
 
         private RectTransform CreateSlotScroll(Transform frame)
         {
             // 목록의 높이와 저장 슬롯 수를 분리해 1~5번 저장 계약을 그대로 사용합니다.
             Image surface = MakeImage(frame, "SlotScroll", new Color(.035f, .055f, .085f, 1));
-            SetRect(surface.rectTransform, new Vector2(.5f, .475f), new Vector2(610, 432));
+            // 제목과 프레임 안쪽 여백을 빼고 남은 높이를 목록에 사용합니다.
+            surface.rectTransform.anchorMin = new Vector2(.048f, .10f);
+            surface.rectTransform.anchorMax = new Vector2(.952f, .81f);
+            surface.rectTransform.offsetMin = surface.rectTransform.offsetMax = Vector2.zero;
             surface.raycastTarget = true;
             slotScroll = surface.gameObject.AddComponent<ScrollRect>();
             slotScroll.horizontal = false;
@@ -115,7 +126,7 @@ namespace ProjectLimitless.Core
             content.anchorMin = new Vector2(0f, 1f);
             content.anchorMax = Vector2.one;
             content.pivot = new Vector2(.5f, 1f);
-            content.sizeDelta = new Vector2(0f, GameSaveService.DefaultSaveSlotCount * 96f);
+            content.sizeDelta = new Vector2(0f, GameSaveService.DefaultSaveSlotCount * SlotRowPitch);
             content.anchoredPosition = Vector2.zero;
             slotScroll.viewport = viewport.rectTransform;
             slotScroll.content = content;
@@ -146,8 +157,10 @@ namespace ProjectLimitless.Core
         private void CreateSlotRow(RectTransform parent, Font font, SaveSlotInfo info)
         {
             Image panel = MakeImage(parent, $"Slot{info.SlotIndex:00}", new Color(.055f, .08f, .13f, 1));
-            SetRect(panel.rectTransform, new Vector2(.5f, 1f), new Vector2(574, 88));
-            panel.rectTransform.anchoredPosition = new Vector2(0f, 48f - info.SlotIndex * 96f);
+            panel.rectTransform.anchorMin = new Vector2(0f, 1f);
+            panel.rectTransform.anchorMax = Vector2.one;
+            panel.rectTransform.sizeDelta = new Vector2(-12f, SlotRowHeight);
+            panel.rectTransform.anchoredPosition = new Vector2(0f, (.5f - info.SlotIndex) * SlotRowPitch);
             bool valid = info.State == SaveSlotState.Valid;
             bool invalid = info.State == SaveSlotState.Invalid;
             ApplyArt(panel, invalid ? "SlotRow_Disabled" : "SlotRow_Normal");
@@ -180,6 +193,7 @@ namespace ProjectLimitless.Core
                 }
             }
             Button button = MakeButton(panel.transform, "Action", valid ? "이어하기" : invalid ? "사용 불가" : "새 캐릭터", font, new Vector2(valid ? .765f : .81f, .48f), 108, "Primary");
+            SetSingleLineLabel(button, valid ? "이어하기" : invalid ? "사용 불가" : "새 캐릭터");
             button.interactable = !invalid;
             if (valid) button.onClick.AddListener(() => ContinueGame(info.SlotIndex));
             else if (!invalid) button.onClick.AddListener(() => StartNewGame(info.SlotIndex));
@@ -261,7 +275,7 @@ namespace ProjectLimitless.Core
             // 해당 JSON만 삭제한 뒤 전체 슬롯을 다시 조사하면 삭제된 행은 즉시 빈 슬롯으로 바뀌고 나머지는 유지됩니다.
             slotButtons.Clear();
             Destroy(startMenuCanvas);
-            CreateStartInterface();
+            CreateStartInterface(slotIndex);
         }
 
         private void LinkVerticalNavigation()
@@ -271,8 +285,15 @@ namespace ProjectLimitless.Core
 
         private static string GetJobName(string id) { JobDefinition item = Resources.LoadAll<JobDefinition>("JobDefinitions").FirstOrDefault(value => value.JobId == id); return item == null ? id : item.DisplayName; }
         private static string GetSceneName(string id) { if (id == "World_StarterVillage") return "시작 마을"; if (id == "Field_01") return "초원"; if (id == "Field_02") return "그늘진 숲길"; if (id == "Field_03") return "침묵의 숲길"; return id; }
-        private static void CreateCameraAndEventSystem() { if (Camera.main == null) { GameObject obj = new GameObject("Main Camera"); obj.tag = "MainCamera"; obj.transform.position = new Vector3(0, 0, -10); Camera camera = obj.AddComponent<Camera>(); camera.orthographic = true; camera.backgroundColor = new Color(.018f, .03f, .06f, 1); } if (EventSystem.current == null) { InputSystemUIInputModule module = new GameObject("EventSystem", typeof(EventSystem)).AddComponent<InputSystemUIInputModule>(); module.AssignDefaultActions(); } }
+        private static void CreateCameraAndEventSystem() { if (Camera.main == null) { GameObject obj = new GameObject("Main Camera"); obj.tag = "MainCamera"; obj.transform.position = new Vector3(0, 0, -10); Camera camera = obj.AddComponent<Camera>(); camera.orthographic = true; camera.backgroundColor = new Color(.018f, .03f, .06f, 1); } if (EventSystem.current == null) { InputSystemUIInputModule module = new GameObject("EventSystem", typeof(EventSystem)).AddComponent<InputSystemUIInputModule>(); module.AssignDefaultActions(); module.deselectOnBackgroundClick = false; } }
         private static Button MakeButton(Transform parent, string name, string label, Font font, Vector2 anchor, float width = 190, string art = "Secondary") { GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, new Vector2(width, 50)); Image image = obj.GetComponent<Image>(); image.color = new Color(.12f, .32f, .5f, 1); Button button = obj.GetComponent<Button>(); button.targetGraphic = image; ApplyArt(image, $"Button_{art}_Normal"); button.transition = Selectable.Transition.SpriteSwap; button.spriteState = new SpriteState { highlightedSprite = LoadArt($"Button_{art}_Hover"), pressedSprite = LoadArt($"Button_{art}_Pressed"), selectedSprite = LoadArt($"Button_{art}_Focused"), disabledSprite = LoadArt($"Button_{art}_Disabled") }; Outline outline = obj.GetComponent<Outline>(); outline.effectColor = new Color(.88f, .7f, .32f, 1); outline.effectDistance = new Vector2(2, -2); MakeText(obj.transform, "Label", $"[ {label} ]", font, 19, Vector2.one * .5f, new Vector2(width - 10, 44)).fontStyle = FontStyle.Bold; return button; }
+        private static void SetSingleLineLabel(Button button, string value)
+        {
+            Text label = button.transform.Find("Label").GetComponent<Text>();
+            label.text = value;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+        }
+
         private static Image MakeImage(Transform parent, string name, Color color) { GameObject obj = new GameObject(name, typeof(Image)); obj.transform.SetParent(parent, false); Image image = obj.GetComponent<Image>(); image.color = color; image.raycastTarget = false; return image; }
         private static Text MakeText(Transform parent, string name, string value, Font font, int fontSize, Vector2 anchor, Vector2 dimensions) { GameObject obj = new GameObject(name, typeof(Text)); obj.transform.SetParent(parent, false); Text text = obj.GetComponent<Text>(); text.font = font; text.fontSize = fontSize; text.color = Color.white; text.alignment = TextAnchor.MiddleCenter; text.text = value; text.raycastTarget = false; SetRect(text.rectTransform, anchor, dimensions); return text; }
         private static void SetRect(RectTransform rect, Vector2 anchor, Vector2 size) { rect.anchorMin = anchor; rect.anchorMax = anchor; rect.pivot = Vector2.one * .5f; rect.anchoredPosition = Vector2.zero; rect.sizeDelta = size; }
