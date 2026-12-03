@@ -1,5 +1,11 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-03 / Chapter4 F1 빛의 가로수길 환경 파일럿 v1
+
+- [F1 승인](https://github.com/HappyPaul812/Project-Limitless/commit/57e9c81bef9eefad7dae8e96436c04f83393c46c) 및 [동선 보완](https://github.com/HappyPaul812/Project-Limitless/commit/9f4ba045aed30e74ec84e16a2da060f87c64b6ff) 확인. 땅/환경 우선. 서→동 초록 풀·흙길→석재, 정상/고장 마력 가로등 방향. 신규 컨셉1672×941 RGB 1장, 도식1600×1000 및 기존 비교판1600×1150, 소품 후보 목록. 관리인 안전 포켓·메인/서브 조사 분리. 기존 Ch1 풀 git blob 및 Ch3 F3 경계석 SHA 일치, Ch2 과거 비교판 참고. 실제 GameView/PPU/Collider/화풍 밀도 미검증. 가장자리 장식 석조물은 분위기 참고만.
+- ZIP LIMITLESS_Chapter4_F1_LightAvenue_EnvironmentPilot_v1_REVIEW_20261203.zip, 11358488 bytes, SHA256 ce5b983b7ac1fdd0d4f3920bb90ee8f3a264bce000b44ef9ae400103b8594e9e, CRC11/11/Manifest9/9/SUMS10/10. [제작 보고](../../Chapter4_F1_LightAvenue_EnvironmentPilot_v1_20261203.md) commit d6ab7f598854a1804998fd71004d3e3df8efa9c9.
+- **ENVIRONMENT_CONCEPT_CANDIDATE / USER_ART_REVIEW_PENDING / PRODUCTION_SCALE_NOT_VERIFIED / UNITY_NOT_APPLIED**. 기존 원화 보호. 파일럿 승인 후 다음 발주, 타일 양산/몬스터/Unity/main 변경0.
+
 ## 2026-12-02 / Main21 Clearance v4 — 요청 납품일 20261203 / 작업 중지
 
 - 사용자 전달 v3 고정점175 PASS/West FAIL. 최신 v3 상세 충돌 로그 미확보. West 후방 좌석2만 국소 축소, 18363픽셀 변경/ROI 외0/alpha 동일. East·고정구·Keep9 보호. 자체 수동 추적 1WU 모델 v3 두 번째0/2→v4 2/2 연결, 역경로 성립, 최소 거리67/73px. 실제 Codex 모델/회전 애니메이션 미검증.
