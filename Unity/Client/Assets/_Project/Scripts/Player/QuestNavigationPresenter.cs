@@ -95,7 +95,8 @@ namespace ProjectLimitless.Player
             // 발밑 링은 목적지 중심을 보존하고 두 줄 안내는 아래로 띄워 대상을 가리지 않습니다.
             Vector2 position = onScreen ? (Vector2)screen + (main09 ? Vector2.down * 88f : Vector2.zero) : ClampToEdge(center, direction, halfSize);
             // Main04 치료 장면도 같은 빈 공간 선택을 사용하되 실제 목표 Transform/거리/StableID는 유지합니다.
-            if ((main09 || tracked?.Definition.QuestId == MainQuest04FieldFlow.QuestId) && onScreen)
+            if ((main09 || tracked?.Definition.QuestId == MainQuest04FieldFlow.QuestId
+                || target.Transform.GetComponentInParent<MainQuest08Location>()?.IsLightRevealed == true) && onScreen)
                 position = PlaceMain09Label(camera, screen, halfSize);
             position = AvoidExperienceHud(position, halfSize);
             marker.position = position;
@@ -128,6 +129,7 @@ namespace ProjectLimitless.Player
                     && sprite.GetComponentInParent<NpcController>() == null
                     && sprite.GetComponentInParent<MonsterFieldController>() == null
                     && sprite.GetComponent<MainQuest09Interactable>() == null
+                    && sprite.GetComponentInParent<MainQuest08Location>() == null
                     && sprite.gameObject.name != "Main04_WoundedTraveler") continue;
                 Vector2 min = camera.WorldToScreenPoint(sprite.bounds.min), max = camera.WorldToScreenPoint(sprite.bounds.max);
                 occupied.Add(Rect.MinMaxRect(min.x - 8, min.y - 8, max.x + 8, max.y + 24));

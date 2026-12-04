@@ -1,3 +1,4 @@
+using System.Collections;
 using ProjectLimitless.Core;
 using ProjectLimitless.Player;
 using ProjectLimitless.UI;
@@ -53,7 +54,7 @@ namespace ProjectLimitless.World
           go.GetComponent<CircleCollider2D>().isTrigger=true; go.GetComponent<CircleCollider2D>().radius=1.15f; go.GetComponent<MainQuest08Interactable>().Configure(id,label); QuestNavigationTarget.Attach(go,id,label.TrimStart('◆','◇',' '),new Vector3(0,1.45f,0)); }
         private static void Location(Transform parent,string name,string id,Vector2 at)
         { var go=new GameObject(name,typeof(CircleCollider2D),typeof(MainQuest08Location)); go.transform.SetParent(parent,false); go.transform.position=at;
-          go.GetComponent<CircleCollider2D>().isTrigger=true; go.GetComponent<CircleCollider2D>().radius=1.4f; go.GetComponent<MainQuest08Location>().Configure(id); QuestNavigationTarget.Attach(go,id,"깊은 구역"); }
+          go.GetComponent<CircleCollider2D>().isTrigger=true; go.GetComponent<CircleCollider2D>().radius=1.4f; go.GetComponent<MainQuest08Location>().Configure(id); }
         private static void DrawTracks(Transform parent,Vector2 at)
         { foreach(float x in new[]{-.28f,.28f}) { var q=GameObject.CreatePrimitive(PrimitiveType.Quad); q.name="StableWheelTrack"; q.transform.SetParent(parent,false); q.transform.position=at+new Vector2(x,0);
             q.transform.localScale=new Vector3(.12f,1.5f,1); Object.Destroy(q.GetComponent<MeshCollider>()); var r=q.GetComponent<Renderer>(); r.material=new Material(Shader.Find("Sprites/Default")); r.material.color=new Color(.13f,.09f,.05f,.55f); r.sortingOrder=4; } }
@@ -85,9 +86,116 @@ namespace ProjectLimitless.World
       GameObject MakeLabel(string text){var root=new GameObject("QuestMarker",typeof(Canvas),typeof(CanvasScaler));root.transform.SetParent(transform,false);root.transform.localPosition=new Vector3(0,1.5f,0);root.transform.localScale=Vector3.one*.01f;var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.WorldSpace;canvas.sortingOrder=22;root.GetComponent<RectTransform>().sizeDelta=new Vector2(340,70);var t=new GameObject("Text",typeof(Text)).GetComponent<Text>();t.transform.SetParent(root.transform,false);t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.fontSize=23;t.alignment=TextAnchor.MiddleCenter;t.color=new Color(.4f,.82f,1f);t.text=text;t.rectTransform.anchorMin=Vector2.zero;t.rectTransform.anchorMax=Vector2.one;t.rectTransform.offsetMin=Vector2.zero;t.rectTransform.offsetMax=Vector2.zero;return root;}
     }
 
-    public sealed class MainQuest08Location:MonoBehaviour
-    { string id; public void Configure(string value)=>id=value; private void OnTriggerEnter2D(Collider2D c){if(c.GetComponent<PlayerController>()==null)return;var q=QuestService.ActiveMainQuest;if(q?.Definition.QuestId!=MainQuest08FieldFlow.QuestId||q.CurrentObjective?.TargetId!=id)return;
-        var lines=MainQuest08FieldFlow.Lines(id); var before=new DialogueLine[5]; System.Array.Copy(lines,before,5);
-        DialoguePresenter.Instance.ShowSequence(before,()=>{ShowBlueLight(); var after=new DialogueLine[3];System.Array.Copy(lines,5,after,0,3);DialoguePresenter.Instance.ShowSequence(after,()=>{QuestService.NotifyLocationReached(id);if(GameSaveService.CurrentSlotIndex>0)GameSaveService.SaveCurrentSession();});});}
-      void ShowBlueLight(){var go=GameObject.CreatePrimitive(PrimitiveType.Quad);go.name="Main08BlueMagicLight";go.transform.position=transform.position+new Vector3(2.8f,1.2f,0);go.transform.localScale=Vector3.one*.65f;Object.Destroy(go.GetComponent<MeshCollider>());var r=go.GetComponent<Renderer>();r.material=new Material(Shader.Find("Sprites/Default"));r.material.color=new Color(.15f,.55f,1f,.85f);r.sortingOrder=20;Object.Destroy(go,1.2f);}}
+    public sealed class MainQuest08Location : MonoBehaviour
+    {
+        // 네 안전지대 NPC 사이의 열린 길입니다. 이 반경에는 물리 Collider를 추가하지 않습니다.
+        private static readonly Vector2 LightPosition = new Vector2(.4f, -3.55f);
+        private const float InspectRadius = .55f;
+        private const float FramesPerSecond = 8f;
+        private const string LightResource = "StoryVFX/Main11_MysteriousLight_VFX8_1024x512";
+        private string id;
+        private SpriteRenderer lightRenderer;
+        private Sprite[] frames;
+        private QuestNavigationTarget navigation;
+        private bool stagingDialogue;
+        private float lightStart;
+
+        public void Configure(string value) => id = value;
+        internal bool IsLightRevealed => IsCurrent && QuestService.Main08LightRevealed;
+        private bool IsCurrent => QuestService.ActiveMainQuest?.Definition.QuestId == MainQuest08FieldFlow.QuestId &&
+            QuestService.ActiveMainQuest.CurrentObjective?.TargetId == id;
+
+        private void Start()
+        {
+            frames = Resources.LoadAll<Sprite>(LightResource);
+            System.Array.Sort(frames, (a, b) => string.CompareOrdinal(a.name, b.name));
+            lightRenderer = new GameObject("Main08MysteriousLight", typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
+            lightRenderer.transform.SetParent(transform, false);
+            lightRenderer.transform.position = LightPosition;
+            lightRenderer.sortingOrder = 20;
+            lightRenderer.enabled = false;
+            navigation = QuestNavigationTarget.Attach(gameObject, id, "깊은 구역");
+            QuestService.Changed += Refresh;
+            Refresh();
+        }
+
+        private void OnDestroy()
+        {
+            QuestService.Changed -= Refresh;
+            WorldModalState.Release(this);
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.GetComponent<PlayerController>() == null) return;
+            TryStartDiscovery();
+        }
+
+        private void TryStartDiscovery()
+        {
+            if (!IsCurrent || stagingDialogue || QuestService.Main08LightRevealed || WorldModalState.IsOpen) return;
+            DialogueLine[] lines = MainQuest08FieldFlow.Lines(id);
+            DialoguePresenter.Instance.ShowSequence(lines[..5], () => StartCoroutine(RevealThenSpeak(lines[5..])));
+        }
+
+        private IEnumerator RevealThenSpeak(DialogueLine[] lines)
+        {
+            if (!IsCurrent || !WorldModalState.TryAcquire(this)) yield break;
+            stagingDialogue = true;
+            ShowLight();
+            // 렌더될 시간을 준 뒤 승인된 미엘 대사와 음성을 기존 순서대로 재생합니다.
+            yield return new WaitForSecondsRealtime(1f / FramesPerSecond);
+            WorldModalState.Release(this);
+            if (!IsCurrent) { stagingDialogue = false; Refresh(); yield break; }
+            DialoguePresenter.Instance.ShowSequence(lines, () =>
+            {
+                stagingDialogue = false;
+                QuestService.RevealMain08Light();
+                if (GameSaveService.CurrentSlotIndex > 0) GameSaveService.SaveCurrentSession();
+            });
+        }
+
+        private void ShowLight()
+        {
+            if (frames.Length == 0 || lightRenderer.enabled) return;
+            lightRenderer.sprite = frames[0];
+            lightRenderer.enabled = true;
+            lightStart = Time.unscaledTime;
+        }
+
+        private void Refresh()
+        {
+            bool inspectReady = IsLightRevealed;
+            navigation.transform.position = inspectReady ? LightPosition : transform.position;
+            navigation.Configure(id, inspectReady ? "의문의 빛 · E/F/A 조사" : "깊은 구역");
+            if (inspectReady) ShowLight();
+            else if (!stagingDialogue || !IsCurrent) lightRenderer.enabled = false;
+        }
+
+        private void Update()
+        {
+            if (lightRenderer.enabled)
+            {
+                int frame = Mathf.FloorToInt((Time.unscaledTime - lightStart) * FramesPerSecond) % frames.Length;
+                lightRenderer.sprite = frames[frame];
+            }
+            // 대화 도중 Esc 등으로 닫은 경우에는 빛과 발견 단계를 되돌립니다.
+            if (stagingDialogue && !WorldModalState.IsOwnedBy(this) && !DialoguePresenter.Instance.IsOpen)
+            {
+                stagingDialogue = false;
+                Refresh();
+            }
+        }
+
+        internal bool TryInspect(Transform player)
+        {
+            if (!IsCurrent || !QuestService.Main08LightRevealed || player == null ||
+                WorldModalState.IsOpen || !DialoguePresenter.Instance.CanBeginInteractionThisFrame ||
+                Vector2.Distance(player.position, LightPosition) > InspectRadius) return false;
+            DialoguePresenter.Instance.BlockInteractionThisFrame();
+            QuestService.NotifyLocationReached(id);
+            if (GameSaveService.CurrentSlotIndex > 0) GameSaveService.SaveCurrentSession();
+            return true;
+        }
+    }
 }

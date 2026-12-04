@@ -124,7 +124,7 @@ namespace ProjectLimitless.Player
                         && index != x.CurrentObjectiveIndex);
                     if (Main09QuestGuidance.Applies(changed))
                         ShowToast($"[목표 {changed.CurrentObjectiveIndex + 1}/6] {Main09QuestGuidance.Title(changed.CurrentObjectiveIndex)}\n흰 바닥 링으로 이동 · E/F · 게임패드 A");
-                    else if (changed?.CurrentObjective != null) ShowToast(changed.Definition.IsItemDelivery ? QuestService.BuildItemProgress(changed) : $"[목표 갱신]\n{changed.CurrentObjective.Description}");
+                    else if (changed?.CurrentObjective != null) ShowToast(changed.Definition.IsItemDelivery ? QuestService.BuildItemProgress(changed) : $"[목표 갱신]\n{changed.CurrentObjectiveDescription}");
                 }
             }
 
@@ -148,7 +148,7 @@ namespace ProjectLimitless.Player
         {
             if (questMini == null) return;
             var tracked = QuestService.GetTrackedQuest() ?? QuestService.ActiveMainQuest;
-            string objective = tracked?.CurrentObjective?.Description;
+            string objective = tracked?.CurrentObjectiveDescription;
             if (tracked?.Definition.IsItemDelivery == true) objective = QuestService.BuildItemProgress(tracked);
             hasMiniObjective = !string.IsNullOrWhiteSpace(objective);
             if (hasMiniObjective)

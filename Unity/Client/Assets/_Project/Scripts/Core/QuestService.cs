@@ -31,6 +31,8 @@ namespace ProjectLimitless.Core
         public ActiveQuestSaveData[] ActiveQuests = Array.Empty<ActiveQuestSaveData>();
         public string[] CompletedQuestIds = Array.Empty<string>();
         public string TrackedQuestId = string.Empty;
+        // 구버전에는 없는 선택 필드입니다. 발견 대사를 끝냈으면 이어하기에서 빛 조사만 복원합니다.
+        public bool Main08LightRevealed;
         // 선택 필드이므로 구버전 JSON은0. 목표13개와 SaveVersion1은 변경하지 않습니다.
         public int Main21Flags;
         // Main22의 서로 다른 두 흔적 기록입니다. 옛 Version1 저장에는 없으므로0으로 복원합니다.
@@ -68,6 +70,13 @@ namespace ProjectLimitless.Core
                 return objectiveCounts.Length;
             }
         }
+        // 발견과 조사는 한 목표 ID를 공유하지만 HUD와 퀘스트 기록에는 현재 할 일을 표시합니다.
+        public string CurrentObjectiveDescription =>
+            QuestService.Main08LightRevealed && Definition.QuestId == World.MainQuest08FieldFlow.QuestId &&
+            CurrentObjective?.TargetId == World.MainQuest08FieldFlow.DeepZone
+                ? "가까이에서 의문의 빛을 조사하세요."
+                : CurrentObjective?.Description;
+
         public QuestObjectiveDefinition CurrentObjective => CurrentObjectiveIndex < Definition.Objectives.Count
             ? Definition.Objectives[CurrentObjectiveIndex] : null;
         internal bool Notify(QuestObjectiveType type, string targetId)
@@ -104,6 +113,13 @@ namespace ProjectLimitless.Core
         public static IEnumerable<QuestRuntimeState> ActiveSideQuests => active.Values.Where(x => x.Definition.QuestType == QuestType.Side);
         public static IEnumerable<string> CompletedQuestIds => completed;
         public static QuestRuntimeState ActiveMainQuest => active.Values.FirstOrDefault(x => x.Definition.QuestType == QuestType.Main);
+        internal static bool Main08LightRevealed { get; private set; }
+
+        internal static void RevealMain08Light()
+        {
+            Main08LightRevealed = true;
+            Changed?.Invoke();
+        }
         public static string TrackedQuestId => trackedQuestId;
 
         public static QuestState GetState(string questId)
@@ -320,6 +336,8 @@ namespace ProjectLimitless.Core
                 }).ToArray(),
                 CompletedQuestIds = completed.ToArray(),
                 TrackedQuestId = trackedQuestId,
+                Main08LightRevealed = Main08LightRevealed &&
+                    ActiveMainQuest?.CurrentObjective?.TargetId == World.MainQuest08FieldFlow.DeepZone,
                 Main21Flags = Main21Progress.Flags,
                 Main22ClueFlags = Main22Progress.Flags,
                 Main23ClueFlags = Main23Progress.Flags
@@ -329,6 +347,7 @@ namespace ProjectLimitless.Core
         public static void ImportSaveData(QuestProgressSaveData data)
         {
             active.Clear(); completed.Clear(); trackedQuestId = string.Empty;
+            Main08LightRevealed = data?.Main08LightRevealed ?? false;
             Main21Progress.Restore(data?.Main21Flags ?? 0);
             Main22Progress.Restore(data?.Main22ClueFlags ?? 0);
             Main23Progress.Restore(data?.Main23ClueFlags ?? 0);
@@ -364,6 +383,6 @@ namespace ProjectLimitless.Core
         }
 
         public static void Reset()
-        { active.Clear(); completed.Clear(); trackedQuestId = string.Empty; Main21Progress.Restore(0); Main22Progress.Restore(0); Main23Progress.Restore(0); Changed?.Invoke(); }
+        { active.Clear(); completed.Clear(); trackedQuestId = string.Empty; Main08LightRevealed = false; Main21Progress.Restore(0); Main22Progress.Restore(0); Main23Progress.Restore(0); Changed?.Invoke(); }
     }
 }
