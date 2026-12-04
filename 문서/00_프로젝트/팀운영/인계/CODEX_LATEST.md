@@ -1,3 +1,9 @@
+## Discord V2 F 시작 진단 · 2026-12-05
+
+제품 e5e152052ad87834665e7624ca34567079d29547. F 표적 3 PASS, 변경 경계 31 PASS, PowerShell 모의 실패 진단 PASS, Supervisor 단독 NativeAOT 빌드 PASS. 11월 28일 원인 UNKNOWN. 기존 소비·시작 의도 보존 및 새 제품 보호 전환 미완료, 관리자 Inspect HOLD_ADMIN_TOKEN, 실제 FAKE_ONLY 미실행. 다음은 기존 Task·Worker 비활성 및 보호 head 조회와 단발 소비 보존 전환 검증입니다. Unity 확인 사항 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[작업과 검증 기록](../../Discord_V2_F_Diagnostics_20261205.md)
+
 ## Discord V2 운영 시간 대조 / 기존 승인 만료
 
 ## Discord V2 등록 실패 B 보관 및 C 전환 준비 · 2026-11-28
