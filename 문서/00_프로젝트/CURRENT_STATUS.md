@@ -1,3 +1,9 @@
+## Discord V2 보호 전환 정책 및 V2 복구 판독 · 2026-12-05
+
+소스 7124d4deebc904374a773ec66bd800f5e67261c7. 전환 정책 11 PASS, V2 판독 1 PASS. Windows 전환 저장소와 커밋된 head의 발급·시작 통합 미완료. NativeAOT 및 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[작업과 검증](Discord_V2_Protected_Trial_Rotation_20261205.md)
+
 ## Discord V2 신규 TrialId 제품 경계 · 2026-12-05
 
 소스 ba815388786fecc6580aaf20a4d06e9d06f8992d. Supervisor·DeploymentAdmin의 신규 Trial 시작을 서명 복구에 결합. 신규 격리 10 PASS 및 발급 파일명 검사 PASS. Probe는 TrialId 무관. 보호 head 전환·V2 관리자 조회의 통합 검증이 남아 NativeAOT와 운영 작업 보류. NO_GO / MANUAL / EXECUTION_HOLD.
