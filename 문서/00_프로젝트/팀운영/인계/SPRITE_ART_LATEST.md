@@ -1,5 +1,12 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-04 / F1 지면 v4 전환 띠 표적 보완
+
+- [Codex 01c7c653](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7379251069) PASS4 보호. 실제 v3 SHA 일치, Soft N/C/S 3개만 수정. x44~84 중심 분산, 4px 점묘 격자 불일치0, 접합 평균 RGB 차 8.650, 나머지 타일22+참조2 byte KEEP. 128PPU·서→동·명목336px 유지. 회전 (384,320) 지름320 및 192px 띠 녹색0. 별도 엄격 외곽 검출 최소 열별 폭328→332px, 공통321 유지(명목336과 구분). 실제 Collider/Unity 미검증.
+- ZIP LIMITLESS_Chapter4_F1_GroundModules_v4_TARGETED_REVIEW_20261204.zip 240235 bytes SHA256 43825a99fec930f97ec8d97f57f61de8e3e3d8805f50b93593c64811a7c3ad36, CRC34/34 Manifest32/32 SHA33/33. [제작 보고](../../Chapter4_F1_GroundModules_v4_Targeted_20261204.md) 491856c64b57297211df0041de23d22dfad6780b. 실제 ZIP 대화 첨부.
+- **TARGETED_V4_CANDIDATE / USER_AND_CODEX_REVIEW_PENDING / STRICT_FRINGE_NOTE / UNITY_NOT_APPLIED**. 전체 재제작/Unity/main/Save 변경 없음. 다음 Codex 표적 재검수, 기존 PASS 반복 수정 금지.
+
+
 ## 2026-12-03 / Chapter4 F1 지면 제작 2단계 v1
 
 - 대표 직접 발주. [7542c134 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7371424969) 확인. 실제 독립 128×128 RGBA18종, 128PPU 제안, Ch1 풀 원본 byte KEEP 재사용, 흙길 승인 Path_Left 파생, 석재 신규, 북남 경계·전환·포켓 구성. 192px 통행/320px 회전 지면 마스크 PASS(본선 최소336px). 기존 풀 반복·Ch2~3 동배율 비교/실제 Collider·역이동·Main31 미검증.
