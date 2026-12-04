@@ -1,3 +1,7 @@
+## 2026-12-04 · Chapter3 F1·F2 승인 일반 조우 적용
+
+제품 b5c84bba, 승인 0f117b54. F1 Main22 완료, F2 Main24 완료 후 승인된 일반 조우 6곳이 열립니다. 일반 35초, 기존 지정전 보호. Unity 6000.6.5f1 격리 표적 36 PASS. 실제 GameView 물리 입력과 자유 주행은 미검증입니다. [표적 검증 및 증거](Chapter3_F1_F2_Spawn_Apply_20261204.md).
+
 ## 2026-12-04 · F1 마력 가로등 v2 및 Field_03 의문의 빛
 
 F1 가로등 v2는 Manifest 불일치를 해결해 제작 검수 PASS. v1 payload 7개 일치, Unity 배치 보류. 제품 `47fca3a3`는 납품명 Main11인 승인 VFX를 실제 대상인 Main08 Field_03에 적용했습니다. Unity 6000.6.5f1 오프스크린 표적 20 PASS, 기존 Quad 전후 16:9·16:10 비교 및 합성 슬롯 복원 확인. 원본 GameView 물리 입력과 직접 주행은 후속 확인 대상입니다. [검수와 적용 근거](F1LampV2_MysteriousLightVFX8_QA_20261204.md).
