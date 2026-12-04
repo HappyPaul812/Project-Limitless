@@ -1,3 +1,9 @@
+## Discord V2 신규 TrialId 제품 경계 · 2026-12-05
+
+소스 ba815388786fecc6580aaf20a4d06e9d06f8992d. Supervisor·DeploymentAdmin의 신규 Trial 시작을 서명 복구에 결합. 신규 격리 10 PASS 및 발급 파일명 검사 PASS. Probe는 TrialId 무관. 보호 head 전환·V2 관리자 조회의 통합 검증이 남아 NativeAOT와 운영 작업 보류. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[작업과 검증](../../Discord_V2_TrialId_Compatibility_20261205.md)
+
 ## Discord V2 Supervisor 보호 서명 PASS · 2026-12-05
 
 e5e15205 Supervisor 단독 보호 서명·직후 검증 PASS. 신규 TrialId는 기존 Supervisor·DeploymentAdmin의 고정 ID 검사로 HOLD. 운영 설치, 승인 발급, F 실행 미실시. NO_GO / MANUAL / EXECUTION_HOLD.
