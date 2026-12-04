@@ -1,3 +1,8 @@
+## 2026-12-04 · F1 마력 가로등 v2 및 의문의 빛 VFX8
+
+- F1 v2 최종 PASS. CRC 9/9, Manifest 7/7, SHA256SUMS 8/8, PNG 6/6, v1 payload 7/7 일치. 지면 v4와 통행·회전 계약 유지, 맵·Unity 배치 보류. [GitHub #135](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7403193921).
+- 제품 `47fca3a3`. 납품명 Main11 원화를 실제 Main08 Field_03 빛에 연결. 감시인·기존 퀘스트 ID·개인 Save/UserData·#85 HOLD 보호. 오프스크린 20 PASS, 원본 GameView 물리 입력 미검증. `LOCAL_COMMITTED / REMOTE_NOT_PUSHED`. [세부 검증 및 증거 해시](../../F1LampV2_MysteriousLightVFX8_QA_20261204.md).
+
 ## 2026-12-04 · 저장 슬롯 로고 및 설원족제비 복구
 
 - 기준 `86f1de8b`, 제품 `5be9feb5`. 설원족제비 원화·정식 정의·행동·솜털·기존 펫 계약 연결. 승인 좌표가 없는 F1·F2 본편 스폰 및 혼합 조우 보류.
