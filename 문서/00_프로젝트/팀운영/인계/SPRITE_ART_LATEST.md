@@ -1,5 +1,12 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-04 / F1 마력 가로등 v2 무결성 수정
+
+- [Codex 86f1de8b](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7399603261) 단독 시각/북측 오프라인 표본 PASS 보호. 원본 ZIP SHA 일치, Manifest 자기 항목 제거/실제 payload7 재해시, SHA 목록8(Manifest 포함, SUMS 자체 제외). 변경 정확히 2 메타 파일; 나머지 payload7/7 및 PNG6/6 byte KEEP.
+- ZIP LIMITLESS_Chapter4_F1_MagicStreetLamps_v2_TARGETED_REVIEW_20261204.zip 277140 bytes SHA256 779f8abc4fa2ca29bf1af11dd4370dfcd6a13d01d32a20532f68cf8613cb2bf8, CRC9/9 Manifest7/7 SHA8/8 PNG6/6 PASS. [제작 보고](../../Chapter4_F1_MagicStreetLamps_v2_Integrity_20261204.md) b7a9c27a91180411a24900ea052e54690babe59b. 대화 첨부.
+- **INTEGRITY_REPACK_PASS / ART_BYTE_KEEP / CODEX_TARGETED_RECHECK_PENDING / UNITY_NOT_APPLIED**. 기존 배치판 포함 원본 유지. 실제 Collider/받침 피벗/이동/조명 미검증. 가로등 재제작/지면v4/전체 맵/main/Unity/Save 변경0.
+
+
 ## 2026-12-04 / F1 지면 v4 전환 띠 표적 보완
 
 - [Codex 01c7c653](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7379251069) PASS4 보호. 실제 v3 SHA 일치, Soft N/C/S 3개만 수정. x44~84 중심 분산, 4px 점묘 격자 불일치0, 접합 평균 RGB 차 8.650, 나머지 타일22+참조2 byte KEEP. 128PPU·서→동·명목336px 유지. 회전 (384,320) 지름320 및 192px 띠 녹색0. 별도 엄격 외곽 검출 최소 열별 폭328→332px, 공통321 유지(명목336과 구분). 실제 Collider/Unity 미검증.
