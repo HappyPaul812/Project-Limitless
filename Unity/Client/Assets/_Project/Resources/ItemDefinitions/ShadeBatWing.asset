@@ -19,7 +19,7 @@ MonoBehaviour:
   maxStack: 99
   buyPrice: 0
   sellPrice: 7
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a79c36563ff5461ca23c0dc6024128bc, type: 3}
   iconTint: {r: 1, g: 1, b: 1, a: 1}
   useType: 0
   effectType: 0
