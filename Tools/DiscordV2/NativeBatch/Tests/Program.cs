@@ -28,6 +28,7 @@ internal static partial class AdmissionTests
     {
         if(args.FirstOrDefault()=="--windows-boundary")return WindowsBoundaryTests.Run(args.Skip(1).ToArray());
         if(args.FirstOrDefault()=="--windows-handle-peer")return WindowsBoundaryTests.Peer(args.Skip(1).ToArray());
+        if(args is ["--trial-rotation-delta"])return TrialRotationDelta();
         if(args is ["--entry-gate-delta"])return EntryGateDelta();
         if(args is ["--restricted-gate-delta"])return RestrictedGateDelta();
         if(args is ["--task-mutation-delta"])return TaskMutationDelta();
@@ -210,11 +211,16 @@ internal static partial class AdmissionTests
         public ControlReceipt? Receipt(string name)=>Records.GetValueOrDefault(name);
         public void Save(string name,ControlReceipt receipt){if(!Records.TryAdd(name,receipt))throw new IOException("CREATE_NEW_COLLISION");}
         public void Register(string xml,string sddl,CancellationToken cancellation){cancellation.ThrowIfCancellationRequested();BeforeRegister?.Invoke();MutationBoundary?.AfterPassword();BeforeRegisterCommit?.Invoke();MutationBoundary?.Check(TaskMutation.Register);Check(!Present);RegisterCalls++;Xml=BadReadback?xml.Replace("PT90S","PT91S"):xml;Present=true;}
+        public CurrentFakeOnlyContract.ExecutionWindow? SignedOperationWindow { get; set; }
+        internal ExistingTaskRecovery.Verified? Rotation;
+        public string TaskFingerprint(TaskObservation task, TrialContract c, string sha, AdmissionBinding binding, bool safetyDisable=false)
+            => Rotation is null ? TaskPolicy.Validate(task,c,sha,binding,safetyDisable:safetyDisable) :
+                TaskPolicy.ValidateRecovered(task,c,Rotation.PriorTrialSha,binding,safetyDisable,Rotation.PriorTrialId);
         internal readonly List<string> Diagnostics=[];
-        internal Action? AfterDisable;
+        internal Action? AfterDisable, OnRun;
         public void StartDiagnostic(string status)=>Diagnostics.Add(status);
         public void Enable(bool value){var m=value?TaskMutation.Enable:TaskMutation.SafetyDisable;BeforeMutation?.Invoke(m);MutationBoundary?.Check(m);if(value)EnableCalls++;else DisableCalls++;Enabled=value;if(value)OnEnable?.Invoke();else AfterDisable?.Invoke();}
-        public Guid Run(){BeforeMutation?.Invoke(TaskMutation.Run);MutationBoundary?.Check(TaskMutation.Run);RunCalls++;Instances=[Guid.NewGuid()];if(FailRun)throw new IOException("run-response-lost");return Instances[0];}
+        public Guid Run(){BeforeMutation?.Invoke(TaskMutation.Run);MutationBoundary?.Check(TaskMutation.Run);RunCalls++;Instances=[Guid.NewGuid()];OnRun?.Invoke();if(FailRun)throw new IOException("run-response-lost");return Instances[0];}
         public void Stop(Guid instance){BeforeMutation?.Invoke(TaskMutation.Stop);MutationBoundary?.Check(TaskMutation.Stop,instance);Check(Instances.Length==1&&Instances[0]==instance);StopCalls++;Instances=[];}
         public bool CleanupProven(string _)=>Clean;
         public void Remove(){BeforeMutation?.Invoke(TaskMutation.Remove);MutationBoundary?.Check(TaskMutation.Remove);RemoveCalls++;Present=false;}

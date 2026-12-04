@@ -12,6 +12,18 @@ internal static class CurrentFakeOnlyContract
     internal const string Approvals = Root + @"\Control\Approvals";
     internal const string Signer = "2a6d0a7d31e7642df209b6cbe12fa628500663f540eb6bd557cac2aca2d31f7c";
 
+    internal static string ExecutionName(string trialId, string mode)
+    {
+        AdmissionPolicy.Require(NativeTrialPolicy.IsTrialId(trialId) && AdminController.IsMode(mode),
+            "FAKE_V2_EXECUTION_NAME");
+        if (trialId != NativeTrialPolicy.CandidateTrialId)
+        {
+            AdmissionPolicy.Require(mode == "--start-once","FAKE_V2_EXECUTION_NAME");
+            return trialId + ".FakeOnlyExecution.v2";
+        }
+        return mode == "--start-once" ? "FakeOnlyExecution.v2" : "FakeOnlyExecution.v2." + mode[2..];
+    }
+
     internal static void RequireBinding(AdmissionBinding binding)
     {
         AdmissionPolicy.Require(binding.CodeRoot == Code && binding.EvidenceRoot == Evidence &&

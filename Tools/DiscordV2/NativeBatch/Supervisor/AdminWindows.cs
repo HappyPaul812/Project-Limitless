@@ -47,7 +47,9 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
         AdmissionPolicy.Require(ProtectedDeployment.Hash(raw) == sha, "ADMIN_EXECUTION_TRIAL_SHA");
         var contract = System.Text.Json.JsonSerializer.Deserialize(raw, ContractJson.Default.TrialContract)
             ?? throw new InvalidOperationException("CONTRACT_NULL");
-        AdmissionPolicy.Require(contract.TrialId == NativeTrialPolicy.CandidateTrialId, "TRIAL_ID_NOT_ADMITTED");
+        bool newTrial = contract.TrialId != NativeTrialPolicy.CandidateTrialId;
+        AdmissionPolicy.Require(!newTrial || mode == "--start-once" &&
+            NativeTrialPolicy.IsTrialId(contract.TrialId), "TRIAL_ID_NOT_ADMITTED");
         string supervisor = Path.Combine(Native.CodeRoot, "Supervisor.exe");
         string probe = Path.Combine(Native.CodeRoot, "Probe.exe");
         byte[] key = ProductAuthenticode.VerifyAuthenticode(Pin(supervisor,false), supervisor,
@@ -56,18 +58,17 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
             ProductAuthenticode.ApprovedCertificateSha, CurrentFakeOnlyContract.Signer);
         using var rsa = RSA.Create();
         rsa.ImportSubjectPublicKeyInfo(key, out _);
-        if(mode=="--start-once" && Receipt(contract.TrialId+".admin.registered") is null)
-        {
-            recovery=ExistingTaskRecovery.Verify(IsolationEvidence(ExistingTaskRecovery.PayloadName,8192),
-                IsolationEvidence(ExistingTaskRecovery.SignatureName,4096),rsa,CurrentFakeOnlyContract.Signer,
+        if (mode == "--start-once" && (newTrial || Receipt(contract.TrialId+".admin.registered") is null))
+            recovery = ExistingTaskRecovery.Read(IsolationEvidence,rsa,CurrentFakeOnlyContract.Signer,
                 AdmissionBinding.Current,contract,sha,null,Now);
-        }
-        string name = mode == "--start-once" ? "FakeOnlyExecution.v2" : "FakeOnlyExecution.v2." + mode[2..];
-        return CurrentFakeOnlyContract.ExecutionWindow.Verify(
+        string name = CurrentFakeOnlyContract.ExecutionName(contract.TrialId,mode);
+        var window = CurrentFakeOnlyContract.ExecutionWindow.Verify(
             IsolationEvidence(name + ".json",4096), IsolationEvidence(name + ".sig",4096),
             rsa, CurrentFakeOnlyContract.Signer, AdmissionBinding.Current, Now,
             contract.SupervisorSha256, contract.ProbeSha256, sha,
             ProtectedDeployment.Hash(Approval(mode,contract.TrialId)));
+        if (newTrial) ExistingTaskRecovery.RequireWindow(recovery!,window);
+        return window;
     }
     public void Preflight(TrialContract contract,bool cleanup)
     {
@@ -93,7 +94,7 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
     public TaskObservation? Observe()=>Scheduler.Observe();
     public string TaskFingerprint(TaskObservation task, TrialContract contract, string sha, AdmissionBinding binding, bool safetyDisable = false)
         => recovery is null ? TaskPolicy.Validate(task,contract,sha,binding,safetyDisable:safetyDisable) :
-            TaskPolicy.ValidateRecovered(task,contract,recovery.PriorTrialSha,binding,safetyDisable);
+            TaskPolicy.ValidateRecovered(task,contract,recovery.PriorTrialSha,binding,safetyDisable,recovery.PriorTrialId);
     public ControlReceipt? Receipt(string name)
     {
         if(recovery is not null && name==recovery.Receipt.TrialId+".admin.registered")return recovery.Receipt;

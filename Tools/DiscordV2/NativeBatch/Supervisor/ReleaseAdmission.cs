@@ -39,13 +39,15 @@ internal sealed class ReleaseAdmission : IDisposable
         Contract=System.Text.Json.JsonSerializer.Deserialize(raw,ContractJson.Default.TrialContract) ?? throw new InvalidOperationException("CONTRACT_NULL");
         expectedContractSha=contractSha;
         AdmissionPolicy.Require(Contract.Scope?.Start == true,"SUPERVISOR_START_NOT_APPROVED");
-        AdmissionPolicy.Require(Contract.TrialId == NativeTrialPolicy.CandidateTrialId, "TRIAL_ID_NOT_ADMITTED");
+        bool newTrial = Contract.TrialId != NativeTrialPolicy.CandidateTrialId;
+        AdmissionPolicy.Require(NativeTrialPolicy.IsTrialId(Contract.TrialId) &&
+            (!newTrial || taskArgumentSha != contractSha), "TRIAL_ID_NOT_ADMITTED");
         var startApproval=PinFile(Path.Combine(Native.CodeRoot,OperationApproval.FileName(Contract.TrialId,"--start-once")));
         byte[] operationRaw=ReadSmall(startApproval,4096);
         var supervisor=PinFile(Path.Combine(Native.CodeRoot,"Supervisor.exe"));
         var probe=PinFile(Path.Combine(Native.CodeRoot,"Probe.exe"));
         AdmissionPolicy.Require(Hash(supervisor)==Contract.SupervisorSha256 && Hash(probe)==Contract.ProbeSha256,"IMAGE_SHA");
-        ControlReceipt? recoveredRegistration=null;
+        ExistingTaskRecovery.Verified? recovery = null;
         using (var signer = RSA.Create())
         {
             // 보호된 Code의 동일 HANDLE에서 해시와 실제 서명자를 확인하고, 그 공개키로 실행 계약을 검증합니다.
@@ -56,19 +58,20 @@ internal sealed class ReleaseAdmission : IDisposable
 
             signer.ImportSubjectPublicKeyInfo(signerKey, out _);
             if (taskArgumentSha != contractSha)
-                recoveredRegistration = ExistingTaskRecovery.Verify(ReadTrust(ExistingTaskRecovery.PayloadName,8192),
-                    ReadTrust(ExistingTaskRecovery.SignatureName,4096), signer, CurrentFakeOnlyContract.Signer,
-                    AdmissionBinding.Current, Contract, contractSha, taskArgumentSha, DateTimeOffset.UtcNow).Receipt;
-            executionWindow = CurrentFakeOnlyContract.ExecutionWindow.Verify(ReadTrust("FakeOnlyExecution.v2.json",4096),
-                ReadTrust("FakeOnlyExecution.v2.sig",4096), signer, CurrentFakeOnlyContract.Signer,
+                recovery = ExistingTaskRecovery.Read(ReadTrust, signer, CurrentFakeOnlyContract.Signer,
+                    AdmissionBinding.Current, Contract, contractSha, taskArgumentSha, DateTimeOffset.UtcNow);
+            string executionName = CurrentFakeOnlyContract.ExecutionName(Contract.TrialId,"--start-once");
+            executionWindow = CurrentFakeOnlyContract.ExecutionWindow.Verify(ReadTrust(executionName+".json",4096),
+                ReadTrust(executionName+".sig",4096), signer, CurrentFakeOnlyContract.Signer,
                 AdmissionBinding.Current, DateTimeOffset.UtcNow, Contract.SupervisorSha256, Contract.ProbeSha256,
                 contractSha, Hash(operationRaw));
+            if (newTrial) ExistingTaskRecovery.RequireWindow(recovery!,executionWindow);
         }
         AdmissionPolicy.Contract(raw,DateTimeOffset.UtcNow,AdmissionBinding.Current,window:executionWindow);
         NativeTrialPolicy.Shape(Contract,"--supervise",DateTimeOffset.UtcNow,executionWindow);
         var operation=OperationApproval.Validate(operationRaw,Contract.TrialId,contractSha,"--start-once",DateTimeOffset.UtcNow,false,executionWindow);
         startOperation=operation;
-        var registration=recoveredRegistration??ControlRecord("registered");startIntent=ControlRecord("start-intent");
+        var registration=recovery?.Receipt??ControlRecord("registered");startIntent=ControlRecord("start-intent");
         ReceiptPolicy.Start(registration,startIntent,operation,Contract.TrialId,contractSha);
         CheckScope(null);
         // 계약·이미지·신뢰 자료·실제 계정을 읽기 검증하기 전에는 DACL을 바꾸지 않습니다.

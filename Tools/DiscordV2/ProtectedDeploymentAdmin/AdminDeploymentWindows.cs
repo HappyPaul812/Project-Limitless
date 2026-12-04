@@ -111,7 +111,9 @@ internal sealed class AdminDeploymentWindows : IDeploymentHost,IDisposable
         string trialSha=ProtectedDeployment.Hash(trial);
         var contract=System.Text.Json.JsonSerializer.Deserialize(trial,ContractJson.Default.TrialContract)
             ?? throw new InvalidOperationException("SIDECAR_TRIAL_NULL");
-        AdmissionPolicy.Require(contract.TrialId==NativeTrialPolicy.CandidateTrialId,"SIDECAR_TRIAL_ID");
+        bool newTrial = contract.TrialId != NativeTrialPolicy.CandidateTrialId;
+        AdmissionPolicy.Require(!newTrial || mode == "--start-once" &&
+            NativeTrialPolicy.IsTrialId(contract.TrialId), "SIDECAR_TRIAL_ID");
 
         string supervisorPath=Path.Combine(binding.CodeRoot,"Supervisor.exe");
         string probePath=Path.Combine(binding.CodeRoot,"Probe.exe");
@@ -125,7 +127,7 @@ internal sealed class AdminDeploymentWindows : IDeploymentHost,IDisposable
                 ProductAuthenticode.ApprovedCertificateSha,CurrentFakeOnlyContract.Signer);
         }
 
-        string name=mode=="--start-once"?"FakeOnlyExecution.v2":"FakeOnlyExecution.v2."+mode[2..];
+        string name=CurrentFakeOnlyContract.ExecutionName(contract.TrialId,mode);
         string basePath=Path.Combine(CurrentFakeOnlyContract.Approvals,"PendingOperations");
         var names=new[] { OperationApproval.FileName(contract.TrialId,mode),name+".json",name+".sig" };
         var files=new List<DeploymentFile>();
@@ -146,6 +148,12 @@ internal sealed class AdminDeploymentWindows : IDeploymentHost,IDisposable
         OperationApproval CheckApproval()
         {
             var now=Now;
+            if (newTrial)
+            {
+                var recovery = ExistingTaskRecovery.Read((file,limit)=>ReadProtected(Path.Combine(binding.CodeRoot,file),limit),
+                    signer,CurrentFakeOnlyContract.Signer,binding,contract,trialSha,null,now);
+                ExistingTaskRecovery.RequireWindow(recovery,window);
+            }
             AdmissionPolicy.Contract(trial,now,binding,window:window);
             NativeTrialPolicy.Shape(contract,mode,now,window);
             var approval=OperationApproval.Validate(bytesByName[0],contract.TrialId,trialSha,mode,now,false,window);

@@ -1,0 +1,208 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+
+internal static partial class AdmissionTests
+{
+    private sealed class RotationFixture : IDisposable
+    {
+        internal readonly AdmissionBinding Scope = new(Binding.WorkerSid,Binding.TaskPath,
+            CurrentFakeOnlyContract.Code,CurrentFakeOnlyContract.Evidence);
+        internal readonly DateTimeOffset Clock = new(2026,12,5,1,0,0,TimeSpan.Zero);
+        internal readonly RSA Key = RSA.Create(2048);
+        internal readonly TrialContract Prior = Candidate();
+        internal readonly TrialContract Next = Candidate();
+        internal readonly FakeBackend Backend;
+        internal readonly string PriorSha, NextSha, Fingerprint;
+        internal readonly byte[] Trial, Operation;
+        internal readonly Dictionary<string,object> Recovery, Window;
+
+        internal RotationFixture()
+        {
+            Prior.ExpiresUtc = Clock.AddMinutes(-1);
+            Prior.Scope!.CodeRoot = Scope.CodeRoot;
+            Prior.Scope.EvidenceRoot = Scope.EvidenceRoot;
+            PriorSha = Hash(Raw(Prior));
+            Next.TrialId = "1234567890abcdef1234567890abcdef";
+            Next.ExpiresUtc = Clock.AddMinutes(5);
+            Next.Scope!.CodeRoot = Scope.CodeRoot;
+            Next.Scope.EvidenceRoot = Scope.EvidenceRoot;
+            Next.Scope.Register = false;
+            Next.Scope.Cleanup = false;
+            Backend = Trusted(Next,Scope,Clock);
+            Backend.Clock = Clock;
+            Backend.AccountState = Backend.AccountState with { ExpiresUtc=Clock.AddDays(1) };
+            Backend.GrantExpiry = Clock.AddMinutes(3);
+            Backend.Preflight(Next,false);
+            Backend.Xml = TaskPolicy.Xml(Prior,PriorSha,Scope);
+            Backend.Present = true;
+            Fingerprint = TaskPolicy.Validate(Backend.Observe()!,Prior,PriorSha,Scope);
+            Trial = Raw(Next);
+            NextSha = Hash(Trial);
+            Operation = Backend.Approval("--start-once",Next.TrialId);
+            Window = new()
+            {
+                ["Profile"]="DISCORD_V2_FAKE_ONLY_EXECUTION_V2",["Approved"]=true,["Mode"]="FAKE_ONLY",
+                ["WorkerSid"]=Scope.WorkerSid,["TaskPath"]=Scope.TaskPath,["CodeRoot"]=Scope.CodeRoot,["EvidenceRoot"]=Scope.EvidenceRoot,
+                ["SupervisorSha256"]=Next.SupervisorSha256,["ProbeSha256"]=Next.ProbeSha256,["ImageSignerSpkiSha256"]=Pin,
+                ["NotBeforeUtc"]=Clock,["ExpiresUtc"]=Clock.AddMinutes(3),["TrialContractSha256"]=NextSha,
+                ["OperationApprovalSha256"]=Hash(Operation),["NoAi"]=true,["NoIpc"]=true,
+                ["JobSeconds"]=90,["SupervisorCount"]=1,["ProbeCount"]=1
+            };
+            Recovery = new()
+            {
+                ["Profile"]="DISCORD_V2_EXISTING_TASK_RECOVERY_V2",["TrialId"]=Next.TrialId,["PriorTrialId"]=Prior.TrialId,
+                ["PriorTrialSha256"]=PriorSha,["NextTrialSha256"]=NextSha,["PriorSupervisorSha256"]=Prior.SupervisorSha256,
+                ["NextSupervisorSha256"]=Next.SupervisorSha256,["ProbeSha256"]=Next.ProbeSha256,
+                ["WorkerSid"]=Scope.WorkerSid,["TaskPath"]=Scope.TaskPath,["CodeRoot"]=Scope.CodeRoot,["EvidenceRoot"]=Scope.EvidenceRoot,
+                ["TaskFingerprintSha256"]=Fingerprint,["RegisterIntentSha256"]=new string('c',64),["HoldEvidenceSha256"]=new string('d',64),
+                ["PriorConsumptionSha256"]=new string('e',64),["RegistrationDiagnosticSha256"]=new string('f',64),
+                ["PriorApprovalId"]=new string('1',32),["RecoveryId"]=new string('2',32),
+                ["IssuedUtc"]=Clock.ToString("o"),["ExpiresUtc"]=Clock.AddMinutes(4).ToString("o"),
+                ["NextTrialExpiresUtc"]=Next.ExpiresUtc.ToString("o")
+            };
+        }
+
+        private string Pin => Hash(Key.ExportSubjectPublicKeyInfo());
+        private byte[] Sign(byte[] data) => Key.SignData(data,HashAlgorithmName.SHA256,RSASignaturePadding.Pss);
+        internal ExistingTaskRecovery.Verified Recover(string? taskArgument = null, DateTimeOffset? now = null, bool tamper = false)
+        {
+            byte[] raw = JsonSerializer.SerializeToUtf8Bytes(Recovery);
+            byte[] sig = Sign(raw);
+            if(tamper) sig[0] ^= 1;
+            return ExistingTaskRecovery.Verify(raw,sig,Key,Pin,Scope,Next,NextSha,taskArgument,now??Clock);
+        }
+        internal CurrentFakeOnlyContract.ExecutionWindow VerifyWindow(string? sha = null, DateTimeOffset? now = null)
+        {
+            byte[] raw = JsonSerializer.SerializeToUtf8Bytes(Window);
+            return CurrentFakeOnlyContract.ExecutionWindow.Verify(raw,Sign(raw),Key,Pin,Scope,now??Clock,
+                Next.SupervisorSha256,Next.ProbeSha256,sha??NextSha,Hash(Operation));
+        }
+        internal int Start() => AdminController.ExecuteNative("--start-once",Trial,NextSha,Scope,Backend,null,default);
+        internal void Bind()
+        {
+            Backend.Rotation = Recover();
+            Backend.SignedOperationWindow = VerifyWindow();
+            ExistingTaskRecovery.RequireWindow(Backend.Rotation,Backend.SignedOperationWindow);
+            Backend.Records.Add(Next.TrialId+".admin.registered",Backend.Rotation.Receipt);
+        }
+        public void Dispose()=>Key.Dispose();
+    }
+
+    private static int TrialRotationDelta()
+    {
+        Test("rotation-signed-new-trial-controller-worker-job-and-disabled",()=>
+        {
+            using var f = new RotationFixture();
+            f.Bind();
+            var old = new ControlReceipt { TrialId=f.Prior.TrialId,ContractSha=f.PriorSha,Status="START_CONSUMED" };
+            f.Backend.Records.Add(f.Prior.TrialId+".admin.start-intent",old);
+            f.Backend.OnRun=()=>
+            {
+                var recovery = f.Recover(f.PriorSha);
+                TrialEntryGate.Validate(f.Trial,f.NextSha,"--supervise",f.Operation,f.Scope,()=>f.Clock,
+                    f.Backend.IsolationEvidence,_=>{ },f.Backend.Account,window:f.Backend.SignedOperationWindow);
+                var approval = OperationApproval.Validate(f.Operation,f.Next.TrialId,f.NextSha,"--start-once",f.Clock,false,f.Backend.SignedOperationWindow);
+                ReceiptPolicy.Start(recovery.Receipt,f.Backend.Records[f.Next.TrialId+".admin.start-intent"],approval,f.Next.TrialId,f.NextSha);
+            };
+            Check(f.Start()==0 && f.Backend.RunCalls==1 && !f.Backend.Enabled && f.Backend.RegisterCalls==0);
+            ReceiptPolicy.Instance(f.Backend.Records[f.Next.TrialId+".admin.instance"],f.Backend.Records[f.Next.TrialId+".admin.start-intent"]);
+            var job = new FakeJob();
+            var result = JobMonitor.Run(job,default);
+            Check(result.Completed && result.Drained && job.Code==125);
+            f.Backend.Instances=[];
+            Reject(()=>f.Start());
+            Check(f.Backend.RunCalls==1 && ReferenceEquals(old,f.Backend.Records[f.Prior.TrialId+".admin.start-intent"]));
+        });
+        Test("rotation-failed-start-restores-disabled-and-keeps-new-intent",()=>
+        {
+            using var f = new RotationFixture();
+            f.Bind();
+            f.Backend.FailRun = true;
+            Reject(()=>f.Start(),"run-response-lost");
+            Check(!f.Backend.Enabled && f.Backend.RunCalls==1 && f.Backend.DisableCalls==1);
+            Check(f.Backend.Records[f.Next.TrialId+".admin.start-intent"].Status=="START_CONSUMED" &&
+                !f.Backend.Records.ContainsKey(f.Next.TrialId+".admin.instance"));
+            Check(f.Backend.Diagnostics[0].StartsWith("HOLD_START_PRIMARY_RUN_",StringComparison.Ordinal) &&
+                f.Backend.Diagnostics.Last()=="START_TASK_DISABLED_READBACK");
+            f.Backend.Instances=[];
+            Reject(()=>f.Start());
+            Check(f.Backend.RunCalls==1);
+        });
+        Test("rotation-old-trial-and-operation-cannot-replay",()=>
+        {
+            using var f = new RotationFixture();
+            Reject(()=>f.VerifyWindow(f.PriorSha),"FAKE_V2_EXECUTION_BINDING");
+            var oldApproval = Grant(f.Prior);
+            var bytes = JsonSerializer.SerializeToUtf8Bytes(oldApproval,ApprovalJson.Default.OperationApproval);
+            Reject(()=>OperationApproval.Validate(bytes,f.Next.TrialId,f.NextSha,"--start-once",f.Clock,false),"OPERATION_APPROVAL_BINDING");
+        });
+        Test("rotation-expired-signed-window-or-recovery-holds",()=>
+        {
+            using var f = new RotationFixture();
+            Reject(()=>f.VerifyWindow(now:f.Clock.AddMinutes(3)),"FAKE_V2_WINDOW_HOLD");
+            Reject(()=>f.Recover(now:f.Clock.AddMinutes(4)),"TASK_RECOVERY_WINDOW");
+            f.Window["ExpiresUtc"] = f.Clock.AddMinutes(5);
+            Reject(()=>ExistingTaskRecovery.RequireWindow(f.Recover(),f.VerifyWindow()),"TASK_RECOVERY_EXECUTION_WINDOW");
+        });
+        Test("rotation-tampered-recovery-or-old-task-argument-holds",()=>
+        {
+            using var f = new RotationFixture();
+            Reject(()=>f.Recover(tamper:true),"TASK_RECOVERY_SIGNATURE");
+            Reject(()=>f.Recover(f.NextSha),"TASK_RECOVERY_BINDING");
+        });
+        Test("rotation-signed-wrong-id-and-worker-hold",()=>
+        {
+            using var f = new RotationFixture();
+            f.Recovery["TrialId"] = f.Prior.TrialId;
+            Reject(()=>f.Recover(),"TASK_RECOVERY_BINDING");
+            f.Recovery["TrialId"] = f.Next.TrialId;
+            f.Recovery["WorkerSid"] = "S-1-5-18";
+            Reject(()=>f.Recover(),"TASK_RECOVERY_BINDING");
+        });
+        Test("rotation-modified-task-fingerprint-holds-without-mutation",()=>
+        {
+            using var f = new RotationFixture();
+            f.Bind();
+            f.Backend.Xml = f.Backend.Xml.Replace("PT90S","PT91S");
+            Reject(()=>f.Start(),"TASK_SETTING");
+            Check(f.Backend.RunCalls==0 && f.Backend.EnableCalls==0);
+        });
+        Test("rotation-trial-scoped-files-preserve-legacy-approvals",()=>
+        {
+            using var f = new RotationFixture();
+            Check(CurrentFakeOnlyContract.ExecutionName(f.Prior.TrialId,"--start-once")=="FakeOnlyExecution.v2");
+            Check(CurrentFakeOnlyContract.ExecutionName(f.Next.TrialId,"--start-once")==f.Next.TrialId+".FakeOnlyExecution.v2");
+            var files = new List<string>();
+            byte[] data = JsonSerializer.SerializeToUtf8Bytes(f.Recovery);
+            byte[] signature = f.Key.SignData(data,HashAlgorithmName.SHA256,RSASignaturePadding.Pss);
+            byte[] Read(string name,int limit)
+            {
+                files.Add(name);
+                return name.EndsWith(".sig",StringComparison.Ordinal) ? signature : data;
+            }
+            var verified = ExistingTaskRecovery.Read(Read,f.Key,Hash(f.Key.ExportSubjectPublicKeyInfo()),
+                f.Scope,f.Next,f.NextSha,f.PriorSha,f.Clock);
+            Check(verified.PriorTrialId==f.Prior.TrialId && files.SequenceEqual(new[]
+                {f.Next.TrialId+".ExistingTaskRecovery.v2.json",f.Next.TrialId+".ExistingTaskRecovery.v2.sig"}));
+        });
+        Test("rotation-signed-wrong-image-or-modified-operation-holds",()=>
+        {
+            using var f = new RotationFixture();
+            f.Window["ProbeSha256"] = new string('0',64);
+            Reject(()=>f.VerifyWindow(),"FAKE_V2_IMAGE_BINDING");
+            f.Window["ProbeSha256"] = f.Next.ProbeSha256;
+            var window = f.VerifyWindow();
+            byte[] changed = [.. f.Operation, (byte)' '];
+            Reject(()=>OperationApproval.Validate(changed,f.Next.TrialId,f.NextSha,"--start-once",f.Clock,false,window),
+                "FAKE_V2_EXECUTION_INPUT_CHANGED");
+        });
+        Test("rotation-unsigned-new-trial-or-new-registration-holds",()=>
+        {
+            using var f = new RotationFixture();
+            Reject(()=>NativeTrialPolicy.Shape(f.Next,"--start-once",Now),"TRIAL_TIME_HOLD");
+            Reject(()=>NativeTrialPolicy.Shape(f.Next,"--register-only",f.Clock,f.VerifyWindow()),"TRIAL_ID_NOT_ADMITTED");
+        });
+        Console.WriteLine($"TRIAL_ROTATION: {passed} PASS / {failed} FAIL; WINDOWS_MUTATIONS=0");
+        return failed==0 && passed>0 ? 0 : 1;
+    }
+}

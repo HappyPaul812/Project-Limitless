@@ -26,7 +26,7 @@ internal static class TaskPolicy
         catch(FormatException){return false;}
         catch(OverflowException){return false;}
     }
-    internal static string ValidateRecovered(TaskObservation task,TrialContract c,string taskArgumentSha,AdmissionBinding b,bool safetyDisable=false)
+    internal static string ValidateRecovered(TaskObservation task,TrialContract c,string taskArgumentSha,AdmissionBinding b,bool safetyDisable=false,string? priorTrialId=null)
     {
         // 서명 시 별도 COM 읽기에서 확인한 Windows 생략 형태를 복원합니다.
         // 복원 결과 전체는 서명된 fingerprint와 시작 전 및 직전에 일치해야 합니다.
@@ -44,9 +44,9 @@ internal static class TaskPolicy
                 ("AllowStartOnDemand","true"),("RunOnlyIfIdle","false"),("WakeToRun","false"),("Priority","7")})
                 if(settings.Element(Ns+name) is null)settings.Add(new XElement(Ns+name,value));
         }
-        return Validate(task with{Xml=doc.ToString(SaveOptions.DisableFormatting)},c,taskArgumentSha,b,recovery:true,safetyDisable:safetyDisable);
+        return Validate(task with{Xml=doc.ToString(SaveOptions.DisableFormatting)},c,taskArgumentSha,b,recovery:true,safetyDisable:safetyDisable,taskTrialId:priorTrialId);
     }
-    internal static string Validate(TaskObservation task,TrialContract c,string sha,AdmissionBinding b,bool recovery=false,bool safetyDisable=false)
+    internal static string Validate(TaskObservation task,TrialContract c,string sha,AdmissionBinding b,bool recovery=false,bool safetyDisable=false,string? taskTrialId=null)
     {
         // 비활성화 권한은 등록 지문으로 확인합니다. 전환 중인 상태/인스턴스 조회값은 시작과 복귀 확인에서 검사합니다.
         if (!safetyDisable)
@@ -105,7 +105,7 @@ internal static class TaskPolicy
             var ace=(CommonAce)e;AdmissionPolicy.Require(trustees.Add(ace.SecurityIdentifier.Value) && unchecked((uint)ace.AccessMask) is 0x1f01ff or 0x10000000,"TASK_ADMIN_RIGHTS");
         }
         AdmissionPolicy.Require(sd.DiscretionaryAcl!.Count==2,"TASK_SECURITY_COUNT");
-        var registered=One(root,"RegistrationInfo");AdmissionPolicy.Require(One(registered,"Description").Value=="FAKE_ONLY / "+c.TrialId,"TASK_TRIAL_ID");
+        var registered=One(root,"RegistrationInfo");AdmissionPolicy.Require(One(registered,"Description").Value=="FAKE_ONLY / "+(taskTrialId ?? c.TrialId),"TASK_TRIAL_ID");
         // Enable/Disable만 예외로 하는 fingerprint입니다. 다른 모든 XML/보안 변경은 실패합니다.
         One(observed,"Enabled").Value="false";
         string canonical=root.ToString(SaveOptions.DisableFormatting)+"\n"+sd.GetSddlForm(AccessControlSections.Owner|AccessControlSections.Access);

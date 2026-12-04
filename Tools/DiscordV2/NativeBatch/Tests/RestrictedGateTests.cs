@@ -10,10 +10,11 @@ internal static partial class AdmissionTests
         c.FakeOnlyIsolation=new(){Profile=FakeOnlyPolicy.ProfileName,GlobalSidAbsence="UNKNOWN",TrustEvidenceSha256=new('c',64)};return c;
     }
     private static OperationApproval Grant(TrialContract c,string mode="--start-once")=>new(){Approved=true,ApprovalId="abcdefabcdefabcdefabcdefabcdefab",TrialId=c.TrialId,ContractSha=Hash(Raw(c)),Operation=mode,ExpiresUtc=c.ExpiresUtc};
-    private static FakeBackend Trusted(TrialContract c)
+    private static FakeBackend Trusted(TrialContract c, AdmissionBinding? binding=null, DateTimeOffset? observed=null)
     {
+        var b = binding ?? Binding;
         var f=new FakeBackend();byte[] basis=Encoding.UTF8.GetBytes("MOCK_ONLY: dedicated identity reviewed; NOT LIVE TRUST OR APPROVAL");
-        var trust=new Dictionary<string,object?>{{"Approved",true},{"TrialId",c.TrialId},{"WorkerSid",Binding.WorkerSid},{"TaskPath",Binding.TaskPath},{"CodeRoot",Binding.CodeRoot},{"EvidenceRoot",Binding.EvidenceRoot},{"SupervisorSha256",c.SupervisorSha256},{"ProbeSha256",c.ProbeSha256},{"ObservedUtc",Now},{"ExpiresUtc",c.ExpiresUtc},{"BasisSha256",Hash(basis)},{"NoUntrustedSameSidCode",true},{"CredentialsNotShared",true},{"NoOtherLaunchers",true},{"ResidualRiskAccepted",true},{"GlobalSidAbsence","UNKNOWN"}};
+        var trust=new Dictionary<string,object?>{{"Approved",true},{"TrialId",c.TrialId},{"WorkerSid",b.WorkerSid},{"TaskPath",b.TaskPath},{"CodeRoot",b.CodeRoot},{"EvidenceRoot",b.EvidenceRoot},{"SupervisorSha256",c.SupervisorSha256},{"ProbeSha256",c.ProbeSha256},{"ObservedUtc",observed??Now},{"ExpiresUtc",c.ExpiresUtc},{"BasisSha256",Hash(basis)},{"NoUntrustedSameSidCode",true},{"CredentialsNotShared",true},{"NoOtherLaunchers",true},{"ResidualRiskAccepted",true},{"GlobalSidAbsence","UNKNOWN"}};
         var raw=JsonSerializer.SerializeToUtf8Bytes(trust);f.IsolationFiles.Add(c.TrialId+".fake-only-trust.json",raw);f.IsolationFiles.Add(c.TrialId+".fake-only-trust-basis.txt",basis);c.FakeOnlyIsolation!.TrustEvidenceSha256=Hash(raw);return f;
     }
     private static int NativeAdmin(FakeBackend f,string mode,TrialContract c,Guid? instance=null,CancellationToken cancellation=default)

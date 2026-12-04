@@ -65,12 +65,16 @@ try {
         $request=[ordered]@{ToolSha256=''}
         $mode=if($Operation -eq 'Register'){'--register-only'}else{'--start-once'}
         $base=if($Operation -eq 'Register'){'FakeOnlyExecution.v2.register-only'}else{'FakeOnlyExecution.v2'}
+        if ($trial.TrialId -cne 'deef7539de5b4efcb30e062f9b734342') {
+            if ($Operation -ne 'Start' -or !$UseExistingTaskRecovery) {throw 'HOLD_NEW_TRIAL_START_SCOPE'}
+            $base=$trial.TrialId+'.FakeOnlyExecution.v2'
+        }
         $names=@(($trial.TrialId+'.'+$mode.Substring(2)+'.approval.json'),($base+'.sig'),($base+'.json'))
         $store=Join-Path $PSScriptRoot 'OperationStore.cs'
         $adapter=Join-Path $PSScriptRoot 'OperationPreparation.cs'
-        if((Get-FileHash -LiteralPath $store).Hash -cne 'E6781DF18E53B8DF9F7D285EF7C977E602658B2B74488E92316C04EBBA2FA6F5' -or (Get-FileHash -LiteralPath $adapter).Hash -cne '04105BB6E7ECC35FF0827C38037A7BED46E6A20760981ACB427C9612CEB53D26'){throw 'HOLD_OPERATION_ADAPTER_SHA'}
+        if((Get-FileHash -LiteralPath $store).Hash -cne 'E6781DF18E53B8DF9F7D285EF7C977E602658B2B74488E92316C04EBBA2FA6F5' -or (Get-FileHash -LiteralPath $adapter).Hash -cne 'E916DB0A6C4ED9FBAAB354C9F54A6AECB9A5155D97D93CF8B4A6C05851D07781'){throw 'HOLD_OPERATION_ADAPTER_SHA'}
         Add-Type -Path $store,$adapter -CompilerOptions '/define:INSTALLER_SIGNING'
-        $space=[LimitlessV2OperationIssuer20261128+ProductDeploymentPreparation]::new($sid,$request.ToolSha256)
+        $space=[LimitlessV2OperationIssuer20261128+ProductDeploymentPreparation]::new($sid,$request.ToolSha256,$trial.TrialId)
         try {
             $now=[DateTimeOffset]::UtcNow
             $expires=$now.AddMinutes(5)

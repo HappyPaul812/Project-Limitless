@@ -2,6 +2,9 @@
 // ID를 아는 것만으로 실행 권리가 생기지 않습니다. 보호된 계약/신뢰/동작 승인 검증이 모두 필요합니다.
 internal static class NativeTrialPolicy
 {
+    internal static bool IsTrialId(string value)
+        => Guid.TryParseExact(value,"N",out var id) && id != Guid.Empty && id.ToString("N") == value;
+
     internal const string CandidateTrialId = "deef7539de5b4efcb30e062f9b734342";
     // 배포 도구는 여전히 봉인합니다. 시험 실행은 TrialEntryGate와 실제 어댑터의 전체 검증으로 제한됩니다.
     // 이 함수는 배포 전용이며 Main의 무조건 차단으로 사용하지 않습니다. NativeAOT/실행 검증은 별도입니다.
@@ -10,11 +13,13 @@ internal static class NativeTrialPolicy
     internal static void Shape(TrialContract c, string mode, DateTimeOffset now, CurrentFakeOnlyContract.ExecutionWindow? window)
     {
         AdmissionPolicy.Require(window is null ? now <= AdmissionPolicy.Deadline && c.ExpiresUtc > now && c.ExpiresUtc <= AdmissionPolicy.Deadline : window.AllowsTrial(now, c.ExpiresUtc), "TRIAL_TIME_HOLD");
-        ShapeScope(c, mode);
+        bool signedRecoveryStart = window is not null && mode is ("--start-once" or "--supervise");
+        ShapeScope(c, mode, signedRecoveryStart);
     }
-    internal static void ShapeScope(TrialContract c, string mode)
+    internal static void ShapeScope(TrialContract c, string mode, bool signedRecoveryStart = false)
     {
-        AdmissionPolicy.Require(c.Approved && c.TrialId == CandidateTrialId, "TRIAL_ID_NOT_ADMITTED");
+        AdmissionPolicy.Require(c.Approved && (c.TrialId == CandidateTrialId ||
+            signedRecoveryStart && IsTrialId(c.TrialId)), "TRIAL_ID_NOT_ADMITTED");
         AdmissionPolicy.Require(c.FakeOnlyIsolation is { Profile: FakeOnlyPolicy.ProfileName, GlobalSidAbsence: FakeOnlyPolicy.GlobalState } f
             && AdmissionPolicy.Sha(f.TrustEvidenceSha256), "TRIAL_PROFILE_HOLD");
         AdmissionPolicy.Require(c.Scope is { Mode: "FAKE_ONLY", NoIpc: true, NoAi: true, JobSeconds: 90, SupervisorCount: 1, ProbeCount: 1 }, "TRIAL_SCOPE_HOLD");

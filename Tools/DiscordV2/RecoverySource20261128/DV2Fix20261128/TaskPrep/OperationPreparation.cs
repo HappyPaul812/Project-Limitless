@@ -20,9 +20,12 @@ public static partial class LimitlessV2OperationIssuer20261128
         readonly string sid;
         readonly DateTimeOffset start,end;
         readonly string expectedToolSha;
-        public ProductDeploymentPreparation(string sid, string expectedToolSha)
+        readonly string trialId;
+        public ProductDeploymentPreparation(string sid, string expectedToolSha, string trialId)
         {
             this.sid=sid;this.expectedToolSha=expectedToolSha;
+            Need(IsTrialId(trialId),"HOLD_APPROVAL_TRIAL_ID");
+            this.trialId=trialId;
             start=DateTimeOffset.UtcNow;end=start.AddMinutes(5);
             DemandActor(sid,start,end);
             var drive=new DriveInfo(@"C:\");
@@ -115,11 +118,23 @@ public static partial class LimitlessV2OperationIssuer20261128
             finally {LocalFree(descriptor);}
         }
         const string TrialId = "deef7539de5b4efcb30e062f9b734342";
+        static bool IsTrialId(string id) => Guid.TryParseExact(id,"N",out Guid parsed) &&
+            parsed!=Guid.Empty && parsed.ToString("N")==id;
+
+        public static bool IsApprovalFile(string id,string name)
+        {
+            if(!IsTrialId(id))return false;
+            if(id!=TrialId)
+                return name==id+".start-once.approval.json" || name==id+".FakeOnlyExecution.v2.json" ||
+                    name==id+".FakeOnlyExecution.v2.sig";
+            return name==TrialId+".register-only.approval.json" || name==TrialId+".start-once.approval.json" ||
+                name=="FakeOnlyExecution.v2.register-only.json" || name=="FakeOnlyExecution.v2.register-only.sig" ||
+                name=="FakeOnlyExecution.v2.json" || name=="FakeOnlyExecution.v2.sig";
+        }
+
         string ApprovalPath(string name)
         {
-            Need(name==TrialId+".register-only.approval.json" || name==TrialId+".start-once.approval.json" ||
-                name=="FakeOnlyExecution.v2.register-only.json" || name=="FakeOnlyExecution.v2.register-only.sig" ||
-                name=="FakeOnlyExecution.v2.json" || name=="FakeOnlyExecution.v2.sig","HOLD_APPROVAL_FILENAME");
+            Need(IsApprovalFile(trialId,name),"HOLD_APPROVAL_FILENAME");
             return Path.Combine(ApprovalRoot,name);
         }
         public void RequireApprovalAbsent(string name)
