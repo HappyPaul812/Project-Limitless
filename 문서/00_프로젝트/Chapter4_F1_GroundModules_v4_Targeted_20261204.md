@@ -1,0 +1,7 @@
+# Chapter4 F1 지면 모듈 v4 표적 보완 — 2026-12-04
+
+- 대표 직접 발주. [Issue #135 Codex 01c7c653 검수](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7379251069): 풀/석재 변주, 회전 도식, SHA 자기참조 PASS 보호, 전환 점묘 띠만 PARTIAL. 실제 v3 ZIP 380055 bytes SHA b050f2056b0b65b5dfb94a9b04c5944e1fae1e705a793de252563faf678ca093 일치.
+- Soft North/Center/South 128×128 RGBA 3개만 수정. 기존 흙/석재 4px 색면 활용, 전환 중심 구간별 x44~84px 이동, 독립 소규모 4/8px 돌 조각; x24~103 외 변경 0, 기존 외곽 풀 색 픽셀 변경 0, 알파 변경 0. 나머지 타일22 및 참조2 원본 byte 일치. 수정픽셀 N1981/C2001/S1890. 대상 영역의 4px 격자 불일치(기존 풀 제외) 1226/1426/1239→0/0/0. 북→중/중→중/중→남 접합 중심 x64 동일, 경계 행 평균 RGB 절대차 9.900/11.058/11.346→8.650 각각. 실제 반복 배치 시각 비교판 제작; 최종 미술 판정 대기.
+- v3와 동일 10×5 조립, 128PPU, 서→동, 명목 본선 336px(384-24-24), 회전 중심 (384,320), 지름320px 원 및 y352:544 192px 직선 띠 녹색 검출0. 녹색 신규 픽셀0. 엄격한 별도 휴리스틱(G-R>8,G-B>20, 북 y256:288/남 y608:640)으로 외곽 돌출 포함 최소 열별 폭 v3 328→v4 332px, 공통 직선 폭 321→321px. 기존 명목 336px 기준과 구분; 336px 모든 픽셀 실측 PASS 주장 금지. 실제 Collider/Unity/동작 미검증. 기존 승인 외곽 모듈 추가 수정 없음. QA_Targeted.json에 방법·수치 기록.
+- ZIP LIMITLESS_Chapter4_F1_GroundModules_v4_TARGETED_REVIEW_20261204.zip 240235 bytes SHA256 43825a99fec930f97ec8d97f57f61de8e3e3d8805f50b93593c64811a7c3ad36, CRC34/34 Manifest32/32 SHA33/33 PASS, 자기참조0. PNG30(타일25, 참조2, 검수판3), 실제 v3/v4 동일 반복 배치판·1280×720 폭/회전판·v3 승인 도식 KEEP 증거 포함. ZIP 대화 첨부 납품, GitHub 바이너리 업로드 없음.
+- **TARGETED_V4_CANDIDATE / USER_AND_CODEX_REVIEW_PENDING / NOMINAL_336_KEEP / STRICT_FRINGE_NOTE / UNITY_NOT_APPLIED**. 전체 재제작/몬스터/Unity/main/Save/UserData 변경 없음. 기존 #85 HOLD 유지.
