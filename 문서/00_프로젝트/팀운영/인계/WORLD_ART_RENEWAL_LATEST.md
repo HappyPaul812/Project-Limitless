@@ -1,3 +1,13 @@
+# 2026-12-04 / Issue #135 — 저장 슬롯 좌측 일러스트 v4 독립 재제작 후보
+
+- 대표 직접 발주, v3 HOLD 후속. 지정 e19ff88c GitHub 조회 422(원문 미확보), #135 [v3 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7398573059) 및 기존 납품 인계로 보완 기준 확인.
+- main 공식 초상화 5인 실제 PNG 직접 열람: Portrait_Paul.png blob f32d83f0dbee9e5166c3db63b93ab940f9c39011, Portrait_Miel.png bbcd42e1f3a17eca73b4d7884f4f57e1699038e6, Serin_Portrait_InGame.png 9a2534afac1d5469d1f3ed75e886271189b82f02, Portrait_Taeon.png 46e52ebd13012ffba6255862e1a2054afebfd274, Haren/Haren_Portrait.png dbe41d703013e698f05cc61d0d0d7373a5be0524 (Unity/Client/Assets/_Project/Art/Portraits/). 폴·하렌 전투 시트, 세린 필드 시트 직접 대조. 세린 공식은 긴 갈색 머리·황동 헤드폰 청색 보석·붉은 망토·활/화살통, v3의 분홍 머리 정정.
+- 처음부터 독립 생성한 1254×1254 불투명 RGBA Art/SaveSlot_LeftIllustration_v4.png, SHA256 2a8d9698caf1e769d65185c22d1c1977ad6134eabfc073aae80dcf4dec76cf7d. 기존 합성 crop 재사용0, 로고/버튼/우측 UI 없음. 폴 전신·주 바퀴·전륜·발판 경계 내, 세린 갈색 머리/헤드폰/활/화살통. 태온·하렌 하체는 다른 인물에 가려짐. 폴 얼굴·헤어/일부 장비 정확 일치 미확정. 16:9/16:10 모의 배치도, 4:3 제외, 기존 로고 별도 1회 및 Preserve Aspect 제안.
+- 공식 5인 원본은 GitHub connector에서 직접 시각 열람했지만 원본 바이트를 ZIP 제작 환경에 반입 실패. Review/Official_5_Comparison.html은 실제 원본 URL과 신규 PNG를 나란히 표시(인터넷/로컬 원본 선택 필요), Docs/OfficialReferences.json 및 Build_Offline_Comparison.py(공식 원본 Git blob SHA 검증 후 비교 PNG 생성) 포함. **실제 원본 내장 오프라인 비교 PNG 미완료, PARTIAL**. 모의 배치도는 실제 Unity 캡처 아님.
+- ZIP LIMITLESS_SaveSlot_LeftIllustration_v4_REVIEW_20261204.zip, 5238746 bytes, SHA256 09c0e5f39aed5899c39c14859018f7aafa154157db79c8b1a78159d998909b0f. CRC9/9 Manifest7/7 SUMS8/8 PASS. ZIP 대화 납품(바이너리 GitHub 업로드 아님). REVIEW_CANDIDATE_PARTIAL / USER_VISUAL_REVIEW_PENDING / NOT_UNITY_APPLIED. 기존 타이틀/우측 슬롯/스크롤/입력/Save/UserData/#85 HOLD 보호. Unity/제품/main 변경0.
+
+---
+
 # 2026-12-04 / Issue #124 — 누락 아이템 아이콘 5종 오리지널 납품
 
 - 대표 직접 발주 및 [Codex 감사 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7397414691) 확인. 로컬 e20fec4f 직접 조회 422(REMOTE_NOT_PUSHED). main 실제 Art/Monsters/05_MossBeetle/Moss_Beetle_Battle_Final.png blob 8e7be4c80b0ffa2f9e8df81ac2b504fc25295c31, 06_ShadeBat/Shade_Bat_Battle_Final.png 6ec435cd6cd6423d73394c7b3e3e7c81550104df, 07_GraveWight/Grave_Wight_Battle_Final.png 7649dad0f3833b38dfb89d4608a3347690a84719 직접 이미지 열람. 기존 VenomSnakeScale_Original_128_RGBA.png b841a5e7bbfd03632280059834729a301f65bf43, Loot_IceBeetle_IceCarapace.png 660dcd7b9a3246231a526cde62883fd9b14920ec 비교 열람.
