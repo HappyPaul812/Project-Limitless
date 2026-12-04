@@ -18,7 +18,7 @@
 기존 Trial 상태 및 소비 기록은 아래 읽기 전용 명령으로 확인할 수 있습니다. 보호 항목의 존재 여부와 Task·Worker 상태를 출력합니다.
 
 ~~~powershell
-& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\RecoverySource20261128\DV2ExistingTask20261128\Read-FailedStartSidecarState.ps1'
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\Temp\DV2ExistingTask20261128\Read-FailedStartSidecarState.ps1'
 ~~~
 
 기존 Task·Worker, 소비 의도·승인 원장·실패 증거, 기존 봇·아트 감시·OnBoot·Unity·Save 보호. 배치 토큰 재시험 없음. Unity 확인 사항 없음. FAKE_ONLY / NoAi / NoIpc, NO_GO / MANUAL / EXECUTION_HOLD. LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
