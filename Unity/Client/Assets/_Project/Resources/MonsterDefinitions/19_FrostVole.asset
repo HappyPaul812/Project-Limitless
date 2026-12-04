@@ -17,7 +17,11 @@ MonoBehaviour:
   monsterLevel: 17
   baseExperience: 60
   currencyReward: 16
-  lootEntries: []
+  lootEntries:
+  - itemId: material_frost_vole_frosted_fur
+    dropChance: 0.5
+    minCount: 1
+    maxCount: 1
   maxHp: 200
   encounterSupportMonster: {fileID: 0}
   fieldMoveSpeed: 0.8
