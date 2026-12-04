@@ -62,6 +62,8 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
         rsa.ImportSubjectPublicKeyInfo(key,out _);
         recovery=ExistingTaskRecovery.Read(IsolationEvidence,rsa,CurrentFakeOnlyContract.Signer,
             AdmissionBinding.Current,contract,sha,null,Now);
+        ExistingTaskRecovery.RequireCommitted(IsolationEvidence,rsa,CurrentFakeOnlyContract.Signer,contract,sha,recovery,Now);
+        FakeOnlyPolicy.Evidence(contract,Now,IsolationEvidence,signedDeploymentExpiry:recovery.ExpiresUtc);
         var task=Observe() ?? throw new InvalidOperationException("ADMIN_INSPECT_TASK_MISSING");
         NativeTrialPolicy.ShapeScope(contract,"--start-once",signedRecoveryStart:true);
         ExistingTaskRecovery.RequireDisabledTask(recovery,task,contract,AdmissionBinding.Current);
@@ -95,7 +97,11 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
             rsa, CurrentFakeOnlyContract.Signer, AdmissionBinding.Current, Now,
             contract.SupervisorSha256, contract.ProbeSha256, sha,
             ProtectedDeployment.Hash(Approval(mode,contract.TrialId)));
-        if (newTrial) ExistingTaskRecovery.RequireWindow(recovery!,window);
+        if (newTrial)
+        {
+            ExistingTaskRecovery.RequireWindow(recovery!,window);
+            ExistingTaskRecovery.RequireCommitted(IsolationEvidence,rsa,CurrentFakeOnlyContract.Signer,contract,sha,recovery!,Now);
+        }
         return window;
     }
     public void Preflight(TrialContract contract,bool cleanup)

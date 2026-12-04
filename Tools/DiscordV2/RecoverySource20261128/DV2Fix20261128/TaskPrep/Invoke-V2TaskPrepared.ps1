@@ -82,8 +82,8 @@ if($UseExistingTaskRecovery){
         if((Get-FileHash -LiteralPath $recoveryReader).Hash -cne '2D0B7B7ED7F11C208B783D13758907399AC22C6A8C27BD1139618654429C8023'){throw 'HOLD_EXISTING_TASK_RECOVERY_READER_PIN'}
         $recovery=& $recoveryReader
     } else {
-        if($Mode -ne 'Inspect'){throw 'HOLD_V2_ROTATION_COMMIT_READER_REQUIRED'}
-        $recovery=& $readV2Recovery
+        $recoveryReader=$readV2Recovery
+        $recovery=& $recoveryReader
     }
     if(!$recovery.RecoveryReady -or $recovery.CurrentTrialSha -cne $sha){throw 'HOLD_EXISTING_TASK_RECOVERY_WRAPPER_BINDING'}
     $taskArgumentSha=$recovery.PriorTrialSha
@@ -124,7 +124,7 @@ if ($Mode -eq 'Inspect') {
     [ordered]@{WindowsUtc=$now.ToString('o');TrialExpiresUtc=$expiry.ToUniversalTime().ToString('o');TrustUntilUtc=$trustUntil.ToUniversalTime().ToString('o')
         TrialAndTrustLive=$live;WorkerDisabled=!$worker.Enabled;TaskPresent=($null -ne $task);Task=$registered
         SchedulerLastTaskResult=if($task){$task.LastTaskResult}else{$null}
-        ExistingTaskRecoveryVerified=($null -ne $recovery);ExistingTaskRecoveryExpiresUtc=if($recovery){$recovery.ExpiresUtc}else{$null}
+        ExistingTaskRecoveryVerified=($null -ne $recovery);CommittedTrialSha=if($recovery -and $trial.TrialId -cne 'deef7539de5b4efcb30e062f9b734342'){$sha}else{$null};ExistingTaskRecoveryExpiresUtc=if($recovery){$recovery.ExpiresUtc}else{$null}
         Evidence=$evidenceStatus;Completion=$completion;RemainingProductProcesses=$matching;UnresolvedProcessPaths=$unresolved
         EffectiveBatchToken='NOT_TESTED_BY_THIS_COMMAND'} | ConvertTo-Json -Depth 6
     return

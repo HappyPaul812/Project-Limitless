@@ -111,6 +111,50 @@ internal static partial class AdmissionTests
         return failed==0 && passed>0 ? 0 : 1;
     }
 
+    private static int RotationCommitDelta()
+    {
+        Test("rotation-verified-plan-and-marker-required",()=>
+        {
+            using var f=new RotationFixture();
+            var recovery=f.Recover(f.PriorSha);
+            string toolSha=new('c',64);
+            var plan=new Dictionary<string,object>
+            {
+                ["Profile"]="DISCORD_V2_PROTECTED_TRIAL_ROTATION_V1",["NextId"]=f.Next.TrialId,
+                ["WorkerSid"]=f.Scope.WorkerSid,["TaskPath"]=f.Scope.TaskPath,
+                ["TaskArgumentSha"]=f.PriorSha,["TaskFingerprintSha"]=f.Fingerprint,
+                ["IssuedUtc"]=f.Clock.AddMinutes(-1).ToString("o"),["ExpiresUtc"]=f.Clock.AddMinutes(3).ToString("o"),
+                ["Next"]=new Dictionary<string,string>
+                {
+                    ["TrialContract.json"]=f.NextSha,["Supervisor.exe"]=f.Next.SupervisorSha256,
+                    ["Limitless.DeploymentAdmin.exe"]=toolSha
+                }
+            };
+            string name=f.Next.TrialId+".TrialRotation";
+            byte[] raw=JsonSerializer.SerializeToUtf8Bytes(plan);
+            byte[] sig=f.Key.SignData(raw,HashAlgorithmName.SHA256,RSASignaturePadding.Pss);
+            var files=new Dictionary<string,byte[]>{{name+".plan.json",raw},{name+".plan.sig",sig}};
+            void Marker(DateTimeOffset at,string hash)
+                => files[name+".commit"]=System.Text.Encoding.ASCII.GetBytes($"{hash}\n{at:o}\n");
+            void Read(string image)
+                => ExistingTaskRecovery.RequireCommitted((leaf,_)=>files[leaf],f.Key,Hash(f.Key.ExportSubjectPublicKeyInfo()),
+                    f.Next,f.NextSha,recovery,f.Clock,image);
+            Reject(()=>Read(toolSha));
+            Marker(f.Clock,Hash(raw));
+            Read(toolSha);
+            Reject(()=>Read(new string('d',64)),"TRIAL_ROTATION_PLAN_BINDING");
+            Marker(f.Clock,new string('d',64));
+            Reject(()=>Read(toolSha),"TRIAL_ROTATION_COMMIT_BINDING");
+            Marker(f.Clock.AddMinutes(-2),Hash(raw));
+            Reject(()=>Read(toolSha),"TRIAL_ROTATION_COMMIT_WINDOW");
+            Marker(f.Clock,Hash(raw));
+            sig[0]^=1;
+            Reject(()=>Read(toolSha),"TRIAL_ROTATION_PLAN_SIGNATURE");
+        });
+        Console.WriteLine($"ROTATION_COMMIT_GATE: {passed} PASS / {failed} FAIL");
+        return failed==0 && passed>0 ? 0 : 1;
+    }
+
     private static int TrialRotationDelta()
     {
         Test("rotation-signed-new-trial-controller-worker-job-and-disabled",()=>

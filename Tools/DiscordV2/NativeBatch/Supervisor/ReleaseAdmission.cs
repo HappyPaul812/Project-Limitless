@@ -65,7 +65,12 @@ internal sealed class ReleaseAdmission : IDisposable
                 ReadTrust(executionName+".sig",4096), signer, CurrentFakeOnlyContract.Signer,
                 AdmissionBinding.Current, DateTimeOffset.UtcNow, Contract.SupervisorSha256, Contract.ProbeSha256,
                 contractSha, Hash(operationRaw));
-            if (newTrial) ExistingTaskRecovery.RequireWindow(recovery!,executionWindow);
+            if (newTrial)
+            {
+                ExistingTaskRecovery.RequireWindow(recovery!,executionWindow);
+                ExistingTaskRecovery.RequireCommitted(ReadTrust,signer,CurrentFakeOnlyContract.Signer,
+                    Contract,contractSha,recovery!,DateTimeOffset.UtcNow);
+            }
         }
         AdmissionPolicy.Contract(raw,DateTimeOffset.UtcNow,AdmissionBinding.Current,window:executionWindow);
         NativeTrialPolicy.Shape(Contract,"--supervise",DateTimeOffset.UtcNow,executionWindow);

@@ -26,6 +26,50 @@ internal static class ExistingTaskRecovery
             binding,current,currentSha,taskArgumentSha,now);
     }
 
+    // 새 Trial은 서명 패키지만으로 활성화되지 않습니다. 동일 패키지의 보호 완료 기록을 요구합니다.
+    internal static void RequireCommitted(Func<string,int,byte[]> read, RSA signer, string expectedSigner,
+        TrialContract current, string sha, Verified recovery, DateTimeOffset now, string? toolSha=null)
+    {
+        string name=current.TrialId+".TrialRotation";
+        byte[] plan=read(name+".plan.json",8192);
+        byte[] signature=read(name+".plan.sig",4096);
+        AdmissionPolicy.Require(signature.Length==signer.KeySize/8 &&
+            ProtectedDeployment.Hash(signer.ExportSubjectPublicKeyInfo())==expectedSigner &&
+            signer.VerifyData(plan,signature,HashAlgorithmName.SHA256,RSASignaturePadding.Pss),
+            "TRIAL_ROTATION_PLAN_SIGNATURE");
+        static Dictionary<string,JsonElement> Fields(JsonElement element)
+        {
+            AdmissionPolicy.Require(element.ValueKind==JsonValueKind.Object,"TRIAL_ROTATION_FIELDS");
+            var fields=new Dictionary<string,JsonElement>(StringComparer.Ordinal);
+            foreach(var entry in element.EnumerateObject())
+                AdmissionPolicy.Require(fields.TryAdd(entry.Name,entry.Value),"TRIAL_ROTATION_FIELDS");
+            return fields;
+        }
+
+        using var doc=JsonDocument.Parse(plan);
+        var root=Fields(doc.RootElement);
+        var next=Fields(root["Next"]);
+        string Value(string key)=>root[key].GetString()??"";
+        AdmissionPolicy.Require(Value("Profile")=="DISCORD_V2_PROTECTED_TRIAL_ROTATION_V1" &&
+            Value("NextId")==current.TrialId && Value("WorkerSid")==current.Scope?.WorkerSid &&
+            Value("TaskPath")==current.Scope?.TaskPath && Value("TaskArgumentSha")==recovery.PriorTrialSha &&
+            Value("TaskFingerprintSha")==recovery.Receipt.Fingerprint &&
+            next["TrialContract.json"].GetString()==sha &&
+            next["Supervisor.exe"].GetString()==current.SupervisorSha256 &&
+            (toolSha is null || next["Limitless.DeploymentAdmin.exe"].GetString()==toolSha),
+            "TRIAL_ROTATION_PLAN_BINDING");
+        string marker=System.Text.Encoding.ASCII.GetString(read(name+".commit",256));
+        string[] lines=marker.Split('\n');
+        AdmissionPolicy.Require(lines.Length==3 && lines[0]==ProtectedDeployment.Hash(plan) && lines[2]=="",
+            "TRIAL_ROTATION_COMMIT_BINDING");
+        var issued=DateTimeOffset.ParseExact(Value("IssuedUtc"),"o",CultureInfo.InvariantCulture);
+        var expiry=DateTimeOffset.ParseExact(Value("ExpiresUtc"),"o",CultureInfo.InvariantCulture);
+        var committed=DateTimeOffset.ParseExact(lines[1],"o",CultureInfo.InvariantCulture);
+        AdmissionPolicy.Require(issued.Offset==TimeSpan.Zero && expiry.Offset==TimeSpan.Zero &&
+            committed.Offset==TimeSpan.Zero && issued<=committed && committed<expiry && committed<=now &&
+            expiry-issued<=TimeSpan.FromMinutes(5),"TRIAL_ROTATION_COMMIT_WINDOW");
+    }
+
     internal static void RequireDisabledTask(Verified recovery, TaskObservation task, TrialContract contract, AdmissionBinding binding)
     {
         AdmissionPolicy.Require(!task.Enabled && task.Instances.Length==0 &&

@@ -39,14 +39,29 @@ try {
         if(!$key -or !$public -or (Sha $cert.RawData) -cne '7dba5310d6ded0035595e5e7ab8b8b73422f2925b49c633426995c322940672c' -or
             (Sha ($public.ExportSubjectPublicKeyInfo())) -cne '2a6d0a7d31e7642df209b6cbe12fa628500663f540eb6bd557cac2aca2d31f7c' -or
             (Get-Date) -lt $cert.NotBefore -or (Get-Date) -ge $cert.NotAfter){throw 'HOLD_OPERATION_ISSUER_PIN'}
-        $renewalLoader=Join-Path $PSScriptRoot '../TrialRenewal/Load-TrialRenewalTools.ps1'
-        if((Get-FileHash -LiteralPath $renewalLoader).Hash -cne 'B8C1F647BC5DC3A9DE40D357B2335094881CC5BA73F60F66BB9BDFBB3DF5432D'){throw 'HOLD_RENEWAL_LOADER_SHA'}
-        . $renewalLoader
-        $renewalSession=Open-ApprovedTrialRenewalStore
-        try {
-            if(!$renewalSession.Binding.WorkerDisabled){throw 'HOLD_OPERATION_WORKER_ENABLED'}
-            $head=Resolve-ProtectedTrialHead $renewalSession.Store $renewalSession.Binding $public $trialRenewalSpki ([DateTimeOffset]::UtcNow)
-        } finally {$renewalSession.Store.Dispose()}
+        if ($ready.CommittedTrialSha) {
+            if ($Operation -ne 'Start' -or !$UseExistingTaskRecovery -or
+                $ready.CommittedTrialSha -cnotmatch '^[a-f0-9]{64}$'){throw 'HOLD_COMMITTED_TRIAL_SCOPE'}
+            $policy=Join-Path $PSScriptRoot '../../../TrialRenewal/TrialRenewalPolicy.ps1'
+            if((Get-FileHash -LiteralPath $policy).Hash -cne 'A2DEB8D60733D753A44CC8AEC7AF68BEDC6107DD22645F037226D3079CE558C2'){throw 'HOLD_COMMITTED_TRIAL_POLICY_PIN'}
+            . $policy
+            $trialRaw=[IO.File]::ReadAllBytes((Join-Path $code 'TrialContract.json'))
+            if((Sha $trialRaw) -cne $ready.CommittedTrialSha){throw 'HOLD_COMMITTED_TRIAL_HEAD_CHANGED'}
+            $nextTrial=Read-TrialRenewalJson $trialRaw
+            if ($nextTrial.TrialId -cnotmatch '^(?!0{32}$)[a-f0-9]{32}$'){throw 'HOLD_COMMITTED_TRIAL_ID'}
+            $trustRaw=[IO.File]::ReadAllBytes((Join-Path $code ($nextTrial.TrialId+'.fake-only-trust.json')))
+            if((Sha $trustRaw) -cne $nextTrial.FakeOnlyIsolation.TrustEvidenceSha256){throw 'HOLD_COMMITTED_TRIAL_TRUST_CHANGED'}
+            $head=[pscustomobject]@{TrialSha=$ready.CommittedTrialSha;Trial=$nextTrial;Trust=(Read-TrialRenewalJson $trustRaw)}
+        } else {
+            $renewalLoader=Join-Path $PSScriptRoot '../TrialRenewal/Load-TrialRenewalTools.ps1'
+            if((Get-FileHash -LiteralPath $renewalLoader).Hash -cne 'B8C1F647BC5DC3A9DE40D357B2335094881CC5BA73F60F66BB9BDFBB3DF5432D'){throw 'HOLD_RENEWAL_LOADER_SHA'}
+            . $renewalLoader
+            $renewalSession=Open-ApprovedTrialRenewalStore
+            try {
+                if(!$renewalSession.Binding.WorkerDisabled){throw 'HOLD_OPERATION_WORKER_ENABLED'}
+                $head=Resolve-ProtectedTrialHead $renewalSession.Store $renewalSession.Binding $public $trialRenewalSpki ([DateTimeOffset]::UtcNow)
+            } finally {$renewalSession.Store.Dispose()}
+        }
         $trialSha=$head.TrialSha
         $trial=$head.Trial
         $deadline=Read-TrialRenewalUtc $head.Trial.ExpiresUtc
@@ -56,7 +71,8 @@ try {
         if($observedDeadline -lt $deadline){$deadline=$observedDeadline}
         if($UseExistingTaskRecovery){
             $liveRecovery=(& (Join-Path $PSScriptRoot 'Invoke-V2TaskPrepared.ps1') -Mode Inspect -UseExistingTaskRecovery) | ConvertFrom-Json
-            if(!$liveRecovery.ExistingTaskRecoveryVerified -or !$liveRecovery.Task.ProtectedActionMatch){
+            if(!$liveRecovery.ExistingTaskRecoveryVerified -or !$liveRecovery.Task.ProtectedActionMatch -or
+                ($ready.CommittedTrialSha -and $liveRecovery.CommittedTrialSha -cne $trialSha)){
                 throw 'HOLD_EXISTING_TASK_RECOVERY_ISSUE_STATE'
             }
             $recoveryEnd=([DateTimeOffset]$liveRecovery.ExistingTaskRecoveryExpiresUtc).ToUniversalTime()

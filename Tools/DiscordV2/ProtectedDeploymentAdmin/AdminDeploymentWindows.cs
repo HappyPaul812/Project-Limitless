@@ -104,7 +104,7 @@ internal sealed class AdminDeploymentWindows : IDeploymentHost,IDisposable
     {
         EnsureAdmin();
         AdmissionPolicy.Require(AdminController.IsMode(mode),"SIDECAR_OPERATION");
-        _=ObserveActor();
+        var actor=ObserveActor();
         PinLedger();
         var trialPath=Path.Combine(binding.CodeRoot,"TrialContract.json");
         var trial=ReadProtected(trialPath,4096);
@@ -153,6 +153,8 @@ internal sealed class AdminDeploymentWindows : IDeploymentHost,IDisposable
                 var recovery = ExistingTaskRecovery.Read((file,limit)=>ReadProtected(Path.Combine(binding.CodeRoot,file),limit),
                     signer,CurrentFakeOnlyContract.Signer,binding,contract,trialSha,null,now);
                 ExistingTaskRecovery.RequireWindow(recovery,window);
+                ExistingTaskRecovery.RequireCommitted((file,limit)=>ReadProtected(Path.Combine(binding.CodeRoot,file),limit),
+                    signer,CurrentFakeOnlyContract.Signer,contract,trialSha,recovery,now,actor.ToolSha256);
             }
             AdmissionPolicy.Contract(trial,now,binding,window:window);
             NativeTrialPolicy.Shape(contract,mode,now,window);
