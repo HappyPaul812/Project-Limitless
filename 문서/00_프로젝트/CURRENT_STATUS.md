@@ -1,3 +1,7 @@
+## 2026-12-04 · 캐릭터 선택과 Chapter 1–3 아이템 감사
+
+로컬 UI 제품 `75453842`, 승인 석판 Sprite 연결 `7dc644f4`. 선택 화면과 공용 설정 버튼 보완, 30개 ItemDefinition과 탈렌트 감사, 리뉴얼 발주 5종. Unity 6000.6.5f1 오프스크린 표적 143 PASS. 실제 GameView에서 두 화면비와 물리 입력을 확인하고, 남은 5종은 리뉴얼 발주가 필요합니다. 개인 Save 및 #85 HOLD 보호. [표적 검증과 비교판](Slot_UI_Item_Targeted_QA_20261204.md) · [아이템 대조표](Item_Sprite_Audit_20261204.md).
+
 ## 2026-12-03 · 승인 제품 일일 마감
 
 타이틀·저장 슬롯 제품 417778a9, 월드 HUD 전체 리뉴얼 ebbd9362, Main21 마차 Clearance v4 6bee3b4b를 승인 통합 대상으로 확정했습니다. Unity 6000.6.5f1과 #85 HOLD 유지. Chapter4 F1 지면 v3는 PARTIAL이며 검수 문서만 보존합니다. 원격 수신·로컬 동기화 최종 SHA 및 보호 검증은 마감 Issue에 기록합니다.

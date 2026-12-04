@@ -1,3 +1,9 @@
+## 2026-12-04 · 캐릭터 선택 UI 및 아이템 Sprite
+
+- 기준 `b30b2f38`. `codex/slot-item-audit-20261204`의 UI `75453842`, 석판 `7dc644f4` 로컬 제품. `LOCAL_COMMITTED / REMOTE_NOT_PUSHED`.
+- Unity 6000.6.5f1 오프스크린 표적 143 PASS. 16:9·4:3, 5번 슬롯, F10, 다섯 길의 미리보기 및 문장, 인벤토리·구매·판매와 전투 보상 확인. 실제 GameView와 물리 입력은 미확인.
+- 30개 ItemDefinition과 탈렌트 점검. 석판 승인 원화 연결, 리뉴얼 발주 5종. #85 HOLD와 개인 Save/UserData 보호. [검증 및 보호](../../Slot_UI_Item_Targeted_QA_20261204.md) · [품목별 대조표](../../Item_Sprite_Audit_20261204.md).
+
 ## 2026-12-03 · 승인 제품 일일 마감
 
 타이틀·저장 슬롯 제품 417778a9, 월드 HUD 전체 리뉴얼 ebbd9362, Main21 마차 Clearance v4 6bee3b4b를 승인 통합 대상으로 확정했습니다. Unity 6000.6.5f1과 #85 HOLD 유지. Chapter4 F1 지면 v3는 PARTIAL이며 검수 문서만 보존합니다. 원격 수신·로컬 동기화 최종 SHA 및 보호 검증은 마감 Issue에 기록합니다.
