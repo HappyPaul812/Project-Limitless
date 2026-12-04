@@ -1,0 +1,7 @@
+# Chapter4 F1 마력 가로등 v2 납품 무결성 수정 — 2026-12-04
+
+- 대표 발주 및 [Codex 86f1de8b 검수 보고](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7399603261) 확인. 정상/고장 단독 시각 및 북측 표본 오프라인 배치 PASS 보호. Manifest 자기 항목의 이전 크기/해시 불일치만 수정.
+- 원본 ZIP 277199 bytes SHA256 38bae34391385671d6949ae2b1843d8c0f99f5156ec1c6c00a0eb89e48cd8fdf 일치. 실제 원본 압축 해제→Manifest 파일 목록에서 Manifest.json 및 SHA256SUMS.txt 제외→실제 payload7 크기/해시 재계산→Manifest 확정→Manifest 포함 SHA256 목록8 생성(SHA256SUMS 자체 제외). 재포장 후 재개봉 검사.
+- 변경 파일 정확히 Manifest.json 및 SHA256SUMS.txt 2개. 기타 payload7/7 byte KEEP, PNG6/6 byte KEEP(가로등2, 참조2, 검수판2). 정상 SHA256 977b21335be3e4777e533adc52f69676841d48492c129b88eb879cb54445ed7c, 고장 SHA256 e32c460a89dbc1ca1b14ea56a9114e0f5b7fad28cb7a49d0c8b728279ec84568. 기존 미술/배치/PPU/피벗 메타 변경0. 원래 비교판도 그대로 보존; Codex PASS는 별도 북측 표본 오프라인 배치에 해당하며 실제 Collider/피벗 접지/이동/조명은 미검증.
+- ZIP LIMITLESS_Chapter4_F1_MagicStreetLamps_v2_TARGETED_REVIEW_20261204.zip, 277140 bytes, SHA256 779f8abc4fa2ca29bf1af11dd4370dfcd6a13d01d32a20532f68cf8613cb2bf8. CRC9/9, Manifest7/7, SHA8/8, PNG verify/decode6/6 PASS. 자기 참조/순환 없음. 대화 첨부 납품, GitHub에는 문서만 기록.
+- **INTEGRITY_REPACK_PASS / ART_BYTE_KEEP / CODEX_TARGETED_RECHECK_PENDING / UNITY_NOT_APPLIED**. 가로등 재제작, 지면v4, 전체 맵, main, Unity, 개인 Save/UserData 변경0. #85 HOLD 유지.
