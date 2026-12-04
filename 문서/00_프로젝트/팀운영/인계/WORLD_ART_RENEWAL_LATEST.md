@@ -1,3 +1,12 @@
+# 2026-12-04 / Issue #124 — 누락 아이템 아이콘 5종 오리지널 납품
+
+- 대표 직접 발주 및 [Codex 감사 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7397414691) 확인. 로컬 e20fec4f 직접 조회 422(REMOTE_NOT_PUSHED). main 실제 Art/Monsters/05_MossBeetle/Moss_Beetle_Battle_Final.png blob 8e7be4c80b0ffa2f9e8df81ac2b504fc25295c31, 06_ShadeBat/Shade_Bat_Battle_Final.png 6ec435cd6cd6423d73394c7b3e3e7c81550104df, 07_GraveWight/Grave_Wight_Battle_Final.png 7649dad0f3833b38dfb89d4608a3347690a84719 직접 이미지 열람. 기존 VenomSnakeScale_Original_128_RGBA.png b841a5e7bbfd03632280059834729a301f65bf43, Loot_IceBeetle_IceCarapace.png 660dcd7b9a3246231a526cde62883fd9b14920ec 비교 열람.
+- 독립 128×128 투명 RGBA 신규5: material_moss_beetle_shell(갈색 겹갑각·이끼·흰 꽃), material_shade_bat_wing(자주색 막·검푸른 뼈대), material_grave_wight_fragment(뼈·낡은 갑옷·천 조각 해석안), thaw_ointment(열린 연고 단지), warm_fish_cake_soup(어묵·국물·수증기). 새 생성 시트 분리/알파 정리/비율 유지 축소. 기존 몬스터 재작화·트레이스 없음. 각 실제 PNG SHA256/원화 출처는 Manifest. 128/50/40/30px 실제 크기 비교판 및 50/30 이진 실루엣 비교판 포함.
+- ZIP `LIMITLESS_ItemIcons_Missing5_Original_20261204.zip` 322127 bytes SHA256 `98395ba9c3558ee669579636b18d309ae2757f800010d8349c4dcf82c42d59ad`. CRC10/10, Manifest8/8, SUMS9/9, PNG7/7 decode PASS, Art5/5 규격·alpha min0/max255 및 경계 여백 PASS. Manifest 자기/SUMS 제외, SUMS에 최종 Manifest 포함. 대화 납품, GitHub 바이너리 미업로드.
+- USER_REVIEW_PENDING / OFFLINE_QA_PASS / NOT_UNITY_APPLIED. 30px 세부 질감 감소, 실제 제품 Canvas/상점/인벤토리 검수 및 화풍 승인 별도. 기존 ID/가격/드롭률/효과/원화/Save/UserData/#85 HOLD 보호. Unity 실행/제품/main 변경0.
+
+---
+
 # 2026-12-04 / Issue #135 — 저장 슬롯 좌측 일러스트 v3 대표 선택 및 독립 부품 납품
 
 - 기존 휠체어 v1/v2 좌측 일러스트 미승인 및 전면 재제작 발주. 대표 최종 선택: 분홍 머리 세린 헤드폰, 금발 미엘 치유사(휠체어 없음), 하렌 바이저, 태온 수호자, 폴 안경 없는 휠체어 마도사. 최종 선택 이미지에서 좌측 그림만 추출, 제품 PNG에 오른쪽 UI/하단 버튼 없음. 원본 crop (0,0)-(789,854), 789×854 RGBA, SHA256 ca05478fc7f5d91853526219c0cbb7bfa5fa5b91775406362628ebc31c5f7c54. crop 내부 RGB 원본 일치, 추가 재작화/비율 왜곡 없음. 원안에서 휠체어 일부가 화면 우측/하단 경계에 닿는 한계는 유지.
