@@ -1,3 +1,8 @@
+## 2026-12-04 · 저장 슬롯 v3, F1 v4 및 북부 전리품
+
+- 기준 `e20fec4f`, 로컬 브랜치 `codex/integrated-art-loot-20261204`. `295e2816`에서 정식 서리들쥐와 Main22 별도 정의에 승인 털뭉치 50%·1개를 각각 한 번 연결. 설원족제비 본체 정의 미등록으로 지급 연결 보류.
+- 슬롯 v3 원본 잘림·외형 차이로 HOLD. F1 v4 전환 개선, 명목 336px와 실제 열 최소 332px 구분, 1.5 WU 띠와 2.5 WU 회전 도식 확보. 제품 아트 변경 없음. [통합 검수](../../Integrated_SlotV3_F1V4_Loot_QA_20261204.md).
+
 ## 2026-12-04 · 캐릭터 선택 UI 및 아이템 Sprite
 
 - 기준 `b30b2f38`. `codex/slot-item-audit-20261204`의 UI `75453842`, 석판 `7dc644f4` 로컬 제품. `LOCAL_COMMITTED / REMOTE_NOT_PUSHED`.
