@@ -26,6 +26,13 @@ internal static class ExistingTaskRecovery
             binding,current,currentSha,taskArgumentSha,now);
     }
 
+    internal static void RequireDisabledTask(Verified recovery, TaskObservation task, TrialContract contract, AdmissionBinding binding)
+    {
+        AdmissionPolicy.Require(!task.Enabled && task.Instances.Length==0 &&
+            TaskPolicy.ValidateRecovered(task,contract,recovery.PriorTrialSha,binding,priorTrialId:recovery.PriorTrialId)
+                ==recovery.Receipt.Fingerprint, "ADMIN_INSPECT_TASK_BINDING");
+    }
+
     internal static void RequireWindow(Verified recovery, CurrentFakeOnlyContract.ExecutionWindow window)
         => AdmissionPolicy.Require(window.Expires <= recovery.ExpiresUtc, "TASK_RECOVERY_EXECUTION_WINDOW");
 

@@ -36,12 +36,40 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
         using var backend=new AdminWindows(args[4]);
         backend.PinTree(Native.CodeRoot,false);backend.PinTree(Native.EvidenceRoot,true);
         byte[] raw=backend.Read(args[2],4096,false);
+        if (args[0] == "--inspect-recovery") return backend.InspectRecovery(raw,args[4]);
         backend.SignedOperationWindow = backend.ReadSignedOperationWindow(args[0], raw, args[4]);
         using var cancel=new CancellationTokenSource();
         ConsoleCancelEventHandler handler=(_,e)=>{e.Cancel=true;cancel.Cancel();};Console.CancelKeyPress+=handler;
         try{return AdminController.ExecuteNative(args[0],raw,args[4],AdmissionBinding.Current,backend,instance,cancel.Token);}
         finally{Console.CancelKeyPress-=handler;}
     }
+    private int InspectRecovery(byte[] raw, string sha)
+    {
+        AdmissionPolicy.Require(ProtectedDeployment.Hash(raw)==sha,"ADMIN_INSPECT_TRIAL_SHA");
+        var contract = System.Text.Json.JsonSerializer.Deserialize(raw,ContractJson.Default.TrialContract)
+            ?? throw new InvalidOperationException("CONTRACT_NULL");
+        AdmissionPolicy.Require(contract.TrialId != NativeTrialPolicy.CandidateTrialId &&
+            NativeTrialPolicy.IsTrialId(contract.TrialId),"ADMIN_INSPECT_NEW_TRIAL_ONLY");
+        string supervisor=Path.Combine(Native.CodeRoot,"Supervisor.exe");
+        string probe=Path.Combine(Native.CodeRoot,"Probe.exe");
+        AdmissionPolicy.Require(Environment.ProcessPath==supervisor && FileHash(supervisor)==contract.SupervisorSha256 &&
+            FileHash(probe)==contract.ProbeSha256,"ADMIN_IMAGE_SHA");
+        byte[] key=ProductAuthenticode.VerifyAuthenticode(Pin(supervisor,false),supervisor,
+            ProductAuthenticode.ApprovedCertificateSha,CurrentFakeOnlyContract.Signer);
+        ProductAuthenticode.VerifyAuthenticode(Pin(probe,false),probe,
+            ProductAuthenticode.ApprovedCertificateSha,CurrentFakeOnlyContract.Signer);
+        using var rsa=RSA.Create();
+        rsa.ImportSubjectPublicKeyInfo(key,out _);
+        recovery=ExistingTaskRecovery.Read(IsolationEvidence,rsa,CurrentFakeOnlyContract.Signer,
+            AdmissionBinding.Current,contract,sha,null,Now);
+        var task=Observe() ?? throw new InvalidOperationException("ADMIN_INSPECT_TASK_MISSING");
+        NativeTrialPolicy.ShapeScope(contract,"--start-once",signedRecoveryStart:true);
+        ExistingTaskRecovery.RequireDisabledTask(recovery,task,contract,AdmissionBinding.Current);
+        Console.WriteLine(recovery.PriorTrialSha);
+        Console.WriteLine(recovery.ExpiresUtc.ToString("o",System.Globalization.CultureInfo.InvariantCulture));
+        return 0;
+    }
+
     private CurrentFakeOnlyContract.ExecutionWindow ReadSignedOperationWindow(string mode, byte[] raw, string sha)
     {
         AdmissionPolicy.Require(ProtectedDeployment.Hash(raw) == sha, "ADMIN_EXECUTION_TRIAL_SHA");

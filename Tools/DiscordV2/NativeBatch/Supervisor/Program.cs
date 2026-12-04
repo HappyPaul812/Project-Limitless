@@ -74,6 +74,11 @@ internal static class Program
             Console.Error.WriteLine(AdminController.StartError("CONTROLLER", error));
             return 70;
         }
+        catch (Exception error) when (args.Length > 0 && args[0] == "--inspect-recovery")
+        {
+            Console.Error.WriteLine($"HOLD_RECOVERY_INSPECTION_HRESULT_0x{unchecked((uint)error.HResult):X8}");
+            return 70;
+        }
         catch { return 70; }
     }
     private static void DurableNew(string path, byte[] bytes)

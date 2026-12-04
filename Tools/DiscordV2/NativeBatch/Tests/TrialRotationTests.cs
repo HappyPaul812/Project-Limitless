@@ -88,6 +88,29 @@ internal static partial class AdmissionTests
         public void Dispose()=>Key.Dispose();
     }
 
+    private static int RotationReadbackDelta()
+    {
+        Test("rotation-recovery-readback-only-and-prior-fingerprint",()=>
+        {
+            using var f = new RotationFixture();
+            int route = TrialEntryGate.Dispatch(["--inspect-recovery","--contract",
+                Path.Combine(f.Scope.CodeRoot,"TrialContract.json"),"--contract-sha",f.NextSha],f.Scope,
+                ()=>
+                {
+                    var recovery=f.Recover(f.PriorSha);
+                    ExistingTaskRecovery.RequireDisabledTask(recovery,f.Backend.Observe()!,f.Next,f.Scope);
+                    Reject(()=>ExistingTaskRecovery.RequireDisabledTask(recovery,f.Backend.Observe()! with { Enabled=true },f.Next,f.Scope),
+                        "ADMIN_INSPECT_TASK_BINDING");
+                    Reject(()=>ExistingTaskRecovery.RequireDisabledTask(recovery with
+                        { PriorTrialId=f.Next.TrialId },f.Backend.Observe()!,f.Next,f.Scope),"TASK_TRIAL_ID");
+                    return 12;
+                },()=>throw new Exception("WRONG_ROUTE"));
+            Check(route==12 && f.Backend.Records.Count==0 && f.Backend.RunCalls==0 && f.Backend.EnableCalls==0);
+        });
+        Console.WriteLine($"ROTATION_READBACK: {passed} PASS / {failed} FAIL; WINDOWS_MUTATIONS=0");
+        return failed==0 && passed>0 ? 0 : 1;
+    }
+
     private static int TrialRotationDelta()
     {
         Test("rotation-signed-new-trial-controller-worker-job-and-disabled",()=>

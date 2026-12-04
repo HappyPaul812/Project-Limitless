@@ -28,6 +28,7 @@ internal static partial class AdmissionTests
     {
         if(args.FirstOrDefault()=="--windows-boundary")return WindowsBoundaryTests.Run(args.Skip(1).ToArray());
         if(args.FirstOrDefault()=="--windows-handle-peer")return WindowsBoundaryTests.Peer(args.Skip(1).ToArray());
+        if(args is ["--trial-rotation-readback"])return RotationReadbackDelta();
         if(args is ["--trial-rotation-delta"])return TrialRotationDelta();
         if(args is ["--entry-gate-delta"])return EntryGateDelta();
         if(args is ["--restricted-gate-delta"])return RestrictedGateDelta();

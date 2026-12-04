@@ -54,9 +54,37 @@ $recovery=$null
 $taskArgumentSha=$sha
 if($UseExistingTaskRecovery){
     if($Mode -eq 'Register' -or !$task -or $worker.Enabled){throw 'HOLD_EXISTING_TASK_RECOVERY_WRAPPER_STATE'}
-    $recoveryReader='F:\study\codex\Project-Limitless\Temp\DV2ExistingTask20261128\Migration\Read-ExistingTaskRecoveryReady.ps1'
-    if((Get-FileHash -LiteralPath $recoveryReader).Hash -cne '2D0B7B7ED7F11C208B783D13758907399AC22C6A8C27BD1139618654429C8023'){throw 'HOLD_EXISTING_TASK_RECOVERY_READER_PIN'}
-    $recovery=& $recoveryReader
+    $readV2Recovery={
+        $image=[IO.File]::Open($supervisor,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+        try {
+            $signed=Get-AuthenticodeSignature -LiteralPath $supervisor
+            if($signed.Status -ne 'Valid' -or !$signed.SignerCertificate -or
+                [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($signed.SignerCertificate.RawData)).ToLowerInvariant() -cne
+                    '7dba5310d6ded0035595e5e7ab8b8b73422f2925b49c633426995c322940672c' -or
+                [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($image)).ToLowerInvariant() -cne $trial.SupervisorSha256){
+                throw 'HOLD_EXISTING_TASK_RECOVERY_V2_SIGNED_IMAGE'
+            }
+            $PSNativeCommandUseErrorActionPreference=$false
+            $validated=@(& $supervisor --inspect-recovery --contract $trialPath --contract-sha $sha)
+            $inspectExit=$LASTEXITCODE
+        } finally { $image.Dispose() }
+        if($inspectExit -ne 0 -or $validated.Count -ne 2 -or $validated[0] -cnotmatch '^[a-f0-9]{64}$'){
+            throw 'HOLD_EXISTING_TASK_RECOVERY_V2_READBACK'
+        }
+        $expiryUtc=[DateTimeOffset]::ParseExact($validated[1],'o',[Globalization.CultureInfo]::InvariantCulture)
+        if($expiryUtc.Offset -ne [TimeSpan]::Zero -or $expiryUtc -le [DateTimeOffset]::UtcNow){
+            throw 'HOLD_EXISTING_TASK_RECOVERY_V2_EXPIRY'
+        }
+        [pscustomobject]@{RecoveryReady=$true;PriorTrialSha=$validated[0];CurrentTrialSha=$sha;ExpiresUtc=$expiryUtc}
+    }
+    if($trial.TrialId -ceq 'deef7539de5b4efcb30e062f9b734342'){
+        $recoveryReader='F:\study\codex\Project-Limitless\Temp\DV2ExistingTask20261128\Migration\Read-ExistingTaskRecoveryReady.ps1'
+        if((Get-FileHash -LiteralPath $recoveryReader).Hash -cne '2D0B7B7ED7F11C208B783D13758907399AC22C6A8C27BD1139618654429C8023'){throw 'HOLD_EXISTING_TASK_RECOVERY_READER_PIN'}
+        $recovery=& $recoveryReader
+    } else {
+        if($Mode -ne 'Inspect'){throw 'HOLD_V2_ROTATION_COMMIT_READER_REQUIRED'}
+        $recovery=& $readV2Recovery
+    }
     if(!$recovery.RecoveryReady -or $recovery.CurrentTrialSha -cne $sha){throw 'HOLD_EXISTING_TASK_RECOVERY_WRAPPER_BINDING'}
     $taskArgumentSha=$recovery.PriorTrialSha
 }
