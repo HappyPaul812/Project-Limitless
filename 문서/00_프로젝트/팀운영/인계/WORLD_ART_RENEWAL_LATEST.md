@@ -1,3 +1,12 @@
+# 2026-12-04 / Issue #135 — 저장 슬롯 좌측 일러스트 v3 대표 선택 및 독립 부품 납품
+
+- 기존 휠체어 v1/v2 좌측 일러스트 미승인 및 전면 재제작 발주. 대표 최종 선택: 분홍 머리 세린 헤드폰, 금발 미엘 치유사(휠체어 없음), 하렌 바이저, 태온 수호자, 폴 안경 없는 휠체어 마도사. 최종 선택 이미지에서 좌측 그림만 추출, 제품 PNG에 오른쪽 UI/하단 버튼 없음. 원본 crop (0,0)-(789,854), 789×854 RGBA, SHA256 ca05478fc7f5d91853526219c0cbb7bfa5fa5b91775406362628ebc31c5f7c54. crop 내부 RGB 원본 일치, 추가 재작화/비율 왜곡 없음. 원안에서 휠체어 일부가 화면 우측/하단 경계에 닿는 한계는 유지.
+- 사용자 최신 실제 GameView 캡처 1016×571 영역을 이용한 1280×720 오프라인 비교. 좌측 폭 478/1016, 상단 고정·비율 유지, 하단 별도 버튼 footer 예약(약 68px@720p), 우측 UI 변경 픽셀0. 기존 버튼은 별도 원본 캡처 비교용 합성, 제품에는 기존 버튼 프리팹 사용. 로고 포함 고정 그림이므로 저장 슬롯의 별도 로고 중복 방지. 타이틀/기타 승인 UI 보호. 실제 16:9/4:3 Unity 적용·입력·화면비 검수 미실행.
+- ZIP `LIMITLESS_SaveSlot_LeftIllustration_v3_REVIEW_20261204.zip`, 5713775 bytes, SHA256 `c85924027812ded6dc0d6790899e1c9dbae907250623b522b21cdeafdceb16ad`. CRC7/7, Manifest5/5, SUMS6/6, PNG4/4 PASS. Art1, Review3, Integration/Manifest/SUMS. Manifest 자기/SUMS 제외, 최종 Manifest SUMS 포함. 대화 납품(바이너리 GitHub 업로드 아님).
+- USER_SELECTED_ART / OFFLINE_QA_PASS / CODEX_REVIEW_PENDING / NOT_UNITY_APPLIED. Unity 6000.6.5f1, 기존 저장/스크롤/개인 Save/UserData/월드 HUD/#85 HOLD 보호. Unity/제품/main 변경0.
+
+---
+
 # 2026-12-03 / Issue #135 — 월드 HUD v2 표적 배치 보완 납품
 
 - 대표 발주 및 [Codex 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7371424969) 확인. 로컬 보고 7542c134a7a42dca7e710faa16f19257efded735은 REMOTE_NOT_PUSHED로 직접 조회 422. v1 ZIP 실물 SHA256 d8e01e3ac9b1f3ba3480708502e3385f7a7fdb5c5620e4456e9b2b0aad47e927 일치.
