@@ -1,3 +1,8 @@
+## 2026-12-04 · 저장 슬롯 v4 및 F1 마력 가로등
+
+- 저장 슬롯 v4 PARTIAL/HOLD. 휠체어 바퀴·발판 및 세린 외형 개선, 태온·하렌 하체 가림과 별도 로고 QA 배치의 상단 띠 확인. Unity 숨김 배치 11 PASS, 제품 적용 0.
+- F1 가로등 전체 PARTIAL. 정상/고장 시각 PASS, Manifest 자기 레코드 FAIL, 128PPU 오프라인 통행·회전 포켓 비침범. 실제 Collider·이동·조명 미검증. [통합 품질 검수](../../SaveSlotV4_F1MagicLamp_Targeted_QA_20261204.md).
+
 ## 2026-12-04 · 아이템 아이콘 5종 최종 승인 적용
 
 - 기준 `18ca8874`, 제품 `33e7d89a`. 승인 ZIP Art 원본 5개와 기존 ItemDefinition의 Sprite 참조만 변경했습니다. Unity 6000.6.5f1 숨김 배치 표적 30 PASS, 실제 GameView 창 미검증. 개인 Save/UserData, #85 HOLD 및 `295e2816` 보호. [적용 및 화면 검증](../../Approved_Missing5_ItemIcons_Apply_20261204.md).
