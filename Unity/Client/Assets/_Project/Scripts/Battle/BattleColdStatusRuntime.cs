@@ -73,6 +73,8 @@ namespace ProjectLimitless.Battle
         public bool IsColdActionBlocked(Combatant actor)=>GetChillRemaining(actor)>0||GetFrostbiteRemaining(actor)>0;
         public bool IsFrostbiteDamageOnHold=>coldRules?.FrostbiteDamage==null && coldRules?.FrostbiteMaxHpPercent==null;
 
+        private readonly HashSet<Combatant> spentSnowStoatChillResistance = new HashSet<Combatant>(CombatantReferenceComparer.Instance);
+
         public bool TryApplyChill(Combatant target)=>ApplyColdDuration(chills,target,ColdStatusKind.Chill);
         public bool TryApplyFrostbite(Combatant target)=>ApplyColdDuration(frostbites,target,ColdStatusKind.Frostbite);
         bool ApplyColdDuration(Dictionary<Combatant,int> states,Combatant target,ColdStatusKind kind)
@@ -82,6 +84,12 @@ namespace ProjectLimitless.Battle
             // 이미 처리 중인 기회에 새 지속시간을 섞는 규칙은 아직 미정이므로 이 후보에서는 거절합니다.
             if(blockedColdOpportunities.Contains(target))return false;
             if(states.ContainsKey(target)&&coldRules.Reapplication==ColdReapplicationRule.RejectWhileActive)return false;
+            // 기존 한기 적용 조건을 모두 통과한 경우에만 장착 사수의 전투당 저항을 사용합니다.
+            if (kind == ColdStatusKind.Chill && target.Side == BattleSide.Allies &&
+                ProjectLimitless.Core.BeastCompanionService.IsSharpshooter(target.Id) &&
+                ProjectLimitless.Core.BeastCompanionService.GetEquippedId(target.Id) == "snow_stoat" &&
+                spentSnowStoatChillResistance.Add(target))
+                return false;
             states[target]=2;ColdStatusChanged?.Invoke(target,kind,ColdStatusChange.Applied,2);return true;
         }
 
@@ -169,6 +177,7 @@ namespace ProjectLimitless.Battle
             blockedColdOpportunities.Clear();
             completingColdOpportunities.Clear();
             chillRecoveryProtection.Clear();
+            spentSnowStoatChillResistance.Clear();
             }
             finally {clearingColdStatuses=false;}
         }

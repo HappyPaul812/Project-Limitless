@@ -146,7 +146,9 @@ namespace ProjectLimitless.Battle
             MonsterDefinition leader = encounteredMonster ?? venomBee ?? slime;
             MonsterDefinition support = leader?.EncounterSupportMonster ?? leader;
             BattleParticipantSetup[] enemies;
-            if (leader?.MonsterId == "monster_moss_beetle")
+            if (leader?.MonsterId == "snow_stoat")
+                enemies = new[] { CreateMonster(leader, "snow_stoat", leader.DisplayName, FormationRow.Front, 0, 19) };
+            else if (leader?.MonsterId == "monster_moss_beetle")
                 enemies = new[] { CreateMonster(leader,"monster_moss_beetle_a","이끼갑충",FormationRow.Front,0,7), CreateMonster(leader,"monster_moss_beetle_b","이끼갑충",FormationRow.Front,1,7), CreateMonster(support,"forest_spider_1","숲거미",FormationRow.Rear,0,11) };
             else if (leader?.MonsterId == "monster_shade_bat")
                 enemies = new[] { CreateMonster(support,"monster_moss_beetle_1","이끼갑충",FormationRow.Front,0,7), CreateMonster(leader,"monster_shade_bat_a","그늘박쥐",FormationRow.Rear,0,15), CreateMonster(leader,"monster_shade_bat_b","그늘박쥐",FormationRow.Rear,1,15) };
