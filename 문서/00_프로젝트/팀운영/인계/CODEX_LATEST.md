@@ -1,3 +1,7 @@
+## 2026-12-04 · Chapter3 F1·F2 일반 조우 좌표 승인 대기
+
+- 제품 `5be9feb5`·검수 `47cca102`. 기존 Main22·Main24 지정전을 보존하는 일반 조우 후보 6개와 실제 씬 좌표 기반 도식을 제출했습니다. 일반 리스폰 35초, 좌표와 개방 시점 승인 후 연결합니다. [좌표·배치도](../../Chapter3_F1_F2_Spawn_Approval_20261204.md).
+
 ## 2026-12-04 · F1 마력 가로등 v2 및 의문의 빛 VFX8
 
 - F1 v2 최종 PASS. CRC 9/9, Manifest 7/7, SHA256SUMS 8/8, PNG 6/6, v1 payload 7/7 일치. 지면 v4와 통행·회전 계약 유지, 맵·Unity 배치 보류. [GitHub #135](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7403193921).
