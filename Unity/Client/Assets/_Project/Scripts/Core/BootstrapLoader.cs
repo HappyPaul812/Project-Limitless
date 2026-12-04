@@ -157,16 +157,20 @@ namespace ProjectLimitless.Core
         {
             const float leftColumn = 783f / 1672f;
             RectTransform art = CreateArtRegion(canvas, "SlotArt", Vector2.zero, new Vector2(leftColumn, 1f),
-                777f / 807f, new Vector2(.5f, 1f));
-            // 원화는 위쪽에 맞추고 아래에는 버튼 공간을 따로 확보해 휠체어 전신을 가리지 않습니다.
+                1f, new Vector2(.5f, 1f));
+            // 정사각 원화를 상단에 맞추고 버튼과 투명 로고를 위한 하단 공간을 분리합니다.
             RectTransform area = (RectTransform)art.parent;
             area.offsetMin = new Vector2(8f, 54f);
             area.offsetMax = new Vector2(-8f, -10f);
 
-            // 새 원화에 로고가 포함되어 있으므로 이 화면에서는 별도 로고를 겹치지 않습니다.
             Image landscape = MakeImage(art, "Landscape", Color.white);
-            ApplyArt(landscape, "SaveSlot_LeftIllustration_Wheelchair");
+            ApplyArt(landscape, "SaveSlot_LeftIllustration_V4");
             Stretch(landscape.rectTransform);
+
+            Image wordmark = MakeImage(art, "SlotWordmark", Color.white);
+            ApplyArt(wordmark, "SaveSlot_Transparent_Wordmark");
+            SetRect(wordmark.rectTransform, new Vector2(.5f, 0f), new Vector2(108f, 47f));
+            wordmark.rectTransform.anchoredPosition = new Vector2(0f, -72f);
             return art;
         }
 
