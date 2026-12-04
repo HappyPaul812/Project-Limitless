@@ -193,17 +193,26 @@ internal sealed unsafe class TaskSchedulerNative : IDisposable
     }
     internal void Enable(bool enabled)
     {nint t=Task();try{mutationBoundary().Check(enabled?TaskMutation.Enable:TaskMutation.SafetyDisable);H(((delegate* unmanaged[Stdcall]<nint,short,int>)Slot(t,11))(t,enabled?(short)-1:(short)0));}finally{Release(ref t);}}
-    internal Guid Run()
+    internal Guid Run(Action<string> diagnostic)
     {
         nint t=Task(),running=0;
         try
         {
             mutationBoundary().Check(TaskMutation.Run);
-            H(((delegate* unmanaged[Stdcall]<nint,Variant,nint*,int>)Slot(t,12))(t,default,&running));
+            var invoke = (delegate* unmanaged[Stdcall]<nint,Variant,nint*,int>)Slot(t,12);
+            diagnostic("START_COM_RUN_CALL");
+            int hr = invoke(t,default,&running);
+            CheckRunResult(hr,running,diagnostic);
             AdmissionPolicy.Require(String(running,9)==task,"RUN_TASK_PATH");
             AdmissionPolicy.Require(Guid.TryParse(String(running,8),out var id)&&id!=Guid.Empty,"RUN_GUID_UNKNOWN");return id;
         }
         finally{Release(ref running);Release(ref t);}
+    }
+    internal static void CheckRunResult(int hr,nint running,Action<string> diagnostic)
+    {
+        diagnostic($"START_COM_RUN_RETURN_HRESULT_0x{unchecked((uint)hr):X8}_INSTANCE_{(running == 0 ? "NULL" : "PRESENT")}");
+        H(hr);
+        AdmissionPolicy.Require(running != 0, "RUN_NULL_INSTANCE");
     }
     internal void Stop(Guid instance)
     {

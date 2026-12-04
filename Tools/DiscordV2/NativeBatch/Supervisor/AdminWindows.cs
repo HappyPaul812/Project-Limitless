@@ -91,9 +91,9 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
     }
     public byte[] Approval(string operation,string trialId)=>Read(Path.Combine(Native.CodeRoot,OperationApproval.FileName(trialId,operation)),4096,false);
     public TaskObservation? Observe()=>Scheduler.Observe();
-    public string TaskFingerprint(TaskObservation task, TrialContract contract, string sha, AdmissionBinding binding)
-        => recovery is null ? TaskPolicy.Validate(task,contract,sha,binding) :
-            TaskPolicy.ValidateRecovered(task,contract,recovery.PriorTrialSha,binding);
+    public string TaskFingerprint(TaskObservation task, TrialContract contract, string sha, AdmissionBinding binding, bool safetyDisable = false)
+        => recovery is null ? TaskPolicy.Validate(task,contract,sha,binding,safetyDisable:safetyDisable) :
+            TaskPolicy.ValidateRecovered(task,contract,recovery.PriorTrialSha,binding,safetyDisable);
     public ControlReceipt? Receipt(string name)
     {
         if(recovery is not null && name==recovery.Receipt.TrialId+".admin.registered")return recovery.Receipt;
@@ -112,7 +112,13 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
     }
     public void Register(string xml,string sddl,CancellationToken cancellation)=>Scheduler.Register(xml,sddl,cancellation);
     public void Enable(bool enabled)=>Scheduler.Enable(enabled);
-    public Guid Run()=>Scheduler.Run();
+    public void StartDiagnostic(string status)
+    {
+        // 출력 채널 오류가 원래 예외나 비활성 복귀를 가리지 않게 합니다.
+        try { Console.Error.WriteLine(status); }
+        catch (IOException) { }
+    }
+    public Guid Run()=>Scheduler.Run(StartDiagnostic);
     public void Stop(Guid instance)=>Scheduler.Stop(instance);
     public void Remove()=>Scheduler.Remove();
     public bool CleanupProven(string trialId)

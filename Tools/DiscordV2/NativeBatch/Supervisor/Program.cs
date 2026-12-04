@@ -69,6 +69,11 @@ internal static class Program
             Console.Error.WriteLine(TaskRegistrationFailure.From(RegistrationStage.Admission,error).SafeStatus);
             return 70;
         }
+        catch (Exception error) when (args.Length > 0 && args[0] == "--start-once")
+        {
+            Console.Error.WriteLine(AdminController.StartError("CONTROLLER", error));
+            return 70;
+        }
         catch { return 70; }
     }
     private static void DurableNew(string path, byte[] bytes)

@@ -26,7 +26,7 @@ internal static class TaskPolicy
         catch(FormatException){return false;}
         catch(OverflowException){return false;}
     }
-    internal static string ValidateRecovered(TaskObservation task,TrialContract c,string taskArgumentSha,AdmissionBinding b)
+    internal static string ValidateRecovered(TaskObservation task,TrialContract c,string taskArgumentSha,AdmissionBinding b,bool safetyDisable=false)
     {
         // 서명 시 별도 COM 읽기에서 확인한 Windows 생략 형태를 복원합니다.
         // 복원 결과 전체는 서명된 fingerprint와 시작 전 및 직전에 일치해야 합니다.
@@ -44,12 +44,16 @@ internal static class TaskPolicy
                 ("AllowStartOnDemand","true"),("RunOnlyIfIdle","false"),("WakeToRun","false"),("Priority","7")})
                 if(settings.Element(Ns+name) is null)settings.Add(new XElement(Ns+name,value));
         }
-        return Validate(task with{Xml=doc.ToString(SaveOptions.DisableFormatting)},c,taskArgumentSha,b,recovery:true);
+        return Validate(task with{Xml=doc.ToString(SaveOptions.DisableFormatting)},c,taskArgumentSha,b,recovery:true,safetyDisable:safetyDisable);
     }
-    internal static string Validate(TaskObservation task,TrialContract c,string sha,AdmissionBinding b,bool recovery=false)
+    internal static string Validate(TaskObservation task,TrialContract c,string sha,AdmissionBinding b,bool recovery=false,bool safetyDisable=false)
     {
-        AdmissionPolicy.Require(task.Instances.Length<=1 && task.Instances.All(id=>id!=Guid.Empty),"TASK_INSTANCE_LIMIT");
-        AdmissionPolicy.Require(task.Instances.Length==0?task.State==(task.Enabled?3:1):task.State is 2 or 4,"TASK_STATE_OR_INSTANCE_UNKNOWN");
+        // 비활성화 권한은 등록 지문으로 확인합니다. 전환 중인 상태/인스턴스 조회값은 시작과 복귀 확인에서 검사합니다.
+        if (!safetyDisable)
+        {
+            AdmissionPolicy.Require(task.Instances.Length<=1 && task.Instances.All(id=>id!=Guid.Empty),"TASK_INSTANCE_LIMIT");
+            AdmissionPolicy.Require(task.Instances.Length==0?task.State==(task.Enabled?3:1):task.State is 2 or 4,"TASK_STATE_OR_INSTANCE_UNKNOWN");
+        }
         var settings=new XmlReaderSettings {DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=65536};
         using var reader=XmlReader.Create(new StringReader(task.Xml),settings);
         var root=XDocument.Load(reader).Root ?? throw new InvalidOperationException("TASK_XML_EMPTY");
@@ -70,7 +74,7 @@ internal static class TaskPolicy
             string value=One(observed,e.Name.LocalName).Value;
             bool matches=e.Name.LocalName switch
             {
-                "Enabled"=>value==(task.Enabled?"true":"false"),
+                "Enabled"=>safetyDisable ? value is "true" or "false" : value==(task.Enabled?"true":"false"),
                 "ExecutionTimeLimit"=>IsNinetySecondLimit(value),
                 _=>value==e.Value
             };

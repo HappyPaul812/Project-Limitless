@@ -144,6 +144,8 @@ if ($Mode -eq 'Register') {
 if ($worker.Enabled -or !$task -or !$registered.Disabled -or $registered.TriggerCount -ne 0 -or
     !$registered.LeastPrivilege -or !$registered.PasswordLogon -or !$registered.Limit90Seconds -or
     !$registered.WorkerSidMatch -or !$registered.ProtectedActionMatch -or $registered.Instances -ne 0) {throw 'HOLD_START_PREREQUISITES'}
+$startIntent=Join-Path $evidence ($trial.TrialId+'.admin.start-intent')
+if (Test-Path -LiteralPath $startIntent -ErrorAction Stop) {throw 'HOLD_EXISTING_START_INTENT_NO_RETRY'}
 if ((Read-Host 'Token PASS와 별도 활성화·시작·원복 승인 후 START-ONE-FAKE-ONLY 입력') -cne 'START-ONE-FAKE-ONLY'){throw 'HOLD_START_APPROVAL'}
 if($UseExistingTaskRecovery){
     $latest=& $recoveryReader
@@ -155,14 +157,23 @@ if($UseExistingTaskRecovery){
 if (([DateTimeOffset]::UtcNow.AddSeconds(100)) -ge $expiry -or ([DateTimeOffset]::UtcNow.AddSeconds(100)) -ge $trustUntil) {
     throw 'HOLD_INSUFFICIENT_TRIAL_TIME_FOR_RUN'
 }
+$startAttempted=$false
+$startError=$null
 try {
     & $tool --install-operation --start-once
     if ($LASTEXITCODE -ne 0){throw 'HOLD_START_SIDECARS_NO_RETRY'}
     & (Join-Path $PSScriptRoot 'Test-V2ArchivedEvidenceWriteBoundary.ps1')
     Enable-LocalUser -SID $workerSid
     if (!(Get-LocalUser -SID $workerSid).Enabled){throw 'HOLD_WORKER_ENABLE_READBACK'}
-    & $supervisor --start-once --contract $trialPath --contract-sha $sha
-    if ($LASTEXITCODE -ne 0){throw 'HOLD_START_NO_RETRY'}
+    $startAttempted=$true
+    $PSNativeCommandUseErrorActionPreference=$false
+    $diagnostics=@(& $supervisor --start-once --contract $trialPath --contract-sha $sha 2>&1)
+    $controllerExit=$LASTEXITCODE
+    $diagnosticText=($diagnostics | ForEach-Object { [string]$_ }) -join [Environment]::NewLine
+    if ($diagnosticText) { Write-Host $diagnosticText }
+    if ($controllerExit -ne 0){
+        throw ("HOLD_START_NO_RETRY (Supervisor controller exit $controllerExit)" + [Environment]::NewLine + $diagnosticText)
+    }
     'START_CONTROLLER_EXIT_0_CHECK_SUPERVISOR_EVIDENCE'
     $watch=[Diagnostics.Stopwatch]::StartNew()
     $finalPath=Join-Path $evidence ($trial.TrialId+'.final')
@@ -178,10 +189,26 @@ try {
     if ($nowTask.LastTaskResult -ne 0 -or [IO.File]::ReadAllText($finalPath) -cne ('TOKEN_PROBE_ONLY_COMPLETE'+[char]10)) {
         throw 'HOLD_EXECUTION_RESULT'
     }
-    'SUPERVISOR_EXIT_0_PROBE_EXIT_125_AND_JOB_DRAIN_EVIDENCE_VERIFIED'
+} catch {
+    $startError=$_
+    throw
 } finally {
-    # 검증된 기존 Worker만 비활성으로 되돌립니다.
-    if ((Get-LocalUser -SID $workerSid).Enabled) { Disable-LocalUser -SID $workerSid }
-    if ((Get-LocalUser -SID $workerSid).Enabled) {throw 'HOLD_WORKER_DISABLE_READBACK'}
-    'WORKER_DISABLED_READBACK'
+    try {
+        if ((Get-LocalUser -SID $workerSid).Enabled) { Disable-LocalUser -SID $workerSid }
+        if ((Get-LocalUser -SID $workerSid).Enabled) {throw 'HOLD_WORKER_DISABLE_READBACK'}
+        'WORKER_DISABLED_READBACK'
+        if ($startAttempted) {
+            $after=$folder.GetTask($binding.TaskPath.Substring(1))
+            if ($after.Enabled) {
+                & (Join-Path $PSScriptRoot '../../DV2ExistingTask20261128/Restore-FailedStartTaskDisabled.ps1')
+                $after=$folder.GetTask($binding.TaskPath.Substring(1))
+            }
+            if ($after.Enabled) {throw 'HOLD_TASK_DISABLE_READBACK'}
+            'TASK_DISABLED_READBACK'
+        }
+    } catch {
+        if (!$startError) { throw }
+        Write-Warning ('HOLD_START_RECOVERY ' + $_.Exception.Message)
+    }
 }
+'SUPERVISOR_EXIT_0_PROBE_EXIT_125_AND_JOB_DRAIN_EVIDENCE_VERIFIED'

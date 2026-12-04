@@ -47,9 +47,9 @@ internal sealed class TaskMutationBoundary
         var r=backend.Receipt(original.TrialId+".admin."+suffix)??throw new InvalidOperationException("MUTATION_RECEIPT_MISSING");
         AdmissionPolicy.Require(r.TrialId==original.TrialId&&r.ContractSha==sha,"MUTATION_RECEIPT_BINDING");return r;
     }
-    private string Owned(TaskObservation observed)
+    private string Owned(TaskObservation observed, bool safetyDisable = false)
     {
-        var registered=Receipt("registered");string fingerprint=backend.TaskFingerprint(observed,original,sha,binding);
+        var registered=Receipt("registered");string fingerprint=backend.TaskFingerprint(observed,original,sha,binding,safetyDisable);
         AdmissionPolicy.Require(registered.Status=="REGISTERED_DISABLED"&&registered.Fingerprint==fingerprint,"MUTATION_TASK_CHANGED");return fingerprint;
     }
     private void Validate(TaskMutation mutation,Guid? instance,bool commit)
@@ -60,7 +60,7 @@ internal sealed class TaskMutationBoundary
             // 취소/만료/신뢰자료 유실이 자기 Task 재비활성화를 막지는 않습니다.
             AdmissionPolicy.Require(mode=="--start-once"&&enableLease,"MUTATION_SAFETY_LEASE_MISSING");
             var observed=backend.Observe()??throw new InvalidOperationException("MUTATION_TASK_MISSING");
-            AdmissionPolicy.Require(Owned(observed)==ownedFingerprint,"MUTATION_SAFETY_TASK_CHANGED");return;
+            AdmissionPolicy.Require(Owned(observed,safetyDisable:true)==ownedFingerprint,"MUTATION_SAFETY_TASK_CHANGED");return;
         }
         cancellation.ThrowIfCancellationRequested();
         string expected=mutation switch {TaskMutation.Register=>"--register-only",TaskMutation.Enable or TaskMutation.Run=>"--start-once",TaskMutation.Stop=>"--stop-owned-instance",TaskMutation.Remove=>"--remove-owned-task",_=>""};

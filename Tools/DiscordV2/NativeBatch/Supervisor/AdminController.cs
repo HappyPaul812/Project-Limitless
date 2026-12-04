@@ -48,8 +48,8 @@ internal interface IAdminBackend
     byte[] Approval(string operation,string trialId);
     byte[] CurrentContract()=>throw new InvalidOperationException("CURRENT_CONTRACT_REQUIRED");
     void BindMutationBoundary(TaskMutationBoundary boundary)=>throw new InvalidOperationException("MUTATION_BOUNDARY_REQUIRED");
-    string TaskFingerprint(TaskObservation task, TrialContract contract, string sha, AdmissionBinding binding)
-        => TaskPolicy.Validate(task,contract,sha,binding);
+    string TaskFingerprint(TaskObservation task, TrialContract contract, string sha, AdmissionBinding binding, bool safetyDisable = false)
+        => TaskPolicy.Validate(task,contract,sha,binding,safetyDisable:safetyDisable);
     AccountObservation Account();
     TaskObservation? Observe();
     ControlReceipt? Receipt(string name);
@@ -57,6 +57,7 @@ internal interface IAdminBackend
     void Register(string xml, string sddl, CancellationToken cancellation);
     void Enable(bool enabled);
     Guid Run();
+    void StartDiagnostic(string status) { }
     void Stop(Guid instance);
     bool CleanupProven(string trialId);
     void Remove();
@@ -64,6 +65,22 @@ internal interface IAdminBackend
 
 internal static class AdminController
 {
+    // 예외의 원문 대신 고정 단계와 정책 코드, HRESULT만 출력합니다.
+    internal static string StartError(string phase, Exception error)
+    {
+        string reason = error switch
+        {
+            OperationCanceledException => "CANCELLED",
+            InvalidOperationException { Message: "TASK_SETTING" or "TASK_STATE_OR_INSTANCE_UNKNOWN" or
+                "START_DISABLE_OR_BINDING_HOLD" or "START_READBACK_MISSING" or "MUTATION_SAFETY_TASK_CHANGED" or
+                "MUTATION_START_PHASE" or "MUTATION_START_NOT_IDLE" or "MUTATION_SAFETY_LEASE_MISSING" or
+                "RUN_TASK_PATH" or "RUN_GUID_UNKNOWN" or "RUN_NULL_INSTANCE" or "START_INSTANCE_UNKNOWN" or
+                "OPERATION_APPROVAL_EXPIRED" or "FAKE_V2_WINDOW_HOLD" } => error.Message,
+            _ => error.GetType().Name
+        };
+        return $"HOLD_START_{phase}_{reason}_HRESULT_0x{unchecked((uint)error.HResult):X8}";
+    }
+
     internal static bool IsMode(string mode) => mode is "--register-only" or "--start-once" or "--stop-owned-instance" or "--remove-owned-task";
     internal static int Execute(string mode, byte[] raw, string sha, AdmissionBinding binding, IAdminBackend backend, Guid? instance, CancellationToken cancellation)
         => ExecuteCore(mode,raw,sha,binding,backend,instance,cancellation,null,null);
@@ -144,18 +161,48 @@ internal static class AdminController
                 AdmissionPolicy.Require(!observation!.Enabled && observation.Instances.Length==0,"TASK_NOT_DISABLED_IDLE");
                 // 이 기록을 먼저 영구 소비합니다. Run의 응답 유실/실패도 재실행 권리가 되지 않습니다.
                 SaveIntent(prefix+"start-intent",Make("START_CONSUMED",current));
-                cancellation.ThrowIfCancellationRequested();
+                string stage = "ENABLE";
+                Exception? primary = null;
+                bool disableNeeded = false;
                 try
                 {
-                    backend.Enable(true);
                     cancellation.ThrowIfCancellationRequested();
-                    Guid running=backend.Run();AdmissionPolicy.Require(running!=Guid.Empty,"START_INSTANCE_UNKNOWN");
+                    disableNeeded = true;
+                    backend.Enable(true);
+                    stage = "RUN";
+                    cancellation.ThrowIfCancellationRequested();
+                    Guid running = backend.Run();
+                    AdmissionPolicy.Require(running != Guid.Empty, "START_INSTANCE_UNKNOWN");
+                    stage = "INSTANCE_RECEIPT";
                     backend.Save(prefix+"instance",Make("INSTANCE_RETURNED",current,running.ToString("D")));
                     cancellation.ThrowIfCancellationRequested();
                 }
-                finally { backend.Enable(false); }
-                var after=backend.Observe() ?? throw new InvalidOperationException("START_READBACK_MISSING");
-                AdmissionPolicy.Require(!after.Enabled && backend.TaskFingerprint(after,contract,sha,binding)==current,"START_DISABLE_OR_BINDING_HOLD");
+                catch (Exception error)
+                {
+                    primary = error;
+                    backend.StartDiagnostic(StartError("PRIMARY_" + stage, error));
+                    throw;
+                }
+                finally
+                {
+                    string recoveryStage = "DISABLE";
+                    try
+                    {
+                        // 실행 오류가 있어도 비활성 상태와 등록 지문을 다시 확인합니다.
+                        if (disableNeeded)
+                            backend.Enable(false);
+                        recoveryStage = "DISABLE_READBACK";
+                        var after = backend.Observe() ?? throw new InvalidOperationException("START_READBACK_MISSING");
+                        AdmissionPolicy.Require(!after.Enabled && backend.TaskFingerprint(after,contract,sha,binding)==current,
+                            "START_DISABLE_OR_BINDING_HOLD");
+                        backend.StartDiagnostic("START_TASK_DISABLED_READBACK");
+                    }
+                    catch (Exception error)
+                    {
+                        backend.StartDiagnostic(StartError("RECOVERY_" + recoveryStage, error));
+                        if (primary is null) throw;
+                    }
+                }
                 return 0;
             }
             if(mode=="--stop-owned-instance")

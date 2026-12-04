@@ -111,6 +111,47 @@ internal static partial class AdmissionTests
         Test("admin-unapproved-or-expired-operation",()=>{var f=new FakeBackend{GrantApproved=false};Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);f.GrantApproved=true;f.GrantExpiry=Now;Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);});
         Test("admin-unknown-batch-and-expiry",()=>{var f=new FakeBackend();f.AccountState=f.AccountState with{BatchKnown=false};Reject(()=>Execute(f,"--register-only"));f.AccountState=f.AccountState with{BatchKnown=true,ExpiresUtc=Now};Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);});
         Test("batch-unresolved-context-sid-is-unknown-not-absent",()=>{HashSet<string> members=[Binding.WorkerSid];Check(AccountNative.Batch(members,[Binding.WorkerSid],["unknown-context"],_=>false)==(false,false));Check(AccountNative.Batch(members,[Binding.WorkerSid],[Binding.WorkerSid],_=>false)==(true,false));Check(AccountNative.Batch(members,[Binding.WorkerSid],["other-local-user"],_=>true)==(true,true));});
+        Test("f-start-com-return-preserves-hresult-and-pointer-state",()=>
+        {
+            var diagnostics=new List<string>();
+            const int denied=unchecked((int)0x80070005);
+            try { TaskSchedulerNative.CheckRunResult(denied,0,diagnostics.Add); throw new Exception("EXPECTED_REJECTION"); }
+            catch (UnauthorizedAccessException error) { Check(error.HResult==denied); }
+            Reject(()=>TaskSchedulerNative.CheckRunResult(0,0,diagnostics.Add),"RUN_NULL_INSTANCE");
+            TaskSchedulerNative.CheckRunResult(0,1,diagnostics.Add);
+            Check(diagnostics.SequenceEqual(new[]
+            {
+                "START_COM_RUN_RETURN_HRESULT_0x80070005_INSTANCE_NULL",
+                "START_COM_RUN_RETURN_HRESULT_0x00000000_INSTANCE_NULL",
+                "START_COM_RUN_RETURN_HRESULT_0x00000000_INSTANCE_PRESENT"
+            }));
+        });
+        Test("f-start-primary-survives-disable-failure",()=>
+        {
+            var f=Registered();
+            f.FailRun=true;
+            f.BeforeMutation=mutation=>
+            {
+                if(mutation==TaskMutation.SafetyDisable)throw new InvalidOperationException("disable-failed");
+            };
+            Reject(()=>Execute(f,"--start-once"),"run-response-lost");
+            Check(f.Diagnostics.Count==2 && f.Diagnostics[0].StartsWith("HOLD_START_PRIMARY_RUN_",StringComparison.Ordinal)
+                && f.Diagnostics[1].StartsWith("HOLD_START_RECOVERY_DISABLE_",StringComparison.Ordinal));
+            Check(f.RunCalls==1 && f.Records.Values.Any(receipt=>receipt.Status=="START_CONSUMED"));
+        });
+        Test("f-start-transient-state-blocks-run-but-allows-disable",()=>
+        {
+            var c=Candidate();
+            var f=Trusted(c);
+            NativeAdmin(f,"--register-only",c);
+            f.OnEnable=()=>f.StateOverride=2;
+            f.AfterDisable=()=>f.StateOverride=null;
+            Reject(()=>NativeAdmin(f,"--start-once",c),"TASK_STATE_OR_INSTANCE_UNKNOWN");
+            Check(f.RunCalls==0 && f.DisableCalls==1 && !f.Enabled);
+            Check(f.Diagnostics.Last()=="START_TASK_DISABLED_READBACK");
+            Reject(()=>NativeAdmin(f,"--start-once",c));
+            Check(f.EnableCalls==1);
+        });
         Test("admin-start-once-and-disable",()=>{var f=Registered();Check(Execute(f,"--start-once")==0&&f.RunCalls==1&&!f.Enabled);Reject(()=>Execute(f,"--start-once"));Check(f.RunCalls==1);});
         Test("admin-run-response-loss-keeps-consumption",()=>{var f=Registered();f.FailRun=true;Reject(()=>Execute(f,"--start-once"));Check(!f.Enabled&&f.RunCalls==1&&f.Records.Keys.Any(k=>k.EndsWith("start-intent")));f.Instances=[];Reject(()=>Execute(f,"--start-once"));Check(f.RunCalls==1);});
         Test("admin-cancel-after-enable-disables",()=>{var f=Registered();using var cancel=new CancellationTokenSource();f.OnEnable=()=>cancel.Cancel();Reject(()=>Execute(f,"--start-once",cancellation:cancel.Token));Check(!f.Enabled&&f.RunCalls==0);});
@@ -169,7 +210,10 @@ internal static partial class AdmissionTests
         public ControlReceipt? Receipt(string name)=>Records.GetValueOrDefault(name);
         public void Save(string name,ControlReceipt receipt){if(!Records.TryAdd(name,receipt))throw new IOException("CREATE_NEW_COLLISION");}
         public void Register(string xml,string sddl,CancellationToken cancellation){cancellation.ThrowIfCancellationRequested();BeforeRegister?.Invoke();MutationBoundary?.AfterPassword();BeforeRegisterCommit?.Invoke();MutationBoundary?.Check(TaskMutation.Register);Check(!Present);RegisterCalls++;Xml=BadReadback?xml.Replace("PT90S","PT91S"):xml;Present=true;}
-        public void Enable(bool value){var m=value?TaskMutation.Enable:TaskMutation.SafetyDisable;BeforeMutation?.Invoke(m);MutationBoundary?.Check(m);if(value)EnableCalls++;else DisableCalls++;Enabled=value;if(value)OnEnable?.Invoke();}
+        internal readonly List<string> Diagnostics=[];
+        internal Action? AfterDisable;
+        public void StartDiagnostic(string status)=>Diagnostics.Add(status);
+        public void Enable(bool value){var m=value?TaskMutation.Enable:TaskMutation.SafetyDisable;BeforeMutation?.Invoke(m);MutationBoundary?.Check(m);if(value)EnableCalls++;else DisableCalls++;Enabled=value;if(value)OnEnable?.Invoke();else AfterDisable?.Invoke();}
         public Guid Run(){BeforeMutation?.Invoke(TaskMutation.Run);MutationBoundary?.Check(TaskMutation.Run);RunCalls++;Instances=[Guid.NewGuid()];if(FailRun)throw new IOException("run-response-lost");return Instances[0];}
         public void Stop(Guid instance){BeforeMutation?.Invoke(TaskMutation.Stop);MutationBoundary?.Check(TaskMutation.Stop,instance);Check(Instances.Length==1&&Instances[0]==instance);StopCalls++;Instances=[];}
         public bool CleanupProven(string _)=>Clean;
