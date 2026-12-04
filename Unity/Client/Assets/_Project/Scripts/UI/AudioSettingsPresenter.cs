@@ -110,7 +110,11 @@ namespace ProjectLimitless.UI
             PlayerController.SetMovementLocked(this, false);
             // 같은 프레임의 Esc가 Intro Skip에도 쓰이지 않게 닫은 프레임까지 입력을 보호합니다.
             inputClosedFrame = Time.frameCount;
-            Select(previousSelection != null && previousSelection.activeInHierarchy ? previousSelection : entryButton.gameObject);
+            GameObject restoredSelection = previousSelection != null && previousSelection.activeInHierarchy ? previousSelection : null;
+            // 타이틀에 원래 포커스가 없었다면 Enter가 다시 타이틀 진행 입력이 되도록 복원합니다.
+            if (restoredSelection == null && FindAnyObjectByType<BootstrapLoader>()?.IsTitleVisible != true)
+                restoredSelection = entryButton.gameObject;
+            Select(restoredSelection);
             previousSelection = null;
         }
 

@@ -153,7 +153,7 @@ namespace ProjectLimitless.Core
             return art;
         }
 
-        private static void CreateSlotLandscape(Transform canvas)
+        private static RectTransform CreateSlotLandscape(Transform canvas)
         {
             const float leftColumn = 783f / 1672f;
             RectTransform art = CreateArtRegion(canvas, "SlotArt", Vector2.zero, new Vector2(leftColumn, 1f),
@@ -167,6 +167,7 @@ namespace ProjectLimitless.Core
             Image landscape = MakeImage(art, "Landscape", Color.white);
             ApplyArt(landscape, "SaveSlot_LeftIllustration_Wheelchair");
             Stretch(landscape.rectTransform);
+            return art;
         }
 
         private void StartNewGame(int slotIndex)
@@ -200,7 +201,7 @@ namespace ProjectLimitless.Core
             Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             GameObject canvasObject = CreateCanvas("StartMenuCanvas");
             startMenuCanvas = canvasObject;
-            CreateSlotLandscape(canvasObject.transform);
+            RectTransform art = CreateSlotLandscape(canvasObject.transform);
             Image frame = MakeImage(canvasObject.transform, "SlotPanel", new Color(.055f, .08f, .13f, 1));
             frame.rectTransform.anchorMin = new Vector2(783f / 1672f, 0f);
             frame.rectTransform.anchorMax = Vector2.one;
@@ -220,11 +221,11 @@ namespace ProjectLimitless.Core
             RectTransform content = CreateSlotScroll(frame.transform);
             for (int slot = 1; slot <= GameSaveService.DefaultSaveSlotCount; slot++)
                 CreateSlotRow(content, font, GameSaveService.InspectSlot(slot));
-            Image footer = MakeImage(canvasObject.transform, "SlotActions", new Color(.055f, .08f, .13f, 1f));
+            Image footer = MakeImage(art, "SlotActions", new Color(.055f, .08f, .13f, 1f));
             footer.rectTransform.anchorMin = Vector2.zero;
-            footer.rectTransform.anchorMax = new Vector2(783f / 1672f, 0f);
-            footer.rectTransform.offsetMin = new Vector2(8f, 10f);
-            footer.rectTransform.offsetMax = new Vector2(-8f, 50f);
+            footer.rectTransform.anchorMax = Vector2.right;
+            footer.rectTransform.offsetMin = new Vector2(0f, -44f);
+            footer.rectTransform.offsetMax = new Vector2(0f, -4f);
             // 버튼의 기존 스타일과 동작을 유지하며, 휠체어 바퀴 앞의 여유를 확보합니다.
             Button replay = MakeButton(footer.transform, "ReplayOpening", "시작 이야기 다시 보기", font, new Vector2(.29f, .5f), 214);
             ((RectTransform)replay.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 40f);
@@ -251,9 +252,9 @@ namespace ProjectLimitless.Core
         private RectTransform CreateSlotScroll(Transform frame)
         {
             // 목록의 높이와 저장 슬롯 수를 분리해 1~5번 저장 계약을 그대로 사용합니다.
-            Image surface = MakeImage(frame, "SlotScroll", new Color(.035f, .055f, .085f, 1));
+            Image surface = MakeImage(frame, "SlotScroll", Color.clear);
             // 제목과 프레임 안쪽 여백을 빼고 남은 높이를 목록에 사용합니다.
-            surface.rectTransform.anchorMin = new Vector2(.048f, .10f);
+            surface.rectTransform.anchorMin = new Vector2(.048f, .15f);
             surface.rectTransform.anchorMax = new Vector2(.952f, .81f);
             surface.rectTransform.offsetMin = surface.rectTransform.offsetMax = Vector2.zero;
             surface.raycastTarget = true;
@@ -295,6 +296,7 @@ namespace ProjectLimitless.Core
             scrollbar.targetGraphic = thumb;
             scrollbar.navigation = new Navigation { mode = Navigation.Mode.None };
             slotScroll.verticalScrollbar = scrollbar;
+            slotScroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
             slotScroll.verticalNormalizedPosition = 1f;
             return content;
         }
