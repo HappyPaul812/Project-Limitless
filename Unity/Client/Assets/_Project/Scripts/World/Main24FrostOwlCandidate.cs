@@ -20,7 +20,8 @@ namespace ProjectLimitless.World
         public const string EncounterId = "main24_first_frost_owl";
         public static readonly Vector2 EncounterPosition = new Vector2(5.7f,-2f);
         public static bool IsEncounter => IsDefinition(BattleEncounterContext.Monster)
-            && BattleEncounterContext.FieldSceneName == Main24F2Traversal.SceneId;
+            && BattleEncounterContext.FieldSceneName == Main24F2Traversal.SceneId
+            && BattleEncounterContext.StableEncounterId == EncounterId;
         public static bool IsDefinition(MonsterDefinition value) => value != null && value.MonsterId == MonsterId;
         FieldMonsterSpawnDefinition spawn;
         bool choosing;

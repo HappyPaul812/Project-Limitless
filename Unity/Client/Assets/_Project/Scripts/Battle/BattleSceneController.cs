@@ -69,7 +69,7 @@ namespace ProjectLimitless.Battle
         private readonly BattleStatusEffectRuntime statusEffects = new BattleStatusEffectRuntime(
             Main28Encounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) :
             Main26WispEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, frostbiteMaxHpPercent: 4) :
-            Main24FrostOwlCandidate.IsEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) : null);
+            IsOwlChillEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) : null);
         private readonly BattleMonsterAbilityRuntime monsterAbilities = new BattleMonsterAbilityRuntime();
         private readonly BattleDungeonMonsterRuntime dungeonMonsters = new BattleDungeonMonsterRuntime();
         private readonly BattleChapter2MonsterRuntime chapter2Monsters = new BattleChapter2MonsterRuntime();
@@ -151,7 +151,7 @@ namespace ProjectLimitless.Battle
             CreateEventSystem();
             CreateInterface();
             if (Main28Encounter) InitializeMain28();
-            owlChillProductionEnabled = Main24FrostOwlCandidate.IsEncounter;
+            owlChillProductionEnabled = IsOwlChillEncounter;
             statusEffects.GuardianInterceptionOccurred += OnGuardianInterceptionOccurred;
             turnOrder = new TurnOrderQueue();
             turnOrder.InitializeBattle(AllCombatants);
@@ -303,6 +303,10 @@ namespace ProjectLimitless.Battle
                     GameSessionData.SelectedJobId,GameSessionData.SelectedPlayerPathId,
                     CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId,growth),playerAttack,agility,
                     BattleEncounterContext.Monster);
+            else if (BattleEncounterContext.Spawn?.UseSpawnFormation == true)
+                setup = BattlePrototypeEncounterFactory.CreateSpawnFormation(playerName, GameSessionData.SelectedJobId,
+                    GameSessionData.SelectedPlayerPathId, CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth),
+                    playerAttack, agility, BattleEncounterContext.Spawn);
             else if (BattleEncounterContext.StoryEncounterId == BattlePrototypeEncounterFactory.GraveWightOneValidationId
                 || BattleEncounterContext.StoryEncounterId == BattlePrototypeEncounterFactory.GraveWightTwoValidationId)
                 setup = BattlePrototypeEncounterFactory.CreateGraveWightValidation(

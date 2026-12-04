@@ -23,6 +23,14 @@ namespace ProjectLimitless.Monster
         // 일반 몬스터와 달리 보스는 같은 실행 중 자동 리스폰하지 않습니다.
         [SerializeField] private bool nonRespawningBoss;
 
+        // 배치별 개방과 전투 편성입니다. 기존 에셋은 빈 조건과 기존 편성 경로를 사용합니다.
+        [SerializeField] private string requiredCompletedQuestId;
+        [SerializeField] private bool useSpawnFormation;
+        [SerializeField] private MonsterDefinition formationCompanion;
+
+        public string RequiredCompletedQuestId => requiredCompletedQuestId;
+        public bool UseSpawnFormation => useSpawnFormation;
+        public MonsterDefinition FormationCompanion => formationCompanion;
         public string SceneName => sceneName;
         public string SpawnId => spawnId;
         public MonsterDefinition Monster => monster;
