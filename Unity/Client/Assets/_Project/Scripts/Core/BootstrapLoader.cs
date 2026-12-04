@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using ProjectLimitless.Player;
+using ProjectLimitless.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
@@ -28,6 +29,7 @@ namespace ProjectLimitless.Core
         private bool slotCancelPending;
 
         public void ConfigureStartScene(string sceneName) { characterCreationSceneName = sceneName; }
+        internal bool IsTitleVisible => titleCanvas != null && titleCanvas.activeSelf;
 
         private void Start()
         {
@@ -39,7 +41,15 @@ namespace ProjectLimitless.Core
             titleAdvance.AddBinding("<Mouse>/leftButton");
             titleAdvance.AddBinding("<Gamepad>/buttonSouth");
             titleAdvance.AddBinding("<Gamepad>/start");
-            titleAdvance.performed += _ => titleAdvancePending = true;
+            titleAdvance.performed += context =>
+            {
+                // 설정 버튼을 누른 마우스 입력은 드래그로 버튼을 벗어나도 타이틀 진행에 쓰지 않습니다.
+                if (AudioSettingsPresenter.BlocksSceneInput ||
+                    context.control.device is Mouse mouse &&
+                    AudioSettingsPresenter.Instance != null &&
+                    AudioSettingsPresenter.Instance.IsOverEntry(mouse.position.ReadValue())) return;
+                titleAdvancePending = true;
+            };
             slotCancel = new InputAction("SlotCancel", InputActionType.Button);
             slotCancel.AddBinding("<Keyboard>/escape");
             slotCancel.AddBinding("<Gamepad>/buttonEast");
@@ -55,6 +65,12 @@ namespace ProjectLimitless.Core
 
         private void LateUpdate()
         {
+            if (AudioSettingsPresenter.BlocksSceneInput)
+            {
+                titleAdvancePending = false;
+                slotCancelPending = false;
+                return;
+            }
             // 누른 입력을 뗀 뒤 EventSystem 처리까지 끝나야 새 화면에 첫 포커스를 줍니다.
             if (titleAdvancePending && !titleAdvance.IsPressed())
             {
@@ -141,7 +157,11 @@ namespace ProjectLimitless.Core
         {
             const float leftColumn = 783f / 1672f;
             RectTransform art = CreateArtRegion(canvas, "SlotArt", Vector2.zero, new Vector2(leftColumn, 1f),
-                777f / 807f, new Vector2(.5f, 0f));
+                777f / 807f, new Vector2(.5f, 1f));
+            // 원화는 위쪽에 맞추고 아래에는 버튼 공간을 따로 확보해 휠체어 전신을 가리지 않습니다.
+            RectTransform area = (RectTransform)art.parent;
+            area.offsetMin = new Vector2(8f, 54f);
+            area.offsetMax = new Vector2(-8f, -10f);
 
             // 새 원화에 로고가 포함되어 있으므로 이 화면에서는 별도 로고를 겹치지 않습니다.
             Image landscape = MakeImage(art, "Landscape", Color.white);
@@ -182,7 +202,10 @@ namespace ProjectLimitless.Core
             startMenuCanvas = canvasObject;
             CreateSlotLandscape(canvasObject.transform);
             Image frame = MakeImage(canvasObject.transform, "SlotPanel", new Color(.055f, .08f, .13f, 1));
-            SetNormalizedRect(frame.rectTransform, 783, 12, 889, 844);
+            frame.rectTransform.anchorMin = new Vector2(783f / 1672f, 0f);
+            frame.rectTransform.anchorMax = Vector2.one;
+            frame.rectTransform.offsetMin = new Vector2(6f, 10f);
+            frame.rectTransform.offsetMax = new Vector2(-10f, -10f);
             Image ornamentFrame = MakeImage(frame.transform, "OrnateFrame", Color.white);
             Stretch(ornamentFrame.rectTransform);
             ApplyArt(ornamentFrame, "SlotPanel_Ornate");
@@ -197,18 +220,19 @@ namespace ProjectLimitless.Core
             RectTransform content = CreateSlotScroll(frame.transform);
             for (int slot = 1; slot <= GameSaveService.DefaultSaveSlotCount; slot++)
                 CreateSlotRow(content, font, GameSaveService.InspectSlot(slot));
-            Transform artArea = canvasObject.transform.Find("SlotArtArea");
+            Image footer = MakeImage(canvasObject.transform, "SlotActions", new Color(.055f, .08f, .13f, 1f));
+            footer.rectTransform.anchorMin = Vector2.zero;
+            footer.rectTransform.anchorMax = new Vector2(783f / 1672f, 0f);
+            footer.rectTransform.offsetMin = new Vector2(8f, 10f);
+            footer.rectTransform.offsetMax = new Vector2(-8f, 50f);
             // 버튼의 기존 스타일과 동작을 유지하며, 휠체어 바퀴 앞의 여유를 확보합니다.
-            const float artworkButtonCenterY = 24f;
-            Button replay = MakeButton(artArea, "ReplayOpening", "시작 이야기 다시 보기", font, new Vector2(.29f, 0f), 244);
-            ((RectTransform)replay.transform).anchoredPosition = new Vector2(0f, artworkButtonCenterY);
+            Button replay = MakeButton(footer.transform, "ReplayOpening", "시작 이야기 다시 보기", font, new Vector2(.29f, .5f), 214);
             ((RectTransform)replay.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 40f);
             SetSingleLineLabel(replay, "시작 이야기 다시 보기");
             replay.onClick.AddListener(() => { OpeningIntroLaunchContext.BeginReplay(); SceneManager.LoadSceneAsync(openingIntroSceneName, LoadSceneMode.Single); });
             slotButtons.Add(replay);
 
-            Button back = MakeButton(artArea, "BackToTitle", "타이틀로", font, new Vector2(.75f, 0f), 144);
-            ((RectTransform)back.transform).anchoredPosition = new Vector2(0f, artworkButtonCenterY);
+            Button back = MakeButton(footer.transform, "BackToTitle", "타이틀로", font, new Vector2(.75f, .5f), 144);
             ((RectTransform)back.transform).SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 40f);
             SetSingleLineLabel(back, "타이틀로");
             back.onClick.AddListener(ShowTitle);
@@ -295,9 +319,9 @@ namespace ProjectLimitless.Core
             MakeText(panel.transform, "Summary", details, font, 15, new Vector2(.365f, .32f), new Vector2(252, 27)).alignment = TextAnchor.MiddleLeft;
             if (valid)
             {
-                var appearance = PlayerAppearanceCatalog.Resolve(info.Data.AppearanceId);
-                if (appearance == null && System.Enum.TryParse(info.Data.PlayerVisualId, true, out PlayerVisualType visual))
-                    appearance = PlayerAppearanceCatalog.ForCombination(visual, info.Data.PathId, info.Data.JobId);
+                // 구버전 또는 이전 조합의 AppearanceId보다 저장된 성별·길·직업을 기준으로 표시합니다.
+                var appearance = System.Enum.TryParse(info.Data.PlayerVisualId, true, out PlayerVisualType visual)
+                    ? PlayerAppearanceCatalog.ForCombination(visual, info.Data.PathId, info.Data.JobId) : null;
                 if (appearance != null && appearance.RuntimeReady)
                 {
                     Image portrait = MakeImage(panel.transform, "Portrait", Color.white);

@@ -31,11 +31,11 @@ namespace ProjectLimitless.UI
         private readonly UnityEngine.UI.Text[] values = new UnityEngine.UI.Text[3];
         private readonly List<UnityEngine.UI.Selectable> controls = new List<UnityEngine.UI.Selectable>();
         private Font font;
-        private UnityEngine.UI.Image worldGear;
-        private UnityEngine.UI.Text entryLabel;
-        private UnityEngine.UI.SpriteState worldEntryStates;
         private Sprite worldEntryNormal, worldEntrySelected;
-        private bool worldSkin;
+
+        internal bool IsOverEntry(Vector2 position) =>
+            entryButton != null && RectTransformUtility.RectangleContainsScreenPoint(
+                (RectTransform)entryButton.transform, position);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetRuntime() { Instance = null; inputClosedFrame = -1; }
@@ -62,9 +62,11 @@ namespace ProjectLimitless.UI
             Keyboard keyboard = Keyboard.current;
             Gamepad pad = Gamepad.current;
             // 월드에서 Start는 기존 스킬 진입이 우선입니다. 열린 설정의 닫기와 F10은 유지합니다.
-            bool settingsOwnStart = IsOpen || SkillManagementPresenter.Instance == null;
+            bool startPressed = pad != null && pad.startButton.wasPressedThisFrame;
+            bool settingsOwnStart = startPressed && (IsOpen || SkillManagementPresenter.Instance == null &&
+                FindAnyObjectByType<BootstrapLoader>()?.IsTitleVisible != true);
             if ((keyboard != null && keyboard.f10Key.wasPressedThisFrame)
-                || (settingsOwnStart && pad != null && pad.startButton.wasPressedThisFrame))
+                || settingsOwnStart)
             {
                 if (IsOpen) Close(); else Open();
                 return;
@@ -84,21 +86,9 @@ namespace ProjectLimitless.UI
         private void LateUpdate()
         {
             if (entryButton == null) return;
-            bool useWorldSkin = WorldHudMenuPresenter.IsInstalled;
-            if (worldSkin != useWorldSkin)
-            {
-                worldSkin = useWorldSkin;
-                entryButton.transition = worldSkin ? UnityEngine.UI.Selectable.Transition.SpriteSwap : UnityEngine.UI.Selectable.Transition.ColorTint;
-                entryButton.spriteState = worldSkin ? worldEntryStates : default;
-                entryButton.image.overrideSprite = null;
-                entryButton.image.color = worldSkin ? Color.white : new Color(.12f, .32f, .5f);
-                worldGear.gameObject.SetActive(worldSkin);
-                entryLabel.text = worldSkin ? "설정 · F10" : "[ 설정 · F10 ]";
-                Rect(entryLabel.rectTransform, new Vector2(worldSkin ? 91f : 75f, 21), new Vector2(worldSkin ? 108f : 142f, 38));
-            }
-            entryButton.image.sprite = worldSkin ? (IsOpen ? worldEntrySelected : worldEntryNormal) : null;
+            entryButton.image.sprite = IsOpen ? worldEntrySelected : worldEntryNormal;
             // 전면 월드 모달 동안에는 납품 Disabled 외형을 표시하되 기존 F10 처리 경로는 유지합니다.
-            entryButton.interactable = !worldSkin || IsOpen || !WorldModalState.IsOpen;
+            entryButton.interactable = !WorldHudMenuPresenter.IsInstalled || IsOpen || !WorldModalState.IsOpen;
         }
 
         public void Open()
@@ -169,21 +159,26 @@ namespace ProjectLimitless.UI
             RectTransform entryRect = entryButton.GetComponent<RectTransform>();
             entryRect.anchorMin = entryRect.anchorMax = Vector2.one; entryRect.anchoredPosition = new Vector2(-90, -30);
             entryButton.onClick.AddListener(Open);
-            entryLabel = entryButton.GetComponentInChildren<UnityEngine.UI.Text>();
+            // 타이틀부터 월드까지 하나의 설정 버튼이 승인 HUD 부품을 공유합니다.
+            var entryLabel = entryButton.GetComponentInChildren<UnityEngine.UI.Text>();
+            entryLabel.text = "설정 · F10";
+            Rect(entryLabel.rectTransform, new Vector2(91f, 21), new Vector2(108f, 38));
             worldEntryNormal = WorldHudMenuPresenter.Load("Settings_Normal");
             worldEntrySelected = WorldHudMenuPresenter.Load("Settings_Selected");
-            worldEntryStates = new UnityEngine.UI.SpriteState
+            entryButton.image.sprite = worldEntryNormal;
+            entryButton.image.color = Color.white;
+            entryButton.transition = UnityEngine.UI.Selectable.Transition.SpriteSwap;
+            entryButton.spriteState = new UnityEngine.UI.SpriteState
             {
                 highlightedSprite = WorldHudMenuPresenter.Load("Settings_Focus"),
                 selectedSprite = WorldHudMenuPresenter.Load("Settings_Focus"),
                 pressedSprite = WorldHudMenuPresenter.Load("Settings_Pressed"),
                 disabledSprite = WorldHudMenuPresenter.Load("Settings_Disabled")
             };
-            worldGear = Image(entryRect, "WorldSettingsGear", Color.white);
+            var worldGear = Image(entryRect, "WorldSettingsGear", Color.white);
             worldGear.sprite = WorldHudMenuPresenter.Load("Symbol_gear");
             worldGear.preserveAspect = true;
             Rect(worldGear.rectTransform, new Vector2(27, 21), new Vector2(30, 30));
-            worldGear.gameObject.SetActive(false);
             UnityEngine.UI.Image shade = Image(canvasObject.transform, "SettingsOverlay", new Color(0, 0, 0, .82f));
             overlay = shade.gameObject; Stretch(shade.rectTransform); shade.raycastTarget = true;
             UnityEngine.UI.Image panel = Image(overlay.transform, "AudioPanel", new Color(.06f, .08f, .13f, 1));
