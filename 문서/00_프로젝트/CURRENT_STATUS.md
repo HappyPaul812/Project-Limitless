@@ -1,3 +1,9 @@
+## Discord V2 실제 NTFS 격리 전환 · 2026-12-05
+
+소스 8a1af777f81bdce46970c11a16fbcb4cc1b91423. 격리 Windows NTFS 5 PASS, 제품 완료 표식 1 PASS. 운영 ACL 적용 전환 어댑터와 서명 입력 연결 미완료. NativeAOT 및 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[검증 및 인계](Discord_V2_Trial_Rotation_NTFS_20261205.md)
+
 ## Discord V2 보호 전환 정책 및 V2 복구 판독 · 2026-12-05
 
 소스 7124d4deebc904374a773ec66bd800f5e67261c7. 전환 정책 11 PASS, V2 판독 1 PASS. Windows 전환 저장소와 커밋된 head의 발급·시작 통합 미완료. NativeAOT 및 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
