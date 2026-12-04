@@ -1,3 +1,9 @@
+## Discord V2 F 보호 서명 준비 및 신규 TrialId 차단 · 2026-12-05
+
+후보 e5e152052ad87834665e7624ca34567079d29547. 후보와 보호 서명 스크립트/어댑터 검증 완료, 실행은 HOLD_SIGNER_TOKEN에서 중단되어 서명 0회. 고정 TrialId를 검사하는 Supervisor와 DeploymentAdmin 때문에 신규 TrialId 전환 HOLD. 기존 기록과 제품 보호. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[검증 및 관리자 명령](../../Discord_V2_F_ProtectedSigning_20261205.md)
+
 ## Discord V2 F 시작 진단 · 2026-12-05
 
 제품 e5e152052ad87834665e7624ca34567079d29547. F 표적 3 PASS, 변경 경계 31 PASS, PowerShell 모의 실패 진단 PASS, Supervisor 단독 NativeAOT 빌드 PASS. 11월 28일 원인 UNKNOWN. 기존 소비·시작 의도 보존 및 새 제품 보호 전환 미완료, 관리자 Inspect HOLD_ADMIN_TOKEN, 실제 FAKE_ONLY 미실행. 다음은 기존 Task·Worker 비활성 및 보호 head 조회와 단발 소비 보존 전환 검증입니다. Unity 확인 사항 없음. NO_GO / MANUAL / EXECUTION_HOLD.
