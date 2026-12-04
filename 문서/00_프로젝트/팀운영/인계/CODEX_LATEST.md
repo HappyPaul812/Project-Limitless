@@ -1,3 +1,9 @@
+## Discord V2 Supervisor 보호 서명 PASS · 2026-12-05
+
+e5e15205 Supervisor 단독 보호 서명·직후 검증 PASS. 신규 TrialId는 기존 Supervisor·DeploymentAdmin의 고정 ID 검사로 HOLD. 운영 설치, 승인 발급, F 실행 미실시. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[서명 및 검증 기록](../../Discord_V2_F_ProtectedSigning_20261205.md)
+
 ## Discord V2 F 보호 서명 준비 및 신규 TrialId 차단 · 2026-12-05
 
 후보 e5e152052ad87834665e7624ca34567079d29547. 후보와 보호 서명 스크립트/어댑터 검증 완료, 실행은 HOLD_SIGNER_TOKEN에서 중단되어 서명 0회. 고정 TrialId를 검사하는 Supervisor와 DeploymentAdmin 때문에 신규 TrialId 전환 HOLD. 기존 기록과 제품 보호. NO_GO / MANUAL / EXECUTION_HOLD.

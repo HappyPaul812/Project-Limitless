@@ -1,6 +1,10 @@
 # Discord V2 F 보호 서명 준비 및 신규 TrialId 호환성 · 2026-12-05
 
-## 승인된 Supervisor 1회 서명
+## 관리자 실행 결과 · 서명 PASS
+
+바울 대표 관리자 콘솔에서 e5e15205 Supervisor 보호 복사·SHA-256 서명 1회와 SignTool 검증 PASS를 확인했습니다. Attempted=true, Status=PASS, 타임스탬프 없음, RECOVERY_SUPERVISOR_SIGNED_VERIFIED. 서명 SHA-256은 2a3845fbbaece4c74fb29019645aaefe356b2ed9a7644765a4d2f29cff5df08a입니다. 보호 Manifest는 C:\ProgramData\LimitlessDiscordV2SupervisorFSigning20261205\ProductSigningManifest.json에 생성됐습니다. 현재 세션에서 Manifest 직접 읽기는 보호 ACL에 의해 거부되어 관리자 출력으로 확인했습니다.
+
+## 초기 서명 준비와 비관리자 시도
 
 후보 소스 e5e152052ad87834665e7624ca34567079d29547, 미서명 SHA-256 8c4f4a1b7db9886267249577f669a1ddb240fbcfaaf39ff1e21ba1cda98aec7c, 7894016 bytes. 기존 보호 작업공간 어댑터와 SignTool·인증서·서명 후 검증 절차를 재사용했습니다. 이전 보호 서명 작업공간을 보존하고 신규 경로 C:\ProgramData\LimitlessDiscordV2SupervisorFSigning20261205를 사용합니다. 후보·매니페스트·어댑터 해시를 기계적으로 결합했고, PowerShell 구문 및 보호 어댑터 컴파일을 통과했습니다. 관리자 토큰이 필요한 최초 관문 HOLD_SIGNER_TOKEN에서 멈췄습니다. 보호 복사와 실제 서명 호출 0회입니다.
 
