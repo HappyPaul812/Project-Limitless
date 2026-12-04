@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ProjectLimitless.World;
+using ProjectLimitless.Core;
 using UnityEngine;
 
 namespace ProjectLimitless.Monster
@@ -29,9 +30,13 @@ namespace ProjectLimitless.Monster
         public static void SuppressForSeconds(float seconds) => suppressedUntil = Mathf.Max(suppressedUntil, Time.unscaledTime + Mathf.Max(0f, seconds));
 
         /// <summary>접촉 조우를 받을 수 있으면 몬스터 종류와 정확한 스폰 데이터를 Event로 보내고 true를 반환합니다.</summary>
+        internal static bool IsQuestGateOpen(FieldMonsterSpawnDefinition spawn) =>
+            string.IsNullOrEmpty(spawn.RequiredCompletedQuestId) ||
+            QuestService.GetState(spawn.RequiredCompletedQuestId) == QuestState.Completed;
+
         public static bool TryRaise(MonsterDefinition monster, FieldMonsterSpawnDefinition spawn)
         {
-            if (monster == null || spawn == null || Time.unscaledTime < suppressedUntil) return false;
+            if (monster == null || spawn == null || !IsQuestGateOpen(spawn) || Time.unscaledTime < suppressedUntil) return false;
             if (spawn.SceneName == Chapter2Main16Flow.Field && monster.MonsterId == "ember_wraith" &&
                 !Chapter2Main16Flow.EmberGeneralSpawnUnlocked) return false;
             if (spawn.SpawnId == MainQuest11DungeonFlow.BossId && !MainQuest11DungeonFlow.IsBossAvailable) return false;
@@ -52,7 +57,7 @@ namespace ProjectLimitless.Monster
         /// <summary>해당 스폰이 지금 필드에 생성될 수 있는지 확인합니다.</summary>
         public static bool IsSpawnAvailable(FieldMonsterSpawnDefinition spawn)
         {
-            if (spawn == null) return false;
+            if (spawn == null || !IsQuestGateOpen(spawn)) return false;
             // 첫 지정 Story 승리 전에는 일반 불씨망령이 등장하지 않습니다. Save count가 Unlock을 복원합니다.
             if (spawn.SceneName == Chapter2Main16Flow.Field && spawn.Monster != null &&
                 spawn.Monster.MonsterId == "ember_wraith" && !Chapter2Main16Flow.EmberGeneralSpawnUnlocked) return false;

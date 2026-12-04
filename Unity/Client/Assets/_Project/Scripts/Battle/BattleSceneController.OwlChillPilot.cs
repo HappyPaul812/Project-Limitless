@@ -11,6 +11,12 @@ namespace ProjectLimitless.Battle
     /// <summary>승인된 F2 Owl 1회 한기 패턴과 기존 Editor 감사 경로를 분리하고 B 기회 경과를 연결합니다.</summary>
     public sealed partial class BattleSceneController
     {
+        // 일반 올빼미도 기존 한기 공격을 사용합니다. Main24 전용 문구와 퀘스트 판정은 안정 ID에만 남깁니다.
+        private static bool IsOwlChillEncounter => Main24FrostOwlCandidate.IsEncounter ||
+            (BattleEncounterContext.Spawn?.UseSpawnFormation == true &&
+                (Main24FrostOwlCandidate.IsDefinition(BattleEncounterContext.Spawn.Monster) ||
+                 Main24FrostOwlCandidate.IsDefinition(BattleEncounterContext.Spawn.FormationCompanion)));
+
         bool owlChillPilotArmed, owlChillPilotApplied;
         // 사용 기록은 전투 인스턴스에만 둡니다. 명중 실패나 부여 거절도 시도 1회로 끝냅니다.
         bool owlChillProductionEnabled, owlChillAttempted, owlChillImpactHandled;

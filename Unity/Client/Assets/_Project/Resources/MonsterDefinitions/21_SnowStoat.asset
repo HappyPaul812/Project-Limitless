@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bfa9e4e73d4ce5978021aa82a74fa2, type: 3}
+  m_Name: 21_SnowStoat
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Monster.MonsterDefinition
+  monsterId: snow_stoat
+  displayName: 설원족제비
+  monsterLevel: 18
+  baseExperience: 68
+  currencyReward: 18
+  lootEntries:
+  - itemId: material_snow_stoat_snow_down
+    dropChance: 0.5
+    minCount: 1
+    maxCount: 1
+  maxHp: 220
+  encounterSupportMonster: {fileID: 0}
+  fieldMoveSpeed: 0.8
+  minimumIdleTime: 0.8
+  maximumIdleTime: 2
+  fieldSprite: {fileID: 21300000, guid: 7b95895a09a14c22a594db834bb06ba3, type: 3}
+  fieldAnimatorController: {fileID: 0}
+  placeholderColor: {r: 0.35, g: 0.8, b: 0.35, a: 1}
+  visualSize: {x: 1, y: 1}
+  idleSpriteSheet: {fileID: 0}
+  idleFrameSize: {x: 0, y: 0}
+  idleColumns: 1
+  idleFrameCount: 1
+  attackSpriteSheet: {fileID: 0}
+  attackFrameSize: {x: 0, y: 0}
+  attackColumns: 1
+  attackFrameCount: 1
+  animationFramesPerSecond: 8
+  visualScale: 1
+  sourceFacesRight: 1
+  explicitIdleFrames:
+  - {fileID: 2127471557, guid: 745d41f9985b4ef584b71dfb1a43b84f, type: 3}
+  - {fileID: 360080237, guid: 745d41f9985b4ef584b71dfb1a43b84f, type: 3}
+  - {fileID: 662045865, guid: 745d41f9985b4ef584b71dfb1a43b84f, type: 3}
+  - {fileID: 1105186695, guid: 745d41f9985b4ef584b71dfb1a43b84f, type: 3}
+  explicitWalkFrames: []
+  explicitAttackFrames:
+  - {fileID: 2127471557, guid: bfdb75967bd94b408ecc740587f5ab87, type: 3}
+  - {fileID: 360080237, guid: bfdb75967bd94b408ecc740587f5ab87, type: 3}
+  - {fileID: 662045865, guid: bfdb75967bd94b408ecc740587f5ab87, type: 3}
+  - {fileID: 1105186695, guid: bfdb75967bd94b408ecc740587f5ab87, type: 3}
+  explicitHitFrames:
+  - {fileID: 2127471557, guid: b8ebbfb495ac491ab55b613b1b26e96f, type: 3}
+  - {fileID: 360080237, guid: b8ebbfb495ac491ab55b613b1b26e96f, type: 3}
+  - {fileID: 662045865, guid: b8ebbfb495ac491ab55b613b1b26e96f, type: 3}
+  - {fileID: 1105186695, guid: b8ebbfb495ac491ab55b613b1b26e96f, type: 3}
+  explicitDefeatFrames:
+  - {fileID: 2127471557, guid: e0c6772653cf4fe59487f0b0b875d4d1, type: 3}
+  - {fileID: 360080237, guid: e0c6772653cf4fe59487f0b0b875d4d1, type: 3}
+  - {fileID: 662045865, guid: e0c6772653cf4fe59487f0b0b875d4d1, type: 3}
+  - {fileID: 1105186695, guid: e0c6772653cf4fe59487f0b0b875d4d1, type: 3}
+  idleFrameResourcePath:
+  walkFrameResourcePath:
+  attackFrameResourcePath:
+  shootFrameResourcePath:
+  battleAttackPercent: 340
+  battleAgility: 19
+  useDefinitionBattleAgility: 1
+  basicAttackPoisonActions: 0
+  basicAttackPoisonCooldownActions: 0
+  basicAttackPoison:
+    id: poison
+    displayName: "\uB3C5"
+    damageMode: 0
+    power: 5
+    strength: 5
+  directAreaAttackName:
+  directAreaAttackDamage: 0

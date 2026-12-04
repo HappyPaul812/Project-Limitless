@@ -1,3 +1,54 @@
+## 2026-12-04 · 승인 제품 일일 마감
+
+저장 슬롯·공용 설정 진입·석판, 서리들쥐 전리품, 아이콘 5종, 설원족제비·F1/F2 조우, Main08 의문의 빛을 기존 승인 계보로 통합합니다. Unity 6000.6.5f1 최소 스모크 4 PASS. 슬롯 v4·설정 컨트롤러 시안·Chapter4 F1 지면/소품 제품 적용 보류. 원격·로컬·복구 SHA는 마감 PR 최종 기록에 보존합니다. [마감 범위 및 보호](../../EOD_Approved_Integration_20261204.md).
+
+## 2026-12-04 · 공용 설정 컨트롤러 UI 검수
+
+- 납품 ZIP·CRC·Manifest·SHA256·PNG PASS, 시안 PARTIAL. 기존 오디오 설정 구성 유지, 남색·금색 및 포커스 형태 PASS. 효과음 포커스, 포인터 상태·슬라이더 0 끝점, 패드 A 안내 보완은 적용 전 확인. 기존 공용 설정 23 표적 PASS, 16:9·16:10 오프스크린 비교판 제출. 최종 미술 승인 전 제품 적용 HOLD. [검수와 증거](../../SettingsController_UI_Review_20261204.md).
+
+## 2026-12-04 · Chapter3 F1·F2 승인 일반 조우 적용
+
+제품 b5c84bba, 승인 0f117b54. F1 Main22 완료, F2 Main24 완료 후 승인된 일반 조우 6곳이 열립니다. 일반 35초, 기존 지정전 보호. Unity 6000.6.5f1 격리 표적 36 PASS. 실제 GameView 물리 입력과 자유 주행은 미검증입니다. [표적 검증 및 증거](../../Chapter3_F1_F2_Spawn_Apply_20261204.md).
+
+## 2026-12-04 · Chapter3 F1·F2 일반 조우 좌표 승인 대기
+
+- 제품 `5be9feb5`·검수 `47cca102`. 기존 Main22·Main24 지정전을 보존하는 일반 조우 후보 6개와 실제 씬 좌표 기반 도식을 제출했습니다. 일반 리스폰 35초, 좌표와 개방 시점 승인 후 연결합니다. [좌표·배치도](../../Chapter3_F1_F2_Spawn_Approval_20261204.md).
+
+## 2026-12-04 · F1 마력 가로등 v2 및 의문의 빛 VFX8
+
+- F1 v2 최종 PASS. CRC 9/9, Manifest 7/7, SHA256SUMS 8/8, PNG 6/6, v1 payload 7/7 일치. 지면 v4와 통행·회전 계약 유지, 맵·Unity 배치 보류. [GitHub #135](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7403193921).
+- 제품 `47fca3a3`. 납품명 Main11 원화를 실제 Main08 Field_03 빛에 연결. 감시인·기존 퀘스트 ID·개인 Save/UserData·#85 HOLD 보호. 오프스크린 20 PASS, 원본 GameView 물리 입력 미검증. `LOCAL_COMMITTED / REMOTE_NOT_PUSHED`. [세부 검증 및 증거 해시](../../F1LampV2_MysteriousLightVFX8_QA_20261204.md).
+
+## 2026-12-04 · 저장 슬롯 로고 및 설원족제비 복구
+
+- 기준 `86f1de8b`, 제품 `5be9feb5`. 설원족제비 원화·정식 정의·행동·솜털·기존 펫 계약 연결. 승인 좌표가 없는 F1·F2 본편 스폰 및 혼합 조우 보류.
+- Unity 숨김 배치 26 PASS. v4 투명 로고 16:9·16:10 비교판, 본편 교체는 대표 미술 확인 대기. [검증과 미결 범위](../../SlotV4_Logo_SnowStoat_Restore_20261204.md).
+
+## 2026-12-04 · 저장 슬롯 v4 및 F1 마력 가로등
+
+- 저장 슬롯 v4 PARTIAL/HOLD. 휠체어 바퀴·발판 및 세린 외형 개선, 태온·하렌 하체 가림과 별도 로고 QA 배치의 상단 띠 확인. Unity 숨김 배치 11 PASS, 제품 적용 0.
+- F1 가로등 전체 PARTIAL. 정상/고장 시각 PASS, Manifest 자기 레코드 FAIL, 128PPU 오프라인 통행·회전 포켓 비침범. 실제 Collider·이동·조명 미검증. [통합 품질 검수](../../SaveSlotV4_F1MagicLamp_Targeted_QA_20261204.md).
+
+## 2026-12-04 · 아이템 아이콘 5종 최종 승인 적용
+
+- 기준 `18ca8874`, 제품 `33e7d89a`. 승인 ZIP Art 원본 5개와 기존 ItemDefinition의 Sprite 참조만 변경했습니다. Unity 6000.6.5f1 숨김 배치 표적 30 PASS, 실제 GameView 창 미검증. 개인 Save/UserData, #85 HOLD 및 `295e2816` 보호. [적용 및 화면 검증](../../Approved_Missing5_ItemIcons_Apply_20261204.md).
+
+## 2026-12-04 · 누락 아이콘 5종과 북부 몬스터 구현 감사
+
+- 기준 `e19ff88c`. 아이콘 ZIP 10/10, Manifest 8/8, SUMS 9/9, PNG 7/7. 128/50/40/30px 비교 완료. 미술 승인 대기, 제품 적용 0. 설원족제비 KeyPose 및 4종 동작 모두 승인 실물 대조 완료. 본체·조우·리스폰 미구현과 복구 범위 기록.
+- 16:9·16:10 우선, 4:3 최소 호환으로 Unity 오프스크린 9 PASS. `295e2816`, 승인 자산과 #85 HOLD 보호. [감사 및 복구 범위](../../Missing5_Icons_North_Monster_Audit_20261204.md).
+
+## 2026-12-04 · 저장 슬롯 v3, F1 v4 및 북부 전리품
+
+- 기준 `e20fec4f`, 로컬 브랜치 `codex/integrated-art-loot-20261204`. `295e2816`에서 정식 서리들쥐와 Main22 별도 정의에 승인 털뭉치 50%·1개를 각각 한 번 연결. 설원족제비 본체 정의 미등록으로 지급 연결 보류.
+- 슬롯 v3 원본 잘림·외형 차이로 HOLD. F1 v4 전환 개선, 명목 336px와 실제 열 최소 332px 구분, 1.5 WU 띠와 2.5 WU 회전 도식 확보. 제품 아트 변경 없음. [통합 검수](../../Integrated_SlotV3_F1V4_Loot_QA_20261204.md).
+
+## 2026-12-04 · 캐릭터 선택 UI 및 아이템 Sprite
+
+- 기준 `b30b2f38`. `codex/slot-item-audit-20261204`의 UI `75453842`, 석판 `7dc644f4` 로컬 제품. `LOCAL_COMMITTED / REMOTE_NOT_PUSHED`.
+- Unity 6000.6.5f1 오프스크린 표적 143 PASS. 16:9·4:3, 5번 슬롯, F10, 다섯 길의 미리보기 및 문장, 인벤토리·구매·판매와 전투 보상 확인. 실제 GameView와 물리 입력은 미확인.
+- 30개 ItemDefinition과 탈렌트 점검. 석판 승인 원화 연결, 리뉴얼 발주 5종. #85 HOLD와 개인 Save/UserData 보호. [검증 및 보호](../../Slot_UI_Item_Targeted_QA_20261204.md) · [품목별 대조표](../../Item_Sprite_Audit_20261204.md).
+
 ## 2026-12-03 · 승인 제품 일일 마감
 
 타이틀·저장 슬롯 제품 417778a9, 월드 HUD 전체 리뉴얼 ebbd9362, Main21 마차 Clearance v4 6bee3b4b를 승인 통합 대상으로 확정했습니다. Unity 6000.6.5f1과 #85 HOLD 유지. Chapter4 F1 지면 v3는 PARTIAL이며 검수 문서만 보존합니다. 원격 수신·로컬 동기화 최종 SHA 및 보호 검증은 마감 Issue에 기록합니다.

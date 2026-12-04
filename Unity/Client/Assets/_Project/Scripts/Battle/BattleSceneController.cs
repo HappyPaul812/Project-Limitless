@@ -69,7 +69,7 @@ namespace ProjectLimitless.Battle
         private readonly BattleStatusEffectRuntime statusEffects = new BattleStatusEffectRuntime(
             Main28Encounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) :
             Main26WispEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, frostbiteMaxHpPercent: 4) :
-            Main24FrostOwlCandidate.IsEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) : null);
+            IsOwlChillEncounter ? new ColdStatusCandidateRules(ColdReapplicationRule.RejectWhileActive, null, false, true) : null);
         private readonly BattleMonsterAbilityRuntime monsterAbilities = new BattleMonsterAbilityRuntime();
         private readonly BattleDungeonMonsterRuntime dungeonMonsters = new BattleDungeonMonsterRuntime();
         private readonly BattleChapter2MonsterRuntime chapter2Monsters = new BattleChapter2MonsterRuntime();
@@ -151,7 +151,7 @@ namespace ProjectLimitless.Battle
             CreateEventSystem();
             CreateInterface();
             if (Main28Encounter) InitializeMain28();
-            owlChillProductionEnabled = Main24FrostOwlCandidate.IsEncounter;
+            owlChillProductionEnabled = IsOwlChillEncounter;
             statusEffects.GuardianInterceptionOccurred += OnGuardianInterceptionOccurred;
             turnOrder = new TurnOrderQueue();
             turnOrder.InitializeBattle(AllCombatants);
@@ -303,6 +303,10 @@ namespace ProjectLimitless.Battle
                     GameSessionData.SelectedJobId,GameSessionData.SelectedPlayerPathId,
                     CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId,growth),playerAttack,agility,
                     BattleEncounterContext.Monster);
+            else if (BattleEncounterContext.Spawn?.UseSpawnFormation == true)
+                setup = BattlePrototypeEncounterFactory.CreateSpawnFormation(playerName, GameSessionData.SelectedJobId,
+                    GameSessionData.SelectedPlayerPathId, CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth),
+                    playerAttack, agility, BattleEncounterContext.Spawn);
             else if (BattleEncounterContext.StoryEncounterId == BattlePrototypeEncounterFactory.GraveWightOneValidationId
                 || BattleEncounterContext.StoryEncounterId == BattlePrototypeEncounterFactory.GraveWightTwoValidationId)
                 setup = BattlePrototypeEncounterFactory.CreateGraveWightValidation(
@@ -2510,10 +2514,50 @@ namespace ProjectLimitless.Battle
         }
 
         private int iceBeetleAction;
+        private int snowStoatAction;
+        private Combatant snowStoatMarkedTarget;
+
+        private IEnumerator PlaySnowStoatAction(Combatant actor)
+        {
+            var targets = TargetResolver.ResolveHostileTargets(actor, allies, actor.BasicRange);
+            int phase = snowStoatAction++ % 3;
+            if (phase == 1)
+            {
+                // 피해 없는 예고에서 대상 한 명을 저장하고 다음 설원족제비 행동까지 보여 줍니다.
+                snowStoatMarkedTarget = ChooseEnemyTarget(actor, targets);
+                if (snowStoatMarkedTarget != null)
+                {
+                    RefreshCombatantViews(null);
+                    messageText.text = $"설원족제비가 자세를 낮췄습니다. {snowStoatMarkedTarget.DisplayName}에게 달려듭니다.";
+                    yield return new WaitForSeconds(.65f);
+                }
+                FinishCurrentAction();
+                yield break;
+            }
+
+            var marked = snowStoatMarkedTarget;
+            snowStoatMarkedTarget = null;
+            if (phase == 2 && marked != null && marked.IsAlive)
+            {
+                PlayBasicAttack(actor, marked, 160, "달려들기");
+                yield break;
+            }
+
+            // 예고 대상이 전투불능이면 다른 대상에게 강공을 넘기지 않고 기본 행동으로 돌아갑니다.
+            var target = ChooseEnemyTarget(actor, targets);
+            if (target != null) PlayBasicAttack(actor, target, 110, "날카로운 물기");
+            else FinishCurrentAction();
+        }
 
         private IEnumerator EnemyAction()
         {
             yield return new WaitForSeconds(.55f);
+            if (participantSetups.TryGetValue(currentActor, out var stoatSetup) &&
+                stoatSetup.MonsterDefinition?.MonsterId == "snow_stoat")
+            {
+                yield return PlaySnowStoatAction(currentActor);
+                yield break;
+            }
             if (Main27SentinelEncounter)
             {
                 yield return PlayMain27SentinelAction(currentActor);
@@ -3323,6 +3367,11 @@ namespace ProjectLimitless.Battle
                 if (protectedNames.Length > 0)
                     bossTelegraphText.text += (bossTelegraphText.text.Length > 0 ? "\n" : "") +
                         $"봉인의 장막 — {protectedNames}: 직접 피해 30% 감소";
+                if (snowStoatMarkedTarget != null && !snowStoatMarkedTarget.IsAlive)
+                    snowStoatMarkedTarget = null;
+                if (snowStoatMarkedTarget != null && enemies.LivingMembers.Any(
+                    enemy => participantSetups.TryGetValue(enemy, out var setup) && setup.MonsterDefinition?.MonsterId == "snow_stoat"))
+                    bossTelegraphText.text = $"달려들기 예고 · {snowStoatMarkedTarget.DisplayName}";
                 bossTelegraphText.gameObject.SetActive(!string.IsNullOrEmpty(bossTelegraphText.text));
                 if (main20Boss.Boss != null && main20Boss.Boss.IsAlive)
                 {

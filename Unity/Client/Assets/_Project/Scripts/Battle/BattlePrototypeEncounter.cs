@@ -90,6 +90,22 @@ namespace ProjectLimitless.Battle
             return new BattleEncounterSetup(party.Allies,new[]{CreateMonster(monster,monster.MonsterId,
                 monster.DisplayName,(monster.MonsterId == "frost_owl" || monster.MonsterId == "blizzard_wisp") ? FormationRow.Rear : FormationRow.Front,0,monster.BattleAgility)});
         }
+        // 일반 북부 조우는 필드 개체 하나가 가진 명시 편성을 읽습니다. 혼합전 참가자도 원래 정의를 사용합니다.
+        internal static BattleEncounterSetup CreateSpawnFormation(string name, string job, string path,
+            int hp, int attack, int agility, FieldMonsterSpawnDefinition spawn)
+        {
+            var solo = CreateNorthStoryEncounter(name, job, path, hp, attack, agility, spawn.Monster);
+            var companion = spawn.FormationCompanion;
+            if (companion == null) return solo;
+            FormationRow row = companion.MonsterId == "frost_owl" ? FormationRow.Rear : FormationRow.Front;
+            int column = solo.Enemies[0].Slot.Row == row ? 1 : 0;
+            return new BattleEncounterSetup(solo.Allies, new[]
+            {
+                solo.Enemies[0],
+                CreateMonster(companion, companion.MonsterId, companion.DisplayName, row, column, companion.BattleAgility)
+            });
+        }
+
         internal static BattleEncounterSetup CreateMain28(string name, string job, string path,
             int hp, int attack, int agility, MonsterDefinition boss)
         {
@@ -146,7 +162,9 @@ namespace ProjectLimitless.Battle
             MonsterDefinition leader = encounteredMonster ?? venomBee ?? slime;
             MonsterDefinition support = leader?.EncounterSupportMonster ?? leader;
             BattleParticipantSetup[] enemies;
-            if (leader?.MonsterId == "monster_moss_beetle")
+            if (leader?.MonsterId == "snow_stoat")
+                enemies = new[] { CreateMonster(leader, "snow_stoat", leader.DisplayName, FormationRow.Front, 0, 19) };
+            else if (leader?.MonsterId == "monster_moss_beetle")
                 enemies = new[] { CreateMonster(leader,"monster_moss_beetle_a","이끼갑충",FormationRow.Front,0,7), CreateMonster(leader,"monster_moss_beetle_b","이끼갑충",FormationRow.Front,1,7), CreateMonster(support,"forest_spider_1","숲거미",FormationRow.Rear,0,11) };
             else if (leader?.MonsterId == "monster_shade_bat")
                 enemies = new[] { CreateMonster(support,"monster_moss_beetle_1","이끼갑충",FormationRow.Front,0,7), CreateMonster(leader,"monster_shade_bat_a","그늘박쥐",FormationRow.Rear,0,15), CreateMonster(leader,"monster_shade_bat_b","그늘박쥐",FormationRow.Rear,1,15) };

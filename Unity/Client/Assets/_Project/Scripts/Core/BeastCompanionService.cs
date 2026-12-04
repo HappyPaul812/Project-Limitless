@@ -34,7 +34,7 @@ namespace ProjectLimitless.Core
         {
             "venom_bee", "forest_spider", "venom_snake",
             "monster_moss_beetle", "monster_shade_bat",
-            "soot_hound", "heatwind_hawk", "fissure_lizard", "ember_beetle"
+            "soot_hound", "heatwind_hawk", "fissure_lizard", "ember_beetle", "snow_stoat"
         };
         private static readonly HashSet<string> Defeated = new HashSet<string>(StringComparer.Ordinal);
         private static readonly HashSet<string> Unlocked = new HashSet<string>(StringComparer.Ordinal);
@@ -76,6 +76,7 @@ namespace ProjectLimitless.Core
                 case "heatwind_hawk": return "동료의 습격 후열 대상 직접 피해 +10%";
                 case "fissure_lizard": return "전투마다 첫 유효 직접 피해 1회 -20%";
                 case "ember_beetle": return "전투마다 첫 유효 화상 1회 무효";
+                case "snow_stoat": return "전투마다 장착 사수의 첫 유효 한기 1회 무효";
                 default: return string.Empty;
             }
         }

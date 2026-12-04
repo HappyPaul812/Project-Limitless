@@ -300,7 +300,7 @@ namespace ProjectLimitless.UI
             text.AppendLine(string.IsNullOrWhiteSpace(definition.Description) ? "등록된 설명이 없습니다." : definition.Description);
             text.AppendLine().AppendLine("현재 목표");
             text.AppendLine(definition.IsItemDelivery ? QuestService.BuildItemProgress(state)
-                : state.CurrentObjective?.Description ?? "완료 보고를 기다리고 있습니다.");
+                : state.CurrentObjectiveDescription ?? "완료 보고를 기다리고 있습니다.");
             text.AppendLine(IsTracked(state) ? "◆ 현재 위치 안내 중" : "[T / 게임패드 Y] 이 퀘스트 추적");
             if (definition.Objectives.Count > 1)
                 text.AppendLine($"진행 단계  {Mathf.Min(state.CurrentObjectiveIndex + 1, definition.Objectives.Count)} / {definition.Objectives.Count}");
