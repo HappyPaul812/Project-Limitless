@@ -1,3 +1,7 @@
+## 2026-12-04 · 아이템 아이콘 5종 최종 승인 적용
+
+- 기준 `18ca8874`, 제품 `33e7d89a`. 승인 ZIP Art 원본 5개와 기존 ItemDefinition의 Sprite 참조만 변경했습니다. Unity 6000.6.5f1 숨김 배치 표적 30 PASS, 실제 GameView 창 미검증. 개인 Save/UserData, #85 HOLD 및 `295e2816` 보호. [적용 및 화면 검증](../../Approved_Missing5_ItemIcons_Apply_20261204.md).
+
 ## 2026-12-04 · 누락 아이콘 5종과 북부 몬스터 구현 감사
 
 - 기준 `e19ff88c`. 아이콘 ZIP 10/10, Manifest 8/8, SUMS 9/9, PNG 7/7. 128/50/40/30px 비교 완료. 미술 승인 대기, 제품 적용 0. 설원족제비 KeyPose 및 4종 동작 모두 승인 실물 대조 완료. 본체·조우·리스폰 미구현과 복구 범위 기록.
