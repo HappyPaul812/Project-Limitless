@@ -1,3 +1,17 @@
+## Discord V2 관리자 70/Worker 90 진단 후보 · 2026-12-05
+
+25d4d5c3 후속 제품 e3a4b342. 이전 시험은 State=4/0에서 2회 재조회 후 State=1/0, 최근은 초기+3회 끝까지 4/0. 원래 100ms와 횟수 기준 중 무엇이 먼저 소진되었는지는 미기록. 새 방식은 기존 100ms 단조 예산만으로 제한 재조회하며 실제 관측 소요시간을 남깁니다. 확인된 Run과 4/0 조합, 기존 지문, 최종 기존 상태 정책을 요구합니다. 실제 스케줄러 수렴 원인은 미확정, 운영 재실행 없음.
+
+90 구간을 97/98 프로세스/스레드 복제 오류, 102/103 각 Win32 5, 99 스냅샷, 100 자체 식별, 101 외부 위험권한 정책으로 구분합니다. DUPLICATE_SAME_ACCESS 유지. Win32 및 NTSTATUS, 확보된 자체 권한은 표준 오류 진단이며 운영 Task의 stderr 수집은 미확인. 정책, 권한, Job 계약 유지. 신규 표적 3 PASS. 비상승 Windows 격리 시험은 복제 성공·NTSTATUS 0 이후 식별 단계 100 HOLD를 재현했습니다. 실제 운영 Worker 최초 실패 호출이나 객체 주소 누락/레코드 누락의 세부 원인을 확정할 수 없습니다.
+
+Supervisor 단독 NativeAOT AMD64 PASS. 미서명 7,939,584 bytes, SHA-256 ebf6ed7016c5ae7a7e0aae06f9109187ff4cea31dccbb724eada1a846540e7d6. DeploymentAdmin·Probe 미빌드. 관리자 실행본은 기존 ACL 저널 SDDL 읽기 확인, 소비 확인, 새 Supervisor 서명, 기존 별도 승인으로 신규 Trial/F 준비합니다. SIGN-HANDLE-CONVERGENCE-SUPERVISOR가 최초 서명 확인입니다. 빌드·실행본 구문 PASS, 운영 서명/교체/발급/F 미실행.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\.qa\handle-convergence-supervisor-20261205\Invoke-HandleConvergenceF.ps1'
+~~~
+
+NO_GO / MANUAL / EXECUTION_HOLD. F 성공 기준 전부 유지. 기존 ACL 및 소비 증거 보존.
+
 ## Discord V2 신규 Trial F HOLD · 관리자 70 및 HANDLE 단계 90 · 2026-12-05
 
 44201a18 복구 후 새 Trial 07b4f67ccdeb43749f7207f6adc0416a, 인스턴스 영수증 ab497bd6-790c-410e-b0fc-83991f543247. COM Run 0/인스턴스 반환. 비활성 직후 State 4/인스턴스 0 조합이 초기 관측과 세 번의 재조회에 지속되어 관리자 70. 종료 후 Task/Worker 비활성, 인스턴스 및 제품 프로세스 0. 직전 시험의 관리자 0은 그 시험에 한정됩니다.
