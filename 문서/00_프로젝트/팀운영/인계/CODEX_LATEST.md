@@ -1,3 +1,9 @@
+## Discord V2 Worker 91 BatchAllow 실제 토큰 실측 · 2026-12-05
+
+40ab9f88 AccountCheckOnly: 실제 Worker 배치 토큰 취득 후 제품 계정 읽기 코드를 impersonation으로 실행. 최초 실패 BatchAllow / Win32 5(ACCESS_DENIED). 해당 지점은 SeBatchLogonRight의 LsaEnumerateAccountsWithUserRight이며 앞선 SID·계정·그룹·LSA 정책 열기는 통과했습니다. 계정 최종 상태/BatchKnown/BatchAllowed는 계산되지 않았습니다. 이 결과는 배치 로그온 권리 부재 판정이 아니며 이 실측에서 토큰 취득은 성공했습니다. 후보 런타임 단계 코드는 136입니다. 이전 운영 91의 동일 호출 소급 귀속은 미확정입니다.
+
+WORKER_DISABLED_READBACK_NO_TASK_CHANGE 및 TASK_DISABLED_IDLE_READBACK 확인. 기존 정책과 권한 유지. 서명·교체·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 91 실제 계정 진단 후보 · 2026-12-05
 
 dbcf5d02 후속 40ab9f88. 기존 보호 4 PASS 재검사 없음. 최초 읽기 실패 코드는 SID 130, 계정 정보 131, 로컬 그룹 132, 글로벌 그룹 133, 관리자성 그룹 134, LSA 정책 135, Batch 허용 136/거부 137, 종합 판독 138입니다. 최종 승인 실패는 SID 140, 비활성/암호 만료 141, 잠금 142, 계정 만료 143, Batch 미확정 144, 거부 145입니다. 실제 Win32는 표준 오류가 수집될 때만 남습니다. 승인 판정·순서 및 관리자 수렴 코드 변경 없음.
