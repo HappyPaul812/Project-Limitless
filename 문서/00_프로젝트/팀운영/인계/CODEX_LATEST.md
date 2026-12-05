@@ -1,3 +1,15 @@
+## Discord V2 Worker 종료 81 보호 경로 조사 · 2026-12-05
+
+8864f165 기준. 관리자 0 및 상태 수렴 PASS 유지. 81은 Worker가 Stage.ProtectedPaths에 진입한 뒤 Code와 Evidence의 루트부터 leaf까지 PinDirectoryTree를 실행하는 전 구간입니다. HANDLE 열기·파일 종류/reparse·최종 경로·상속 가능 HANDLE 검사, OWNER/DACL 읽기, 소유자·DACL 보호·ACE 권한 검사, 실제 Worker 토큰 AccessCheck를 포함합니다. 마지막 단계에서 유효 변경 권한을 거부하고 Evidence leaf에는 파일 생성 권한을 요구합니다. 동일 GUID 종료 이벤트는 확보되지 않았습니다.
+
+비상승 세션에서 Code ACL 읽기 거부. 관리자 1회 읽기 명령은 고정한 제품 Descriptor 함수를 진단 프로세스 메모리에서 호출하여 상위 폴더와 두 leaf의 소유자 SID/DACL/ACE 플래그와 정확한 구조 정책 코드를 대조합니다. 인메모리 컴파일 PASS. 관리자로 읽는 결과로 실제 Worker HANDLE 및 유효 토큰 검사 통과를 단정할 수 없습니다. ACL/권한 수정이나 Worker 실행을 하지 않습니다.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Read-WorkerProtectedPaths.ps1'
+~~~
+
+관리자 결과 대기. 구조 검사 거부가 나오면 경로·ACE 및 해당 권한을 대조합니다. 전부 PASS라면 실제 Worker HANDLE/토큰 또는 종료 귀속이 미확정으로 남습니다. 제품 수정·빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 관리자 복귀 PASS 및 Worker 경로 단계 HOLD · 2026-12-05
 
 b2c44ccd 단발 F, Trial e0e64d8903164cadb19d4b44434a5c05, 인스턴스 7b0ff61d-edae-41c3-bb96-c9947d18d89b. COM Run 성공. Enabled=0/State=4/인스턴스 0에서 두 번 재조회 후 State=1/인스턴스 0, 서명 지문 확인 및 관리자 종료 0. 관리자 70 복귀 문제의 수정 경계를 실측 PASS로 기록합니다.
