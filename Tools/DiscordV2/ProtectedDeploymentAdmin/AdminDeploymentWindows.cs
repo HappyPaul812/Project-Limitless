@@ -129,7 +129,19 @@ internal sealed class AdminDeploymentWindows : IDeploymentHost,IDisposable
 
         string name=CurrentFakeOnlyContract.ExecutionName(contract.TrialId,mode);
         string basePath=Path.Combine(CurrentFakeOnlyContract.Approvals,"PendingOperations");
-        var names=new[] { OperationApproval.FileName(contract.TrialId,mode),name+".json",name+".sig" };
+        bool batchEvidence=false;
+        if(contract.FakeOnlyIsolation is not null)
+        {
+            var basis=ReadProtected(Path.Combine(binding.CodeRoot,contract.TrialId+".fake-only-trust-basis.txt"),16384);
+            batchEvidence=FakeOnlyPolicy.IsBatchEvidenceBasis(basis);
+            AdmissionPolicy.Require(!batchEvidence || (newTrial && mode=="--start-once"),"B2_INSTALL_SCOPE");
+        }
+        var names=new List<string> { OperationApproval.FileName(contract.TrialId,mode),name+".json",name+".sig" };
+        if(batchEvidence)
+        {
+            names.Add(contract.TrialId+".BatchPolicy.B2");
+            names.Add(contract.TrialId+".BatchPolicy.B2.sig");
+        }
         var files=new List<DeploymentFile>();
         var bytesByName=new List<byte[]>();
         foreach (string fileName in names)
@@ -155,6 +167,18 @@ internal sealed class AdminDeploymentWindows : IDeploymentHost,IDisposable
                 ExistingTaskRecovery.RequireWindow(recovery,window);
                 ExistingTaskRecovery.RequireCommitted((file,limit)=>ReadProtected(Path.Combine(binding.CodeRoot,file),limit),
                     signer,CurrentFakeOnlyContract.Signer,contract,trialSha,recovery,now,actor.ToolSha256);
+                if(batchEvidence)
+                {
+                    FakeOnlyPolicy.Evidence(contract,now,
+                        (file,limit)=>ReadProtected(Path.Combine(binding.CodeRoot,file),limit),window:window);
+                    var expected=new CurrentFakeOnlyContract.BatchEvidenceBinding(contract.TrialId,trialSha,
+                        files[0].Sha256,files[1].Sha256,binding.WorkerSid,recovery.Receipt.Fingerprint,
+                        contract.SupervisorSha256,contract.ProbeSha256);
+                    var proof=CurrentFakeOnlyContract.BatchEvidence.Verify(bytesByName[3],bytesByName[4],signer,
+                        CurrentFakeOnlyContract.Signer,expected,now,window.Starts,window.Expires);
+                    var policy=AccountNative.ReadBatchPolicy(now,requireDirectBatch:false);
+                    proof.RequirePolicy(policy.Account,policy.PolicySha256,Now,expectedEnabled:false);
+                }
             }
             AdmissionPolicy.Contract(trial,now,binding,window:window);
             NativeTrialPolicy.Shape(contract,mode,now,window);
@@ -163,7 +187,8 @@ internal sealed class AdminDeploymentWindows : IDeploymentHost,IDisposable
             return approval;
         }
         var operation=CheckApproval();
-        var steps=new List<DeploymentStep> { new(DeploymentStepKind.Consume,operation.ApprovalId,Sha:files[1].Sha256) };
+        var steps=new List<DeploymentStep> { new(DeploymentStepKind.Consume,operation.ApprovalId,
+            Sha:files[batchEvidence?3:1].Sha256) };
         steps.AddRange(files.Select(file=>new DeploymentStep(DeploymentStepKind.Copy,Path.Combine(binding.CodeRoot,file.Name),File:file)));
         var guard=new DeploymentWriteBoundary(()=>{ _=CheckApproval(); },steps);
         BindBoundary(guard);

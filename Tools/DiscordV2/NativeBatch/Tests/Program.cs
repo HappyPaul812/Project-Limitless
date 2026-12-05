@@ -127,6 +127,25 @@ internal static partial class AdmissionTests
         });
         Test("admin-unapproved-or-expired-operation",()=>{var f=new FakeBackend{GrantApproved=false};Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);f.GrantApproved=true;f.GrantExpiry=Now;Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);});
         Test("admin-unknown-batch-and-expiry",()=>{var f=new FakeBackend();f.AccountState=f.AccountState with{BatchKnown=false};Reject(()=>Execute(f,"--register-only"));f.AccountState=f.AccountState with{BatchKnown=true,ExpiresUtc=Now};Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);});
+        Test("b2-install-policy",()=>{
+            string sha=new('a',64);
+            var binding=new CurrentFakeOnlyContract.BatchEvidenceBinding(new string('f',32),
+                sha,sha,sha,Binding.WorkerSid,sha,sha,sha);
+            var proof=new CurrentFakeOnlyContract.BatchEvidence(binding,sha,Now,Now.AddSeconds(20));
+            var account=new AccountObservation(Binding.WorkerSid,false,false,Now.AddHours(1),true,true);
+            proof.RequirePolicy(account,sha,Now,expectedEnabled:false);
+            Reject(()=>proof.RequirePolicy(account,new string('b',64),Now,expectedEnabled:false));
+            Reject(()=>proof.RequirePolicy(account with {BatchKnown=false},sha,Now,expectedEnabled:false));
+            Reject(()=>proof.RequirePolicy(account with {BatchAllowed=false},sha,Now,expectedEnabled:false));
+            Reject(()=>proof.RequirePolicy(account with {Enabled=true},sha,Now,expectedEnabled:false));
+        });
+        Test("b2-profile-is-not-v1",()=>{
+            var basis=System.Text.Encoding.ASCII.GetBytes(FakeOnlyPolicy.BatchEvidenceHeader+"review");
+            Check(FakeOnlyPolicy.IsBatchEvidenceBasis(basis));
+            Reject(()=>FakeOnlyPolicy.IsPreventionBasis(basis));
+            Check(!FakeOnlyPolicy.IsBatchEvidenceBasis(System.Text.Encoding.ASCII.GetBytes(FakeOnlyPolicy.PreventionHeader)));
+            Check(AdmissionPolicy.Sha(AccountNative.BatchPolicyHash([Binding.WorkerSid],[Binding.WorkerSid],[])));
+        });
         Test("b2-signed-policy-evidence",()=>{
             using var key=System.Security.Cryptography.RSA.Create(2048);
             string pin=ProtectedDeployment.Hash(key.ExportSubjectPublicKeyInfo());

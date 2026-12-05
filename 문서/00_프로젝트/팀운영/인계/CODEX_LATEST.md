@@ -1,3 +1,10 @@
+## Discord V2 B2 보호 설치 경계 · 2026-12-05
+
+75c9303c 기준. B2 전용 신뢰 근거를 정의하고 DeploymentAdmin에서 기존 단발 승인 ID의 소비 기록에 B2 검증 본문 SHA를 결합했습니다. 보호 복사 전 B2 서명, 신규 Trial·복구 Task 지문, 유효한 승인·실행 창, 비활성 Worker의 실제 배치 정책을 확인합니다. 기존 보호 복사와 생성 전용 원장은 유지합니다. DeploymentAdmin 관리형 컴파일 및 B2/V1 구분 표적 PASS.
+
+발급기의 정책 캡처와 보호 스테이징, 실제 Worker 토큰 및 COM 인스턴스 결합, 사후 정책 검증과 최종 판정은 미결입니다. Supervisor 관리자 경계는 B2를 COM 호출 전 HOLD 처리합니다. 통합 검증 전 NativeAOT 후보나 운영 명령을 발급하지 않습니다. NO_GO / MANUAL / EXECUTION_HOLD.
+
+보고 대상은 GitHub Issue #66입니다. 댓글 미게시 상태를 유지하며 동일한 커넥터 호출을 반복하지 않았습니다.
 ## Discord V2 B2 서명 증거 검증 · 2026-12-05
 
 5d200363 기준. B2 전용 증거 인코딩 및 RSA-PSS 검증, 서명자 핀, Trial·작업 승인·실행 창·Worker SID·Task 지문·제품 SHA 결합과 UTC 기간 경계 검증을 추가했습니다. 표적 검증은 동일 증거 수용과 누락·변조·프로필·Trial·시작 승인·미래·만료 거부를 다룹니다.

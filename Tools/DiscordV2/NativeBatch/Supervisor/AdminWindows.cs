@@ -103,6 +103,11 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
             ExistingTaskRecovery.RequireWindow(recovery!,window);
             ExistingTaskRecovery.RequireCommitted(IsolationEvidence,rsa,CurrentFakeOnlyContract.Signer,contract,sha,recovery!,Now);
         }
+        if(contract.FakeOnlyIsolation is not null)
+        {
+            byte[] basis=IsolationEvidence(contract.TrialId+".fake-only-trust-basis.txt",16384);
+            AdmissionPolicy.Require(!FakeOnlyPolicy.IsBatchEvidenceBasis(basis),"B2_RUNTIME_PATH_NOT_READY");
+        }
         return window;
     }
     public void Preflight(TrialContract contract,bool cleanup)

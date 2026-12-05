@@ -13,6 +13,9 @@ internal static class FakeOnlyPolicy
     internal const string ProfileName="FAKE_ONLY_EXECUTION_V1";
     internal const string GlobalState="UNKNOWN";
     internal const string PreventionHeader="DISCORD_V2_FAKE_ONLY_PREVENTION_V1\nFOREIGN_HANDLE_COVERAGE_UNKNOWN\nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED\n";
+    internal const string BatchEvidenceHeader="DISCORD_V2_FAKE_ONLY_PREVENTION_B2\nFOREIGN_HANDLE_COVERAGE_UNKNOWN\nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED\nTRANSIENT_BATCH_POLICY_CHANGE_UNDETECTED\n";
+    internal static bool IsBatchEvidenceBasis(byte[] basis)
+        => basis.AsSpan().StartsWith(System.Text.Encoding.ASCII.GetBytes(BatchEvidenceHeader));
     internal static bool IsPreventionBasis(byte[] basis)
     {
         bool enabled=basis.AsSpan().StartsWith(System.Text.Encoding.ASCII.GetBytes(PreventionHeader));

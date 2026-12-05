@@ -105,7 +105,7 @@ internal static class AccountNative
         Append("members",members);
         Append("allow",allow);
         Append("deny",deny);
-        return Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(canonical.ToString())));
+        return Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(canonical.ToString()))).ToLowerInvariant();
 
         void Append(string section,HashSet<string> values)
         {

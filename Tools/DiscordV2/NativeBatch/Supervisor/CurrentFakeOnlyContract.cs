@@ -23,6 +23,12 @@ internal static class CurrentFakeOnlyContract
     {
         private const string Profile = "DISCORD_V2_FAKE_ONLY_BATCH_EVIDENCE_B2";
 
+        internal void RequirePolicy(AccountObservation account, string currentPolicySha, DateTimeOffset now,
+            bool expectedEnabled)
+            => AdmissionPolicy.Require(account.Sid == Binding.WorkerSid && account.Enabled == expectedEnabled &&
+                !account.Locked && now < account.ExpiresUtc && account.BatchKnown && account.BatchAllowed &&
+                currentPolicySha == PolicySha, "B2_BATCH_POLICY_HOLD");
+
         internal byte[] Encode()
         {
             string[] fields = [Profile, Binding.TrialId, Binding.TrialSha,
