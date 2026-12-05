@@ -37,14 +37,15 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
         using var backend=new AdminWindows(args[4]);
         backend.PinTree(Native.CodeRoot,false);backend.PinTree(Native.EvidenceRoot,true);
         byte[] raw=backend.Read(args[2],4096,false);
-        if (args[0] == "--inspect-recovery") return backend.InspectRecovery(raw,args[4]);
+        if (args[0] is "--inspect-recovery" or "--inspect-b2-policy")
+            return backend.InspectRecovery(raw,args[4],args[0]=="--inspect-b2-policy");
         backend.SignedOperationWindow = backend.ReadSignedOperationWindow(args[0], raw, args[4]);
         using var cancel=new CancellationTokenSource();
         ConsoleCancelEventHandler handler=(_,e)=>{e.Cancel=true;cancel.Cancel();};Console.CancelKeyPress+=handler;
         try{return AdminController.ExecuteNative(args[0],raw,args[4],AdmissionBinding.Current,backend,instance,cancel.Token);}
         finally{Console.CancelKeyPress-=handler;}
     }
-    private int InspectRecovery(byte[] raw, string sha)
+    private int InspectRecovery(byte[] raw, string sha, bool batchPolicy)
     {
         AdmissionPolicy.Require(ProtectedDeployment.Hash(raw)==sha,"ADMIN_INSPECT_TRIAL_SHA");
         var contract = System.Text.Json.JsonSerializer.Deserialize(raw,ContractJson.Default.TrialContract)
@@ -68,6 +69,23 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
         var task=Observe() ?? throw new InvalidOperationException("ADMIN_INSPECT_TASK_MISSING");
         NativeTrialPolicy.ShapeScope(contract,"--start-once",signedRecoveryStart:true);
         ExistingTaskRecovery.RequireDisabledTask(recovery,task,contract,AdmissionBinding.Current);
+        if(batchPolicy)
+        {
+            AdmissionPolicy.Require(contract.FakeOnlyIsolation is not null &&
+                FakeOnlyPolicy.IsBatchEvidenceBasis(IsolationEvidence(contract.TrialId+".fake-only-trust-basis.txt",16384)),
+                "B2_INSPECTION_PROFILE");
+            var snapshot=AccountNative.ReadBatchPolicy(Now,requireDirectBatch:false);
+            var account=snapshot.Account;
+            var observed=Now;
+            AdmissionPolicy.Require(account.Sid==Native.Worker && !account.Enabled && !account.Locked &&
+                account.BatchKnown && account.BatchAllowed && observed<account.ExpiresUtc &&
+                observed<recovery.ExpiresUtc && observed<contract.ExpiresUtc,"B2_INSPECTION_POLICY");
+            Console.WriteLine(sha);
+            Console.WriteLine(recovery.Receipt.Fingerprint);
+            Console.WriteLine(snapshot.PolicySha256);
+            Console.WriteLine(observed.ToString("O",System.Globalization.CultureInfo.InvariantCulture));
+            return 0;
+        }
         Console.WriteLine(recovery.PriorTrialSha);
         Console.WriteLine(recovery.ExpiresUtc.ToString("o",System.Globalization.CultureInfo.InvariantCulture));
         return 0;

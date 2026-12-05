@@ -83,7 +83,7 @@ internal static class Program
             Console.Error.WriteLine(AdminController.StartError("CONTROLLER", error));
             return 70;
         }
-        catch (Exception error) when (args.Length > 0 && args[0] == "--inspect-recovery")
+        catch (Exception error) when (args.Length > 0 && args[0] is "--inspect-recovery" or "--inspect-b2-policy")
         {
             Console.Error.WriteLine($"HOLD_RECOVERY_INSPECTION_HRESULT_0x{unchecked((uint)error.HResult):X8}");
             return 70;

@@ -37,6 +37,9 @@ $basisRaw=[IO.File]::ReadAllBytes((Join-Path $code ($trial.TrialId+'.fake-only-t
 if([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($basisRaw)).ToLowerInvariant() -cne $trust.BasisSha256){throw 'HOLD_TRUST_BASIS_HASH'}
 $prevention=[Text.Encoding]::UTF8.GetString($basisRaw).StartsWith(
     "DISCORD_V2_FAKE_ONLY_PREVENTION_V1`nFOREIGN_HANDLE_COVERAGE_UNKNOWN`nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED`n",[StringComparison]::Ordinal)
+$batchEvidence=[Text.Encoding]::UTF8.GetString($basisRaw).StartsWith(
+    "DISCORD_V2_FAKE_ONLY_PREVENTION_B2`nFOREIGN_HANDLE_COVERAGE_UNKNOWN`nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED`nTRANSIENT_BATCH_POLICY_CHANGE_UNDETECTED`n",[StringComparison]::Ordinal)
+if($batchEvidence -and $Mode -ne 'Inspect'){throw 'B2_RUNTIME_PATH_NOT_READY'}
 if($Mode -eq 'Run' -and ([bool]$PreventionTrial -ne $prevention -or ($prevention -and !$UseExistingTaskRecovery))){
     throw 'HOLD_PREVENTION_TRIAL_SELECTION'
 }
@@ -138,6 +141,7 @@ if ($Mode -eq 'Inspect') {
         TrialAndTrustLive=$live;WorkerDisabled=!$worker.Enabled;TaskPresent=($null -ne $task);Task=$registered
         SchedulerLastTaskResult=if($task){$task.LastTaskResult}else{$null}
         PreventionTrial=$prevention
+        BatchEvidenceTrial=$batchEvidence
         ExistingTaskRecoveryVerified=($null -ne $recovery);CommittedTrialSha=if($recovery -and $trial.TrialId -cne 'deef7539de5b4efcb30e062f9b734342'){$sha}else{$null};ExistingTaskRecoveryExpiresUtc=if($recovery){$recovery.ExpiresUtc}else{$null}
         Evidence=$evidenceStatus;Completion=$completion;RemainingProductProcesses=$matching;UnresolvedProcessPaths=$unresolved
         EffectiveBatchToken='NOT_TESTED_BY_THIS_COMMAND'} | ConvertTo-Json -Depth 6

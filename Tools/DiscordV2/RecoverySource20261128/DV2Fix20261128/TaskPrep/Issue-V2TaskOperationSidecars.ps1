@@ -1,5 +1,5 @@
 #Requires -Version 7.0
-param([Parameter(Mandatory)][ValidateSet('Register','Start')][string]$Operation,[switch]$IssueAfterExplicitApproval,[switch]$UseExistingTaskRecovery,[switch]$PreventionTrial)
+param([Parameter(Mandatory)][ValidateSet('Register','Start')][string]$Operation,[switch]$IssueAfterExplicitApproval,[switch]$UseExistingTaskRecovery,[switch]$PreventionTrial,[switch]$BatchEvidenceTrial)
 $ErrorActionPreference='Stop'
 $actor=[Security.Principal.WindowsIdentity]::GetCurrent()
 try {
@@ -8,6 +8,10 @@ try {
     $sid=$actor.User.Value
 } finally {$actor.Dispose()}
 $ready=(& (Join-Path $PSScriptRoot 'Invoke-V2TaskPrepared.ps1') -Mode Inspect -UseExistingTaskRecovery:$UseExistingTaskRecovery) | ConvertFrom-Json
+if([bool]$BatchEvidenceTrial -ne [bool]$ready.BatchEvidenceTrial -or
+    ($BatchEvidenceTrial -and ($PreventionTrial -or $Operation -ne 'Start' -or !$UseExistingTaskRecovery -or !$ready.CommittedTrialSha))){
+    throw 'HOLD_B2_OPERATION_SELECTION'
+}
 if([bool]$PreventionTrial -ne $ready.PreventionTrial -or ($PreventionTrial -and ($Operation -ne 'Start' -or !$UseExistingTaskRecovery))){
     throw 'HOLD_PREVENTION_OPERATION_SELECTION'
 }
@@ -24,7 +28,7 @@ $deadline=[DateTimeOffset]$ready.TrialExpiresUtc
 $trust=[DateTimeOffset]$ready.TrustUntilUtc
 if($trust -lt $deadline){$deadline=$trust}
 if(!$IssueAfterExplicitApproval){'OPERATION_SIDECAR_READINESS_NO_SIGNING_NO_WRITES';return}
-$issuePhrase=if($PreventionTrial){'ISSUE-PREVENTION-V1-START-SIDECARS'}else{'ISSUE-V2-OPERATION-SIDECARS'}
+$issuePhrase=if($BatchEvidenceTrial){'ISSUE-B2-START-SIDECARS'}elseif($PreventionTrial){'ISSUE-PREVENTION-V1-START-SIDECARS'}else{'ISSUE-V2-OPERATION-SIDECARS'}
 if((Read-Host "별도 해당 동작 발급 승인 후 $issuePhrase 입력") -cne $issuePhrase){
     throw 'HOLD_OPERATION_ISSUE_APPROVAL'
 }
@@ -92,7 +96,7 @@ try {
         $names=@(($trial.TrialId+'.'+$mode.Substring(2)+'.approval.json'),($base+'.sig'),($base+'.json'))
         $store=Join-Path $PSScriptRoot 'OperationStore.cs'
         $adapter=Join-Path $PSScriptRoot 'OperationPreparation.cs'
-        if((Get-FileHash -LiteralPath $store).Hash -cne 'E6781DF18E53B8DF9F7D285EF7C977E602658B2B74488E92316C04EBBA2FA6F5' -or (Get-FileHash -LiteralPath $adapter).Hash -cne 'E916DB0A6C4ED9FBAAB354C9F54A6AECB9A5155D97D93CF8B4A6C05851D07781'){throw 'HOLD_OPERATION_ADAPTER_SHA'}
+        if((Get-FileHash -LiteralPath $store).Hash -cne 'E6781DF18E53B8DF9F7D285EF7C977E602658B2B74488E92316C04EBBA2FA6F5' -or (Get-FileHash -LiteralPath $adapter).Hash -cne 'ADB7CF6703D4DF9BDF69031A8F03397163303C98EBE6170C40BB5AE64F8BD502'){throw 'HOLD_OPERATION_ADAPTER_SHA'}
         Add-Type -Path $store,$adapter -CompilerOptions '/define:INSTALLER_SIGNING'
         $space=[LimitlessV2OperationIssuer20261128+ProductDeploymentPreparation]::new($sid,$request.ToolSha256,$trial.TrialId)
         try {
@@ -124,10 +128,42 @@ try {
             }
             $signature=$key.SignData($contractJson,$sha,$pss)
             if(!$public.VerifyData($contractJson,$signature,$sha,$pss)){throw 'HOLD_OPERATION_SIGNATURE_VERIFY'}
+            if($BatchEvidenceTrial){
+                $supervisor=Join-Path $code 'Supervisor.exe'
+                $image=[IO.File]::Open($supervisor,'Open','Read','Read')
+                try {
+                    $auth=Get-AuthenticodeSignature -LiteralPath $supervisor
+                    if($auth.Status -ne 'Valid' -or !$auth.SignerCertificate -or
+                        (Sha $auth.SignerCertificate.RawData) -cne (Sha $cert.RawData) -or
+                        [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($image)).ToLowerInvariant() -cne $trial.SupervisorSha256){
+                        throw 'HOLD_B2_INSPECTOR_IMAGE'
+                    }
+                    $snapshot=@(& $supervisor --inspect-b2-policy --contract (Join-Path $code 'TrialContract.json') --contract-sha $trialSha)
+                    if($LASTEXITCODE -ne 0 -or $snapshot.Count -ne 4 -or $snapshot[0] -cne $trialSha -or
+                        $snapshot[1] -cnotmatch '^[a-f0-9]{64}$' -or $snapshot[2] -cnotmatch '^[a-f0-9]{64}$'){
+                        throw 'HOLD_B2_POLICY_INSPECTION'
+                    }
+                } finally {$image.Dispose()}
+                $inspected=Read-TrialRenewalUtc $snapshot[3]
+                if($inspected -lt $now -or $inspected -gt [DateTimeOffset]::UtcNow -or
+                    ($expires-[DateTimeOffset]::UtcNow).TotalSeconds -lt 110){throw 'HOLD_B2_POLICY_WINDOW'}
+                $lines=@('DISCORD_V2_FAKE_ONLY_BATCH_EVIDENCE_B2',$trial.TrialId,$trialSha,(Sha $operationJson),
+                    (Sha $contractJson),$trial.Scope.WorkerSid,$snapshot[1],$trial.SupervisorSha256,$trial.ProbeSha256,
+                    $snapshot[2],$inspected.ToString('o',[Globalization.CultureInfo]::InvariantCulture),
+                    $expires.ToString('o',[Globalization.CultureInfo]::InvariantCulture))
+                $batchRaw=$utf8.GetBytes(($lines -join "`n")+"`n")
+                $batchSig=$key.SignData($batchRaw,$sha,$pss)
+                if(!$public.VerifyData($batchRaw,$batchSig,$sha,$pss)){throw 'HOLD_B2_SIGNATURE_VERIFY'}
+                $names+=@(($trial.TrialId+'.BatchPolicy.B2'),($trial.TrialId+'.BatchPolicy.B2.sig'))
+            }
             $space.PrepareOperationsDirectory()
             foreach($name in $names){$space.RequireApprovalAbsent($name)}
             $space.WriteApproval($names[0],$operationJson,$expires)
             $space.WriteApproval($names[1],$signature,$expires)
+            if($BatchEvidenceTrial){
+                $space.WriteApproval($names[3],$batchRaw,$expires)
+                $space.WriteApproval($names[4],$batchSig,$expires)
+            }
             $space.WriteApproval($names[2],$contractJson,$expires)
             'OPERATION_SIDECARS_ISSUED_PENDING_NO_TASK_CHANGE'
             "OPERATION_EXPIRES_UTC=$($expires.ToString('o'))"

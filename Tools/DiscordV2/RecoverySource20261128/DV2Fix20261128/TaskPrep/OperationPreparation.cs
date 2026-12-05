@@ -126,7 +126,8 @@ public static partial class LimitlessV2OperationIssuer20261128
             if(!IsTrialId(id))return false;
             if(id!=TrialId)
                 return name==id+".start-once.approval.json" || name==id+".FakeOnlyExecution.v2.json" ||
-                    name==id+".FakeOnlyExecution.v2.sig";
+                    name==id+".FakeOnlyExecution.v2.sig" || name==id+".BatchPolicy.B2" ||
+                    name==id+".BatchPolicy.B2.sig";
             return name==TrialId+".register-only.approval.json" || name==TrialId+".start-once.approval.json" ||
                 name=="FakeOnlyExecution.v2.register-only.json" || name=="FakeOnlyExecution.v2.register-only.sig" ||
                 name=="FakeOnlyExecution.v2.json" || name=="FakeOnlyExecution.v2.sig";

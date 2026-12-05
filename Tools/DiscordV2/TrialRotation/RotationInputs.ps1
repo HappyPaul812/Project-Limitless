@@ -1,7 +1,9 @@
 #Requires -Version 7.5
 
 function New-TrialRotationInputs($Prior,$OldRecovery,$Identity,$Preserved,$PriorHashes,$Products,
-    [string]$TrialId,[string]$Basis,[DateTimeOffset]$Now,[Security.Cryptography.RSA]$Key,[switch]$PreventionTrial) {
+    [string]$TrialId,[string]$Basis,[DateTimeOffset]$Now,[Security.Cryptography.RSA]$Key,[switch]$PreventionTrial,
+    [switch]$BatchEvidenceTrial) {
+    if($PreventionTrial -and $BatchEvidenceTrial){throw 'HOLD_ROTATION_PROFILE_MIX'}
     if($TrialId -cnotmatch '^(?!0{32}$)[a-f0-9]{32}$' -or $TrialId -ceq $Prior.TrialId -or
         $Now.Offset -ne [TimeSpan]::Zero -or $Basis.Trim().Length -lt 32 -or $Basis.Length -gt 2000){
         throw 'HOLD_ROTATION_INPUTS'
@@ -24,7 +26,7 @@ function New-TrialRotationInputs($Prior,$OldRecovery,$Identity,$Preserved,$Prior
     if($Basis.StartsWith('DISCORD_V2_FAKE_ONLY_PREVENTION_', [StringComparison]::Ordinal)){
         throw 'HOLD_ROTATION_RESERVED_TRUST_BASIS'
     }
-    $header=if($PreventionTrial){"DISCORD_V2_FAKE_ONLY_PREVENTION_V1`nFOREIGN_HANDLE_COVERAGE_UNKNOWN`nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED`n"}else{''}
+    $header=if($BatchEvidenceTrial){"DISCORD_V2_FAKE_ONLY_PREVENTION_B2`nFOREIGN_HANDLE_COVERAGE_UNKNOWN`nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED`nTRANSIENT_BATCH_POLICY_CHANGE_UNDETECTED`n"}elseif($PreventionTrial){"DISCORD_V2_FAKE_ONLY_PREVENTION_V1`nFOREIGN_HANDLE_COVERAGE_UNKNOWN`nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED`n"}else{''}
     $trustBytes=$utf8.GetBytes($header+$Basis)
     $image=Get-TrialRenewalSha $Products['Supervisor.exe']
     $tool=Get-TrialRenewalSha $Products['Limitless.DeploymentAdmin.exe']

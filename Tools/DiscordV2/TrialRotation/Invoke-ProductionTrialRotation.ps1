@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^(?!0{32}$)[a-f0-9]{32}$')][string]$TrialId,
     [ValidateSet('Prepare','Review','Apply','Restore','RecordWrapperHold','AttestHistoricalWrapperHold','AuditPreventionEntry')][string]$Mode='Review',
     [ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit,
-    [switch]$PreventionTrial
+    [switch]$PreventionTrial,
+    [switch]$BatchEvidenceTrial
 )
 $ErrorActionPreference='Stop'
 $hostPath='C:\Program Files\PowerShell\7\pwsh.exe'
@@ -30,7 +31,7 @@ $inputs=@{
     '../TrialRenewal/TrialRenewalPolicy.ps1'='A2DEB8D60733D753A44CC8AEC7AF68BEDC6107DD22645F037226D3079CE558C2'
     'TrialRotationPolicy.ps1'='32998D0E5DB49C43B4B52F2CE3F777166244FA15ACDB2087DBE11D3575B9ACB8'
     'RotationSignedProducts.ps1'='8A2B0AAE402C2CD94140C84595D97C10DBAD5AAF8A7E1712FC80BFD4D0DD0D81'
-    'RotationInputs.ps1'='F8A75204C6A50E8D1C3DDC00904E947F870E11CBCDD4EA1F5A791DCE5D8AE39F'
+    'RotationInputs.ps1'='478C2F326626D07B852769B01DB171A77A0A4DF417B0E32B056FAEB623990469'
     'ProductionTrialRotation.ps1'='374DB6464F9DAB0DFCC4A992EDA0760FEBA9EBAEA553B61C73252C72A86CC985'
     'ProductionRotationStore.cs'='B2BEC548368BB6087F78298847AFE3FE974308706F3DE79ADDA04903604C8238'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/StoreBase.cs'='5AFBC264AE81007807DEF77FF495DB74B8C3C2ADF442DAAD183AA135E2041B3A'
@@ -233,6 +234,10 @@ try {
                 $preserved=$adapter.ReadPreserved($priorId)
                 $products=Read-NextRotationProducts $store $SourceCommit $supervisorOnly $priorId $priorHashes['Limitless.DeploymentAdmin.exe']
                 $store.CheckRotationPaths($TrialId)
+                if($PreventionTrial -and $BatchEvidenceTrial){throw 'HOLD_ROTATION_PROFILE_MIX'}
+                if($BatchEvidenceTrial -and (Read-Host 'B2 FAKE_ONLY 잔여 위험 승인 후 APPROVE-FAKE-ONLY-B2 입력') -cne 'APPROVE-FAKE-ONLY-B2'){
+                    throw 'HOLD_ROTATION_B2_APPROVAL'
+                }
                 if($PreventionTrial -and (Read-Host '외부 HANDLE 관측 불완전 및 비정상 종료 즉시 정리 미보장 수용 후 APPROVE-FAKE-ONLY-PREVENTION-V1 입력') -cne 'APPROVE-FAKE-ONLY-PREVENTION-V1'){
                     throw 'HOLD_PREVENTION_TRIAL_APPROVAL'
                 }
@@ -255,7 +260,7 @@ try {
                     $signer=[Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($private)
                     try{
                         if(!$signer){throw 'HOLD_ROTATION_PRIVATE_KEY'}
-                        $package=New-TrialRotationInputs $prior $old $identity $preserved $priorHashes $products $TrialId $basis $issued $signer -PreventionTrial:$PreventionTrial
+                        $package=New-TrialRotationInputs $prior $old $identity $preserved $priorHashes $products $TrialId $basis $issued $signer -PreventionTrial:$PreventionTrial -BatchEvidenceTrial:$BatchEvidenceTrial
                         $null=Read-TrialRotationPlan $adapter $package.PlanRaw $package.Documents['Plan.sig'] $key $pin ([DateTimeOffset]::UtcNow)
                         $ordered=[string[]]@($package.Documents.Keys)
                         $contents=[byte[][]]::new($ordered.Length)

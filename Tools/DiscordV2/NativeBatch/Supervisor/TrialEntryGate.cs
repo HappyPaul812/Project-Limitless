@@ -15,7 +15,7 @@ internal static class TrialEntryGate
         bool valid=mode switch {
             "--register-only"=>args.Length==6 && args[5]=="--password-console",
             "--stop-owned-instance"=>args.Length==7 && args[5]=="--instance" && Guid.TryParseExact(args[6],"D",out var id) && id!=Guid.Empty,
-            "--start-once" or "--remove-owned-task" or "--inspect-recovery" or "--supervise"=>args.Length==5,
+            "--start-once" or "--remove-owned-task" or "--inspect-recovery" or "--inspect-b2-policy" or "--supervise"=>args.Length==5,
             _=>false };
         AdmissionPolicy.Require(valid,"ENTRY_MODE_HOLD");
         return mode=="--supervise"?supervisor():admin();

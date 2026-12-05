@@ -1,3 +1,10 @@
+## Discord V2 B2 발급 및 보호 스테이징 · 2026-12-05
+
+9f2b290e 기준. B2 전용 Trial 서명 프리픽스, 별도 승인 문구, 상승 관리자 읽기 전용 정책 조회, 서명된 실행 창에 결합된 배치 증거 발급 및 보호 PendingOperations 파일명 허용을 연결했습니다. 기존 A·B 발급 선택을 유지하고 동시 B/B2 선택을 거부합니다. B2 서명 전환 모의 표적 1 PASS 및 변경 PowerShell 구문 PASS. 운영 서명이나 파일 쓰기는 하지 않았습니다.
+
+실행 경계에서 현재 COM Run 래퍼는 Task 경로와 인스턴스 GUID를 반환하고 관리자 영수증은 Trial·승인·Task 지문까지 결합합니다. 기존 Worker 토큰 판독은 실제 SID·Batch 로그온 정보는 제공하지만 해당 GUID가 자기 프로세스에 속한다는 별도 증거는 제공하지 않습니다. 같은 승인에 묶인 두 기록만으로 실제 프로세스 귀속 PASS를 만들지 않습니다. 귀속 증거, Worker B2 승인 소비, 사후 정책·종결 판정 또한 미결입니다. B2는 계속 COM Run 이전 HOLD입니다. NativeAOT 후보·SHA256·통합 실행 명령 미발급.
+
+GitHub Issue #66 미게시. 동일 댓글 호출을 반복하지 않았습니다. NO_GO / MANUAL / EXECUTION_HOLD.
 ## Discord V2 B2 보호 설치 경계 · 2026-12-05
 
 75c9303c 기준. B2 전용 신뢰 근거를 정의하고 DeploymentAdmin에서 기존 단발 승인 ID의 소비 기록에 B2 검증 본문 SHA를 결합했습니다. 보호 복사 전 B2 서명, 신규 Trial·복구 Task 지문, 유효한 승인·실행 창, 비활성 Worker의 실제 배치 정책을 확인합니다. 기존 보호 복사와 생성 전용 원장은 유지합니다. DeploymentAdmin 관리형 컴파일 및 B2/V1 구분 표적 PASS.
