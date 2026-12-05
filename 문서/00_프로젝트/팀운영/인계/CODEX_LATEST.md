@@ -10,6 +10,12 @@
 
 기존 이벤트로 부족할 경우의 최소 진단안은 비활성 호출 직후 Enabled/State와 GetInstances HRESULT·개수·반환 GUID 일치 여부를 각각 기록하고, Worker는 시작 진입·승인 완료·예산 검사·최초 증거 생성의 실패 단계와 고정 코드만 기록하는 것입니다. 검증 정책 변경, 제품 빌드·서명, 운영 수정, F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
 
+### 관리자 읽기 결과
+
+Trial `0d6d177c660f4c6ca304cd406aae7b45`, 인스턴스 `2bc88b9d-10ce-4ed2-907b-5843aef47092`. 시작 의도 04:09:11.8239083 UTC, 인스턴스 영수증 04:09:11.8649115 UTC로 약 41ms 차이입니다. 조회 시 Operational 채널 비활성, 시험 범위 일치 이벤트 0. 채널 상태를 변경하지 않았습니다. .created-once/.generation/.exclusivity/.final 없음. 이 기록으로 당시 State/Instances의 조합이나 Scheduler 70의 인스턴스 귀속, Worker 실패 지점을 소급 확정할 수 없습니다.
+
+다음 보완안은 비활성 직후 State/Enabled 및 GetInstances 결과를 단계별로 남기고, Worker의 진입 게이트·승인·5초 예산·최초 증거 기록 중 실패 지점만 고정 코드로 남기는 것입니다. 기존 지문/권한 판정은 그대로 적용합니다. 보완안 문서화만 수행. F 재실행 없음. HOLD 유지.
+
 ## Discord V2 F COM Run 성공 후 HOLD · 2026-12-05
 
 후보 소스 `3466d44e` 적용 후 단발 출력에서 `START_COM_RUN_CALL`, `HRESULT 0x00000000`, non-null 반환, `.admin.instance` 확인. 등록 지문 경계를 통과했습니다. 비활성 호출 뒤 즉시 관측의 일반 Task 상태 검사가 `TASK_STATE_OR_INSTANCE_UNKNOWN`을 내어 관리자 Supervisor 70. 당시 State/Instances 조합은 출력에 없으므로 정확한 조합은 미확인입니다. 이후 읽기에서 Task와 Worker 비활성, 인스턴스와 남은 제품 프로세스 0.
