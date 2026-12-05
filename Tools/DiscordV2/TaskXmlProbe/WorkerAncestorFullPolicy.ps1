@@ -72,14 +72,18 @@ function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject){
     }
     $before=@{}
     $leafBefore=@{}
-    foreach($path in $code,$evidence){$leafBefore[$path]=[Convert]::ToBase64String((Get-Acl -LiteralPath $path).GetSecurityDescriptorBinaryForm())}
-    foreach($path in $parent,$app){
-        $before[$path]=Get-Acl -LiteralPath $path
+    $sections=[Security.AccessControl.AccessControlSections]'Owner,Group,Access'
+    foreach($path in $code,$evidence){
+        $leafBefore[$path]=(Get-Acl -LiteralPath $path).GetSecurityDescriptorSddlForm($sections)
+    }
+    $aclChanges=@(foreach($path in $parent,$app){
         $acl=Get-Acl -LiteralPath $path
+        $before[$path]=$acl.GetSecurityDescriptorSddlForm($sections)
         $rule=[Security.AccessControl.FileSystemAccessRule]::new([Security.Principal.SecurityIdentifier]::new($Subject),[Security.AccessControl.FileSystemRights]0x120000,'None','None','Allow')
         $acl.AddAccessRule($rule)
-        Set-Acl -LiteralPath $path -AclObject $acl
-    }
+        [IO.FileSystemAclExtensions]::SetAccessControl([IO.DirectoryInfo]::new($path),$acl)
+        [ordered]@{Path=$path;Before=$before[$path];Applied=(Get-Acl -LiteralPath $path).GetSecurityDescriptorSddlForm($sections)}
+    })
     $rows=@(foreach($path in $Fixture,$parent,$app,$code,$evidence){
         $isEvidence=$path -eq $evidence
         $ancestor=$path -notin @($code,$evidence)
@@ -104,16 +108,19 @@ function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject){
             FileCreate=$create;Pass=($descriptor -eq 'PASS' -and $granted.Count -eq 0 -and $create -eq $isEvidence)}
     })
     $leavesUnchanged=@(foreach($path in $code,$evidence){
-        [Convert]::ToBase64String((Get-Acl -LiteralPath $path).GetSecurityDescriptorBinaryForm()) -ceq $leafBefore[$path]
+        $after=(Get-Acl -LiteralPath $path).GetSecurityDescriptorSddlForm($sections)
+        [ordered]@{Path=$path;Before=$leafBefore[$path];After=$after;Matches=($after -ceq $leafBefore[$path])}
     })
     $rollback=@(foreach($path in $parent,$app){
-        Set-Acl -LiteralPath $path -AclObject $before[$path]
-        $restored=Get-Acl -LiteralPath $path
-        [Convert]::ToBase64String($restored.GetSecurityDescriptorBinaryForm()) -ceq
-            [Convert]::ToBase64String($before[$path].GetSecurityDescriptorBinaryForm())
+        $restore=[Security.AccessControl.DirectorySecurity]::new()
+        $restore.SetSecurityDescriptorSddlForm($before[$path],[Security.AccessControl.AccessControlSections]::Access)
+        [IO.FileSystemAclExtensions]::SetAccessControl([IO.DirectoryInfo]::new($path),$restore)
+        $restored=(Get-Acl -LiteralPath $path).GetSecurityDescriptorSddlForm($sections)
+        [ordered]@{Path=$path;Before=$before[$path];Restored=$restored;Matches=($restored -ceq $before[$path])}
     })
     [ordered]@{Token='RESTRICTED_FIXTURE_SUBSTITUTE_NOT_PRODUCTION_BATCH_TOKEN';BaselineWin32=$baselineWin32;
-        Candidate='0x00120000_NON_INHERITING';Rows=$rows;RollbackExact=($false -notin $rollback);LeafDescriptorsUnchanged=($false -notin $leavesUnchanged);
-        Pass=($baselineWin32 -eq 5 -and $false -notin $leavesUnchanged -and $false -notin $rollback -and @($rows | Where-Object {!$_.Pass}).Count -eq 0)} |
+        Candidate='0x00120000_NON_INHERITING';Rows=$rows;AclChanges=$aclChanges;Rollback=$rollback;Leaves=$leavesUnchanged;
+        RollbackExact=($false -notin $rollback.Matches);LeafDescriptorsUnchanged=($false -notin $leavesUnchanged.Matches);
+        Pass=($baselineWin32 -eq 5 -and $false -notin $leavesUnchanged.Matches -and $false -notin $rollback.Matches -and @($rows | Where-Object {!$_.Pass}).Count -eq 0)} |
         ConvertTo-Json -Depth 6
 }

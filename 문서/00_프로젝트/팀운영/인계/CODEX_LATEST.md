@@ -14,6 +14,12 @@
 
 첫 FullPolicy는 F: 작업트리에서 제품의 최종 경로 비교에 실패했습니다. 반환값이 없으므로 Win32 조회 실패와 경로 문자열 불일치 중 어느 쪽인지 미확정입니다. FullPolicy 임시 폴더를 운영 경로와 분리된 ProgramData 아래 임의 형제 경로로 옮겨 운영과 같은 볼륨에서 측정합니다. 비교 정책을 유지하며, 실패 행에 경로·예상/반환 문자열·Win32를 기록하고 정확 복구 판독까지 수행합니다. 같은 -FullPolicy 명령을 사용합니다. 컴파일 PASS, 관리자 실측 대기. 제품·운영 ACL 변경 없음.
 
+### ProgramData 격리 FullPolicy 실측 HOLD
+
+기준 상위 열기는 Win32 5. 후보 적용 후에도 네 행에서 정규화 경로 조회가 Win32 5와 빈 경로를 반환했고 ProtectedApp에서는 별도 Win32 5가 나왔습니다. GetFinalPathName 반환 문자열 불일치로 단정할 근거는 없습니다. RollbackExact 및 LeafDescriptorsUnchanged도 false였습니다. 실제 운영 Worker 토큰은 미관측이며, 0x120000 후보를 운영에 승인할 근거는 부족합니다.
+
+격리 도구에서 적용 전후 두 상위 폴더와 leaf의 owner/group/DACL SDDL을 출력하고, 원복은 원본 DACL을 새 DirectorySecurity에 명시적으로 설정한 후 적용하도록 보완했습니다. 기존 도구는 수정 표시가 없는 읽기 객체를 원복에 사용하여 DACL 재적용을 보장하지 못했습니다. 제품 최종 경로 판정은 유지합니다. 진단 컴파일 PASS, 실측 대기. 동일 -FullPolicy 명령으로 격리 확인만 가능하며 운영 적용본 제출 보류. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 81 상위 HANDLE 격리 실측 준비 · 2026-12-05
 
 d3e3a1cd 기준. 구조 검사 6 PASS 보존. 실제 Windows CreateFileW에 제품과 같은 0x120080·share=1·OPEN_EXISTING·directory/reparse 플래그를 적용하는 격리 진단을 추가했습니다. 임의 격리 구조에 관리자/SYSTEM 전용 상위 폴더와 Code/Evidence 권한을 재현합니다. 관리자 그룹 deny-only 및 제한 SID를 적용한 격리 대체 토큰입니다. 실제 운영 Worker 배치 토큰이나 계정 활성화를 사용하지 않습니다.
