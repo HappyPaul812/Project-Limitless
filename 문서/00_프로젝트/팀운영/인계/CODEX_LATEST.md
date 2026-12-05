@@ -1,3 +1,19 @@
+## Discord V2 F 종료 70·73 집중 해결 후보 · 2026-12-05
+
+소스 b2c44ccd5d920a347d63a8a5e3e4bb7a1aadba8e. 실제로 관측한 Enabled=0/State=4/Instances=0과 성공한 Run 반환을 전제로만 소유 지문 확인 후 최대 4회, 15ms 간격과 100ms 재조회 시작 예산을 적용합니다. 마지막 관측은 기존 엄격 판정을 통과해야 하며 재시작이나 재비활성화를 하지 않습니다. 모의 격리 신규 4 PASS. 수렴·지속 HOLD·지문 변조 즉시 거부 및 세부 종료 코드 매핑 검증. 실제 Windows에서 이 상태가 발생하는 내부 순서는 미확정입니다.
+
+73 반환 경계는 ReleaseAdmission.Acquire 호출 중 예외 전반입니다. 기존 trial은 관리자 시작 의도·인스턴스 증거가 있으며 Worker .created-once/.exclusivity/.final 없음. 동일 GUID 종료 이벤트 부재로 Scheduler 73의 귀속 및 최초 하위 실패는 미확정. 80~96 단계 코드로 신원, 보호 경로, 계약, 시작 입력·이미지, 제품 서명, 복구 신뢰, 실행 기한, 보호 전환, 영수증, 범위, HANDLE, 진입 정책, 소비, 재검증, 하드닝, 최종 재검증, 독점 증거를 구분합니다. 검증 자체는 그대로입니다.
+
+Supervisor 단독 NativeAOT AMD64 PASS. 미서명 7,933,952 bytes, SHA-256 ed6659a37cd2bdbb256244fe3fe191528f1072f9904fdeaeede27653f92bdc12. DeploymentAdmin·Probe 미빌드·미서명.
+
+관리자 PowerShell 읽기 전용으로 .supervisor-once의 존재와 현 Trial 본문 일치 여부만 대조합니다. 비상승 환경은 보호 Contract 읽기 권한이 없었습니다.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\.qa\f-resolution-supervisor-20261205\Invoke-FResolutionSupervisor.ps1' -ReadOnly
+~~~
+
+대표 승인 후 같은 명령의 -ReadOnly를 제거하면 보호 서명·교체·신규 승인·F 통합 절차입니다. 현 제품의 CREATE_NEW 전역 소비 파일이 있으면 서명 전에 HOLD하며 어떤 소비 기록도 이동·삭제하지 않습니다. 서명 프롬프트는 SIGN-F-RESOLUTION-SUPERVISOR. 이후 단계의 개별 승인 유지. 실제 서명·교체·신규 승인 발급·F 재실행 미수행. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 F 진단 후보 실행 HOLD · 2026-12-05
 
 8472ed67 단발, Trial 5a6d061dbbc3442386096b5207c71eff, 인스턴스 영수증 8013b45d-b55e-4cd0-afc8-398fdb9d664f. COM Run 성공. 비활성 직후 Enabled=0, State=4(Running), 인스턴스 0, 관련 조회 HRESULT 모두 0. 이 조합에서 일반 상태 판정이 거부되어 관리자 70. 이후 Worker·Task 비활성, 인스턴스·제품 프로세스 0. 일시적 불일치를 실측했으나 발생 메커니즘은 미확정입니다.
