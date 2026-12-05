@@ -1,3 +1,9 @@
+## Discord V2 관리자 전환 및 최종 통합 경계 · 2026-12-05
+
+소스 e2fa2fbcceb725698cf6cba6e555d11dd8391a3e. 보호 저널 재개 연결, 완료 head부터 모의 Worker·Probe까지 1 PASS, 이력 복구 시각 1 PASS. 상승 ACL 격리 결과 대기. NativeAOT 및 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[검증 및 관리자 명령](../../Discord_V2_Final_Integration_Gate_20261205.md)
+
 ## Discord V2 운영 보호 저장소 어댑터 · 2026-12-05
 
 소스 0c0be6333518cebef1faac67e08e535e10d9fca8. 운영 ACL 쓰기 및 두 후보 검증 경계 구현, 신규 표적 4 PASS. 운영 관리자 진입점과 상승 격리 경계·전체 호환성 미결. NativeAOT 및 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
