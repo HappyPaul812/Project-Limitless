@@ -1,4 +1,5 @@
 #Requires -Version 7.5
+param([switch]$ElevatedAcl)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot '../TrialRenewal/TrialRenewalPolicy.ps1')
 . (Join-Path $PSScriptRoot 'TrialRotationPolicy.ps1')
@@ -67,7 +68,9 @@ Add-Type -Path (Join-Path $legacy 'StoreBase.cs'),(Join-Path $legacy 'TrialRenew
 $key=[Security.Cryptography.RSA]::Create(2048)
 try {
     $pin=Get-TrialRenewalSha ($key.ExportSubjectPublicKeyInfo())
-    foreach($scenario in 'commit','backup-fault','activate-fault','collision','reopen-after-interruption'){
+    $cases=if($ElevatedAcl){@('commit','activate-fault','reopen-after-interruption','acl-mismatch')}
+        else{@('commit','backup-fault','activate-fault','collision','reopen-after-interruption')}
+    foreach($scenario in $cases){
         $id=[Guid]::NewGuid().ToString('N')
         $next=[Guid]::NewGuid().ToString('N')
         $prior=[Guid]::NewGuid().ToString('N')
@@ -79,7 +82,7 @@ try {
             Prior=[ordered]@{};Next=[ordered]@{};Preserved=[ordered]@{}}
         $observed=@{WorkerSid=$plan.WorkerSid;TaskPath=$plan.TaskPath;TaskFingerprintSha=$plan.TaskFingerprintSha;TaskArgumentSha=$plan.TaskArgumentSha}
         $s=[IsolatedRotationStore]::new()
-        $s.Files=[LimitlessTrialRenewal20261128+RotationJournal]::new($workspace,$id)
+        $s.Files=[LimitlessTrialRenewal20261128+RotationJournal]::new($workspace,$id,$false,[bool]$ElevatedAcl)
         try{
             function Seed([string]$prefix,[string]$name){
                 $bytes=[Text.Encoding]::UTF8.GetBytes($id+$prefix+$name)
@@ -107,7 +110,7 @@ try {
                 $s.Begin($plan.Prior['TrialContract.json'],$next,$raw,$sig,$now.AddMinutes(3))
                 $s.Files.Move('active-Supervisor.exe','backup-Supervisor.exe',$plan.Prior['Supervisor.exe'])
                 $s.Files.Dispose()
-                $s.Files=[LimitlessTrialRenewal20261128+RotationJournal]::new($workspace,$id,$true)
+                $s.Files=[LimitlessTrialRenewal20261128+RotationJournal]::new($workspace,$id,$true,[bool]$ElevatedAcl)
                 $signedPlan=$s.Files.ReadJournal("$next.TrialRotation.plan.json",8192)
                 $signedProof=$s.Files.ReadJournal("$next.TrialRotation.plan.sig",4096)
                 $verified=Read-TrialRotationPlan $s $signedPlan $signedProof $key $pin ([DateTimeOffset]::UtcNow)
@@ -115,6 +118,22 @@ try {
                 Assert (!$s.Files.Present("$next.TrialRotation.commit"))
                 Assert ($s.Files.Present(('prior-'+$plan.Prior['TrialContract.json']+'.claim')))
                 'PASS Windows NTFS reopen-after-interruption'
+                continue
+            }
+            if($scenario -eq 'acl-mismatch'){
+                $path=Join-Path $workspace ".qa/rotation-windows-$id/staged-Supervisor.exe"
+                $acl=Get-Acl -LiteralPath $path
+                $identity=[Security.Principal.SecurityIdentifier]::new('S-1-5-21-1-2-3-4242')
+                $rule=[Security.AccessControl.FileSystemAccessRule]::new($identity,'WriteData','Allow')
+                $acl.AddAccessRule($rule)
+                Set-Acl -LiteralPath $path -AclObject $acl
+                $blocked=$false
+                try { Invoke-TrialRotationCommit $s $observed $raw $sig $key $pin { [DateTimeOffset]::UtcNow } | Out-Null }
+                catch { $blocked=$_.Exception.Message -like '*HOLD_ROTATION_ACE*' }
+                Assert ($blocked -and !$s.Files.Present("$next.TrialRotation.commit"))
+                $s.Match('active-',$plan.Prior)
+                $s.AssertPreserved($prior,$plan.Preserved)
+                'PASS Windows NTFS acl-mismatch ElevatedAcl=True'
                 continue
             }
             $failure=$null
@@ -136,7 +155,7 @@ try {
                 Assert (!$s.Files.Present("$next.TrialRotation.commit"))
                 $s.Match('active-',$plan.Prior)
             }
-            "PASS Windows NTFS $scenario"
+            "PASS Windows NTFS $scenario ElevatedAcl=$ElevatedAcl"
         }finally{$s.Files.Dispose()}
     }
 } finally {$key.Dispose()}

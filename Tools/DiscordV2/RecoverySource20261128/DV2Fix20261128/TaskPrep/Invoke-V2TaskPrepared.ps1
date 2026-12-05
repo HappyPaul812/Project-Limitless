@@ -15,7 +15,9 @@ try {
     $approved=[Security.Principal.NTAccount]::new([Environment]::MachineName,'windows').Translate([Security.Principal.SecurityIdentifier])
     if (!$actor.User.Equals($approved) -or !([Security.Principal.WindowsPrincipal]::new($actor)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {throw 'HOLD_ADMIN_TOKEN'}
 } finally {$actor.Dispose()}
-$bound=@(& (Join-Path $PSScriptRoot 'Read-TaskWorkerBinding.ps1'))
+$bindingReader='F:\study\codex\Project-Limitless\Temp\DV2Fix20261128\TaskPrep\Read-TaskWorkerBinding.ps1'
+if((Get-FileHash -LiteralPath $bindingReader).Hash -cne 'DECB4BFF132174D1F956F69BCE59BF0031EC0959CCCD560BF8EA2BCEB0F0B23C'){throw 'HOLD_BINDING_READER_PIN'}
+$bound=@(& $bindingReader)
 if ($bound[0] -cne 'PRODUCT_NATIVE_BINDING_LOCAL_VALUES_VERIFIED_ORIGINAL_RECEIPT_UNVERIFIED') {throw 'HOLD_BINDING'}
 $binding=$bound[-1] | ConvertFrom-Json
 $expiry=[DateTimeOffset]::MinValue
@@ -228,7 +230,9 @@ try {
         if ($startAttempted) {
             $after=$folder.GetTask($binding.TaskPath.Substring(1))
             if ($after.Enabled) {
-                & (Join-Path $PSScriptRoot '../../DV2ExistingTask20261128/Restore-FailedStartTaskDisabled.ps1')
+                $restore='F:\study\codex\Project-Limitless\Temp\DV2ExistingTask20261128\Restore-FailedStartTaskDisabled.ps1'
+                if((Get-FileHash -LiteralPath $restore).Hash -cne 'ADFE130C50D4999F57C648D91E178C765CFC6CE816C7594273DADAC479C9C010'){throw 'HOLD_TASK_RESTORE_PIN'}
+                & $restore
                 $after=$folder.GetTask($binding.TaskPath.Substring(1))
             }
             if ($after.Enabled) {throw 'HOLD_TASK_DISABLE_READBACK'}

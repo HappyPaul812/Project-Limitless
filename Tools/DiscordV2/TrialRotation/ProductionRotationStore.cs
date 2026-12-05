@@ -15,6 +15,7 @@ public static partial class LimitlessTrialRenewal20261128
         string rotationCase;
         string rotationId;
         bool rotationRootsPinned, rotationSigningPinned;
+        SafeFileHandle rotationLease;
 
         static bool IsRotationId(string id) => Guid.TryParseExact(id,"N",out Guid parsed) &&
             parsed!=Guid.Empty && parsed.ToString("N")==id;
@@ -162,6 +163,27 @@ public static partial class LimitlessTrialRenewal20261128
                     "HOLD_ROTATION_NEXT_PATH_COLLISION");
         }
 
+        partial void ReleaseRotationLease()
+        {
+            rotationLease?.Dispose();
+            rotationLease=null;
+        }
+
+        void OpenRotationLease(string folder,bool create,DateTimeOffset deadline)
+        {
+            Need(rotationLease==null,"HOLD_ROTATION_LEASE_HELD");
+            string path=Path.Combine(folder,"Lease");
+            if(create)WriteNew(path,Encoding.ASCII.GetBytes("PROTECTED_ROTATION_LEASE\n"),deadline,0);
+            SafeFileHandle handle=CreateFileW(path,0x120089,0,IntPtr.Zero,3,0x02200000,IntPtr.Zero);
+            try
+            {
+                Win(!handle.IsInvalid);
+                Identity(handle,path,false,false,0);
+                rotationLease=handle;
+            }
+            catch {handle.Dispose();throw;}
+        }
+
         public void BeginRotation(string priorSha,string id, byte[] plan,byte[] signature,DateTimeOffset deadline)
         {
             CheckRotationPaths(id);
@@ -173,6 +195,7 @@ public static partial class LimitlessTrialRenewal20261128
             WriteNew(claim,Encoding.ASCII.GetBytes(id+"\n"),deadline,0);
             string directory=Path.Combine(RotationCases,id);
             CreateDirectoryNew(directory);
+            OpenRotationLease(directory,true,deadline);
             rotationCase=directory;
             rotationId=id;
             WriteNew(Path.Combine(directory,"Plan.json"),plan,deadline,0);
@@ -180,6 +203,61 @@ public static partial class LimitlessTrialRenewal20261128
             // 제품은 완료 표식도 함께 확인하므로 계획 게시만으로 실행되지 않습니다.
             WriteNew(Path.Combine(Code,id+".TrialRotation.plan.json"),plan,deadline,0x120089);
             WriteNew(Path.Combine(Code,id+".TrialRotation.plan.sig"),signature,deadline,0x120089);
+        }
+
+        const string RotationIncoming = Control + @"\TrialRotationIncoming";
+        bool incomingPinned;
+
+        public FileStream ReadRotationIncoming(string id,string name)
+        {
+            Check();
+            Need(IsRotationId(id) && id!=TrialId &&
+                (name=="Plan.json" || name=="Plan.sig" ||
+                 RotationInput(id,name) && name!="Supervisor.exe" && name!="Limitless.DeploymentAdmin.exe"),
+                "HOLD_ROTATION_INCOMING_FILE");
+            if(!incomingPinned){ Add(RotationIncoming,false); incomingPinned=true; }
+            string directory=Path.Combine(RotationIncoming,id);
+            using(var parent=Pin(directory))
+            {
+                Identity(parent,directory,true,false,0);
+                return OpenRead(Path.Combine(directory,name),0);
+            }
+        }
+
+        public void ReopenUncommittedRotation(string priorSha,string id)
+        {
+            PinRotationRoots();
+            Need(rotationCase==null && activeCase==null && IsRotationId(id) && id!=TrialId,
+                "HOLD_ROTATION_RECOVERY_ID");
+            string previous=Path.GetFileName(CasePath(priorSha));
+            Add(RotationCases,false);
+            using(var file=OpenRead(Path.Combine(RotationCases,"prior-"+previous+".claim"),0))
+            {
+                byte[] expected=Encoding.ASCII.GetBytes(id+"\n");
+                using(var value=new MemoryStream(expected,false))
+                    Need(file.Length==expected.Length && Hash(file)==Hash(value),"HOLD_ROTATION_RECOVERY_CLAIM");
+            }
+            Need(!Exists(Path.Combine(Code,id+".TrialRotation.commit")),"HOLD_ROTATION_ALREADY_COMMITTED");
+            string target=Path.Combine(RotationCases,id);
+            Add(target,false);
+            OpenRotationLease(target,false,default);
+            rotationCase=target;
+            rotationId=id;
+        }
+
+        public FileStream ReadRotationJournal(string id,string name)
+        {
+            Check();
+            Need(IsRotationId(id) && id!=TrialId && (name=="Plan.json" || name=="Plan.sig"),
+                "HOLD_ROTATION_JOURNAL_FILE");
+            string directory=Path.Combine(RotationCases,id);
+            using(var journalRoot=Pin(RotationCases))
+            using(var journalCase=Pin(directory))
+            {
+                Identity(journalRoot,RotationCases,true,false,0);
+                Identity(journalCase,directory,true,false,0);
+                return OpenRead(Path.Combine(directory,name),0);
+            }
         }
 
         public void StageRotationFile(string name,byte[] bytes,string expected,DateTimeOffset deadline)

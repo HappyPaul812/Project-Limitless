@@ -1,7 +1,9 @@
 #Requires -Version 7.0
 $ErrorActionPreference='Stop'
 Import-Module -Name (Join-Path $env:windir 'System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.LocalAccounts/1.0.0.0/Microsoft.PowerShell.LocalAccounts.psd1') -ErrorAction Stop
-$bindingOutput=@(& (Join-Path $PSScriptRoot 'Read-TaskWorkerBinding.ps1'))
+$bindingReader='F:\study\codex\Project-Limitless\Temp\DV2Fix20261128\TaskPrep\Read-TaskWorkerBinding.ps1'
+if((Get-FileHash -LiteralPath $bindingReader).Hash -cne 'DECB4BFF132174D1F956F69BCE59BF0031EC0959CCCD560BF8EA2BCEB0F0B23C'){throw 'HOLD_BINDING_READER_PIN'}
+$bindingOutput=@(& $bindingReader)
 if($bindingOutput[0] -cne 'PRODUCT_NATIVE_BINDING_LOCAL_VALUES_VERIFIED_ORIGINAL_RECEIPT_UNVERIFIED'){throw 'HOLD_ARCHIVE_BINDING'}
 $binding=$bindingOutput[-1]|ConvertFrom-Json
 $archive='C:\ProgramData\Limitless\DiscordV2\Control\FailedProductDeploymentArchive20261128'

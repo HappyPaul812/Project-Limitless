@@ -384,8 +384,11 @@ public static partial class LimitlessTrialRenewal20261128
             finally { LocalFree(sd); }
         }
 
+        partial void ReleaseRotationLease();
+
         public void Dispose()
         {
+            ReleaseRotationLease();
             for (int i=pins.Count-1;i>=0;i--) pins[i].Handle.Dispose();
             pins.Clear();
         }

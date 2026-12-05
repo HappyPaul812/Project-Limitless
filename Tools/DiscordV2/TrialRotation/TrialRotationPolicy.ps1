@@ -2,7 +2,7 @@
 
 # The store supplies pinned reads and CREATE_NEW/move-without-replacement operations.
 function Read-TrialRotationPlan($Store, [byte[]]$Raw, [byte[]]$Signature,
-    [Security.Cryptography.RSA]$Signer, [string]$SignerPin, [DateTimeOffset]$Now) {
+    [Security.Cryptography.RSA]$Signer, [string]$SignerPin, [DateTimeOffset]$Now, [switch]$RecoveryRead) {
     if ($Raw.Length -le 0 -or $Raw.Length -gt 8192 -or $Signature.Length -ne ($Signer.KeySize / 8) -or
         (Get-TrialRenewalSha ($Signer.ExportSubjectPublicKeyInfo())) -cne $SignerPin -or
         !$Signer.VerifyData($Raw,$Signature,[Security.Cryptography.HashAlgorithmName]::SHA256,
@@ -23,7 +23,7 @@ function Read-TrialRotationPlan($Store, [byte[]]$Raw, [byte[]]$Signature,
     }
     $issued=Read-TrialRenewalUtc $plan.IssuedUtc
     $end=Read-TrialRenewalUtc $plan.ExpiresUtc
-    if ($issued -gt $Now -or $Now -ge $end -or $end -gt $issued.AddMinutes(5)) { throw 'HOLD_ROTATION_WINDOW' }
+    if ($issued -gt $Now -or (!$RecoveryRead -and $Now -ge $end) -or $end -le $issued -or $end -gt $issued.AddMinutes(5)) { throw 'HOLD_ROTATION_WINDOW' }
 
     $fixed=@('TrialContract.json','Supervisor.exe','Limitless.DeploymentAdmin.exe')
     $next=@(($plan.NextId+'.fake-only-trust.json'),($plan.NextId+'.fake-only-trust-basis.txt'),

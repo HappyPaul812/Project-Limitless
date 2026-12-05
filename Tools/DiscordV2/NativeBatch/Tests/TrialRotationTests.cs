@@ -155,6 +155,84 @@ internal static partial class AdmissionTests
         return failed==0 && passed>0 ? 0 : 1;
     }
 
+    private sealed class IntegratedLedger : IDeploymentLedgerIo
+    {
+        internal readonly Dictionary<string,MemoryStream> Rows=[];
+        public void PinAndValidate() { }
+        public Stream CreateNew(string path)
+        {
+            var stream=new MemoryStream();
+            if(!Rows.TryAdd(path,stream)){stream.Dispose();throw new IOException("CREATE_NEW");}
+            return stream;
+        }
+    }
+
+    private static int RotationIntegratedDelta()
+    {
+        Test("rotation-completed-head-to-install-start-worker-and-drain",()=>
+        {
+            using var f=new RotationFixture();
+            string pin=Hash(f.Key.ExportSubjectPublicKeyInfo()), toolSha=new('c',64);
+            var recovery=f.Recover(f.PriorSha);
+            byte[] plan=JsonSerializer.SerializeToUtf8Bytes(new Dictionary<string,object>
+            {
+                ["Profile"]="DISCORD_V2_PROTECTED_TRIAL_ROTATION_V1",["NextId"]=f.Next.TrialId,
+                ["WorkerSid"]=f.Scope.WorkerSid,["TaskPath"]=f.Scope.TaskPath,
+                ["TaskArgumentSha"]=f.PriorSha,["TaskFingerprintSha"]=f.Fingerprint,
+                ["IssuedUtc"]=f.Clock.AddMinutes(-1).ToString("o"),["ExpiresUtc"]=f.Clock.AddMinutes(3).ToString("o"),
+                ["Next"]=new Dictionary<string,string>
+                {
+                    ["TrialContract.json"]=f.NextSha,["Supervisor.exe"]=f.Next.SupervisorSha256,
+                    ["Limitless.DeploymentAdmin.exe"]=toolSha
+                }
+            });
+            string prefix=f.Next.TrialId+".TrialRotation";
+            var files=new Dictionary<string,byte[]>
+            {
+                [prefix+".plan.json"]=plan,
+                [prefix+".plan.sig"]=f.Key.SignData(plan,HashAlgorithmName.SHA256,RSASignaturePadding.Pss)
+            };
+            void Committed(string? tool=null)
+                => ExistingTaskRecovery.RequireCommitted((name,_)=>files[name],f.Key,pin,f.Next,f.NextSha,recovery,f.Clock,tool);
+            var ledger=new IntegratedLedger();
+            Reject(()=>Committed());
+            Check(ledger.Rows.Count==0 && f.Backend.RunCalls==0);
+            files[prefix+".commit"]=System.Text.Encoding.ASCII.GetBytes($"{Hash(plan)}\n{f.Clock:o}\n");
+            // 검토/발급 판독은 완료와 독립 Task 지문이 확인된 뒤에 연결합니다.
+            Committed();
+            ExistingTaskRecovery.RequireDisabledTask(recovery,f.Backend.Observe()!,f.Next,f.Scope);
+            var window=f.VerifyWindow();
+            ExistingTaskRecovery.RequireWindow(recovery,window);
+            var approval=OperationApproval.Validate(f.Operation,f.Next.TrialId,f.NextSha,"--start-once",f.Clock,false,window);
+            const string previousId="11111111111111111111111111111111";
+            DeploymentLedger.Consume(DeploymentLedgerBinding.Root,previousId,f.PriorSha,ledger,()=>{ });
+            string previousPath=DeploymentLedgerPolicy.RecordPath(DeploymentLedgerBinding.Root,previousId);
+            byte[] previous=ledger.Rows[previousPath].ToArray();
+            string signedBytesSha=Hash(JsonSerializer.SerializeToUtf8Bytes(f.Window));
+            void Install() => DeploymentLedger.Consume(DeploymentLedgerBinding.Root,approval.ApprovalId,signedBytesSha,ledger,
+                ()=>Committed(toolSha));
+            Install();
+            Reject(Install,"CREATE_NEW");
+            f.Bind();
+            Committed();
+            f.Backend.OnRun=()=>
+            {
+                Committed();
+                TrialEntryGate.Validate(f.Trial,f.NextSha,"--supervise",f.Operation,f.Scope,()=>f.Clock,
+                    f.Backend.IsolationEvidence,_=>{ },f.Backend.Account,window:window);
+                ReceiptPolicy.Start(recovery.Receipt,f.Backend.Records[f.Next.TrialId+".admin.start-intent"],approval,f.Next.TrialId,f.NextSha);
+            };
+            Check(f.Start()==0 && !f.Backend.Enabled && f.Backend.RunCalls==1);
+            ReceiptPolicy.Instance(f.Backend.Records[f.Next.TrialId+".admin.instance"],f.Backend.Records[f.Next.TrialId+".admin.start-intent"]);
+            var job=new FakeJob();
+            var result=JobMonitor.Run(job,default);
+            Check(result.Completed && result.Drained && job.Code==125);
+            Check(previous.SequenceEqual(ledger.Rows[previousPath].ToArray()) && ledger.Rows.Count==2);
+        });
+        Console.WriteLine($"ROTATION_INTEGRATED: {passed} PASS / {failed} FAIL; WINDOWS_MUTATIONS=0");
+        return failed==0 && passed>0 ? 0 : 1;
+    }
+
     private static int TrialRotationDelta()
     {
         Test("rotation-signed-new-trial-controller-worker-job-and-disabled",()=>

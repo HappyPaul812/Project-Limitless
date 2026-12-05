@@ -1,5 +1,6 @@
 #Requires -Version 7.0
-param([ValidatePattern('^[0-9a-f]{64}$')][string]$PriorTaskArgumentSha)
+param([ValidatePattern('^[0-9a-f]{64}$')][string]$PriorTaskArgumentSha,
+    [switch]$ForProtectedRotation)
 $ErrorActionPreference='Stop'
 $policy=Join-Path $PSScriptRoot 'TaskPolicy.cs'
 $adapter=Join-Path $PSScriptRoot 'ReadbackAdapter.cs'
@@ -8,17 +9,29 @@ if((Get-FileHash -LiteralPath $policy).Hash -cne '02DBC38CD36D69280D8399B52BFEC6
 }
 Import-Module -Name (Join-Path $env:windir 'System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.LocalAccounts/1.0.0.0/Microsoft.PowerShell.LocalAccounts.psd1') -ErrorAction Stop
 $reader=Join-Path $PSScriptRoot '../../DV2Fix20261128/TaskPrep/Read-TaskWorkerBinding.ps1'
+if($ForProtectedRotation){
+    if(!$PriorTaskArgumentSha){throw 'HOLD_ROTATION_OBSERVED_TASK_ARGUMENT'}
+    $reader='F:\study\codex\Project-Limitless\Temp\DV2Fix20261128\TaskPrep\Read-TaskWorkerBinding.ps1'
+    if((Get-FileHash -LiteralPath $reader).Hash -cne 'DECB4BFF132174D1F956F69BCE59BF0031EC0959CCCD560BF8EA2BCEB0F0B23C'){
+        throw 'HOLD_ROTATION_BINDING_READER_PIN'
+    }
+}
 $snapshot=@(& $reader)
 if($snapshot[0] -cne 'PRODUCT_NATIVE_BINDING_LOCAL_VALUES_VERIFIED_ORIGINAL_RECEIPT_UNVERIFIED'){throw 'HOLD_BINDING'}
 $b=$snapshot[-1]|ConvertFrom-Json
 if(!$b.WorkerDisabled -or $b.TaskPath -cnotmatch '^\\[^\\]+$'){throw 'HOLD_TASK_INSPECTION_BOUNDARY'}
 $path=Join-Path $b.CodeRoot 'TrialContract.json'
-$raw=[IO.File]::ReadAllBytes($path)
-$sha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($raw)).ToLowerInvariant()
-$c=[Text.Encoding]::UTF8.GetString($raw)|ConvertFrom-Json
-if($c.TrialId -cnotmatch '^[a-f0-9]{32}$' -or $c.Scope.WorkerSid -cne $b.Worker -or
-    $c.Scope.TaskPath -cne $b.TaskPath -or $c.Scope.CodeRoot -cne $b.CodeRoot -or
-    $c.Scope.EvidenceRoot -cne $b.EvidenceRoot){throw 'HOLD_CURRENT_TRIAL_BINDING'}
+if($ForProtectedRotation){
+    $c=@{TrialId='deef7539de5b4efcb30e062f9b734342'}
+    $sha=$PriorTaskArgumentSha
+}else{
+    $raw=[IO.File]::ReadAllBytes($path)
+    $sha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($raw)).ToLowerInvariant()
+    $c=[Text.Encoding]::UTF8.GetString($raw)|ConvertFrom-Json
+    if($c.TrialId -cnotmatch '^[a-f0-9]{32}$' -or $c.Scope.WorkerSid -cne $b.Worker -or
+        $c.Scope.TaskPath -cne $b.TaskPath -or $c.Scope.CodeRoot -cne $b.CodeRoot -or
+        $c.Scope.EvidenceRoot -cne $b.EvidenceRoot){throw 'HOLD_CURRENT_TRIAL_BINDING'}
+}
 if (!('V2TaskReadbackInspection' -as [type])) {Add-Type -Path $adapter,$policy -CompilerOptions '/nullable:enable'}
 $scheduler=New-Object -ComObject Schedule.Service
 $scheduler.Connect()
@@ -179,7 +192,7 @@ try {
 }
 if($task.Enabled -or $task.GetInstances(0).Count -ne 0 -or [string]$task.Xml -cne $xml -or
     [int]$task.Definition.Principal.RunLevel -ne 0 -or [int]$task.Definition.Principal.LogonType -ne 1 -or
-    [string]$task.GetSecurityDescriptor(5) -cne $sddl -or (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant() -cne $sha){
+    [string]$task.GetSecurityDescriptor(5) -cne $sddl -or (!$ForProtectedRotation -and (Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant() -cne $sha)){
     throw 'HOLD_EXISTING_TASK_READBACK_CHANGED'
 }
 Assert-EffectiveSettings $task.Definition.Settings

@@ -13,10 +13,12 @@ public static partial class LimitlessTrialRenewal20261128
     public sealed class RotationJournal : IDisposable
     {
         readonly string root, actor, acl;
+        readonly bool elevatedAcl;
+        const string TestWorker="S-1-5-21-1-2-3-4242";
         readonly SafeFileHandle rootHandle;
         readonly string rootIdentity;
         string journal;
-        public RotationJournal(string workspace, string id, bool reopen=false)
+        public RotationJournal(string workspace, string id, bool reopen=false,bool useElevatedAcl=false)
         {
             Need(Guid.TryParseExact(id,"N",out Guid parsed) && parsed.ToString("N")==id,"HOLD_ISOLATION_ID");
             root=Path.Combine(Path.GetFullPath(workspace),".qa","rotation-windows-"+id);
@@ -24,7 +26,13 @@ public static partial class LimitlessTrialRenewal20261128
                 "HOLD_ISOLATION_ROOT");
             Need(new DriveInfo(Path.GetPathRoot(root)).DriveFormat=="NTFS","HOLD_ISOLATION_NTFS");
             using (var identity=WindowsIdentity.GetCurrent()) actor=identity.User.Value;
-            acl=$"O:{actor}D:P(A;;FA;;;SY)(A;;FA;;;{actor})";
+            elevatedAcl=useElevatedAcl;
+            if(elevatedAcl)
+            {
+                var now=DateTimeOffset.UtcNow;
+                DemandActor(actor,now,now.AddMinutes(5));
+            }
+            acl=elevatedAcl ? InitialSddl : $"O:{actor}D:P(A;;FA;;;SY)(A;;FA;;;{actor})";
             string parent=Path.GetDirectoryName(root);
             using(var parentHandle=Pin(parent))
             {
@@ -33,7 +41,7 @@ public static partial class LimitlessTrialRenewal20261128
                 uint length=GetFinalPathNameByHandleW(parentHandle,final,(uint)final.Capacity,0);
                 Need((parentTag.Attributes&0x410)==0x10 && length>0 && length<final.Capacity &&
                     final.ToString().Equals(@"\\?\"+parent,StringComparison.OrdinalIgnoreCase),"HOLD_ISOLATION_PARENT");
-                if(!reopen) WithAcl(attrs=>Win(CreateDirectoryW(root,ref attrs)));
+                if(!reopen) WithAcl(acl,attrs=>Win(CreateDirectoryW(root,ref attrs)));
             }
             rootHandle=Pin(root);
             try { rootIdentity=Own(rootHandle,root,true); }
@@ -41,14 +49,27 @@ public static partial class LimitlessTrialRenewal20261128
         }
 
         delegate void WithAttributes(SecurityAttributes attrs);
-        void WithAcl(WithAttributes action)
+        void WithAcl(string sddl,WithAttributes action)
         {
-            Win(ConvertStringSecurityDescriptorToSecurityDescriptorW(acl,1,out IntPtr descriptor,out uint size));
+            Win(ConvertStringSecurityDescriptorToSecurityDescriptorW(sddl,1,out IntPtr descriptor,out uint size));
             try
             {
                 action(new SecurityAttributes{Size=(uint)Marshal.SizeOf(typeof(SecurityAttributes)),Descriptor=descriptor,Inherit=0});
             }
             finally {LocalFree(descriptor);}
+        }
+
+        int WorkerMask(string path,bool directory)
+        {
+            if(!elevatedAcl || directory)return 0;
+            string leaf=Path.GetFileName(path);
+            if(leaf.EndsWith("-Supervisor.exe",StringComparison.Ordinal))return 0x1200a9;
+            if(leaf.EndsWith("-Limitless.DeploymentAdmin.exe",StringComparison.Ordinal))return 0;
+            if(leaf.StartsWith("active-",StringComparison.Ordinal) || leaf.StartsWith("staged-",StringComparison.Ordinal) ||
+                leaf.StartsWith("backup-",StringComparison.Ordinal) || leaf.StartsWith("failed-",StringComparison.Ordinal) ||
+                leaf.EndsWith(".TrialRotation.commit",StringComparison.Ordinal) ||
+                leaf.EndsWith(".TrialRotation.commit-staged",StringComparison.Ordinal))return 0x120089;
+            return 0;
         }
 
         string Own(SafeFileHandle handle,string path,bool directory=false)
@@ -62,18 +83,24 @@ public static partial class LimitlessTrialRenewal20261128
             Need(length>0 && length<final.Capacity && final.ToString().Equals(@"\\?\"+path,StringComparison.OrdinalIgnoreCase),
                 "HOLD_ROTATION_FINAL_PATH");
             var sd=new RawSecurityDescriptor(ReadDescriptor(handle),0);
-            Need(sd.Owner?.Value==actor && (sd.ControlFlags&ControlFlags.DiscretionaryAclProtected)!=0 &&
-                sd.DiscretionaryAcl?.Count==2,"HOLD_ROTATION_DACL");
-            bool actorFound=false, systemFound=false;
+            int workerMask=WorkerMask(path,directory);
+            string owner=elevatedAcl ? AdminSid : actor;
+            Need(sd.Owner?.Value==owner && (!elevatedAcl || sd.Group?.Value==SystemSid) &&
+                (sd.ControlFlags&ControlFlags.DiscretionaryAclProtected)!=0 &&
+                sd.DiscretionaryAcl?.Count==(workerMask==0?2:3),"HOLD_ROTATION_DACL");
+            bool ownerFound=false, systemFound=false, workerFound=false;
             foreach(GenericAce entry in sd.DiscretionaryAcl)
             {
                 var ace=entry as CommonAce;
-                Need(ace!=null && !ace.IsCallback && ace.AceFlags==AceFlags.None && ace.AccessMask==0x1f01ff &&
+                Need(ace!=null && !ace.IsCallback && ace.AceFlags==AceFlags.None &&
                     ace.AceQualifier==AceQualifier.AccessAllowed,"HOLD_ROTATION_ACE");
-                actorFound|=ace.SecurityIdentifier.Value==actor;
-                systemFound|=ace.SecurityIdentifier.Value==SystemSid;
+                string sid=ace.SecurityIdentifier.Value;
+                if(sid==owner && !ownerFound && ace.AccessMask==0x1f01ff)ownerFound=true;
+                else if(sid==SystemSid && !systemFound && ace.AccessMask==0x1f01ff)systemFound=true;
+                else if(sid==TestWorker && !workerFound && workerMask!=0 && ace.AccessMask==workerMask)workerFound=true;
+                else throw new InvalidOperationException("HOLD_ROTATION_ACE");
             }
-            Need(actorFound && systemFound,"HOLD_ROTATION_PRINCIPALS");
+            Need(ownerFound && systemFound && (workerMask==0 || workerFound),"HOLD_ROTATION_PRINCIPALS");
             return $"{id.Volume:x16}:{id.High:x16}{id.Low:x16}";
         }
 
@@ -99,7 +126,9 @@ public static partial class LimitlessTrialRenewal20261128
         {
             string path=Leaf(name);
             Need(bytes.Length>0 && bytes.Length<=16777216,"HOLD_ROTATION_WRITE_SIZE");
-            WithAcl(attrs=>
+            int mask=WorkerMask(path,false);
+            string descriptor=mask==0 ? acl : acl+$"(A;;0x{mask:x8};;;{TestWorker})";
+            WithAcl(descriptor,attrs=>
             {
                 using(var h=CreateReplacement(path,0xc0020000,0,ref attrs,1,0x80200000,IntPtr.Zero))
                 {
