@@ -1,3 +1,14 @@
+## Discord V2 B2 격리 ETW 실측 준비 · 2026-12-05
+
+77df65c5 기준. 운영 이벤트 채널을 건드리지 않는 단기 Scheduler ETW와 임시 무해 Task를 묶은 Measure-IsolatedSchedulerAttribution.ps1을 추가했습니다. ETW의 129/200/201/202와 COM 인스턴스 GUID를 수집하고, 129와 200 사이 ActivityID/RelatedActivityID가 실제로 연결되며 129 PID가 격리 프로세스 HANDLE과 일치할 때만 후보 연결을 표시합니다. HANDLE을 유지한 상태에서 생성 시각과 실제 토큰 SID/AuthenticationId를 읽습니다. 200의 EnginePID는 보고용입니다. 파일은 수집 후 정리하고 운영 이벤트 채널은 변경하지 않습니다.
+
+PowerShell 구문 및 동일 Windows 프로세스 HANDLE을 이용한 토큰·생성 시각 실제 조회 PASS. 도구의 기본/샌드박스 외부 환경 모두 Windows 상승 관리자 토큰이 없어 실제 격리 Task/ETW 실행은 관리자 경계에서 HOLD. 관리자 PowerShell 7.5에서 아래를 실행하고 승인 문구 MEASURE-B2-ATTRIBUTION을 입력합니다.
+
+    & 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Measure-IsolatedSchedulerAttribution.ps1'
+
+격리 action은 현재 관리자 계정의 대화형 토큰으로 구동되는 무해한 fixture입니다. CandidateLink=true여도 생산 Worker Batch 토큰 귀속 검증이나 B2 PASS로 적용하지 않습니다. 먼저 같은 공급자에서 실제 action 연결이 가능한지 판정하고, 확인된 상관관계에 동시 인스턴스 및 PID 재사용 음성 대조와 배치 토큰 확인을 추가합니다. 귀속이 입증되기 전 Worker/사후 판정 연결, NativeAOT 후보, 제품 SHA 및 F 명령은 미진행입니다.
+
+NO_GO / MANUAL / EXECUTION_HOLD. Issue #66 댓글 미게시 및 재시도 없음.
 ## Discord V2 B2 Windows 실행 귀속 관측 · 2026-12-05
 
 5cc82b2b 기준. 호스트 설치본 Microsoft-Windows-TaskScheduler 공급자 메타데이터와 Operational 채널 상태를 읽기 전용으로 확인했습니다. 채널 enabled=false. 129 v0은 TaskName·Path·ProcessID·Priority이며 인스턴스 GUID가 없습니다. 200 v0은 TaskInstanceId가 있고 PID는 없습니다. 200 v1, 201 v2, 202 v1의 인스턴스 GUID와 함께 제공되는 PID는 EnginePID입니다. 설치본 템플릿 검색에서도 GUID와 action PID를 한 페이로드에서 제공하는 이벤트를 확인하지 못했습니다.
