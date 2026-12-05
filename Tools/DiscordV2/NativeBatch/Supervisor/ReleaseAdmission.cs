@@ -10,6 +10,7 @@ internal sealed class ReleaseAdmission : IDisposable
 {
     private readonly List<SafeFileHandle> pins=[];
     private readonly Dictionary<nint,uint> watched=[];
+    private readonly Dictionary<nint,uint> preventionRequired=[];
     private IDisposable? consumption;
     private readonly Dictionary<string,byte[]> trustInputs=[];
     private nint token,process,thread,childToken;
@@ -19,6 +20,7 @@ internal sealed class ReleaseAdmission : IDisposable
     private ControlReceipt startIntent=null!;
     internal TrialContract Contract { get; private set; }=null!;
     internal Native.TokenStats Identity { get; private set; }
+    internal bool PreventionOnly { get; private set; }
     internal AdmissionWindows.KernelSecurity Security { get; }=new(Native.Worker);
 
     // 스케줄러에 고정 단계 번호만 남깁니다. 서명 자료나 오류 원문은 출력하지 않습니다.
@@ -104,6 +106,9 @@ internal sealed class ReleaseAdmission : IDisposable
         ReceiptPolicy.Start(registration,startIntent,operation,Contract.TrialId,contractSha);
         report(Stage.Scope);
         CheckScope(null);
+        PreventionOnly=Contract.FakeOnlyIsolation is not null &&
+            FakeOnlyPolicy.IsPreventionBasis(ReadTrust(Contract.TrialId+".fake-only-trust-basis.txt",16384));
+        AdmissionPolicy.Require(!PreventionOnly || (newTrial && recovery is not null),"PREVENTION_COMMITTED_TRIAL_REQUIRED");
         // 계약·이미지·신뢰 자료·실제 계정을 읽기 검증하기 전에는 DACL을 바꾸지 않습니다.
         void ValidateEntry()=>TrialEntryGate.Validate(raw,contractSha,"--supervise",operationRaw,AdmissionBinding.Current,
             ()=>DateTimeOffset.UtcNow,ReadTrust,c=> {
@@ -115,6 +120,15 @@ internal sealed class ReleaseAdmission : IDisposable
         process=DuplicateForCensus(Native.GetCurrentProcess(),Stage.DuplicateProcess,Stage.DuplicateProcessDenied,report);
         thread=DuplicateForCensus(Native.GetCurrentThread(),Stage.DuplicateThread,Stage.DuplicateThreadDenied,report);
         watched.Add(process,AdmissionPolicy.ProcessDanger);watched.Add(thread,AdmissionPolicy.ThreadDanger);watched.Add(token,AdmissionPolicy.TokenDanger);
+        if(PreventionOnly)
+        {
+            AdmissionPolicy.Require(CompareObjectHandles(process,Native.GetCurrentProcess()) &&
+                CompareObjectHandles(thread,Native.GetCurrentThread()),"PREVENTION_SELF_IDENTITY");
+            CheckTokenIdentity(Native.GetCurrentProcess(),token);
+            preventionRequired.Add(process,0x61000);
+            preventionRequired.Add(thread,0x60800);
+            preventionRequired.Add(token,0x6000a);
+        }
         report(Stage.CensusQuery);
         Stage? ownFailure=null;
         try
@@ -126,7 +140,7 @@ internal sealed class ReleaseAdmission : IDisposable
                     string role=OwnHandleRole(handle);
                     ownFailure=OwnCensusFailure(role,reason);
                     WriteHandleDiagnostic($"WORKER_HANDLE_OWN_{role}_{reason}");
-                });
+                },PreventionOnly ? preventionRequired : null);
         }
         catch(InvalidOperationException error)
         {
@@ -145,14 +159,15 @@ internal sealed class ReleaseAdmission : IDisposable
         Security.Harden(process,AdmissionWindows.KernelKind.Process);Security.Harden(thread,AdmissionWindows.KernelKind.Thread);
         using(var tokenSecurity=new AdmissionWindows.KernelSecurity(Native.Worker,queryToken:true))tokenSecurity.Harden(token,AdmissionWindows.KernelKind.Token);
         foreach(var handle in watched.Keys)NonInherited(handle);
-        HandleCensus.Check(watched);
+        CheckWatched();
         report(Stage.FinalRecheck);
         ValidateEntry();
         if(Contract.FakeOnlyIsolation is not null)
         {
             report(Stage.ExclusivityRecord);
             using var evidence=AdmissionWindows.CreateRecord(Path.Combine(Native.EvidenceRoot,Contract.TrialId+".exclusivity"));
-            evidence.Write(Encoding.UTF8.GetBytes("FAKE_ONLY_EXECUTION_V1\nGLOBAL_SID_ABSENCE_UNKNOWN\n"));((FileStream)evidence).Flush(true);
+            evidence.Write(Encoding.UTF8.GetBytes(PreventionOnly ? FakeOnlyPolicy.PreventionHeader :
+                "FAKE_ONLY_EXECUTION_V1\nGLOBAL_SID_ABSENCE_UNKNOWN\n"));((FileStream)evidence).Flush(true);
         }
     }
     private static nint DuplicateForCensus(nint source,Stage stage,Stage denied,Action<Stage> report)
@@ -166,6 +181,22 @@ internal sealed class ReleaseAdmission : IDisposable
         if(!success)throw new System.ComponentModel.Win32Exception(error);
         return duplicate;
     }
+
+    [DllImport("Kernelbase.dll")]
+    private static extern bool CompareObjectHandles(nint first,nint second);
+    [DllImport("kernel32.dll")] private static extern uint GetProcessId(nint handle);
+    [DllImport("kernel32.dll")] private static extern uint GetThreadId(nint handle);
+    [DllImport("kernel32.dll")] private static extern uint GetProcessIdOfThread(nint handle);
+
+    private static void CheckTokenIdentity(nint processHandle,nint tokenHandle)
+    {
+        AdmissionWindows.Check(Native.OpenProcessToken(processHandle,8,out nint query));
+        try{AdmissionPolicy.Require(CompareObjectHandles(tokenHandle,query),"PREVENTION_TOKEN_IDENTITY");}
+        finally{Native.CloseHandle(query);}
+    }
+
+    private void CheckWatched() =>
+        HandleCensus.Check(watched,preventionRequiredAccess:PreventionOnly ? preventionRequired : null);
 
     private string OwnHandleRole(nint handle) =>
         handle==process ? "PROCESS" : handle==thread ? "THREAD" : handle==token ? "TOKEN" : "UNKNOWN";
@@ -238,6 +269,16 @@ internal sealed class ReleaseAdmission : IDisposable
         using(var tokenSecurity=new AdmissionWindows.KernelSecurity(Native.Worker,queryToken:true))tokenSecurity.Harden(childToken,AdmissionWindows.KernelKind.Token);
         AdmissionWindows.LimitedToken(childToken);
         watched.Add(job,AdmissionPolicy.JobDanger);watched.Add(child.Process,AdmissionPolicy.ProcessDanger);watched.Add(child.Thread,AdmissionPolicy.ThreadDanger);watched.Add(childToken,AdmissionPolicy.TokenDanger);
+        if(PreventionOnly)
+        {
+            AdmissionPolicy.Require(child.Pid!=0 && child.Tid!=0 && GetProcessId(child.Process)==child.Pid &&
+                GetProcessIdOfThread(child.Thread)==child.Pid && GetThreadId(child.Thread)==child.Tid,"PREVENTION_CHILD_IDENTITY");
+            CheckTokenIdentity(child.Process,childToken);
+            preventionRequired.Add(job,0x0e);
+            preventionRequired.Add(child.Process,0x161000);
+            preventionRequired.Add(child.Thread,0x60802);
+            preventionRequired.Add(childToken,0x6000a);
+        }
         foreach(var handle in watched.Keys)NonInherited(handle);
         CheckIsolation(child.Pid);
         // 파일/디렉터리 HANDLE은 계속 열려 있어 swap/rename/write 공유를 차단합니다.
@@ -254,7 +295,7 @@ internal sealed class ReleaseAdmission : IDisposable
         return ControlReceipt.Parse(ReadSmall(file,4096));
     }
     internal void CheckIsolation(uint childPid)
-    {CheckScope(childPid);HandleCensus.Check(watched);}
+    {CheckScope(childPid);CheckWatched();}
     private void RequireProductWindow() => AdmissionPolicy.Require(
         executionWindow.AllowsTrial(DateTimeOffset.UtcNow, Contract.ExpiresUtc), "FAKE_V2_WINDOW_HOLD");
     private void CheckScope(uint? childPid)=>FakeOnlyPolicy.Exclusivity(Contract,DateTimeOffset.UtcNow,

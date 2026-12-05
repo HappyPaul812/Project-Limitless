@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory)][ValidatePattern('^(?!0{32}$)[a-f0-9]{32}$')][string]$TrialId,
     [ValidateSet('Prepare','Review','Apply','Restore','RecordWrapperHold','AttestHistoricalWrapperHold')][string]$Mode='Review',
-    [ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit
+    [ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit,
+    [switch]$PreventionTrial
 )
 $ErrorActionPreference='Stop'
 $hostPath='C:\Program Files\PowerShell\7\pwsh.exe'
@@ -28,10 +29,10 @@ try{
 $inputs=@{
     '../TrialRenewal/TrialRenewalPolicy.ps1'='A2DEB8D60733D753A44CC8AEC7AF68BEDC6107DD22645F037226D3079CE558C2'
     'TrialRotationPolicy.ps1'='32998D0E5DB49C43B4B52F2CE3F777166244FA15ACDB2087DBE11D3575B9ACB8'
-    'RotationSignedProducts.ps1'='1029F661534B22B4D01B56A898ABDDAC38558E78DBF637C02EF3CED290892451'
-    'RotationInputs.ps1'='D1AB7084D5F3BD5494D760BA232344E2F7C747C1A3E9D59584BF5D4568A7BC21'
+    'RotationSignedProducts.ps1'='E06F414011B8878FDAB4DACBDE0F526F46298E9DA7AED34999623BD68A251C05'
+    'RotationInputs.ps1'='F8A75204C6A50E8D1C3DDC00904E947F870E11CBCDD4EA1F5A791DCE5D8AE39F'
     'ProductionTrialRotation.ps1'='374DB6464F9DAB0DFCC4A992EDA0760FEBA9EBAEA553B61C73252C72A86CC985'
-    'ProductionRotationStore.cs'='88A019FCBC6D9BC43EA122F798C0CA5D1E4A51EF937FF64FF4F2986D97B701B1'
+    'ProductionRotationStore.cs'='4AEDDF9FCAE05FDD4555D165132570412E5EE32749F28426576A310D404F9F12'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/StoreBase.cs'='5AFBC264AE81007807DEF77FF495DB74B8C3C2ADF442DAAD183AA135E2041B3A'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/TrialRenewalStore.cs'='8B885F5AD62E5E46B4C51AC0F8F833363B52DFBDC6577F9F5D47F22B1A8BDA7C'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/ExistingTaskRecoverySignature.ps1'='78F20D1AA736DB595B260965C4147E725FADD239CBC16A7AB5787069F48DFF47'
@@ -188,6 +189,9 @@ try {
                 $preserved=$adapter.ReadPreserved($priorId)
                 $products=Read-NextRotationProducts $store $SourceCommit $supervisorOnly $priorId $priorHashes['Limitless.DeploymentAdmin.exe']
                 $store.CheckRotationPaths($TrialId)
+                if($PreventionTrial -and (Read-Host '외부 HANDLE 관측 불완전 및 비정상 종료 즉시 정리 미보장 수용 후 APPROVE-FAKE-ONLY-PREVENTION-V1 입력') -cne 'APPROVE-FAKE-ONLY-PREVENTION-V1'){
+                    throw 'HOLD_PREVENTION_TRIAL_APPROVAL'
+                }
                 $basis=Read-Host '동일 SID 비신뢰 코드·자격 증명 공유·다른 실행기 검토 및 잔여 위험 승인 근거를 32~2000자로 입력'
                 if($basis.Trim().Length -lt 32 -or $basis.Length -gt 2000){throw 'HOLD_ROTATION_BASIS'}
                 if((Read-Host '별도 Trial 입력 발급 승인 후 ISSUE-PROTECTED-TRIAL-INPUTS 입력') -cne 'ISSUE-PROTECTED-TRIAL-INPUTS'){
@@ -207,7 +211,7 @@ try {
                     $signer=[Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($private)
                     try{
                         if(!$signer){throw 'HOLD_ROTATION_PRIVATE_KEY'}
-                        $package=New-TrialRotationInputs $prior $old $identity $preserved $priorHashes $products $TrialId $basis $issued $signer
+                        $package=New-TrialRotationInputs $prior $old $identity $preserved $priorHashes $products $TrialId $basis $issued $signer -PreventionTrial:$PreventionTrial
                         $null=Read-TrialRotationPlan $adapter $package.PlanRaw $package.Documents['Plan.sig'] $key $pin ([DateTimeOffset]::UtcNow)
                         $ordered=[string[]]@($package.Documents.Keys)
                         $contents=[byte[][]]::new($ordered.Length)

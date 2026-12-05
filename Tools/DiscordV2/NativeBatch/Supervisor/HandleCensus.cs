@@ -29,7 +29,8 @@ internal static class HandleCensus
         return entries;
     }
     internal static void Check(IReadOnlyDictionary<nint,uint> handles,Action<int,uint>? observeQuery=null,
-        Action<uint>? observeOwnAccess=null,Action<nint,string>? observeOwnFailure=null)
+        Action<uint>? observeOwnAccess=null,Action<nint,string>? observeOwnFailure=null,
+        IReadOnlyDictionary<nint,uint>? preventionRequiredAccess=null)
     {
         AdmissionPolicy.Require(nint.Size==8,"HANDLE_ABI_X64_REQUIRED");
         uint size=1024*1024;
@@ -49,30 +50,40 @@ internal static class HandleCensus
                 foreach(var pair in handles)
                 {
                     HandleEntry found;
-                    try{found=FindOwned(entries,self,pair.Key);}
+                    try{found=FindOwned(entries,self,pair.Key,preventionRequiredAccess is not null);}
                     catch(InvalidOperationException error)
                     {
                         observeOwnFailure?.Invoke(pair.Key,error.Message);
                         throw;
                     }
                     observeOwnAccess?.Invoke(found.Access);
+                    if(preventionRequiredAccess is not null)
+                    {
+                        AdmissionPolicy.Require(preventionRequiredAccess.TryGetValue(pair.Key,out uint required) &&
+                            (found.Access&required)==required,"PREVENTION_SELF_ACCESS");
+                        AdmissionWindows.Check(Native.GetHandleInformation(pair.Key,out uint flags));
+                        AdmissionPolicy.Require((flags&1)==0,"PREVENTION_INHERITABLE_HANDLE");
+                        // 주소가 없는 기록은 알려지지 않은 상태로 남기며, 알려진 외부 참조는 계속 거부합니다.
+                        if(found.Object==0)continue;
+                    }
                     objects[found.Object]=objects.GetValueOrDefault(found.Object)|pair.Value;
                 }
                 // SYSTEM/관리자라는 추측으로 외부 handle을 예외 처리하지 않습니다.
                 // Scheduler가 위험 권리 handle을 유지하는 경우도 실제 시험은 HOLD가 됩니다.
-                AdmissionPolicy.ForeignHandles(entries,objects,self);return;
+                if(objects.Count!=0 || preventionRequiredAccess is null)AdmissionPolicy.ForeignHandles(entries,objects,self);
+                return;
             }
             finally{Marshal.FreeHGlobal(p);}
         }
         throw new InvalidOperationException("HANDLE_CENSUS_UNSTABLE");
     }
 
-    internal static HandleEntry FindOwned(IReadOnlyList<HandleEntry> entries,ulong self,nint handle)
+    internal static HandleEntry FindOwned(IReadOnlyList<HandleEntry> entries,ulong self,nint handle,bool allowUnknownAddress=false)
     {
         var found=entries.Where(e=>e.Pid==self && e.Handle==(ulong)(nuint)handle).ToArray();
         AdmissionPolicy.Require(found.Length>0,"HANDLE_OWN_RECORD_MISSING");
         AdmissionPolicy.Require(found.Length==1,"HANDLE_OWN_RECORD_DUPLICATE");
-        AdmissionPolicy.Require(found[0].Object!=0,"HANDLE_OWN_OBJECT_ZERO");
+        AdmissionPolicy.Require(found[0].Object!=0 || allowUnknownAddress,"HANDLE_OWN_OBJECT_ZERO");
         return found[0];
     }
 

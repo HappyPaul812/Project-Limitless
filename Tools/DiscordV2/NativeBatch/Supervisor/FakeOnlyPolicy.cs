@@ -12,6 +12,14 @@ internal static class FakeOnlyPolicy
 {
     internal const string ProfileName="FAKE_ONLY_EXECUTION_V1";
     internal const string GlobalState="UNKNOWN";
+    internal const string PreventionHeader="DISCORD_V2_FAKE_ONLY_PREVENTION_V1\nFOREIGN_HANDLE_COVERAGE_UNKNOWN\nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED\n";
+    internal static bool IsPreventionBasis(byte[] basis)
+    {
+        bool enabled=basis.AsSpan().StartsWith(System.Text.Encoding.ASCII.GetBytes(PreventionHeader));
+        AdmissionPolicy.Require(enabled || !basis.AsSpan().StartsWith("DISCORD_V2_FAKE_ONLY_PREVENTION_"u8),
+            "PREVENTION_PROFILE_UNKNOWN");
+        return enabled;
+    }
     internal static string Hash(byte[] raw)=>Convert.ToHexString(SHA256.HashData(raw)).ToLowerInvariant();
     private static void Fields(JsonElement root,string[] names)
     {

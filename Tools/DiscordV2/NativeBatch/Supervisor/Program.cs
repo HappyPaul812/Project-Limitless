@@ -42,6 +42,7 @@ internal static class Program
     private static readonly bool ReleaseAdmissionImplemented = false;
     private static readonly byte[] Intent = Encoding.UTF8.GetBytes("TOKEN_PROBE_INTENT_ONLY\n");
     private static readonly byte[] Complete = Encoding.UTF8.GetBytes("TOKEN_PROBE_ONLY_COMPLETE\n");
+    private static readonly byte[] PreventionComplete = Encoding.UTF8.GetBytes("TOKEN_PROBE_PREVENTION_V1_COMPLETE\n");
     private static readonly byte[] Hold = Encoding.UTF8.GetBytes("HOLD_CLEANUP_NOT_PROVEN\n");
 
     // 스케줄러 종료 결과에 고정 단계만 전달합니다. 승인 전 파일 쓰기나 예외 메시지 출력은 하지 않습니다.
@@ -175,7 +176,7 @@ internal static class Program
             // 마지막 handle 닫힘이 커널 kill-on-close의 경계이며 Worker에 이 handle을 넘기지 않습니다.
             if (job != 0) cleanup &= Native.CloseHandle(job);
             completed &= cleanup && terminated && wall.ElapsedMilliseconds < 90000;
-            DurableNew(prefix + ".final", completed ? Complete : Hold);
+            DurableNew(prefix + ".final", completed ? (admission.PreventionOnly ? PreventionComplete : Complete) : Hold);
         }
         return completed ? 0 : 72;
     }

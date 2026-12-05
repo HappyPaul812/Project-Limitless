@@ -1,5 +1,5 @@
 #Requires -Version 7.5
-param([ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit='566d1667faf9c3a59b4e871ace0bbc19c05cd166')
+param([ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit='566d1667faf9c3a59b4e871ace0bbc19c05cd166',[switch]$PreventionTrial)
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$false
 $pwsh='C:\Program Files\PowerShell\7\pwsh.exe'
@@ -20,9 +20,9 @@ try {
     }
 }finally{$actor.Dispose()}
 $sources=@{
-    'Invoke-ProductionTrialRotation.ps1'='6819DD505D0913BE8AF8F0859FAC1E5F11F72C104467919A15402D2D9E793838'
-    '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Issue-V2TaskOperationSidecars.ps1'='0F798AF63C3A4771488D6F1E92993C43A9C25DB4A6C5A9222F761B0498CEE24C'
-    '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Invoke-V2TaskPrepared.ps1'='1F814C44702337072A0A9CCC0024699586D21A2D3008402C73499553A645D08C'
+    'Invoke-ProductionTrialRotation.ps1'='A9A6B2C019D0562D0CED6634FD60E97C50ED3D80DC4747B1E14E3E75E489FE0C'
+    '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Issue-V2TaskOperationSidecars.ps1'='193943DF257ACF264F669EA8DCFE06D800FE97652BEA928FFD198703C5967CA0'
+    '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Invoke-V2TaskPrepared.ps1'='325869472C50AC1E1BDD2E35D6365DD606DE8C4985308EA137FC188971C1D20E'
     '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Test-V2ArchivedEvidenceWriteBoundary.ps1'='B27E2444D00B753CA9B9692481A8C41CADDEB5FC31AAED89F07F50D743FE8772'
 }
 foreach($name in $sources.Keys){
@@ -33,7 +33,9 @@ foreach($name in $sources.Keys){
 # 승인 단계나 복구에 필요한 ID를 수기 전사하지 않습니다.
 $trialId=[Guid]::NewGuid().ToString('N')
 "NEXT_TRIAL_ID=$trialId"
-Invoke-CheckedStep 'PREPARE' @($rotation,'-Mode','Prepare','-TrialId',$trialId,'-SourceCommit',$source)
+$profileArgs=@()
+if($PreventionTrial){$profileArgs=@('-PreventionTrial')}
+Invoke-CheckedStep 'PREPARE' (@($rotation,'-Mode','Prepare','-TrialId',$trialId,'-SourceCommit',$source)+$profileArgs)
 Invoke-CheckedStep 'REVIEW' @($rotation,'-Mode','Review','-TrialId',$trialId,'-SourceCommit',$source)
 try{
     Invoke-CheckedStep 'APPLY' @($rotation,'-Mode','Apply','-TrialId',$trialId,'-SourceCommit',$source)
@@ -41,11 +43,11 @@ try{
     Write-Warning "HOLD_ROTATION_TRANSITION_NO_RETRY TRIAL_ID=$trialId"
     throw
 }
-Invoke-CheckedStep 'START_APPROVAL_REVIEW' @($issuer,'-Operation','Start','-UseExistingTaskRecovery')
-Invoke-CheckedStep 'START_APPROVAL' @($issuer,'-Operation','Start','-UseExistingTaskRecovery','-IssueAfterExplicitApproval')
+Invoke-CheckedStep 'START_APPROVAL_REVIEW' (@($issuer,'-Operation','Start','-UseExistingTaskRecovery')+$profileArgs)
+Invoke-CheckedStep 'START_APPROVAL' (@($issuer,'-Operation','Start','-UseExistingTaskRecovery','-IssueAfterExplicitApproval')+$profileArgs)
 $startError=$null
 try {
-    Invoke-CheckedStep 'FAKE_ONLY' @($runner,'-Mode','Run','-UseExistingTaskRecovery')
+    Invoke-CheckedStep 'FAKE_ONLY' (@($runner,'-Mode','Run','-UseExistingTaskRecovery')+$profileArgs)
 } catch {
     $startError=$_
     throw

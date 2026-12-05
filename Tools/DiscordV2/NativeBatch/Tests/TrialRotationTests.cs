@@ -371,6 +371,44 @@ internal static partial class AdmissionTests
         return failed==0 && passed==1 ? 0 : 1;
     }
 
+    private static int PreventionProfileDelta()
+    {
+        Test("versioned-prevention-basis-is-exact",()=>
+        {
+            byte[] Basis(string value)=>System.Text.Encoding.UTF8.GetBytes(value);
+            Check(FakeOnlyPolicy.IsPreventionBasis(Basis(FakeOnlyPolicy.PreventionHeader+"operator basis")));
+            Check(!FakeOnlyPolicy.IsPreventionBasis(Basis("operator basis")));
+            Reject(()=>FakeOnlyPolicy.IsPreventionBasis(Basis(FakeOnlyPolicy.PreventionHeader.Replace("_V1","_V2"))),
+                "PREVENTION_PROFILE_UNKNOWN");
+        });
+        Test("prevention-still-requires-unique-own-record-and-a-rejects-zero",()=>
+        {
+            var row=new HandleEntry(0,10,20,0x6000a);
+            Reject(()=>HandleCensus.FindOwned([row],10,20),"HANDLE_OWN_OBJECT_ZERO");
+            Reject(()=>HandleCensus.FindOwned([],10,20,allowUnknownAddress:true),"HANDLE_OWN_RECORD_MISSING");
+            Reject(()=>HandleCensus.FindOwned([row,row],10,20,allowUnknownAddress:true),"HANDLE_OWN_RECORD_DUPLICATE");
+            Check(HandleCensus.FindOwned([row],10,20,allowUnknownAddress:true)==row);
+        });
+        Test("prevention-windows-own-rights-and-inheritance-still-enforced",()=>
+        {
+            nint self=Native.GetCurrentProcess(),process=0;
+            try
+            {
+                AdmissionWindows.Check(AdmissionWindows.DuplicateHandle(self,self,self,out process,0,false,2));
+                var watched=new Dictionary<nint,uint>{{process,AdmissionPolicy.ProcessDanger}};
+                var required=new Dictionary<nint,uint>{{process,0x61000}};
+                HandleCensus.Check(watched,preventionRequiredAccess:required);
+                required[process]=uint.MaxValue;
+                Reject(()=>HandleCensus.Check(watched,preventionRequiredAccess:required),"PREVENTION_SELF_ACCESS");
+                required[process]=0x61000;
+                Native.Check(Native.SetHandleInformation(process,1,1));
+                Reject(()=>HandleCensus.Check(watched,preventionRequiredAccess:required),"PREVENTION_INHERITABLE_HANDLE");
+            }
+            finally{if(process!=0)Native.CloseHandle(process);}
+        });
+        return failed==0 && passed==3 ? 0 : 1;
+    }
+
     private static int DisableSettleDelta()
     {
         Test("disabled-idle-observed-after-old-budget",()=>

@@ -1,5 +1,5 @@
 #Requires -Version 7.0
-param([Parameter(Mandatory)][ValidateSet('Register','Start')][string]$Operation,[switch]$IssueAfterExplicitApproval,[switch]$UseExistingTaskRecovery)
+param([Parameter(Mandatory)][ValidateSet('Register','Start')][string]$Operation,[switch]$IssueAfterExplicitApproval,[switch]$UseExistingTaskRecovery,[switch]$PreventionTrial)
 $ErrorActionPreference='Stop'
 $actor=[Security.Principal.WindowsIdentity]::GetCurrent()
 try {
@@ -8,6 +8,9 @@ try {
     $sid=$actor.User.Value
 } finally {$actor.Dispose()}
 $ready=(& (Join-Path $PSScriptRoot 'Invoke-V2TaskPrepared.ps1') -Mode Inspect -UseExistingTaskRecovery:$UseExistingTaskRecovery) | ConvertFrom-Json
+if([bool]$PreventionTrial -ne $ready.PreventionTrial -or ($PreventionTrial -and ($Operation -ne 'Start' -or !$UseExistingTaskRecovery))){
+    throw 'HOLD_PREVENTION_OPERATION_SELECTION'
+}
 if (!$ready.TrialAndTrustLive -or !$ready.WorkerDisabled -or $ready.UnresolvedProcessPaths -ne 0 -or $ready.RemainingProductProcesses -ne 0) {throw 'HOLD_OPERATION_READINESS'}
 if($Operation -eq 'Register' -and $ready.TaskPresent){throw 'HOLD_TASK_ALREADY_PRESENT'}
 if($Operation -eq 'Start' -and (!$ready.TaskPresent -or !$ready.Task.Disabled -or $ready.Task.Instances -ne 0 -or
@@ -21,7 +24,8 @@ $deadline=[DateTimeOffset]$ready.TrialExpiresUtc
 $trust=[DateTimeOffset]$ready.TrustUntilUtc
 if($trust -lt $deadline){$deadline=$trust}
 if(!$IssueAfterExplicitApproval){'OPERATION_SIDECAR_READINESS_NO_SIGNING_NO_WRITES';return}
-if((Read-Host '별도 해당 동작 발급 승인 후 ISSUE-V2-OPERATION-SIDECARS 입력') -cne 'ISSUE-V2-OPERATION-SIDECARS'){
+$issuePhrase=if($PreventionTrial){'ISSUE-PREVENTION-V1-START-SIDECARS'}else{'ISSUE-V2-OPERATION-SIDECARS'}
+if((Read-Host "별도 해당 동작 발급 승인 후 $issuePhrase 입력") -cne $issuePhrase){
     throw 'HOLD_OPERATION_ISSUE_APPROVAL'
 }
 $code='C:\ProgramData\Limitless\DiscordV2\Code'

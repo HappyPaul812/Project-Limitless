@@ -1,6 +1,6 @@
 #Requires -Version 7.0
 [CmdletBinding()]
-param([ValidateSet('Inspect','Register','Run')][string]$Mode='Inspect',[switch]$RegisterWithTemporaryWorkerActivation,[switch]$UseExistingTaskRecovery)
+param([ValidateSet('Inspect','Register','Run')][string]$Mode='Inspect',[switch]$RegisterWithTemporaryWorkerActivation,[switch]$UseExistingTaskRecovery,[switch]$PreventionTrial)
 $ErrorActionPreference='Stop'
 Import-Module -Name (Join-Path $env:windir 'System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.LocalAccounts/1.0.0.0/Microsoft.PowerShell.LocalAccounts.psd1') -ErrorAction Stop
 $root='C:\ProgramData\Limitless\DiscordV2'
@@ -33,6 +33,14 @@ $trustFile=Join-Path $code ($trial.TrialId+'.fake-only-trust.json')
 $trustRaw=[IO.File]::ReadAllBytes($trustFile)
 if ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($trustRaw)).ToLowerInvariant() -cne $trial.FakeOnlyIsolation.TrustEvidenceSha256) {throw 'HOLD_TRUST_HASH'}
 $trust=[Text.Encoding]::UTF8.GetString($trustRaw) | ConvertFrom-Json
+$basisRaw=[IO.File]::ReadAllBytes((Join-Path $code ($trial.TrialId+'.fake-only-trust-basis.txt')))
+if([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($basisRaw)).ToLowerInvariant() -cne $trust.BasisSha256){throw 'HOLD_TRUST_BASIS_HASH'}
+$prevention=[Text.Encoding]::UTF8.GetString($basisRaw).StartsWith(
+    "DISCORD_V2_FAKE_ONLY_PREVENTION_V1`nFOREIGN_HANDLE_COVERAGE_UNKNOWN`nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED`n",[StringComparison]::Ordinal)
+if($Mode -eq 'Run' -and ([bool]$PreventionTrial -ne $prevention -or ($prevention -and !$UseExistingTaskRecovery))){
+    throw 'HOLD_PREVENTION_TRIAL_SELECTION'
+}
+$expectedFinal=if($prevention){"TOKEN_PROBE_PREVENTION_V1_COMPLETE`n"}else{"TOKEN_PROBE_ONLY_COMPLETE`n"}
 $expiry=[DateTimeOffset]$trial.ExpiresUtc
 $observed=[DateTimeOffset]$trust.ObservedUtc
 $trustUntil=[DateTimeOffset]$trust.ExpiresUtc
@@ -118,7 +126,10 @@ if ($Mode -eq 'Inspect') {
     foreach($name in $names){$evidenceStatus[$name]=Test-Path -LiteralPath (Join-Path $evidence ($trial.TrialId+$name)) -PathType Leaf}
     $final=Join-Path $evidence ($trial.TrialId+'.final')
     $completion=if($evidenceStatus['.final']){
-        if([IO.File]::ReadAllText($final) -ceq ('TOKEN_PROBE_ONLY_COMPLETE'+[char]10)){'SUPERVISOR_PROVED_PROBE_EXIT_125_AND_JOB_DRAIN'}else{'HOLD_FINAL_EVIDENCE'}
+        if([IO.File]::ReadAllText($final) -ceq $expectedFinal){
+            if($prevention){'PREVENTION_V1_PROBE_EXIT_125_AND_JOB_DRAIN_FOREIGN_HANDLE_COVERAGE_UNKNOWN'}
+            else{'SUPERVISOR_PROVED_PROBE_EXIT_125_AND_JOB_DRAIN'}
+        }else{'HOLD_FINAL_EVIDENCE'}
     }else{'NO_FINAL_EVIDENCE'}
     $liveProcesses=@(Get-CimInstance Win32_Process -Filter "Name='Supervisor.exe' OR Name='Probe.exe'")
     $matching=@($liveProcesses | Where-Object {$_.ExecutablePath -ieq $supervisor -or $_.ExecutablePath -ieq (Join-Path $code 'Probe.exe')}).Count
@@ -126,6 +137,7 @@ if ($Mode -eq 'Inspect') {
     [ordered]@{WindowsUtc=$now.ToString('o');TrialExpiresUtc=$expiry.ToUniversalTime().ToString('o');TrustUntilUtc=$trustUntil.ToUniversalTime().ToString('o')
         TrialAndTrustLive=$live;WorkerDisabled=!$worker.Enabled;TaskPresent=($null -ne $task);Task=$registered
         SchedulerLastTaskResult=if($task){$task.LastTaskResult}else{$null}
+        PreventionTrial=$prevention
         ExistingTaskRecoveryVerified=($null -ne $recovery);CommittedTrialSha=if($recovery -and $trial.TrialId -cne 'deef7539de5b4efcb30e062f9b734342'){$sha}else{$null};ExistingTaskRecoveryExpiresUtc=if($recovery){$recovery.ExpiresUtc}else{$null}
         Evidence=$evidenceStatus;Completion=$completion;RemainingProductProcesses=$matching;UnresolvedProcessPaths=$unresolved
         EffectiveBatchToken='NOT_TESTED_BY_THIS_COMMAND'} | ConvertTo-Json -Depth 6
@@ -176,7 +188,8 @@ if ($worker.Enabled -or !$task -or !$registered.Disabled -or $registered.Trigger
     !$registered.WorkerSidMatch -or !$registered.ProtectedActionMatch -or $registered.Instances -ne 0) {throw 'HOLD_START_PREREQUISITES'}
 $startIntent=Join-Path $evidence ($trial.TrialId+'.admin.start-intent')
 if (Test-Path -LiteralPath $startIntent -ErrorAction Stop) {throw 'HOLD_EXISTING_START_INTENT_NO_RETRY'}
-if ((Read-Host 'Token PASS와 별도 활성화·시작·원복 승인 후 START-ONE-FAKE-ONLY 입력') -cne 'START-ONE-FAKE-ONLY'){throw 'HOLD_START_APPROVAL'}
+$startPhrase=if($prevention){'START-ONE-FAKE-ONLY-PREVENTION-V1'}else{'START-ONE-FAKE-ONLY'}
+if ((Read-Host "Token PASS 및 별도 활성화·시작·원복 승인 후 $startPhrase 입력") -cne $startPhrase){throw 'HOLD_START_APPROVAL'}
 if($UseExistingTaskRecovery){
     $latest=& $recoveryReader
     if(!$latest.RecoveryReady -or $latest.CurrentTrialSha -cne $sha -or $latest.PriorTrialSha -cne $taskArgumentSha -or
@@ -219,8 +232,16 @@ try {
     }
     $supervisorExit=[int64]$nowTask.LastTaskResult
     "SUPERVISOR_TASK_EXIT=$supervisorExit"
-    if ($supervisorExit -ne 0 -or [IO.File]::ReadAllText($finalPath) -cne ('TOKEN_PROBE_ONLY_COMPLETE'+[char]10)) {
+    if ($supervisorExit -ne 0 -or [IO.File]::ReadAllText($finalPath) -cne $expectedFinal) {
         throw 'HOLD_EXECUTION_RESULT'
+    }
+    if($prevention){
+        $preventionEvidence=Join-Path $evidence ($trial.TrialId+'.exclusivity')
+        if(!(Test-Path -LiteralPath (Join-Path $evidence ($trial.TrialId+'.created-once')) -PathType Leaf) -or
+            !(Test-Path -LiteralPath $preventionEvidence -PathType Leaf) -or
+            [IO.File]::ReadAllText($preventionEvidence) -cne "DISCORD_V2_FAKE_ONLY_PREVENTION_V1`nFOREIGN_HANDLE_COVERAGE_UNKNOWN`nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED`n"){
+            throw 'HOLD_PREVENTION_EXECUTION_EVIDENCE'
+        }
     }
 } catch {
     $startError=$_
@@ -244,7 +265,7 @@ try {
             if($UseExistingTaskRecovery -and $controllerExit -eq 0 -and
                 $startError -and $startError.Exception.Message -ceq 'HOLD_EXECUTION_DRAIN_OR_FINAL_EVIDENCE'){
                 $recorder=Join-Path $PSScriptRoot '../../../TrialRotation/Invoke-ProductionTrialRotation.ps1'
-                if((Get-FileHash -LiteralPath $recorder).Hash -cne '6819DD505D0913BE8AF8F0859FAC1E5F11F72C104467919A15402D2D9E793838'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
+                if((Get-FileHash -LiteralPath $recorder).Hash -cne 'A9A6B2C019D0562D0CED6634FD60E97C50ED3D80DC4747B1E14E3E75E489FE0C'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
                 & 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File $recorder -Mode RecordWrapperHold -TrialId $trial.TrialId
                 if($LASTEXITCODE -ne 0){throw 'HOLD_WRAPPER_RECORD_WRITE'}
             }
@@ -259,5 +280,6 @@ $processes=@(Get-CimInstance Win32_Process -Filter "Name='Supervisor.exe' OR Nam
 if(@($processes|Where-Object {!$_.ExecutablePath -or $_.ExecutablePath -in $productRootPaths}).Count -ne 0){
     throw 'HOLD_EXECUTION_REMAINING_OR_UNRESOLVED_PROCESS'
 }
-'SUPERVISOR_EXIT_0_PROBE_EXIT_125_AND_JOB_DRAIN_EVIDENCE_VERIFIED'
+if($prevention){'PREVENTION_V1_PROBE_EXIT_125_AND_JOB_DRAIN_EVIDENCE_VERIFIED_FOREIGN_HANDLE_COVERAGE_UNKNOWN'}
+else{'SUPERVISOR_EXIT_0_PROBE_EXIT_125_AND_JOB_DRAIN_EVIDENCE_VERIFIED'}
 "FINAL_EVIDENCE_SHA256=$((Get-FileHash -LiteralPath $finalPath).Hash.ToLowerInvariant())"
