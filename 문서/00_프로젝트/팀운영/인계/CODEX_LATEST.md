@@ -1,3 +1,7 @@
+## Discord V2 Task XML 실측 도구 준비 · 2026-12-05
+
+기준 4caaae59, 소스/COM 슬롯·컴파일 PASS. 시험용 Task 생성·활성/비활성·삭제 승인 대기, 원인 UNKNOWN. [관리자 명령과 안전 경계](../../Discord_V2_Task_Xml_Isolated_Probe_20261205.md)
+
 ## Discord V2 F 등록 지문 집중 진단 · 2026-12-05
 
 기준 5d209c56. 합성 Enabled 값 변경은 동일 지문, 생략은 0x80131509, 위치 변경은 다른 지문. 운영 Task 읽기는 0x80070005, 실제 원인 UNKNOWN. 재실행·빌드·서명 없음. [진단과 다음 작업](../../Discord_V2_F_Fingerprint_Focus_20261205.md)
