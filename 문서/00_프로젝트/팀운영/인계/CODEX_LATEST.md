@@ -1,3 +1,9 @@
+## Discord V2 대표 승인 B안 예방 계약 V1 구현 · 2026-12-05
+
+736af915. A안 보존, 별도 보호 서명된 Trial에만 B 선택. 외부 HANDLE 관측 UNKNOWN·비정상 즉시 정리 미보장, 자체 검증과 Job 종료/최종 증거 필수. B 성공 전용 표식 적용. 관리자 1.5초/기존 3 PASS 유지. 신규 4 PASS, Supervisor 단독 NativeAOT 및 미서명 SHA 확인. [계약과 승인 실행본](../../Discord_V2_Prevention_Trial_V1_20261205.md)
+
+DeploymentAdmin·Probe 및 운영 ACL·Task 유지. 실제 서명·교체·발급·F 실행 별도 승인 대기. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 보안 계약 적정성 감사 · 2026-12-05
 
 2cefec64 기준. 최초 위협은 기존 위험 HANDLE 간섭과 외부 Job 참조에 의한 종료 지연입니다. NoIpc 기원은 고정 진단 경로를 기존 IPC Host·업무/AI/네트워크에서 분리하는 요구입니다. 현행 계약 유지와 제한 FAKE_ONLY 예방 계약을 비교했습니다. 예방안은 동등하지 않으며 별도 대표 승인이 필요합니다. [대표 판단용 감사 보고서](../../Discord_V2_Security_Contract_Audit_20261205.md)
