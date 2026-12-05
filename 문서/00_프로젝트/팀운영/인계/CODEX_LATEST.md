@@ -1,3 +1,17 @@
+## Discord V2 Worker 91 실제 계정 진단 후보 · 2026-12-05
+
+dbcf5d02 후속 40ab9f88. 기존 보호 4 PASS 재검사 없음. 최초 읽기 실패 코드는 SID 130, 계정 정보 131, 로컬 그룹 132, 글로벌 그룹 133, 관리자성 그룹 134, LSA 정책 135, Batch 허용 136/거부 137, 종합 판독 138입니다. 최종 승인 실패는 SID 140, 비활성/암호 만료 141, 잠금 142, 계정 만료 143, Batch 미확정 144, 거부 145입니다. 실제 Win32는 표준 오류가 수집될 때만 남습니다. 승인 판정·순서 및 관리자 수렴 코드 변경 없음.
+
+신규 격리 모의 2 PASS(읽기 코드 9개, 최종 거부 6개). 실제 Worker 계정 진단 컴파일 PASS. 새 Worker 배치 토큰을 받아 해당 읽기 코드를 impersonation으로 호출합니다. 별도 일시 활성화 및 즉시 비활성 복귀 승인 필요, 운영 Task 시작/정의 변경 없음. 이전 인스턴스 범위와 등가로 판정하지 않습니다. 관리자 실측 미수행.
+
+Supervisor 단독 AMD64 NativeAOT PASS, 미서명 7,954,944 bytes, SHA-256 23b2b76cfd29653e8003736c1be7c3e3af2ee546d69b90ef758467d5e4b0f104. DeploymentAdmin/Probe 유지. 아래 명령은 토큰 조사만 수행합니다.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\.qa\worker-entry-supervisor-20261205\Invoke-WorkerEntryF.ps1' -AccountCheckOnly
+~~~
+
+별도 일시 Worker 승인 입력 CHECK-WORKER-ACCOUNT-91. 암호는 관리자 콘솔 SecureString. 이후 제품 서명/교체/새 Trial/B F 별도 대표 승인 후 동일 명령의 -AccountCheckOnly를 빼고 진행. 서명 입력 SIGN-WORKER-ENTRY-SUPERVISOR, 기존 B 단계별 승인 유지. 실제 조회·서명·교체·발급·F 실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 B안 Worker 91 보호 증거 읽기 결과 · 2026-12-05
 
 444cae4d 관리자 읽기 결과. Trial 667769f315f74beb8c6e15b63ee155df와 인스턴스 53a4f729-682f-4244-8e95-de7274233eb1, 영수증 기준 09:23:32.4517963 UTC. PreventionBinding, SignedWindowAndConsumption, ProtectedInstalledImageHashes, HistoricalWindow 모두 PASS. Writes=0. 현재 보호 증거에서 A/B 혼용, 서명·원장·제품 SHA 불일치, 영수증 시각 만료는 관측되지 않았습니다.
