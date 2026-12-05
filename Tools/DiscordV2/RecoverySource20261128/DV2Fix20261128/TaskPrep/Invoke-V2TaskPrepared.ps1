@@ -244,7 +244,7 @@ try {
             if($UseExistingTaskRecovery -and $controllerExit -eq 0 -and
                 $startError -and $startError.Exception.Message -ceq 'HOLD_EXECUTION_DRAIN_OR_FINAL_EVIDENCE'){
                 $recorder=Join-Path $PSScriptRoot '../../../TrialRotation/Invoke-ProductionTrialRotation.ps1'
-                if((Get-FileHash -LiteralPath $recorder).Hash -cne 'AEC245F2EAD54EE26A9C8D5FC11A5AD03ED8E933A26F1F1B94BF38870FCCC672'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
+                if((Get-FileHash -LiteralPath $recorder).Hash -cne '6819DD505D0913BE8AF8F0859FAC1E5F11F72C104467919A15402D2D9E793838'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
                 & 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File $recorder -Mode RecordWrapperHold -TrialId $trial.TrialId
                 if($LASTEXITCODE -ne 0){throw 'HOLD_WRAPPER_RECORD_WRITE'}
             }

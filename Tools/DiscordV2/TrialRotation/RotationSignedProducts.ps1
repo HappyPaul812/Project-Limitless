@@ -40,7 +40,7 @@ function Read-RotationSignedProducts($Store,[string]$Source,[scriptblock]$CheckS
 function Assert-RotationProductAuthenticode([string]$Name,[switch]$SupervisorOnly) {
     if($Name -cnotin @('Supervisor.exe','Limitless.DeploymentAdmin.exe')){throw 'HOLD_ROTATION_PRODUCT_NAME'}
     if($SupervisorOnly -and $Name -cne 'Supervisor.exe'){throw 'HOLD_ROTATION_PRODUCT_NAME'}
-    $directory=if($SupervisorOnly){'C:\ProgramData\LimitlessDiscordV2SupervisorHandleConvergenceSigning20261205'}
+    $directory=if($SupervisorOnly){'C:\ProgramData\LimitlessDiscordV2SupervisorHandleRoleSigning20261205'}
         else{'C:\ProgramData\LimitlessDiscordV2RotationSigning20261205'}
     $path=Join-Path $directory $Name
     $status=Get-AuthenticodeSignature -LiteralPath $path

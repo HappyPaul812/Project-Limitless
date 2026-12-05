@@ -1,3 +1,13 @@
+## Discord V2 Worker HANDLE 107~115 F 시험 준비 · 2026-12-05
+
+제품 832d02c3546ec8d81c31d79584afe19e8396c460 Supervisor 단독 AMD64 NativeAOT PASS. 미서명 7,942,656 bytes, SHA-256 f255ef5712f0de18bbe13439db1fce5e3c7c52efa50bd2969782a5c8474e6412. 신규 서명 경로를 기존 절차에 고정하고, 이전 보호 서명 결과는 보존합니다. DeploymentAdmin·Probe 재빌드·재서명 없음. 기존 매핑 검증 재실행 없음.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\.qa\handle-role-supervisor-20261205\Invoke-HandleRoleF.ps1'
+~~~
+
+기존 최소 ACL 및 소비 파일 읽기 확인 뒤 별도 SIGN-HANDLE-ROLE-SUPERVISOR, 서명 검증 후 PREPARE-NEW-FAKE-ONLY-TRIAL 및 단계별 발급·전환·F 승인 게이트 유지. 실행 시 관리자 100ms 예산 경과 및 인스턴스 영수증, Scheduler 마지막 결과, 조회 가능한 동일 GUID 이벤트를 수집합니다. Operational 채널은 변경하지 않으므로 대응 종료 이벤트가 없으면 인스턴스 귀속은 미확정입니다. 실제 서명·교체·승인 발급·F 미실행. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker HANDLE 대상별 Scheduler 종료 진단 · 2026-12-05
 
 b29fca0c 및 기존 f4ec5c0b 이어서. 운영 stderr 수집 미확인 문제를 고려하여 자체 HANDLE 최초 실패 대상과 이유를 종료 코드에도 반영했습니다. 프로세스 107/108/109, 스레드 110/111/112, 토큰 113/114/115 순이며 각 그룹은 누락/중복/주소 0입니다. 대상 미분류 때 104/105/106, 외부 위험 권한은 기존 101. 신규 종료코드 매핑 표적 1 PASS. 기존 격리/성공 시험 재실행 없음. 원시 HANDLE·주소 노출이나 정책 우회 없음.
