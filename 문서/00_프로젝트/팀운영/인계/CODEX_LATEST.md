@@ -1,3 +1,21 @@
+## Discord V2 Supervisor 공백 복원 후보 · 2026-12-05
+
+제품 소스 `3466d44e346a5255f2170376011e49a5794012fd`. 서명 지문과 일치한 유휴 비활성 관측에서 Enabled 위치, 이웃, 구분자를 저장합니다. 정상 Windows 생략만 복원하고 전체 XML 및 SDDL 지문을 적용합니다. 신규 표적 1 PASS. 정상 활성 Run 및 SafetyDisable, 비활성 복귀, 앵커 없는 활성·변조 공백·실행 인자·시간 제한·Worker 쓰기 ACE 거부를 포함합니다. Supervisor만 NativeAOT PASS. AMD64 및 CLR 헤더 없음, 7,926,784 bytes, 미서명 SHA-256 `7dfd0069600224a2aedba624cc0fbb73ce089d08f6b563a02cbaed029f38386c`. DeploymentAdmin과 Probe 재빌드·재서명 없음.
+
+대표 승인 후 관리자 PowerShell에서 통합 실행본을 시작합니다. 서명과 각 운영 동작의 별도 승인 입력을 유지합니다. 문법·입력 핀 준비 및 후보 확인 완료. 서명 이후 실제 보호 경로·전환·F 흐름은 미실행입니다.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\.qa\enabled-indent-supervisor-20261205\Invoke-SupervisorIndentFPreparation.ps1'
+~~~
+
+1. 별도 서명 승인 후 `SIGN-ENABLED-INDENT-SUPERVISOR`. 성공 표식 `ENABLED_INDENT_SUPERVISOR_SIGNED_VERIFIED`.
+2. 결과 확인 및 Trial 절차 시작 승인 후 `PREPARE-NEW-FAKE-ONLY-TRIAL`. 잔여 위험 프롬프트에는 검토자가 작성한 실제 근거 32~2000자를 입력합니다.
+3. 별도 발급 승인 `ISSUE-PROTECTED-TRIAL-INPUTS`, Review PASS 및 별도 교체 승인 `APPLY-PROTECTED-TRIAL-ROTATION`.
+4. 시작 승인 준비 확인 및 별도 발급 승인 `ISSUE-V2-OPERATION-SIDECARS`. 기존 Token PASS, 별도 활성화·시작·원복 승인 후 `START-ONE-FAKE-ONLY`.
+5. COM Run 호출·HRESULT 반환 및 non-null COM 반환, 실제 인스턴스 증거, Supervisor 0, Probe 125와 Job drain을 증명하는 최종 Evidence, Task와 Worker 비활성·인스턴스 및 잔여 제품 프로세스 0을 모두 판정합니다. 실패 시 최초 오류와 복귀 출력을 보존합니다.
+
+NO_GO / MANUAL / EXECUTION_HOLD · FAKE_ONLY / NoAi / NoIpc. 기존 Trial 증거와 작업 보호. 원격 푸시 없음.
+
 ## Discord V2 Settings 들여쓰기 지문 차이 · 2026-12-05
 
 관리자 추가 읽기에서 제품 파서 합성도 Settings만 다름. Enabled 인접 들여쓰기 복원 합성 표적 PASS와 보안 변조 거부 확인. Windows 격리 실측에서 Enabled와 LF+공백 4개 구분자 하나가 같이 생략됨을 재현. 좁은 복원으로 기준 지문 일치, 원복 XML 및 SDDL 확인. 신규 실행 인자 거부 표적 PASS. 제품 소스 반영 보류. [분석 및 보완안](../../Discord_V2_Fingerprint_Settings_Indent_20261205.md)
