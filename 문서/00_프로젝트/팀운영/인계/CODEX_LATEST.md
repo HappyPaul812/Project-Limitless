@@ -1,6 +1,6 @@
 ## Discord V2 Settings 들여쓰기 지문 차이 · 2026-12-05
 
-관리자 추가 읽기에서 제품 파서 합성도 Settings만 다름. Enabled 인접 들여쓰기 복원 합성 표적 PASS와 보안 변조 거부 확인. 실제 활성 XML 미채집, 진단 전용. [분석 및 보완안](../../Discord_V2_Fingerprint_Settings_Indent_20261205.md)
+관리자 추가 읽기에서 제품 파서 합성도 Settings만 다름. Enabled 인접 들여쓰기 복원 합성 표적 PASS와 보안 변조 거부 확인. 격리 Task 실측 명령과 비교기 준비, 합성 표적 PASS. 실제 활성 Settings 공백 결과 대기, 제품 수정 보류. [분석 및 보완안](../../Discord_V2_Fingerprint_Settings_Indent_20261205.md)
 
 ## Discord V2 지문 루트 공백 분리 진단 · 2026-12-05
 

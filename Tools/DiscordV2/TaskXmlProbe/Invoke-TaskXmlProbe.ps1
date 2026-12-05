@@ -1,14 +1,7 @@
 #Requires -Version 7.5
 param([switch]$ExecuteAfterExplicitApproval)
 $ErrorActionPreference='Stop'
-$base=Split-Path $PSScriptRoot
-$probe=Join-Path $PSScriptRoot 'TaskXmlProbe.cs'
-$adapter=Join-Path $base 'RecoverySource20261128/DV2ExistingTask20261128/Inspection/ReadbackAdapter.cs'
-$policy=Join-Path $base 'NativeBatch/Supervisor/TaskPolicy.cs'
-if((Get-FileHash -LiteralPath $probe).Hash -cne 'F9DE115229AB14C5F76980B5FF9AD3853ED08AB3ADC67DE91A3A1BEA3A8BCBE4'){throw 'HOLD_TASK_XML_SOURCE_PIN'}
-if((Get-FileHash -LiteralPath $adapter).Hash -cne '2EAA87D8C3900793913D9485750B275380C5B3746DB7325119344243E1C07234'){throw 'HOLD_TASK_XML_SOURCE_PIN'}
-if((Get-FileHash -LiteralPath $policy).Hash -cne '7F5609DAE1570B91855D99FF4CC23F2ED36643267F48C251F2422F0A3EF3553E'){throw 'HOLD_TASK_XML_SOURCE_PIN'}
-Add-Type -Path $adapter,$policy,$probe -CompilerOptions '/nullable:enable'
+& (Join-Path $PSScriptRoot 'Read-TaskFingerprintComponents.ps1') -CompileOnly
 if(!$ExecuteAfterExplicitApproval){
     'TASK_XML_PROBE_COMPILED_NO_WINDOWS_TASK_ACCESS'
     return
@@ -98,6 +91,7 @@ function Get-OwnedTrialTask {
 "ISOLATED_TASK_NAME=$name"
 $created=$false
 $registrationAttempted=$false
+$before=$after=$null
 try {
     $registrationAttempted=$true
     $null=$folder.RegisterTask($name,$template.OuterXml,2,$account,$null,3,'O:BAG:SYD:P(A;;FA;;;SY)(A;;FA;;;BA)')
@@ -129,5 +123,9 @@ try {
         try {$null=$folder.GetTask($name);throw 'HOLD_TASK_XML_FIXTURE_NOT_REMOVED'}
         catch {if($_.Exception.GetBaseException().HResult -ne -2147024894){throw}}
         'ISOLATED_TASK_REMOVED_NO_RUN'
+        if($null -ne $before -and $null -ne $after){
+            [TaskFingerprintComponents]::CompareMeasuredSettings($before,$after,$restored) |
+                ConvertTo-Json -Depth 10 -Compress
+        }
     }
 }

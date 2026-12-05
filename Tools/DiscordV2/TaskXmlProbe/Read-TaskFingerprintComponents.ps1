@@ -1,5 +1,5 @@
 #Requires -Version 7.5
-param([switch]$SelfTest,[switch]$SettingsIndentTest)
+param([switch]$SelfTest,[switch]$SettingsIndentTest,[switch]$CompileOnly,[switch]$MeasuredSettingsTest)
 $ErrorActionPreference='Stop'
 $base=Split-Path $PSScriptRoot
 $legacy=Join-Path $base 'RecoverySource20261128/DV2ExistingTask20261128'
@@ -7,7 +7,7 @@ $sourcePins=@{
     '../RecoverySource20261128/DV2ExistingTask20261128/Inspection/ReadbackAdapter.cs'='2EAA87D8C3900793913D9485750B275380C5B3746DB7325119344243E1C07234'
     '../NativeBatch/Supervisor/TaskPolicy.cs'='7F5609DAE1570B91855D99FF4CC23F2ED36643267F48C251F2422F0A3EF3553E'
     'TaskXmlProbe.cs'='F9DE115229AB14C5F76980B5FF9AD3853ED08AB3ADC67DE91A3A1BEA3A8BCBE4'
-    'TaskFingerprintComponents.cs'='BB4FF7C44E50218D9BA4117191FCB537BF7E2C9C85BFFBAB7F3AD0D55329EBE2'
+    'TaskFingerprintComponents.cs'='4F75E1C3E117D18C40178335D71231F296726134743D0A31B24D4F222CED9246'
     '../TrialRenewal/TrialRenewalPolicy.ps1'='A2DEB8D60733D753A44CC8AEC7AF68BEDC6107DD22645F037226D3079CE558C2'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/ExistingTaskRecoverySignature.ps1'='78F20D1AA736DB595B260965C4147E725FADD239CBC16A7AB5787069F48DFF47'
 }
@@ -34,6 +34,11 @@ $classes=foreach($source in $sources){
 }
 $headers=foreach($name in $names){"using $name;"}
 Add-Type -TypeDefinition ((@($headers)+@($classes)) -join "`n") -CompilerOptions '/nullable:enable'
+if($CompileOnly){return}
+if($MeasuredSettingsTest){
+    [TaskFingerprintComponents]::MeasuredSettingsSelfTest() | ConvertTo-Json -Depth 10 -Compress
+    return
+}
 if($SettingsIndentTest){
     [TaskFingerprintComponents]::SettingsIndentSelfTest() | ConvertTo-Json -Depth 6 -Compress
     return

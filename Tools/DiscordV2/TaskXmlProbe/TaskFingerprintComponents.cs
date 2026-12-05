@@ -111,6 +111,83 @@ public static class TaskFingerprintComponents
         return active with {Xml=root.ToString(SaveOptions.DisableFormatting)};
     }
 
+    public sealed record Gap(string Kind,int Length,string? Whitespace);
+    public sealed record MeasuredSettings(Result Before,Result EnabledCurrent,Result? EnabledIndentRestored,Result After,
+        Gap BeforeEnabled,Gap AfterEnabled,Gap ActiveNeighborGap,string RawSddlBefore,string RawSddlEnabled,
+        string RawSddlAfter,string? RestoreRejection);
+
+    private static Gap DescribeGap(XNode? node)
+    {
+        if(node is null)return new("None",0,null);
+        if(node is XText text && IsRootIndent(node))return new("Whitespace",text.Value.Length,text.Value);
+        return new(node.NodeType.ToString(),0,null);
+    }
+
+    private static TaskObservation ProjectSettings(TaskXmlProbe.Snapshot source,TrialContract prior,AdmissionBinding binding,string sha)
+    {
+        if(source.InstanceCount!=0)throw new InvalidOperationException("DIAGNOSTIC_NOT_IDLE");
+        var root=ReadWithProductParser(source.Xml);
+        var fixture=XElement.Parse(TaskPolicy.Xml(prior,sha,binding));
+        var settings=new XElement(root.Element(Ns+"Settings")!);
+        fixture.Element(Ns+"Settings")!.ReplaceWith(settings);
+        var demand=settings.Element(Ns+"AllowStartOnDemand");
+        if(demand!=null)demand.Value="true"; // The actual isolated Task forbids demand start.
+        return new(fixture.ToString(SaveOptions.DisableFormatting),TaskPolicy.Sddl,source.Enabled,[],source.State);
+    }
+
+    public static MeasuredSettings CompareMeasuredSettings(TaskXmlProbe.Snapshot before,TaskXmlProbe.Snapshot active,TaskXmlProbe.Snapshot after)
+    {
+        if(before.Enabled || !active.Enabled || after.Enabled || before.State!=1 || active.State!=3 || after.State!=1)
+            throw new InvalidOperationException("DIAGNOSTIC_MEASURED_PHASES");
+        string sha=new('a',64);
+        var prior=new TrialContract{TrialId=new string('1',32)};
+        var binding=new AdmissionBinding("S-1-5-21-1-2-3-4",@"\Isolated",@"X:\Code",@"X:\Evidence");
+        var disabled=ProjectSettings(before,prior,binding,sha);
+        var enabled=ProjectSettings(active,prior,binding,sha);
+        var restored=ProjectSettings(after,prior,binding,sha);
+        string fingerprint=TaskPolicy.ValidateRecovered(disabled,prior,sha,binding);
+        int anchor=TaskPolicy.ReadDisabledEnabledIndex(disabled);
+        var original=ReadWithProductParser(disabled.Xml).Element(Ns+"Settings")!.Element(Ns+"Enabled")!;
+        var live=ReadWithProductParser(enabled.Xml).Element(Ns+"Settings")!;
+        if(live.Element(Ns+"Enabled") is not null)throw new InvalidOperationException("DIAGNOSTIC_ENABLED_NOT_OMITTED");
+        var knownNext=live.Elements().ElementAt(anchor);
+        var beforeResult=Measure("MEASURED_DISABLED_BEFORE",disabled,prior,binding,sha,fingerprint,null);
+        var activeResult=Measure("MEASURED_ENABLED_CURRENT",enabled,prior,binding,sha,fingerprint,anchor);
+        var afterResult=Measure("MEASURED_DISABLED_AFTER",restored,prior,binding,sha,fingerprint,null);
+        Result? indentResult=null;
+        string? rejected=null;
+        try
+        {
+            indentResult=Measure("MEASURED_ENABLED_INDENT_RESTORED",RestoreEnabledIndent(disabled,enabled),
+                prior,binding,sha,fingerprint,anchor);
+        }
+        catch(InvalidOperationException error){rejected=error.Message;}
+        return new(beforeResult,activeResult,indentResult,afterResult,
+            DescribeGap(original.PreviousNode),DescribeGap(original.NextNode),DescribeGap(knownNext.PreviousNode),
+            Hash(before.Sddl),Hash(active.Sddl),Hash(after.Sddl),rejected);
+    }
+
+    public static MeasuredSettings MeasuredSettingsSelfTest()
+    {
+        string sha=new('a',64);
+        var prior=new TrialContract{TrialId=new string('1',32)};
+        var binding=new AdmissionBinding("S-1-5-21-1-2-3-4",@"\Isolated",@"X:\Code",@"X:\Evidence");
+        var root=XElement.Parse(TaskPolicy.Xml(prior,sha,binding));
+        var settings=root.Element(Ns+"Settings")!;
+        foreach(var setting in settings.Elements().ToArray())setting.AddBeforeSelf(new XText("\n    "));
+        var before=new TaskXmlProbe.Snapshot{Xml=root.ToString(SaveOptions.DisableFormatting),Sddl=TaskPolicy.Sddl,State=1};
+        var enabled=settings.Element(Ns+"Enabled")!;
+        enabled.NextNode!.Remove();
+        enabled.Remove();
+        var active=new TaskXmlProbe.Snapshot{Xml=root.ToString(SaveOptions.DisableFormatting),Sddl=TaskPolicy.Sddl,Enabled=true,State=3};
+        var measured=CompareMeasuredSettings(before,active,before);
+        if(measured.EnabledCurrent.MatchesSigned || measured.EnabledIndentRestored?.MatchesSigned!=true ||
+            !measured.After.MatchesSigned || measured.BeforeEnabled.Kind!="Whitespace" ||
+            measured.ActiveNeighborGap.Whitespace!=measured.BeforeEnabled.Whitespace || measured.RestoreRejection is not null)
+            throw new InvalidOperationException("DIAGNOSTIC_MEASURED_SETTINGS_ASSERT");
+        return measured;
+    }
+
     public static Result[] SettingsIndentSelfTest()
     {
         string id=new('1',32), sha=new('a',64);
