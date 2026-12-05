@@ -1,3 +1,9 @@
+## Discord V2 상승 관리자 격리 PASS 및 NativeAOT 후보 · 2026-12-05
+
+상승 ACL 실제 NTFS 4 PASS, 소스 e2fa2fbcceb725698cf6cba6e555d11dd8391a3e. Supervisor·DeploymentAdmin만 미서명 NativeAOT 후보 제작, PE32+ AMD64와 SHA 검증. 보호 일괄 서명 명령 준비, 운영 Trial 입력 발급 및 교체·F 명령 패키지 미완료. 실제 서명 및 운영 변경 0. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[후보 및 검증](Discord_V2_NativeAOT_Rotation_Candidates_20261205.md)
+
 ## Discord V2 관리자 전환 및 최종 통합 경계 · 2026-12-05
 
 소스 e2fa2fbcceb725698cf6cba6e555d11dd8391a3e. 보호 저널 재개 연결, 완료 head부터 모의 Worker·Probe까지 1 PASS, 이력 복구 시각 1 PASS. 상승 ACL 격리 결과 대기. NativeAOT 및 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
