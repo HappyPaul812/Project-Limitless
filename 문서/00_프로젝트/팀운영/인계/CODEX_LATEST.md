@@ -1,3 +1,10 @@
+## Discord V2 B2 Windows 실행 귀속 관측 · 2026-12-05
+
+5cc82b2b 기준. 호스트 설치본 Microsoft-Windows-TaskScheduler 공급자 메타데이터와 Operational 채널 상태를 읽기 전용으로 확인했습니다. 채널 enabled=false. 129 v0은 TaskName·Path·ProcessID·Priority이며 인스턴스 GUID가 없습니다. 200 v0은 TaskInstanceId가 있고 PID는 없습니다. 200 v1, 201 v2, 202 v1의 인스턴스 GUID와 함께 제공되는 PID는 EnginePID입니다. 설치본 템플릿 검색에서도 GUID와 action PID를 한 페이로드에서 제공하는 이벤트를 확인하지 못했습니다.
+
+이 결과는 이벤트 헤더의 ActivityID/RelatedActivityID 또는 별도의 격리 추적에서 연결이 불가능하다는 증명이 아닙니다. 실제 이벤트와 프로세스 HANDLE 대조는 미실시입니다. 운영 채널 변경 없이 활성 추적을 수집할 수 있는 별도 Windows 상승 관리자 환경에서 129와 200의 원본 상관관계를 먼저 검증해야 합니다. 제공자 메타데이터만으로 GUID–PID·생성 시각·AuthenticationId 결합을 인정하지 않습니다. 격리에서는 동시 인스턴스·PID 재사용을 독립 음성 대조로 추가하고, PID 조회는 프로세스 수명 내 유지한 HANDLE로 검증해야 합니다.
+
+귀속 미입증으로 B2 COM Run 전 HOLD. Worker 소비·사후 정책·실행 경로 연결, NativeAOT 후보 및 통합 운영 명령 미진행. 운영 Task·ACL·이벤트 채널 변경이나 F 실행 없음. Issue #66 댓글 미게시 및 재시도 없음. NO_GO / MANUAL / EXECUTION_HOLD.
 ## Discord V2 B2 실행 귀속 및 종결 판정 · 2026-12-05
 
 d37f1c31 기준. B2 판정 코드에 신뢰된 Scheduler action 관측과 Worker 관측의 동일 GUID·PID·프로세스 생성 시각·AuthenticationId 검증을 추가했습니다. Trial·승인 SHA·B2 증거 SHA·Worker SID·Batch 유형·Session 0도 일치해야 합니다. 최종 판정은 실제 관리자 정책 조회 결과와 사전 SHA 일치, 관리자·Worker 0, Probe 125, Job drain, 최종 증거, Task·Worker 비활성, 인스턴스 및 잔여 프로세스 0을 함께 요구합니다. 신규 모의 표적 1 PASS. GUID 단독, PID 재사용, 다른 로그온 세션, 승인·정책 불일치 및 정리 증거 누락을 거부했습니다.
