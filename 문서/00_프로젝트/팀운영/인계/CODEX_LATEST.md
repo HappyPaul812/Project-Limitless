@@ -10,6 +10,12 @@
 
 관리자 결과 대기. 구조 검사 거부가 나오면 경로·ACE 및 해당 권한을 대조합니다. 전부 PASS라면 실제 Worker HANDLE/토큰 또는 종료 귀속이 미확정으로 남습니다. 제품 수정·빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
 
+### 관리자 ACL 실측 결과
+
+Trial e0e64d8903164cadb19d4b44434a5c05. 설정 경로 일치. C:\, C:\ProgramData 및 Limitless/DiscordV2/Code/Evidence 여섯 경로 모두 제품 Descriptor PASS. Code Worker 0x1200A9, Evidence Worker 0x1200AB. 두 보호 상위 폴더 Limitless 및 DiscordV2는 SYSTEM/Administrators만 0x1F01FF를 부여하고 DACL이 보호됨.
+
+Worker PinDirectoryTree는 루트부터 각 폴더를 직접 열며 디렉터리에 0x120080(READ_CONTROL·SYNCHRONIZE·FILE_READ_ATTRIBUTES)을 요청합니다. 비관리 Worker의 경로 통과 가능성과 해당 폴더 HANDLE 읽기 권한은 구분됩니다. 앞선 두 경로의 열기가 성공했다면 C:\ProgramData\Limitless가 첫 유력 접근 거부 지점이고 DiscordV2도 같은 조건입니다. 제품 Descriptor 구조 위반은 관측되지 않았으며, 실제 Worker HANDLE/유효 토큰 미실측으로 Win32 코드와 실패 경로 확정은 보류합니다. ACL 완화 금지. 동일 권한 형태를 가진 격리 토큰에서 직접 열기와 leaf 통과를 구분하는 표적이 최소 후속 검증입니다. 운영 수정·빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 관리자 복귀 PASS 및 Worker 경로 단계 HOLD · 2026-12-05
 
 b2c44ccd 단발 F, Trial e0e64d8903164cadb19d4b44434a5c05, 인스턴스 7b0ff61d-edae-41c3-bb96-c9947d18d89b. COM Run 성공. Enabled=0/State=4/인스턴스 0에서 두 번 재조회 후 State=1/인스턴스 0, 서명 지문 확인 및 관리자 종료 0. 관리자 70 복귀 문제의 수정 경계를 실측 PASS로 기록합니다.
