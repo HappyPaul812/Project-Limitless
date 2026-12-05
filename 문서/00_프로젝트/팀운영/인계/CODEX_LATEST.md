@@ -1,3 +1,7 @@
+## Discord V2 Settings 들여쓰기 지문 차이 · 2026-12-05
+
+관리자 추가 읽기에서 제품 파서 합성도 Settings만 다름. Enabled 인접 들여쓰기 복원 합성 표적 PASS와 보안 변조 거부 확인. 실제 활성 XML 미채집, 진단 전용. [분석 및 보완안](../../Discord_V2_Fingerprint_Settings_Indent_20261205.md)
+
 ## Discord V2 지문 루트 공백 분리 진단 · 2026-12-05
 
 관리자 비활성 기준 서명 지문 일치. 이전 합성 Enabled 생략 읽기의 전체 XML만 차이, 모든 섹션/SDDL 동일. 파서 루트 공백 차이 신규 표적 재현 및 보존 시 일치. 실제 활성 원본 미관측. [진단 결과 및 읽기 전용 명령](../../Discord_V2_Fingerprint_Root_Whitespace_20261205.md)

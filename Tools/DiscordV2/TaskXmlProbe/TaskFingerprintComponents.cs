@@ -88,6 +88,72 @@ public static class TaskFingerprintComponents
         return [before,omission,reorder,acl,preservedFormat];
     }
 
+    private static TaskObservation RestoreEnabledIndent(TaskObservation trustedDisabled,TaskObservation active)
+    {
+        if(trustedDisabled.Enabled || !active.Enabled)throw new InvalidOperationException("DIAGNOSTIC_INDENT_STATE");
+        var oldSettings=ReadWithProductParser(trustedDisabled.Xml).Element(Ns+"Settings")!;
+        var original=oldSettings.Element(Ns+"Enabled")!;
+        var root=ReadWithProductParser(active.Xml);
+        var live=root.Element(Ns+"Settings")!;
+        int index=TaskPolicy.ReadDisabledEnabledIndex(trustedDisabled);
+        var elements=live.Elements().ToArray();
+        if(live.Element(Ns+"Enabled") is not null || index<=0 || index>=elements.Length ||
+            original.ElementsBeforeSelf().Last().Name!=elements[index-1].Name ||
+            original.ElementsAfterSelf().First().Name!=elements[index].Name)
+            throw new InvalidOperationException("DIAGNOSTIC_INDENT_ANCHOR");
+        var next=elements[index];
+        if(original.PreviousNode is not XText before || !IsRootIndent(before) ||
+            original.NextNode is not XText after || !IsRootIndent(after) ||
+            next.PreviousNode is not XText gap || !IsRootIndent(gap) ||
+            (gap.Value!=before.Value && gap.Value!=after.Value && gap.Value!=before.Value+after.Value))
+            throw new InvalidOperationException("DIAGNOSTIC_INDENT_GAP");
+        gap.ReplaceWith(new XText(before.Value),new XElement(Ns+"Enabled","true"),new XText(after.Value));
+        return active with {Xml=root.ToString(SaveOptions.DisableFormatting)};
+    }
+
+    public static Result[] SettingsIndentSelfTest()
+    {
+        string id=new('1',32), sha=new('a',64);
+        var prior=new TrialContract{TrialId=id};
+        var binding=new AdmissionBinding("S-1-5-21-1-2-3-4",@"\Test",@"X:\Code",@"X:\Evidence");
+        var root=XElement.Parse(TaskPolicy.Xml(prior,sha,binding));
+        var settings=root.Element(Ns+"Settings")!;
+        foreach(var setting in settings.Elements().ToArray())setting.AddBeforeSelf(new XText("\n    "));
+        settings.Add(new XText("\n  "));
+        var disabled=new TaskObservation(root.ToString(SaveOptions.DisableFormatting),TaskPolicy.Sddl,false,[],1);
+        string signed=TaskPolicy.ValidateRecovered(disabled,prior,sha,binding);
+        int anchor=TaskPolicy.ReadDisabledEnabledIndex(disabled);
+        var enabledNode=settings.Element(Ns+"Enabled")!;
+        var followingIndent=enabledNode.NextNode!;
+        enabledNode.Remove();
+        var merged=disabled with{Xml=root.ToString(SaveOptions.DisableFormatting),Enabled=true,State=3};
+        followingIndent.Remove();
+        var single=merged with{Xml=root.ToString(SaveOptions.DisableFormatting)};
+        var before=Measure("INDENT_DISABLED",disabled,prior,binding,sha,signed,null);
+        var old=Measure("INDENT_CURRENT_FIX",single,prior,binding,sha,signed,anchor);
+        var fixedSingle=Measure("INDENT_RESTORED_SINGLE_GAP",RestoreEnabledIndent(disabled,single),prior,binding,sha,signed,anchor);
+        var fixedMerged=Measure("INDENT_RESTORED_MERGED_GAP",RestoreEnabledIndent(disabled,merged),prior,binding,sha,signed,anchor);
+        if(old.MatchesSigned || !fixedSingle.MatchesSigned || !fixedMerged.MatchesSigned ||
+            old.SddlSha256!=before.SddlSha256 ||
+            before.Sections.Where(x=>x.Value!=old.Sections[x.Key]).Select(x=>x.Key).Single()!="Settings")
+            throw new InvalidOperationException("DIAGNOSTIC_SETTINGS_INDENT_ASSERT");
+        try
+        {
+            var changed=single with{Xml=single.Xml.Replace("PT90S","PT91S")};
+            Measure("TAMPERED_LIMIT",RestoreEnabledIndent(disabled,changed),prior,binding,sha,signed,anchor);
+            throw new Exception("DIAGNOSTIC_SETTINGS_TAMPER_ACCEPTED");
+        }
+        catch(InvalidOperationException error) when(error.Message=="TASK_SETTING") { }
+        try
+        {
+            var changed=single with{Sddl=single.Sddl+"(A;;FA;;;"+binding.WorkerSid+")"};
+            Measure("TAMPERED_ACL",RestoreEnabledIndent(disabled,changed),prior,binding,sha,signed,anchor);
+            throw new Exception("DIAGNOSTIC_ACL_TAMPER_ACCEPTED");
+        }
+        catch(InvalidOperationException error) when(error.Message=="TASK_NONADMIN_ACE") { }
+        return [before,old,fixedSingle,fixedMerged];
+    }
+
     public static Result[] SelfTest()
     {
         string id=new('1',32), sha=new('a',64);
