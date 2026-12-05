@@ -20,6 +20,12 @@
 
 격리 도구에서 적용 전후 두 상위 폴더와 leaf의 owner/group/DACL SDDL을 출력하고, 원복은 원본 DACL을 새 DirectorySecurity에 명시적으로 설정한 후 적용하도록 보완했습니다. 기존 도구는 수정 표시가 없는 읽기 객체를 원복에 사용하여 DACL 재적용을 보장하지 못했습니다. 제품 최종 경로 판정은 유지합니다. 진단 컴파일 PASS, 실측 대기. 동일 -FullPolicy 명령으로 격리 확인만 가능하며 운영 적용본 제출 보류. NO_GO / MANUAL / EXECUTION_HOLD.
 
+### 전체 ACL SDDL 재대조 결과
+
+후보 비상속 allow 0x120000이 격리 상위 두 폴더에 정확히 추가됐고, Code/Evidence의 Owner/Group/DACL SDDL은 동일했습니다. 원복으로 추가 ACE는 제거됐고 P와 기존 SYSTEM/Administrators ACE 및 소유자/그룹은 유지됐지만, DACL 제어 플래그가 원래 P에서 PAI로 남았습니다. AI는 SE_DACL_AUTO_INHERITED이며 상속 ACE 추가가 관측된 것은 아닙니다. 설명자 정확 원복 기준은 여전히 FAIL입니다.
+
+동일 후보 재적용 뒤에도 4개 행의 정규화 경로 조회 Win32 5와 ProtectedApp 별도 5가 재현됐습니다. 후보 ACL 미적용만으로 이 실패를 설명할 수 없습니다. 제한 대체 토큰과 실제 Worker의 차이, 그리고 ProtectedApp 실패 호출은 미확정입니다. 동일 fixture를 반복하지 않고 다음 검증은 토큰 조건 비교 및 open/정규화/descriptor 호출별 Win32 분리에 한정합니다. 엄격 최종 경로 검사·원복 기준을 유지합니다. 0x120000 운영 적용 및 통합 운영 명령 보류. 제품·운영 ACL 변경 및 F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 81 상위 HANDLE 격리 실측 준비 · 2026-12-05
 
 d3e3a1cd 기준. 구조 검사 6 PASS 보존. 실제 Windows CreateFileW에 제품과 같은 0x120080·share=1·OPEN_EXISTING·directory/reparse 플래그를 적용하는 격리 진단을 추가했습니다. 임의 격리 구조에 관리자/SYSTEM 전용 상위 폴더와 Code/Evidence 권한을 재현합니다. 관리자 그룹 deny-only 및 제한 SID를 적용한 격리 대체 토큰입니다. 실제 운영 Worker 배치 토큰이나 계정 활성화를 사용하지 않습니다.
