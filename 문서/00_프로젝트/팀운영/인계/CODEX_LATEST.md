@@ -1,3 +1,6 @@
+## Discord V2 최종 업무 종료 · 2026-12-05
+
+6ed96ed3 기준. Discord 소스와 문서는 전용 로컬 개발 브랜치에 통합된 상태입니다. B2 실제 실행 귀속 미해결, COM Run 전 HOLD. 마감 읽기 전용 확인에서 Worker 비활성 및 제품 프로세스 0을 확인했습니다. Task COM 조회는 E_ACCESSDENIED로 비활성·유휴·인스턴스 0 확인이 미결입니다. [최종 마감 및 후임 재개 지시](Discord_V2_Closeout_20261205.md)에 상승 관리자 조회 명령과 Issue #66 미게시 보고 원본을 보존했습니다. NO_GO / MANUAL / EXECUTION_HOLD.
 ## Discord V2 B2 호출별 난수 실측 최종 판정 · 2026-12-05
 
 dfe5262d 기준. 제공된 실제 Windows 격리 로그에서 RunArgumentTest=true, NonceVisibleInCommandLine=true, CandidateLink=false를 확인했습니다. 129의 action PID는 동일 HANDLE에서 관측한 PID와 일치했으나 Activity·Related·Instance는 비었습니다. 200·201의 인스턴스 GUID는 COM 영수증과 일치했습니다. 129와 200/201 사이 독립 상관 키는 관측되지 않았습니다. 200/201 EnginePID의 수치 일치는 실제 action 귀속 증거에 사용하지 않습니다.
