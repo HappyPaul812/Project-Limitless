@@ -1,10 +1,14 @@
 #Requires -Version 7.5
+param(
+    [DateTimeOffset]$StartUtc=[DateTimeOffset]::Parse('2026-12-05T04:07:30Z'),
+    [DateTimeOffset]$EndUtc=[DateTimeOffset]::Parse('2026-12-05T04:09:30Z')
+)
 $ErrorActionPreference='Stop'
 $root='C:\ProgramData\Limitless\DiscordV2'
 $trial=Get-Content -Raw -LiteralPath (Join-Path $root 'Code/TrialContract.json') | ConvertFrom-Json
 if($trial.TrialId -cnotmatch '^[a-f0-9]{32}$' -or !$trial.Scope.TaskPath){throw 'HOLD_TIMELINE_TRIAL_BINDING'}
-$start=[DateTimeOffset]::Parse('2026-12-05T04:07:30Z')
-$end=[DateTimeOffset]::Parse('2026-12-05T04:09:30Z')
+$start=$StartUtc
+$end=$EndUtc
 $evidence=Join-Path $root 'Evidence'
 $instance=$null
 $files=foreach($suffix in '.admin.start-intent','.admin.instance','.created-once','.generation','.exclusivity','.final'){
@@ -38,7 +42,7 @@ $timeline=@(foreach($event in ($events | Sort-Object TimeCreated,RecordId)){
     foreach($key in 'TaskName','InstanceId','TaskInstanceId','InstanceGuid','ActionName','ResultCode','ErrorCode','ProcessId','EnginePID'){
         if($data.Contains($key)){$safe[$key]=$data[$key]}
     }
-    [ordered]@{Utc=$event.TimeCreated.ToUniversalTime();Id=$event.Id;RecordId=$event.RecordId;Data=$safe}
+    [ordered]@{Utc=$event.TimeCreated.ToUniversalTime();Id=$event.Id;RecordId=$event.RecordId;ReceiptGuidMatch=$sameInstance;Data=$safe}
 })
 [ordered]@{TrialId=$trial.TrialId;TaskPath=$trial.Scope.TaskPath;ReceiptInstance=$instance;
     ChannelEnabled=$channel.IsEnabled;WindowStartUtc=$start;WindowEndUtc=$end;

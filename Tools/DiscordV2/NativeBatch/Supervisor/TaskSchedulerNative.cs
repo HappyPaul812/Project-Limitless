@@ -56,8 +56,6 @@ internal sealed unsafe class TaskSchedulerNative : IDisposable
     private static void Release(ref nint obj){if(obj!=0){((delegate* unmanaged[Stdcall]<nint,uint>)Slot(obj,2))(obj);obj=0;}}
     private static string String(nint obj,int index)
     {nint b=0;H(((delegate* unmanaged[Stdcall]<nint,nint*,int>)Slot(obj,index))(obj,&b));try{return Marshal.PtrToStringBSTR(b);}finally{Marshal.FreeBSTR(b);}}
-    private static short Short(nint obj,int index)
-    {short value=0;H(((delegate* unmanaged[Stdcall]<nint,short*,int>)Slot(obj,index))(obj,&value));return value;}
     internal TaskSchedulerNative(string taskPath):this(taskPath,()=>throw new InvalidOperationException("MUTATION_BOUNDARY_REQUIRED")) { }
     internal TaskSchedulerNative(string taskPath,Func<TaskMutationBoundary> authorization)
     {
@@ -84,33 +82,46 @@ internal sealed unsafe class TaskSchedulerNative : IDisposable
         }
         finally{Marshal.FreeBSTR(name);}
     }
-    internal TaskObservation? Observe()
+    internal TaskObservation? Observe(Action<string>? diagnostic=null)
     {
         nint t=Task(true);if(t==0)return null;
         try
         {
-            string xml=String(t,20);short enabled=Short(t,10);nint sd=0;
-            int state=0;H(((delegate* unmanaged[Stdcall]<nint,int*,int>)Slot(t,9))(t,&state));
+            string xml=String(t,20);short enabled=0;nint sd=0;
+            int enabledHr=((delegate* unmanaged[Stdcall]<nint,short*,int>)Slot(t,10))(t,&enabled);
+            diagnostic?.Invoke($"START_READBACK_ENABLED_{(enabled!=0 ? 1 : 0)}_HRESULT_0x{unchecked((uint)enabledHr):X8}");
+            H(enabledHr);
+            int state=0;
+            int stateHr=((delegate* unmanaged[Stdcall]<nint,int*,int>)Slot(t,9))(t,&state);
+            diagnostic?.Invoke($"START_READBACK_STATE_{state}_HRESULT_0x{unchecked((uint)stateHr):X8}");
+            H(stateHr);
             H(((delegate* unmanaged[Stdcall]<nint,int,nint*,int>)Slot(t,21))(t,5,&sd));
             string sddl;try{sddl=Marshal.PtrToStringBSTR(sd);}finally{Marshal.FreeBSTR(sd);}
-            return new(xml,sddl,enabled!=0,Instances(t).Select(v=>v.Id).ToArray(),state);
+            return new(xml,sddl,enabled!=0,Instances(t,diagnostic:diagnostic).Select(v=>v.Id).ToArray(),state);
         }
         finally{Release(ref t);}
     }
-    private static List<(Guid Id,nint Pointer)> Instances(nint task,bool retain=false)
+    private static List<(Guid Id,nint Pointer)> Instances(nint task,bool retain=false,Action<string>? diagnostic=null)
     {
         nint collection=0;var result=new List<(Guid,nint)>();
         try
         {
-            H(((delegate* unmanaged[Stdcall]<nint,int,nint*,int>)Slot(task,14))(task,0,&collection));
-            int count=0;H(((delegate* unmanaged[Stdcall]<nint,int*,int>)Slot(collection,7))(collection,&count));
+            int instancesHr=((delegate* unmanaged[Stdcall]<nint,int,nint*,int>)Slot(task,14))(task,0,&collection);
+            diagnostic?.Invoke($"START_READBACK_GET_INSTANCES_HRESULT_0x{unchecked((uint)instancesHr):X8}");
+            H(instancesHr);
+            int count=0;
+            int countHr=((delegate* unmanaged[Stdcall]<nint,int*,int>)Slot(collection,7))(collection,&count);
+            diagnostic?.Invoke($"START_READBACK_COUNT_{count}_HRESULT_0x{unchecked((uint)countHr):X8}");
+            H(countHr);
             AdmissionPolicy.Require(count is >=0 and <=1,"COM_INSTANCE_LIMIT");
             for(int i=1;i<=count;i++)
             {
                 nint running=0;
                 try
                 {
-                    H(((delegate* unmanaged[Stdcall]<nint,Variant,nint*,int>)Slot(collection,8))(collection,Variant.Index(i),&running));
+                    int itemHr=((delegate* unmanaged[Stdcall]<nint,Variant,nint*,int>)Slot(collection,8))(collection,Variant.Index(i),&running);
+                    diagnostic?.Invoke($"START_READBACK_INSTANCE_ITEM_HRESULT_0x{unchecked((uint)itemHr):X8}");
+                    H(itemHr);
                     string text=String(running,8);AdmissionPolicy.Require(Guid.TryParse(text,out var id)&&id!=Guid.Empty,"COM_INSTANCE_GUID");
                     result.Add((id,retain?running:0));if(retain)running=0;
                 }

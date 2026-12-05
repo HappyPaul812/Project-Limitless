@@ -233,6 +233,22 @@ internal static partial class AdmissionTests
         return failed==0 && passed>0 ? 0 : 1;
     }
 
+    private static int PostRunDiagnosticDelta()
+    {
+        Test("post-run-diagnostic-identifies-returned-instance-before-state-hold",()=>
+        {
+            using var f=new RotationFixture();
+            f.Bind();
+            f.Backend.AfterDisable=()=>f.Backend.StateOverride=1;
+            Reject(()=>f.Start(),"TASK_STATE_OR_INSTANCE_UNKNOWN");
+            Check(f.Backend.RunCalls==1 && f.Backend.DisableCalls==1 &&
+                f.Backend.Diagnostics.Contains("START_READBACK_RETURNED_INSTANCE_MATCH") &&
+                f.Backend.Diagnostics.Any(line=>line.StartsWith("HOLD_START_RECOVERY_DISABLE_READBACK_TASK_STATE_OR_INSTANCE_UNKNOWN")));
+        });
+        Console.WriteLine($"POST_RUN_DIAGNOSTIC: {passed} PASS / {failed} FAIL; WINDOWS_MUTATIONS=0");
+        return failed==0 && passed>0 ? 0 : 1;
+    }
+
     private static int EnabledIndentDelta()
     {
         Test("signed-disabled-indent-restoration-and-tamper-rejection",()=>

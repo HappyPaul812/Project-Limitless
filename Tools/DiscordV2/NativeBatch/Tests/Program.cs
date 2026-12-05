@@ -28,6 +28,7 @@ internal static partial class AdmissionTests
     {
         if(args.FirstOrDefault()=="--windows-boundary")return WindowsBoundaryTests.Run(args.Skip(1).ToArray());
         if(args.FirstOrDefault()=="--windows-handle-peer")return WindowsBoundaryTests.Peer(args.Skip(1).ToArray());
+        if(args is ["--post-run-diagnostic-delta"])return PostRunDiagnosticDelta();
         if(args is ["--enabled-indent-delta"])return EnabledIndentDelta();
         if(args is ["--enabled-omission-delta"])return EnabledOmissionDelta();
         if(args is ["--trial-rotation-integrated"])return RotationIntegratedDelta();

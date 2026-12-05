@@ -127,6 +127,7 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
     }
     public byte[] Approval(string operation,string trialId)=>Read(Path.Combine(Native.CodeRoot,OperationApproval.FileName(trialId,operation)),4096,false);
     public TaskObservation? Observe()=>Scheduler.Observe();
+    public TaskObservation? ObserveAfterDisable()=>Scheduler.Observe(StartDiagnostic);
     public string TaskFingerprint(TaskObservation task, TrialContract contract, string sha, AdmissionBinding binding, bool safetyDisable = false)
         => recovery is null ? TaskPolicy.Validate(task,contract,sha,binding,safetyDisable:safetyDisable) :
             ExistingTaskRecovery.Fingerprint(recovery,task,contract,binding,safetyDisable,ref recoveredEnabledAnchor);

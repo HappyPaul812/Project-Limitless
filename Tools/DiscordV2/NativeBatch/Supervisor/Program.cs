@@ -44,19 +44,26 @@ internal static class Program
     private static readonly byte[] Complete = Encoding.UTF8.GetBytes("TOKEN_PROBE_ONLY_COMPLETE\n");
     private static readonly byte[] Hold = Encoding.UTF8.GetBytes("HOLD_CLEANUP_NOT_PROVEN\n");
 
+    // 스케줄러 종료 결과에 고정 단계만 전달합니다. 승인 전 파일 쓰기나 예외 메시지 출력은 하지 않습니다.
+    internal enum WorkerStage { Entry=71, Location=72, Admission=73, Budget=74, CreateIntent=75, Supervision=70 }
+
     static int Main(string[] args)
     {
         var wall = Stopwatch.StartNew();
+        WorkerStage stage=WorkerStage.Entry;
         try
         {
             Native.Need(!ReleaseAdmissionImplemented, "HOLD_GLOBAL_RELEASE_NOT_SUPPORTED");
             // 정확한 인자 분기 뒤에도 관리/감독의 보호 검증이 성공하기 전에는 변경하지 않습니다.
             return TrialEntryGate.Dispatch(args, AdmissionBinding.Current,
                 () => AdminWindows.Run(args), () => {
+                    stage=WorkerStage.Location;
                     Native.Need(Environment.ProcessPath == Path.Combine(Native.CodeRoot, "Supervisor.exe"), "SUPERVISOR_LOCATION");
+                    stage=WorkerStage.Admission;
                     using var admission = ReleaseAdmission.Acquire(args[2], args[4]);
+                    stage=WorkerStage.Budget;
                     Native.Need(wall.ElapsedMilliseconds < 5000, "PRECREATE_BUDGET");
-                    return Supervise(admission, admission.Identity, wall);
+                    return Supervise(admission, admission.Identity, wall, ref stage);
                 });
         }
         catch(TaskRegistrationFailure error)
@@ -79,7 +86,7 @@ internal static class Program
             Console.Error.WriteLine($"HOLD_RECOVERY_INSPECTION_HRESULT_0x{unchecked((uint)error.HResult):X8}");
             return 70;
         }
-        catch { return 70; }
+        catch { return args.Length>0 && args[0]=="--supervise" ? (int)stage : 70; }
     }
     private static void DurableNew(string path, byte[] bytes)
     {
@@ -87,7 +94,7 @@ internal static class Program
         using var file = AdmissionWindows.CreateRecord(path);
         file.Write(bytes); ((FileStream)file).Flush(true);
     }
-    private static int Supervise(ReleaseAdmission admission, Native.TokenStats own, Stopwatch wall)
+    private static int Supervise(ReleaseAdmission admission, Native.TokenStats own, Stopwatch wall, ref WorkerStage stage)
     {
         TrialContract contract = admission.Contract;
         nint job = 0, attributes = 0, jobValue = 0, policyValue = 0, environment = 0, securityAttributes = 0;
@@ -95,7 +102,9 @@ internal static class Program
         bool attributesReady = false, terminated = false, cleanup = false, completed = false;
         string prefix = Path.Combine(Native.EvidenceRoot, contract.TrialId);
         // 폴더/ACL을 런타임에 생성·수정하지 않습니다. 사전 승인된 staging이 없으면 실패합니다.
+        stage=WorkerStage.CreateIntent;
         DurableNew(prefix + ".created-once", Intent);
+        stage=WorkerStage.Supervision;
         try
         {
             var security = admission.Security.Attributes;

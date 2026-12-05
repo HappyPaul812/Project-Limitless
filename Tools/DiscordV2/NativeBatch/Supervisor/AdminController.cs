@@ -52,6 +52,7 @@ internal interface IAdminBackend
         => TaskPolicy.Validate(task,contract,sha,binding,safetyDisable:safetyDisable);
     AccountObservation Account();
     TaskObservation? Observe();
+    TaskObservation? ObserveAfterDisable()=>Observe();
     ControlReceipt? Receipt(string name);
     void Save(string name, ControlReceipt receipt); // CREATE_NEW + flush, 덮어쓰기/삭제 없음
     void Register(string xml, string sddl, CancellationToken cancellation);
@@ -166,6 +167,7 @@ internal static class AdminController
                 string stage = "ENABLE";
                 Exception? primary = null;
                 bool disableNeeded = false;
+                Guid running = Guid.Empty;
                 try
                 {
                     cancellation.ThrowIfCancellationRequested();
@@ -173,7 +175,7 @@ internal static class AdminController
                     backend.Enable(true);
                     stage = "RUN";
                     cancellation.ThrowIfCancellationRequested();
-                    Guid running = backend.Run();
+                    running = backend.Run();
                     AdmissionPolicy.Require(running != Guid.Empty, "START_INSTANCE_UNKNOWN");
                     stage = "INSTANCE_RECEIPT";
                     backend.Save(prefix+"instance",Make("INSTANCE_RETURNED",current,running.ToString("D")));
@@ -194,7 +196,10 @@ internal static class AdminController
                         if (disableNeeded)
                             backend.Enable(false);
                         recoveryStage = "DISABLE_READBACK";
-                        var after = backend.Observe() ?? throw new InvalidOperationException("START_READBACK_MISSING");
+                        var after = backend.ObserveAfterDisable() ?? throw new InvalidOperationException("START_READBACK_MISSING");
+                        if(running!=Guid.Empty)
+                            backend.StartDiagnostic(after.Instances.Length==0 ? "START_READBACK_RETURNED_INSTANCE_NOT_LISTED" :
+                                after.Instances.Contains(running) ? "START_READBACK_RETURNED_INSTANCE_MATCH" : "START_READBACK_RETURNED_INSTANCE_DIFFERENT");
                         AdmissionPolicy.Require(!after.Enabled && backend.TaskFingerprint(after,contract,sha,binding)==current,
                             "START_DISABLE_OR_BINDING_HOLD");
                         backend.StartDiagnostic("START_TASK_DISABLED_READBACK");
