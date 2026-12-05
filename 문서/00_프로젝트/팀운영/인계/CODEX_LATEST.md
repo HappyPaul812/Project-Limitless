@@ -1,3 +1,9 @@
+## Discord V2 독립 HANDLE 검증 주체 타당성 결론 · 2026-12-05
+
+11015778 후속. Worker 권한 확대 없는 주체 분리는 가능하나, 접근 불가 포함 전체 관측, Job HANDLE 비보유, 검사와 실행 사이 경쟁의 동등 통제, NoIpc 안의 실시간 판정 전달은 미입증입니다. 기존 보호 Trial·영수증·서명·소비 원장은 판정 바인딩 및 보존에 재사용 가능하지만 관측 완전성과 전달 권한은 별도입니다. [설계 검토](../../Discord_V2_Handle_Security_Alternatives_20261205.md)
+
+독립 주체 채택 및 반복 격리 실험 보류. 관리자 1.5초/모의 3 PASS와 Worker 109/외부 검사를 그대로 유지. 운영 ACL/Task·제품 변경, 서비스/드라이버 설치, 빌드·서명·F 실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker HANDLE 보안 구조 설계 검토 · 2026-12-05
 
 ed848acb 기준. 공식 API 자체 비교, 신뢰된 관측 주체, 획득 예방 중심 격리를 비교했습니다. 현재 외부 프로세스·스레드·토큰 위험 권한 및 외부 Job 보유 전체를 동등하게 증명하는 대안 없음. 109 및 외부 검사 유지. [설계 비교](../../Discord_V2_Handle_Security_Alternatives_20261205.md)
