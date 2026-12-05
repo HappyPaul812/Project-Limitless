@@ -1,3 +1,9 @@
+## Discord V2 B안 Worker 91 보호 증거 읽기 결과 · 2026-12-05
+
+444cae4d 관리자 읽기 결과. Trial 667769f315f74beb8c6e15b63ee155df와 인스턴스 53a4f729-682f-4244-8e95-de7274233eb1, 영수증 기준 09:23:32.4517963 UTC. PreventionBinding, SignedWindowAndConsumption, ProtectedInstalledImageHashes, HistoricalWindow 모두 PASS. Writes=0. 현재 보호 증거에서 A/B 혼용, 서명·원장·제품 SHA 불일치, 영수증 시각 만료는 관측되지 않았습니다.
+
+ActualWorkerAuthorization=NOT_OBSERVED. 관리자 재조회가 실패 순간 실제 Worker의 계정 조회/LSA 권리/최종 승인이나 런타임 재검증을 대체하지 않습니다. 계정·권리 경계는 우선 조사 후보이며 91 최초 실패 원인은 미확정입니다. 기존 116~124 계측 소스 유지. 운영 변경·제품 빌드/서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 B안 Worker 91 진입 단계 집중 진단 · 2026-12-05
 
 0e88c454 기준. 91은 초기 HANDLE 검사 완료 후 및 Worker 영구 소비 전 ValidateEntry입니다. 계약 SHA/형식/프로필·시간, 작업 승인 sha/결합/유효시각, 보호 신뢰 근거, 핀된 이미지 SHA 재읽기, 실행 창/범위, 로컬 SID·계정 플래그·그룹·배치 LSA 권리 읽기, 읽기 뒤 신뢰 재검증 및 최종 SID/활성/잠금/만료/배치 권리 승인을 포함합니다. B안 버전은 별도 보호 근거에 있으며 설치된 승인과 Trial SHA가 결합됩니다. 기존 증거는 초기 검증 구간 통과를 시사하되 하위 원인이나 Scheduler 결과의 GUID 귀속을 확정할 수 없습니다.
