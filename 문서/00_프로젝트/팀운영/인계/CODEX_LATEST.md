@@ -1,3 +1,7 @@
+## Discord V2 F 등록 지문 집중 진단 · 2026-12-05
+
+기준 5d209c56. 합성 Enabled 값 변경은 동일 지문, 생략은 0x80131509, 위치 변경은 다른 지문. 운영 Task 읽기는 0x80070005, 실제 원인 UNKNOWN. 재실행·빌드·서명 없음. [진단과 다음 작업](../../Discord_V2_F_Fingerprint_Focus_20261205.md)
+
 ## Discord V2 보호 전환 PASS 및 실제 F HOLD · 2026-12-05
 
 제품 e2fa2fbc, 실행 패키지 75464a9b. 신규 Trial·보호 전환·시작 승인 설치 PASS. F 컨트롤러 70, COM Run 표식과 인스턴스·최종 Evidence 없음. 독립 복귀 후 Worker·Task 비활성, 인스턴스·잔류 0. 원인 UNKNOWN, 사용된 승인·증거 보존. 다음은 COM 이전 공통 검증의 격리 진단입니다. NO_GO / MANUAL / EXECUTION_HOLD.
