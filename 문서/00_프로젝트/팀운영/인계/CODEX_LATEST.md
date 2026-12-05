@@ -1,3 +1,9 @@
+## Discord V2 Enabled 수정 후 실제 F HOLD · 2026-12-05
+
+Supervisor 566d1667. 신규 Trial 시작 승인 설치 PASS, F 컨트롤러 70. 활성 Task의 서명 지문 대조에서 MUTATION_TASK_CHANGED, COM Run·인스턴스·최종 증거 없음. Worker·Task 비활성 복귀 및 잔류 0. 원인 필드 UNKNOWN. 추가 실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[관리자 출력과 공통 검증 경계](../../Discord_V2_Enabled_Fix_Actual_F_Hold_20261205.md)
+
 ## Discord V2 수정 Supervisor 서명 PASS 및 신규 Trial 재전환 준비 · 2026-12-05
 
 제품 566d1667 단독 보호 서명/검증 PASS. 패키지 31f3f343b55757c107a0998d93c768e4f8d905ca, 신규 재전환 3 PASS. 기존 DeploymentAdmin·Probe 및 이전 소비 증거 보존. 실제 재전환·발급·F 승인 대기. NO_GO / MANUAL / EXECUTION_HOLD.
