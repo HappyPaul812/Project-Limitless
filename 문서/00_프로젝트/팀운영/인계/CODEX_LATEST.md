@@ -1,3 +1,15 @@
+## Discord V2 F 실행 후 상태·Worker 종료 집중 진단 · 2026-12-05
+
+기준 86afccf2. COM Run/지문 통과 보호. 로컬 비상승 환경에서 Scheduler Operational 채널과 보호 Trial 파일 모두 읽기 권한 거부. 관리자 PowerShell에서 기존 시험 04:07:30–04:09:30 UTC 범위와 운영 Task/instance GUID 및 증거 시간만 읽습니다. 채널 설정이나 Task 상태는 변경하지 않습니다.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Read-FPostRunTimeline.ps1'
+~~~
+
+소스상 TASK_STATE_OR_INSTANCE_UNKNOWN은 상태 및 인스턴스 COM 조회가 반환된 뒤 둘의 조합을 검사할 때 발생합니다. COM 조회 자체 실패와 구분합니다. 비활성 상태와 인스턴스를 별개 호출로 순차 관측하므로 전환 중 조합 가능성이 있으나 당시 값은 미기록입니다. 컨트롤러 70은 복귀 확인 예외이고 Scheduler 결과 70은 별개이며, 동일 GUID의 Action 종료 이벤트로 Worker 실행 결과를 연결해야 합니다. Worker 진입 게이트·ReleaseAdmission·5초 예산·created-once 기록 경계는 Worker 측 70으로 수렴하므로 증거 부재만으로 정확한 실패 지점은 식별할 수 없습니다.
+
+기존 이벤트로 부족할 경우의 최소 진단안은 비활성 호출 직후 Enabled/State와 GetInstances HRESULT·개수·반환 GUID 일치 여부를 각각 기록하고, Worker는 시작 진입·승인 완료·예산 검사·최초 증거 생성의 실패 단계와 고정 코드만 기록하는 것입니다. 검증 정책 변경, 제품 빌드·서명, 운영 수정, F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 F COM Run 성공 후 HOLD · 2026-12-05
 
 후보 소스 `3466d44e` 적용 후 단발 출력에서 `START_COM_RUN_CALL`, `HRESULT 0x00000000`, non-null 반환, `.admin.instance` 확인. 등록 지문 경계를 통과했습니다. 비활성 호출 뒤 즉시 관측의 일반 Task 상태 검사가 `TASK_STATE_OR_INSTANCE_UNKNOWN`을 내어 관리자 Supervisor 70. 당시 State/Instances 조합은 출력에 없으므로 정확한 조합은 미확인입니다. 이후 읽기에서 Task와 Worker 비활성, 인스턴스와 남은 제품 프로세스 0.
