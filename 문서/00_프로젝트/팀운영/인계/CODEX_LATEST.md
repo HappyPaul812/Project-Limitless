@@ -1,3 +1,9 @@
+## Discord V2 보호 전환·FAKE_ONLY 단발 명령 준비 · 2026-12-05
+
+운영 스크립트 75464a9bc91d3af334da9d82daa6d1f665135527. 신규 서명 Trial 입력 발급, 전환 Review·Apply, 단발 시작 승인 및 F를 한 관리자 명령에 연결했습니다. 입력/순서 격리 표적 PASS. 네 단계 별도 승인 필요. 실제 발급·교체·F 실행 0. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[관리자 명령과 승인 범위](../../Discord_V2_FakeOnly_Rotation_Runbook_20261205.md)
+
 ## Discord V2 신규 TrialId 제품 두 종 서명 PASS · 2026-12-05
 
 제품 e2fa2fbc Supervisor·DeploymentAdmin 보호 서명 각각 1회 및 즉시 검증 PASS. 운영 Trial 입력 발급·교체·F 일괄 패키지 미완료. 실제 운영 교체·발급·F 없음. NO_GO / MANUAL / EXECUTION_HOLD.
