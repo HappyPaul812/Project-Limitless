@@ -32,7 +32,8 @@ function Read-State($object){
     return $state
 }
 function Show-State([string]$Label,$state){
-    $settings=([xml]$state.Xml).SelectSingleNode("/*[local-name()='Task']/*[local-name()='Settings']")
+    $document=[xml]$state.Xml
+    $settings=$document.SelectSingleNode("/*[local-name()='Task']/*[local-name()='Settings']")
     $nodes=@($settings.ChildNodes|Where-Object {$_.NodeType -eq [Xml.XmlNodeType]::Element})
     $enabledIndices=@(for($i=0;$i -lt $nodes.Count;$i++){if($nodes[$i].LocalName -ceq 'Enabled'){$i}})
     $hr=[ordered]@{}
@@ -40,7 +41,7 @@ function Show-State([string]$Label,$state){
         $hr[$field]='0x{0:X8}' -f $state.$field
     }
     [ordered]@{Phase=$Label;Enabled=$state.Enabled;State=$state.State;Instances=$state.InstanceCount;HResult=$hr
-        XmlEnabledIndices=$enabledIndices;XmlEnabledValues=@($enabledIndices | ForEach-Object {$nodes[$_].InnerText})
+        XmlVersion=$document.DocumentElement.GetAttribute("version");XmlEnabledIndices=$enabledIndices;XmlEnabledValues=@($enabledIndices | ForEach-Object {$nodes[$_].InnerText})
         SettingsOrder=@($nodes | ForEach-Object {$_.LocalName})
         XmlSha256=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($state.Xml)))
         SddlSha256=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($state.Sddl)))
@@ -70,6 +71,13 @@ if(Test-Path -LiteralPath $action.Path){throw 'HOLD_TASK_XML_ACTION_COLLISION'}
 # 기존 Task의 실제 Settings XML 형태를 사용하고 실행이 필요한 기능은 비활성화합니다.
 $template=[xml]$definition.XmlText
 $original=[xml]$baseline.Xml
+$originalVersion=$original.DocumentElement.GetAttribute('version')
+if($originalVersion -cnotin @('1.3','1.4') -or $template.DocumentElement.NamespaceURI -cne $original.DocumentElement.NamespaceURI){
+    throw 'HOLD_TASK_XML_TEMPLATE_SCHEMA'
+}
+$templateVersion=$template.DocumentElement.GetAttribute('version')
+$template.DocumentElement.SetAttribute('version',$originalVersion)
+"ISOLATED_XML_SCHEMA template=$templateVersion submitted=$originalVersion"
 $selector="/*[local-name()='Task']/*[local-name()='Settings']"
 $existing=$template.SelectSingleNode($selector)
 $settings=$template.ImportNode($original.SelectSingleNode($selector),$true)
@@ -109,6 +117,7 @@ try {
             $created=$true
         } catch {
             if($_.Exception.GetBaseException().HResult -ne -2147024894){throw}
+            'ISOLATED_TASK_ABSENT_AFTER_REGISTRATION_FAILURE'
         }
     }
     if($created){
