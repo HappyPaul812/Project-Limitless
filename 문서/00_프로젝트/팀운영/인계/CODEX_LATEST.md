@@ -1,3 +1,15 @@
+## Discord V2 운영 Worker 배치 토큰 대조 준비 · 2026-12-05
+
+56d161cc 기준. 기존 Worker 바인딩 및 운영 Task 비활성·인스턴스 0을 읽어 확인합니다. 비활성 Worker 계정의 실제 배치 토큰을 얻기 위해 별도 일시 활성화 승인 입력이 필요합니다. 암호는 관리자 콘솔에서 SecureString으로 직접 받고, 배치 토큰을 연 즉시 계정을 다시 비활성화합니다. 제품이나 Task를 시작하지 않으며 실패 시에도 비활성 원복을 확인합니다.
+
+실제 계정 SID·배치 그룹·비관리자·제한 SID 수를 확인합니다. 제한 SID가 있으면 격리 PASS 조건과 달라 즉시 HOLD합니다. 일치하면 운영 경로는 실제 토큰으로 HANDLE/경로/설명자만 읽고, 별도 임시 격리 폴더에서 Parent 0x120000/App 0x120080 후보 전체 경로·유효 금지 권한·Code/Evidence 보존·정확 원복을 확인합니다. 운영 DACL은 쓰지 않습니다. 인메모리 컴파일 및 바인딩 읽기 도구 SHA 대조 PASS. 실제 관리자 실행 미수행.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Test-ActualWorkerPathContract.ps1'
+~~~
+
+프롬프트 CHECK-WORKER-PATH-TOKEN은 Worker 일시 활성화·배치 토큰 취득·비활성 복귀에만 적용됩니다. 실제 토큰 후보 PASS와 운영 상태 일치를 확인한 뒤에만 별도 ACL 적용·원복과 기존 서명 제품 재사용 신규 Trial/F 실행본을 확정합니다. 운영 ACL·Task 변경, 제품 수정·빌드·서명, F 재실행 및 신규 승인 발급 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 경로 호출별 진단과 ACL 정확 원복 · 2026-12-05
 
 ae815180 기준. CallMatrix는 같은 격리 ACL에서 Administrators deny-only + 추가 restricting SID 유무 두 토큰을 비교합니다. 실제 Worker는 별도 계정의 배치 로그온용 비관리 토큰이라는 기존 확인을 재사용합니다. 대체 토큰의 계정 SID·로그온 그룹은 실제 Worker와 다르므로 운영 등가를 주장하지 않습니다. 운영 계정·토큰 활성화 없음.

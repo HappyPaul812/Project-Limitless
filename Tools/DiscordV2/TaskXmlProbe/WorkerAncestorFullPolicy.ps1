@@ -83,7 +83,7 @@ $nativeParts
 }
 "@ -CompilerOptions '/nullable:enable'
 
-function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject,[switch]$CallMatrix,[switch]$AppExactMask){
+function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject,[switch]$CallMatrix,[switch]$AppExactMask,[switch]$ActualWorker){
     $parent=Join-Path $Fixture 'ProtectedParent'
     $app=Join-Path $parent 'ProtectedApp'
     $code=Join-Path $app 'Code'
@@ -162,7 +162,7 @@ function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject,[switch]
     $rollback=@(foreach($path in $parent,$app){
         $restore=[Security.AccessControl.DirectorySecurity]::new()
         $restore.SetSecurityDescriptorSddlForm($before[$path],[Security.AccessControl.AccessControlSections]::Access)
-        $restoreWin32=if($CallMatrix){
+        $restoreWin32=if($CallMatrix -or $ActualWorker){
             [WorkerFullPathNative]::RestoreDacl($path,$restore.GetSecurityDescriptorBinaryForm())
         }else{
             [IO.FileSystemAclExtensions]::SetAccessControl([IO.DirectoryInfo]::new($path),$restore)
@@ -172,7 +172,7 @@ function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject,[switch]
         [ordered]@{Path=$path;Before=$before[$path];Restored=$restored;RestoreWin32=$restoreWin32;
             Matches=($restoreWin32 -eq 0 -and $restored -ceq $before[$path])}
     })
-    [ordered]@{Token=if($AppExactMask){'DENY_ONLY_FIXTURE_SUBSTITUTE_NOT_PRODUCTION_BATCH_TOKEN'}else{'RESTRICTED_FIXTURE_SUBSTITUTE_NOT_PRODUCTION_BATCH_TOKEN'};
+    [ordered]@{Token=if($ActualWorker){'ACTUAL_WORKER_BATCH_TOKEN_ISOLATED_PATHS'}elseif($AppExactMask){'DENY_ONLY_FIXTURE_SUBSTITUTE_NOT_PRODUCTION_BATCH_TOKEN'}else{'RESTRICTED_FIXTURE_SUBSTITUTE_NOT_PRODUCTION_BATCH_TOKEN'};
         BaselineWin32=$baselineWin32;
         Candidate=if($AppExactMask){'PARENT_0x00120000_APP_0x00120080_NON_INHERITING'}else{'0x00120000_NON_INHERITING'};
         Rows=$rows;Calls=$calls;AclChanges=$aclChanges;Rollback=$rollback;Leaves=$leavesUnchanged;
