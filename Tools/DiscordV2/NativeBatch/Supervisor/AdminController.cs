@@ -66,6 +66,9 @@ internal interface IAdminBackend
 
 internal static class AdminController
 {
+    private static bool IsUnsettledDisable(TaskObservation task) =>
+        !task.Enabled && task.State==4 && task.Instances.Length==0;
+
     // 예외의 원문 대신 고정 단계와 정책 코드, HRESULT만 출력합니다.
     internal static string StartError(string phase, Exception error)
     {
@@ -73,7 +76,8 @@ internal static class AdminController
         {
             OperationCanceledException => "CANCELLED",
             InvalidOperationException { Message: "TASK_SETTING" or "TASK_STATE_OR_INSTANCE_UNKNOWN" or
-                "START_DISABLE_OR_BINDING_HOLD" or "START_READBACK_MISSING" or "MUTATION_SAFETY_TASK_CHANGED" or
+                "START_DISABLE_OR_BINDING_HOLD" or "START_READBACK_MISSING" or "START_DISABLE_TRANSITION_NOT_SETTLED" or
+                "MUTATION_SAFETY_TASK_CHANGED" or
                 "TASK_XML_CARDINALITY" or "TASK_ENABLED_ANCHOR_OUT_OF_RANGE" or "TASK_DISABLED_ENABLED_ANCHOR" or
                 "MUTATION_TASK_CHANGED" or "COM_NULL" or "COM_INSTANCE_LIMIT" or "COM_INSTANCE_GUID" or
                 "MUTATION_START_PHASE" or "MUTATION_START_NOT_IDLE" or "MUTATION_SAFETY_LEASE_MISSING" or
@@ -196,22 +200,27 @@ internal static class AdminController
                         if (disableNeeded)
                             backend.Enable(false);
                         recoveryStage = "DISABLE_READBACK";
+                        var readbackBudget=System.Diagnostics.Stopwatch.StartNew();
                         var after = backend.ObserveAfterDisable() ?? throw new InvalidOperationException("START_READBACK_MISSING");
-                        if(running!=Guid.Empty)
+                        if(running!=Guid.Empty && IsUnsettledDisable(after))
                         {
-                            // Disable 직후 관측된 이 조합은 읽기만 재시도합니다. 등록 지문 변경은 즉시 차단합니다.
-                            var readbackBudget=System.Diagnostics.Stopwatch.StartNew();
-                            while(!after.Enabled && after.State==4 && after.Instances.Length==0)
+                            // 격리 수렴 실측을 참고한 읽기 전용 상한입니다. Run/Disable을 반복하지 않습니다.
+                            const int settleLimitMs=1500;
+                            while(IsUnsettledDisable(after))
                             {
                                 AdmissionPolicy.Require(backend.TaskFingerprint(after,contract,sha,binding,safetyDisable:true)==current,
                                     "START_DISABLE_OR_BINDING_HOLD");
-                                if(readbackBudget.ElapsedMilliseconds>=100)break;
-                                Thread.Sleep(15);
-                                if(readbackBudget.ElapsedMilliseconds>=100)break;
+                                long remaining=settleLimitMs-readbackBudget.ElapsedMilliseconds;
+                                if(remaining<=0)break;
+                                Thread.Sleep((int)Math.Min(30,remaining));
+                                if(readbackBudget.ElapsedMilliseconds>=settleLimitMs)break;
                                 backend.StartDiagnostic($"START_DISABLE_TRANSITION_READ_AGAIN_ELAPSED_MS_{readbackBudget.ElapsedMilliseconds}");
                                 after=backend.ObserveAfterDisable() ?? throw new InvalidOperationException("START_READBACK_MISSING");
                             }
                             backend.StartDiagnostic($"START_DISABLE_TRANSITION_ELAPSED_MS_{readbackBudget.ElapsedMilliseconds}");
+                            AdmissionPolicy.Require(readbackBudget.ElapsedMilliseconds<settleLimitMs &&
+                                !after.Enabled && after.State==1 && after.Instances.Length==0,
+                                "START_DISABLE_TRANSITION_NOT_SETTLED");
                         }
                         if(running!=Guid.Empty)
                             backend.StartDiagnostic(after.Instances.Length==0 ? "START_READBACK_RETURNED_INSTANCE_NOT_LISTED" :

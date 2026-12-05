@@ -1,3 +1,9 @@
+## Discord V2 객체 주소 0 보호 유지 및 상태 수렴 예산 · 2026-12-05
+
+6c6fe03e 기반. Worker 109와 격리 주소 0 실측 재사용. CompareObjectHandles는 확보된 두 HANDLE의 동일성을 주소 없이 확인 가능하지만, 권한 확대 없이 접근 불가능한 외부 HANDLE까지 관측하거나 원본의 위험 권한을 판정하는 계약은 제공하지 않습니다. 자체 비교 대체는 외부 검사 완전성을 입증하지 못합니다. 주소 0 HOLD, 외부 위험 HANDLE 검사, 권한·Job 격리를 유지합니다. 현재 제약 아래 동등한 대체안 미입증.
+
+관리자 Run 확인 후 비활성/Running/0 전환에만 첫 COM 관측 시작부터 단조 1.5초 읽기 예산을 사용합니다. 0.94~1.20초 격리 실측은 Running/1이므로 운영 Running/0 수렴 보장은 아닙니다. 초기 100ms 운영 실패를 고려한 격리 수정안입니다. 시작뿐 아니라 완료 시각도 확인하고, Disabled/0 및 기존 전체 지문 일치만 수렴 성공. Running/1은 전환 성공으로 인정하지 않습니다. 별도 정상 실행 경로와 최종 F 잔여 프로세스/증거 검사는 유지. COM Run·Disable 재호출 없음. 신규 모의 표적 3 PASS(250ms 이후 Disabled/0 수용·시간초과 HOLD·Running/1 전이 HOLD). 동일 Windows 시험 미반복. 운영 적용, 제품 NativeAOT 빌드·서명·F 재실행은 별도 승인 대기. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 F HOLD · 프로세스 HANDLE 주소 0 코드 109 · 2026-12-05
 
 832d02c3 제품 단발, Trial 275e5ab1962d4afab41fcd0ec9869bb0, 인스턴스 085db62b-0262-47ef-8c71-bc104f473f4f. COM Run HRESULT 0. 비활성 Running/0이 재조회 시작 30/62/94ms 이후에도 지속, 마지막 처리 126ms 및 관리자 70. 100ms는 재조회 시작 예산. 후속 Worker/Task 비활성, 인스턴스/제품 프로세스 0.

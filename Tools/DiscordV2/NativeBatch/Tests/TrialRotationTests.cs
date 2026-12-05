@@ -249,7 +249,7 @@ internal static partial class AdmissionTests
             using var f=new RotationFixture();
             f.Bind();
             f.Backend.AfterDisable=()=>{f.Backend.Instances=[];f.Backend.StateOverride=4;};
-            Reject(()=>f.Start(),"TASK_STATE_OR_INSTANCE_UNKNOWN");
+            Reject(()=>f.Start(),"START_DISABLE_TRANSITION_NOT_SETTLED");
             Check(f.Backend.RunCalls==1 && f.Backend.DisableCalls==1);
         });
         Test("disable-transition-must-retain-owned-fingerprint",()=>
@@ -278,7 +278,7 @@ internal static partial class AdmissionTests
             using var f=new RotationFixture();
             f.Bind();
             f.Backend.AfterDisable=()=>{f.Backend.Instances=[];f.Backend.StateOverride=4;};
-            Reject(()=>f.Start(),"TASK_STATE_OR_INSTANCE_UNKNOWN");
+            Reject(()=>f.Start(),"START_DISABLE_TRANSITION_NOT_SETTLED");
             Check(f.Backend.RunCalls==1 && f.Backend.DisableCalls==1 &&
                 f.Backend.Diagnostics.Any(line=>line.StartsWith("START_DISABLE_TRANSITION_ELAPSED_MS_")));
         });
@@ -369,6 +369,38 @@ internal static partial class AdmissionTests
             }
         });
         return failed==0 && passed==1 ? 0 : 1;
+    }
+
+    private static int DisableSettleDelta()
+    {
+        Test("disabled-idle-observed-after-old-budget",()=>
+        {
+            using var f=new RotationFixture();
+            f.Bind();
+            var elapsed=new System.Diagnostics.Stopwatch();
+            f.Backend.AfterDisable=()=>{f.Backend.Instances=[];elapsed.Start();};
+            f.Backend.BeforeDisableObservation=()=>f.Backend.StateOverride=elapsed.ElapsedMilliseconds>=250 ? 1 : 4;
+            Check(f.Start()==0 && f.Backend.RunCalls==1 && f.Backend.DisableCalls==1);
+        });
+        Test("elapsed-settle-budget-holds-without-another-mutation",()=>
+        {
+            using var f=new RotationFixture();
+            f.Bind();
+            f.Backend.AfterDisable=()=>{f.Backend.Instances=[];f.Backend.StateOverride=4;};
+            Reject(()=>f.Start(),"START_DISABLE_TRANSITION_NOT_SETTLED");
+            Check(f.Backend.RunCalls==1 && f.Backend.DisableCalls==1);
+        });
+        Test("running-with-instance-is-not-a-converged-readback",()=>
+        {
+            using var f=new RotationFixture();
+            f.Bind();
+            var returned=Guid.Empty;
+            f.Backend.AfterDisable=()=>{returned=f.Backend.Instances[0];f.Backend.Instances=[];f.Backend.StateOverride=4;};
+            int reads=0;
+            f.Backend.BeforeDisableObservation=()=>{if(++reads==2)f.Backend.Instances=[returned];};
+            Reject(()=>f.Start(),"START_DISABLE_TRANSITION_NOT_SETTLED");
+        });
+        return failed==0 && passed==3 ? 0 : 1;
     }
 
     private static int HandleRoleExitDelta()
