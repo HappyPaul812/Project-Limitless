@@ -28,6 +28,7 @@ internal static partial class AdmissionTests
     {
         if(args.FirstOrDefault()=="--windows-boundary")return WindowsBoundaryTests.Run(args.Skip(1).ToArray());
         if(args.FirstOrDefault()=="--windows-handle-peer")return WindowsBoundaryTests.Peer(args.Skip(1).ToArray());
+        if(args is ["--enabled-indent-delta"])return EnabledIndentDelta();
         if(args is ["--enabled-omission-delta"])return EnabledOmissionDelta();
         if(args is ["--trial-rotation-integrated"])return RotationIntegratedDelta();
         if(args is ["--trial-rotation-commit"])return RotationCommitDelta();
@@ -220,11 +221,11 @@ internal static partial class AdmissionTests
         public void Register(string xml,string sddl,CancellationToken cancellation){cancellation.ThrowIfCancellationRequested();BeforeRegister?.Invoke();MutationBoundary?.AfterPassword();BeforeRegisterCommit?.Invoke();MutationBoundary?.Check(TaskMutation.Register);Check(!Present);RegisterCalls++;Xml=BadReadback?xml.Replace("PT90S","PT91S"):xml;Present=true;}
         public CurrentFakeOnlyContract.ExecutionWindow? SignedOperationWindow { get; set; }
         internal ExistingTaskRecovery.Verified? Rotation;
-        private int? recoveredEnabledIndex;
+        private TaskPolicy.EnabledAnchor? recoveredEnabledAnchor;
         internal bool OmitEnabledWhenTrue;
         public string TaskFingerprint(TaskObservation task, TrialContract c, string sha, AdmissionBinding binding, bool safetyDisable=false)
             => Rotation is null ? TaskPolicy.Validate(task,c,sha,binding,safetyDisable:safetyDisable) :
-                ExistingTaskRecovery.Fingerprint(Rotation,task,c,binding,safetyDisable,ref recoveredEnabledIndex);
+                ExistingTaskRecovery.Fingerprint(Rotation,task,c,binding,safetyDisable,ref recoveredEnabledAnchor);
         internal readonly List<string> Diagnostics=[];
         internal Action? AfterDisable, OnRun;
         public void StartDiagnostic(string status)=>Diagnostics.Add(status);

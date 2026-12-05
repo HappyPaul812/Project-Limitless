@@ -72,13 +72,13 @@ internal static class ExistingTaskRecovery
 
     // The lease learns the XML position only from an idle, disabled Task matching the signed fingerprint.
     internal static string Fingerprint(Verified recovery, TaskObservation task, TrialContract contract,
-        AdmissionBinding binding, bool safetyDisable, ref int? enabledIndex)
+        AdmissionBinding binding, bool safetyDisable, ref TaskPolicy.EnabledAnchor? enabledAnchor)
     {
         string hash=TaskPolicy.ValidateRecovered(task,contract,recovery.PriorTrialSha,binding,
-            safetyDisable,recovery.PriorTrialId,enabledIndex);
-        if (enabledIndex is null && !task.Enabled && !safetyDisable && task.Instances.Length==0 &&
+            safetyDisable,recovery.PriorTrialId,enabledAnchor:enabledAnchor);
+        if (enabledAnchor is null && !task.Enabled && !safetyDisable && task.Instances.Length==0 &&
             hash==recovery.Receipt.Fingerprint)
-            enabledIndex=TaskPolicy.ReadDisabledEnabledIndex(task);
+            enabledAnchor=TaskPolicy.ReadDisabledEnabledAnchor(task);
         return hash;
     }
 

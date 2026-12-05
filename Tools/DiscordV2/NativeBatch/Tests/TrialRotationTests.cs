@@ -233,6 +233,40 @@ internal static partial class AdmissionTests
         return failed==0 && passed>0 ? 0 : 1;
     }
 
+    private static int EnabledIndentDelta()
+    {
+        Test("signed-disabled-indent-restoration-and-tamper-rejection",()=>
+        {
+            using var f=new RotationFixture();
+            var recovery=f.Recover(f.PriorSha);
+            const string enabled="<Enabled>false</Enabled>";
+            const string gap="\n    ";
+            var prior=f.Backend.Observe()!;
+            prior=prior with {Xml=prior.Xml.Replace(enabled,gap+enabled+gap)};
+            string signed=TaskPolicy.ValidateRecovered(prior,f.Next,f.PriorSha,f.Scope,priorTrialId:recovery.PriorTrialId);
+            recovery.Receipt.Fingerprint=signed;
+            TaskPolicy.EnabledAnchor? anchor=null;
+            var active=prior with {Xml=prior.Xml.Replace(gap+enabled+gap,gap),Enabled=true,State=3};
+            Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,active,f.Next,f.Scope,false,ref anchor),"TASK_XML_CARDINALITY");
+            Check(ExistingTaskRecovery.Fingerprint(recovery,prior,f.Next,f.Scope,false,ref anchor)==signed && anchor is not null);
+            foreach(bool safety in new[]{false,true})
+            {
+                Check(ExistingTaskRecovery.Fingerprint(recovery,active,f.Next,f.Scope,safety,ref anchor)==signed);
+                Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,active with {Xml=active.Xml.Replace("--contract-sha ","--changed-sha ")},
+                    f.Next,f.Scope,safety,ref anchor),"TASK_ACTION_BINDING");
+                Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,active with {Xml=active.Xml.Replace("PT90S","PT91S")},
+                    f.Next,f.Scope,safety,ref anchor),"TASK_SETTING");
+                Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,active with {Sddl=active.Sddl+"(A;;FA;;;"+f.Scope.WorkerSid+")"},
+                    f.Next,f.Scope,safety,ref anchor),"TASK_NONADMIN_ACE");
+                Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,active with {Xml=active.Xml.Replace(gap,"\n ")},
+                    f.Next,f.Scope,safety,ref anchor),"TASK_ENABLED_ANCHOR_INDENT");
+            }
+            Check(ExistingTaskRecovery.Fingerprint(recovery,prior,f.Next,f.Scope,false,ref anchor)==signed);
+        });
+        Console.WriteLine($"ENABLED_INDENT: {passed} PASS / {failed} FAIL; WINDOWS_MUTATIONS=0");
+        return failed==0 && passed>0 ? 0 : 1;
+    }
+
     private static int EnabledOmissionDelta()
     {
         Test("enabled-omission-recovered-start-and-disable",()=>
@@ -259,7 +293,7 @@ internal static partial class AdmissionTests
             var prior=f.Backend.Observe()!;
             const string node="<Enabled>false</Enabled>";
             var missing=prior with {Xml=prior.Xml.Replace(node,"")};
-            int? anchor=null;
+            TaskPolicy.EnabledAnchor? anchor=null;
             Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,missing with {Enabled=true,State=3},f.Next,f.Scope,false,ref anchor),
                 "TASK_XML_CARDINALITY");
             var unsigned=recovery.Receipt.Fingerprint;
@@ -267,7 +301,7 @@ internal static partial class AdmissionTests
             ExistingTaskRecovery.Fingerprint(recovery,prior,f.Next,f.Scope,false,ref anchor);
             Check(anchor is null);
             recovery.Receipt.Fingerprint=unsigned;
-            Check(ExistingTaskRecovery.Fingerprint(recovery,prior,f.Next,f.Scope,false,ref anchor)==unsigned && anchor.HasValue);
+            Check(ExistingTaskRecovery.Fingerprint(recovery,prior,f.Next,f.Scope,false,ref anchor)==unsigned && anchor is not null);
             Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,missing,f.Next,f.Scope,true,ref anchor),"TASK_XML_CARDINALITY");
         });
         Test("enabled-omission-keeps-action-settings-and-acl-validation",()=>
@@ -275,7 +309,7 @@ internal static partial class AdmissionTests
             using var f=new RotationFixture();
             var recovery=f.Recover(f.PriorSha);
             var prior=f.Backend.Observe()!;
-            int? anchor=null;
+            TaskPolicy.EnabledAnchor? anchor=null;
             ExistingTaskRecovery.Fingerprint(recovery,prior,f.Next,f.Scope,false,ref anchor);
             var active=prior with {Xml=prior.Xml.Replace("<Enabled>false</Enabled>",""),Enabled=true,State=3};
             Check(ExistingTaskRecovery.Fingerprint(recovery,active,f.Next,f.Scope,false,ref anchor)==f.Fingerprint);

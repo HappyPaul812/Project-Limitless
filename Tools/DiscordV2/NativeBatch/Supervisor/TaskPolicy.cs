@@ -33,6 +33,20 @@ internal static class TaskPolicy
         return XDocument.Load(input);
     }
 
+    internal sealed record EnabledAnchor(int Index,XName? Previous,XName? Next,string? Before,string? After);
+
+    internal static EnabledAnchor ReadDisabledEnabledAnchor(TaskObservation task)
+    {
+        var settings=ReadTaskXml(task.Xml).Root?.Element(Ns+"Settings");
+        var enabled=settings?.Element(Ns+"Enabled");
+        AdmissionPolicy.Require(!task.Enabled && enabled?.Value=="false","TASK_DISABLED_ENABLED_ANCHOR");
+        return new(enabled!.ElementsBeforeSelf().Count(),enabled.ElementsBeforeSelf().LastOrDefault()?.Name,
+            enabled.ElementsAfterSelf().FirstOrDefault()?.Name,Indent(enabled.PreviousNode),Indent(enabled.NextNode));
+    }
+
+    private static string? Indent(XNode? node) =>
+        node is XText text && node is not XCData && text.Value.All(c=>c is ' ' or '\t' or '\r' or '\n') ? text.Value : null;
+
     internal static int ReadDisabledEnabledIndex(TaskObservation task)
     {
         var settings=ReadTaskXml(task.Xml).Root?.Element(Ns+"Settings");
@@ -43,7 +57,7 @@ internal static class TaskPolicy
     }
 
     internal static string ValidateRecovered(TaskObservation task,TrialContract c,string taskArgumentSha,AdmissionBinding b,
-        bool safetyDisable=false,string? priorTrialId=null,int? disabledEnabledIndex=null)
+        bool safetyDisable=false,string? priorTrialId=null,int? disabledEnabledIndex=null,EnabledAnchor? enabledAnchor=null)
     {
         // 서명 시 별도 COM 읽기에서 확인한 Windows 생략 형태를 복원합니다.
         // 복원 결과 전체는 서명된 fingerprint와 시작 전 및 직전에 일치해야 합니다.
@@ -56,13 +70,32 @@ internal static class TaskPolicy
         {
             // Windows omits the default Enabled=true. Restore only that omission at the position
             // captured from a disabled readback that already matched the signed fingerprint.
-            if(task.Enabled && disabledEnabledIndex is int index && settings.Element(Ns+"Enabled") is null)
+            if(task.Enabled && (enabledAnchor?.Index ?? disabledEnabledIndex) is int index && settings.Element(Ns+"Enabled") is null)
             {
                 var fields=settings.Elements().ToArray();
                 AdmissionPolicy.Require(index>=0 && index<=fields.Length,"TASK_ENABLED_ANCHOR_OUT_OF_RANGE");
-                var enabled=new XElement(Ns+"Enabled","true");
-                if (index==fields.Length) settings.Add(enabled);
-                else fields[index].AddBeforeSelf(enabled);
+                XElement? enabled=new XElement(Ns+"Enabled","true");
+                if(enabledAnchor is not null)
+                {
+                    var previous=index==0 ? null : fields[index-1];
+                    var next=index==fields.Length ? null : fields[index];
+                    AdmissionPolicy.Require(previous?.Name==enabledAnchor.Previous && next?.Name==enabledAnchor.Next,
+                        "TASK_ENABLED_ANCHOR_NEIGHBORS");
+                    if(enabledAnchor.Before is string before && enabledAnchor.After is string after)
+                    {
+                        var gap=next?.PreviousNode;
+                        string? indent=Indent(gap);
+                        AdmissionPolicy.Require(indent==before || indent==after || indent==before+after,
+                            "TASK_ENABLED_ANCHOR_INDENT");
+                        gap!.ReplaceWith(new XText(before),enabled,new XText(after));
+                        enabled=null;
+                    }
+                }
+                if(enabled is not null)
+                {
+                    if(index==fields.Length) settings.Add(enabled);
+                    else fields[index].AddBeforeSelf(enabled);
+                }
             }
             foreach(var (name,value) in new (string,string)[]{
                 ("AllowHardTerminate","true"),("StartWhenAvailable","false"),("RunOnlyIfNetworkAvailable","false"),

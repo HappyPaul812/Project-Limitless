@@ -16,7 +16,7 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
     private TrialContract? preparedContract;
     private readonly string expectedSha;
     private ExistingTaskRecovery.Verified? recovery;
-    private int? recoveredEnabledIndex;
+    private TaskPolicy.EnabledAnchor? recoveredEnabledAnchor;
     public CurrentFakeOnlyContract.ExecutionWindow? SignedOperationWindow { get; private set; }
     public DateTimeOffset Now=>DateTimeOffset.UtcNow;
     private TaskSchedulerNative Scheduler=>scheduler??=new(Native.TaskPath,()=>mutationBoundary??throw new InvalidOperationException("MUTATION_BOUNDARY_REQUIRED"));
@@ -129,7 +129,7 @@ internal sealed class AdminWindows : IAdminBackend,IDisposable
     public TaskObservation? Observe()=>Scheduler.Observe();
     public string TaskFingerprint(TaskObservation task, TrialContract contract, string sha, AdmissionBinding binding, bool safetyDisable = false)
         => recovery is null ? TaskPolicy.Validate(task,contract,sha,binding,safetyDisable:safetyDisable) :
-            ExistingTaskRecovery.Fingerprint(recovery,task,contract,binding,safetyDisable,ref recoveredEnabledIndex);
+            ExistingTaskRecovery.Fingerprint(recovery,task,contract,binding,safetyDisable,ref recoveredEnabledAnchor);
     public ControlReceipt? Receipt(string name)
     {
         if(recovery is not null && name==recovery.Receipt.TrialId+".admin.registered")return recovery.Receipt;

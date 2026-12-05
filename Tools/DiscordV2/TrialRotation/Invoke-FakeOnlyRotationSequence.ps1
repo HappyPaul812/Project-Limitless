@@ -1,8 +1,9 @@
 #Requires -Version 7.5
+param([ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit='566d1667faf9c3a59b4e871ace0bbc19c05cd166')
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$false
 $pwsh='C:\Program Files\PowerShell\7\pwsh.exe'
-$source='566d1667faf9c3a59b4e871ace0bbc19c05cd166'
+$source=$SourceCommit
 $prep=Join-Path $PSScriptRoot '../RecoverySource20261128/DV2Fix20261128/TaskPrep'
 $rotation=Join-Path $PSScriptRoot 'Invoke-ProductionTrialRotation.ps1'
 $issuer=Join-Path $prep 'Issue-V2TaskOperationSidecars.ps1'
@@ -19,7 +20,7 @@ try {
     }
 }finally{$actor.Dispose()}
 $sources=@{
-    'Invoke-ProductionTrialRotation.ps1'='91841F8FEBA328C46EDC09A8BE7240E28B43FEF1FCBCCB32639F6974C90EB3F4'
+    'Invoke-ProductionTrialRotation.ps1'='79A7155593EC2C1F26FB2C079084ABFEF4FA4F0F3253EBCEBE00C39D59A27C2A'
     '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Issue-V2TaskOperationSidecars.ps1'='0F798AF63C3A4771488D6F1E92993C43A9C25DB4A6C5A9222F761B0498CEE24C'
     '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Invoke-V2TaskPrepared.ps1'='C8E867A9614BFA2DDDFBC97E68FE5293984973B503A6A031FB7AC538A88B2825'
     '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Test-V2ArchivedEvidenceWriteBoundary.ps1'='B27E2444D00B753CA9B9692481A8C41CADDEB5FC31AAED89F07F50D743FE8772'
