@@ -1,3 +1,9 @@
+## Discord V2 운영 최소 ACL PASS 및 신규 Trial PREPARE HOLD · 2026-12-05
+
+5328d205 실행 결과: 운영 최소 ACL 정확 적용 PASS, 실제 Worker 제한 SID 0, 6개 경로 제품 보호 검사 및 금지 권한 차단 PASS. Worker/Task 비활성·idle 확인. 적용 ACL은 유지. 이후 신규 Trial ID 465215de936144c89d2f318e2d732fd1 PREPARE에서 HOLD_ROTATION_HOLD_EVIDENCE_MISSING. 새 입력/시작 승인 발급 및 F 실행에 도달하지 않았고 활성 Trial은 e0e64d8903164cadb19d4b44434a5c05입니다.
+
+ProductionRotationStore.HashRotationHoldEvidence는 이전 Trial의 보호된 .admin.hold-*를 하나 이상 요구합니다. Supervisor AdminController가 예외를 던질 때 생성하는 기록입니다. 이전 실행은 관리자 0이고 이후 래퍼의 .final 대기에서 HOLD였으므로 이 실패 경로는 그 종류의 기록을 생성하지 않습니다. 보호된 시작 의도·인스턴스와 기존 소비 원장은 별개이며 보존합니다. 후속은 래퍼 단계의 실패를 기존 보호 증거와 연결하는 별도 계약을 검토합니다. .admin.hold 합성이나 검사 생략, ACL 재적용·제품 빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 최소 ACL 적용 승인 및 실제 Worker 검증 게이트 · 2026-12-05
 
 ccb118e9 이후 대표 ACL 최소 적용 승인. 운영 적용본에 ACL 적용 직후 실제 Worker 배치 토큰으로 6개 경로의 제품 HANDLE·경로·Descriptor·유효 권한 확인을 강제했습니다. 상위 변경 경로 파일/디렉터리 생성·쓰기·삭제·ACL/소유자 변경 불허, Code 생성 금지, Evidence 파일 생성 유지, Worker/Task 비활성 및 정확 ACL 재대조 뒤에만 신규 Trial 절차를 시작합니다. 실제 토큰 취득은 별도 일시 활성화 승인과 SecureString 입력으로 이루어지며 취득 즉시 비활성화합니다. Apply 중 검증 실패 시 기존 저널의 정확 원복을 시도하고 F를 실행하지 않습니다. 재시도 없음.
