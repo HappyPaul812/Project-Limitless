@@ -40,7 +40,8 @@ function Read-TrialRotationPlan($Store, [byte[]]$Raw, [byte[]]$Signature,
     }
     if ($plan.Next['TrialContract.json'] -ceq $plan.Prior['TrialContract.json']) { throw 'HOLD_ROTATION_PRIOR_REUSE' }
     $Store.AssertPreserved($plan.PriorId,$plan.Preserved)
-    [pscustomobject]@{Plan=$plan;Fixed=$fixed;New=$next;Deadline=$end;ReceiptSha=(Get-TrialRenewalSha $Raw)}
+    $writes=@($next|Where-Object {$_ -cnotin $fixed -or $plan.Prior[$_] -cne $plan.Next[$_]})
+    [pscustomobject]@{Plan=$plan;Fixed=$fixed;New=$next;Writes=$writes;Deadline=$end;ReceiptSha=(Get-TrialRenewalSha $Raw)}
 }
 
 function Invoke-TrialRotationCommit($Store,$Observed,[byte[]]$Raw,[byte[]]$Signature,
@@ -56,7 +57,7 @@ function Invoke-TrialRotationCommit($Store,$Observed,[byte[]]$Raw,[byte[]]$Signa
     $Store.AssertNewPathsAbsent($plan.NextId)
     $Store.Begin($plan.Prior['TrialContract.json'],$plan.NextId,$Raw,$Signature,$rotation.Deadline)
     try {
-        foreach ($name in $rotation.New) {
+        foreach ($name in $rotation.Writes) {
             if ((& $Clock) -ge $rotation.Deadline) { throw 'HOLD_ROTATION_WINDOW' }
             if ($name -cin $rotation.Fixed) {
                 $Store.Replace($name,$plan.Prior[$name],$plan.Next[$name],$rotation.Deadline)
@@ -81,4 +82,21 @@ function Invoke-TrialRotationCommit($Store,$Observed,[byte[]]$Raw,[byte[]]$Signa
         throw $primary
     }
     'TRIAL_ROTATION_COMMITTED_NO_TASK_EXECUTION'
+}
+
+function Read-CommittedHead($Store,$Adapter,[string]$Id,[Security.Cryptography.RSA]$Key,[string]$Pin,[DateTimeOffset]$Now) {
+    $raw=Read-TrialRenewalStream ($Store.ReadActiveRotationProof($Id,'plan.json')) 8192
+    $sig=Read-TrialRenewalStream ($Store.ReadActiveRotationProof($Id,'plan.sig')) 4096
+    $head=Read-TrialRotationPlan $Adapter $raw $sig $Key $Pin $Now -RecoveryRead
+    $marker=Read-TrialRenewalStream ($Store.ReadActiveRotationProof($Id,'commit')) 256
+    $lines=[Text.Encoding]::ASCII.GetString($marker).Split([char]10)
+    if($head.Plan.NextId -cne $Id -or $lines.Count -ne 3 -or $lines[0] -cne $head.ReceiptSha -or $lines[2] -cne ''){
+        throw 'HOLD_ROTATION_ACTIVE_HEAD_COMMIT'
+    }
+    $at=Read-TrialRenewalUtc $lines[1]
+    if($at -lt (Read-TrialRenewalUtc $head.Plan.IssuedUtc) -or $at -ge $head.Deadline -or $at -gt $Now){
+        throw 'HOLD_ROTATION_ACTIVE_HEAD_TIME'
+    }
+    $Adapter.Match($Id,$head.Plan.Next)
+    return $head
 }

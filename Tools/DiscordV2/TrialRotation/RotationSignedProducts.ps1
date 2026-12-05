@@ -1,13 +1,17 @@
 #Requires -Version 7.5
 
 # 승인된 후보 보호 경로, 서명 매니페스트와 실제 바이트를 같은 읽기 핸들로 묶습니다.
-function Read-RotationSignedProducts($Store,[string]$Source,[scriptblock]$CheckSignature) {
+function Read-RotationSignedProducts($Store,[string]$Source,[scriptblock]$CheckSignature,[switch]$SupervisorOnly) {
     if($Source -cnotmatch '^[a-f0-9]{40}$'){throw 'HOLD_ROTATION_PRODUCT_SOURCE'}
-    $manifest=Read-TrialRenewalJson (Read-TrialRenewalStream ($Store.ReadSignedRotationArtifact('ProductSigningManifest.json')))
-    $names=@('Supervisor.exe','Limitless.DeploymentAdmin.exe')
+    $open={param($name)
+        if($SupervisorOnly){$Store.ReadSignedSupervisorRotationArtifact($name)}
+        else{$Store.ReadSignedRotationArtifact($name)}
+    }
+    $manifest=Read-TrialRenewalJson (Read-TrialRenewalStream (& $open 'ProductSigningManifest.json'))
+    $names=if($SupervisorOnly){@('Supervisor.exe')}else{@('Supervisor.exe','Limitless.DeploymentAdmin.exe')}
     $rows=@($manifest.Results)
     if($manifest.Schema -cne 'LIMITLESS_DISCORD_V2_PRODUCT_SIGNING_MANIFEST_V1' -or
-        $manifest.SourceCommit -cne $Source -or $rows.Count -ne 2){throw 'HOLD_ROTATION_PRODUCT_MANIFEST'}
+        $manifest.SourceCommit -cne $Source -or $rows.Count -ne @($names).Count){throw 'HOLD_ROTATION_PRODUCT_MANIFEST'}
     $products=[ordered]@{}
     foreach($name in $names){
         $matching=@($rows|Where-Object {$_.Name -ceq $name})
@@ -20,7 +24,7 @@ function Read-RotationSignedProducts($Store,[string]$Source,[scriptblock]$CheckS
             $row.SignedBytes -le 0 -or $row.SignedBytes -gt 16777216){
             throw 'HOLD_ROTATION_PRODUCT_MANIFEST_ROW'
         }
-        $stream=$Store.ReadSignedRotationArtifact($name)
+        $stream=(& $open $name)
         try{
             if($stream.Length -ne $row.SignedBytes){throw 'HOLD_ROTATION_PRODUCT_LENGTH'}
             $bytes=[byte[]]::new([int]$stream.Length)
@@ -33,9 +37,12 @@ function Read-RotationSignedProducts($Store,[string]$Source,[scriptblock]$CheckS
     return $products
 }
 
-function Assert-RotationProductAuthenticode([string]$Name) {
+function Assert-RotationProductAuthenticode([string]$Name,[switch]$SupervisorOnly) {
     if($Name -cnotin @('Supervisor.exe','Limitless.DeploymentAdmin.exe')){throw 'HOLD_ROTATION_PRODUCT_NAME'}
-    $path=Join-Path 'C:\ProgramData\LimitlessDiscordV2RotationSigning20261205' $Name
+    if($SupervisorOnly -and $Name -cne 'Supervisor.exe'){throw 'HOLD_ROTATION_PRODUCT_NAME'}
+    $directory=if($SupervisorOnly){'C:\ProgramData\LimitlessDiscordV2SupervisorEnabledXmlSigning20261205'}
+        else{'C:\ProgramData\LimitlessDiscordV2RotationSigning20261205'}
+    $path=Join-Path $directory $Name
     $status=Get-AuthenticodeSignature -LiteralPath $path
     if($status.Status -ne 'Valid' -or !$status.SignerCertificate -or
         (Get-TrialRenewalSha $status.SignerCertificate.RawData) -cne '7dba5310d6ded0035595e5e7ab8b8b73422f2925b49c633426995c322940672c'){

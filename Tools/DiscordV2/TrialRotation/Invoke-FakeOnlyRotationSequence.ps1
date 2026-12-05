@@ -2,7 +2,7 @@
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$false
 $pwsh='C:\Program Files\PowerShell\7\pwsh.exe'
-$source='e2fa2fbcceb725698cf6cba6e555d11dd8391a3e'
+$source='566d1667faf9c3a59b4e871ace0bbc19c05cd166'
 $prep=Join-Path $PSScriptRoot '../RecoverySource20261128/DV2Fix20261128/TaskPrep'
 $rotation=Join-Path $PSScriptRoot 'Invoke-ProductionTrialRotation.ps1'
 $issuer=Join-Path $prep 'Issue-V2TaskOperationSidecars.ps1'
@@ -19,7 +19,7 @@ try {
     }
 }finally{$actor.Dispose()}
 $sources=@{
-    'Invoke-ProductionTrialRotation.ps1'='4799C6C8D2BB7225072754B64ED9625B071DA592053616A7566AE2EEB5F75D48'
+    'Invoke-ProductionTrialRotation.ps1'='4EAE7DD78180FC8CA9C6FC83B12950FF6DAFCEE10A29A3DCC74CB44879A75F9B'
     '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Issue-V2TaskOperationSidecars.ps1'='0F798AF63C3A4771488D6F1E92993C43A9C25DB4A6C5A9222F761B0498CEE24C'
     '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Invoke-V2TaskPrepared.ps1'='C8E867A9614BFA2DDDFBC97E68FE5293984973B503A6A031FB7AC538A88B2825'
     '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Test-V2ArchivedEvidenceWriteBoundary.ps1'='B27E2444D00B753CA9B9692481A8C41CADDEB5FC31AAED89F07F50D743FE8772'

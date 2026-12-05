@@ -14,7 +14,8 @@ public static partial class LimitlessTrialRenewal20261128
         const string RotationSigning = @"C:\ProgramData\LimitlessDiscordV2RotationSigning20261205";
         string rotationCase;
         string rotationId;
-        bool rotationRootsPinned, rotationSigningPinned;
+        bool rotationRootsPinned, rotationSigningPinned, supervisorSigningPinned;
+        const string SupervisorSigning = @"C:\ProgramData\LimitlessDiscordV2SupervisorEnabledXmlSigning20261205";
         SafeFileHandle rotationLease;
 
         static bool IsRotationId(string id) => Guid.TryParseExact(id,"N",out Guid parsed) &&
@@ -68,13 +69,31 @@ public static partial class LimitlessTrialRenewal20261128
             return OpenRead(Path.Combine(RotationSigning,name),0);
         }
 
-        static string LegacyApprovalFile(string alias)
+        public FileStream ReadSignedSupervisorRotationArtifact(string name)
         {
+            Check();
+            Need(name=="Supervisor.exe" || name=="ProductSigningManifest.json","HOLD_ROTATION_SIGNED_NAME");
+            if(!supervisorSigningPinned){ Add(SupervisorSigning,false);supervisorSigningPinned=true; }
+            return OpenRead(Path.Combine(SupervisorSigning,name),0);
+        }
+
+        public FileStream ReadActiveRotationProof(string id,string leaf)
+        {
+            Check();
+            Need(IsRotationId(id) && id!=TrialId && (leaf=="plan.json" || leaf=="plan.sig" || leaf=="commit"),
+                "HOLD_ROTATION_ACTIVE_PROOF_NAME");
+            return OpenRead(Path.Combine(Code,id+".TrialRotation."+leaf),0x120089);
+        }
+
+        static string PreservedApprovalFile(string trial,string alias)
+        {
+            Need(IsRotationId(trial),"HOLD_ROTATION_PRESERVED_TRIAL");
+            string window=trial==TrialId ? "FakeOnlyExecution.v2" : trial+".FakeOnlyExecution.v2";
             switch(alias)
             {
-                case "Approval": return TrialId+".start-once.approval.json";
-                case "Window": return "FakeOnlyExecution.v2.json";
-                case "Signature": return "FakeOnlyExecution.v2.sig";
+                case "Approval": return trial+".start-once.approval.json";
+                case "Window": return window+".json";
+                case "Signature": return window+".sig";
                 default: throw new InvalidOperationException("HOLD_ROTATION_PRESERVED_NAME");
             }
         }
@@ -82,7 +101,7 @@ public static partial class LimitlessTrialRenewal20261128
         bool legacyPendingPinned, rotationEvidencePinned;
         const string Evidence = Runtime + @"\Evidence";
 
-        public FileStream ReadPreservedRotationApproval(string alias,bool pending)
+        public FileStream ReadPreservedRotationApproval(string trial,string alias,bool pending)
         {
             Check();
             string path=Code;
@@ -91,7 +110,7 @@ public static partial class LimitlessTrialRenewal20261128
                 path=Path.Combine(Approvals,"PendingOperations");
                 if(!legacyPendingPinned){ Add(path,false); legacyPendingPinned=true; }
             }
-            return OpenRead(Path.Combine(path,LegacyApprovalFile(alias)),pending ? 0 : 0x120089);
+            return OpenRead(Path.Combine(path,PreservedApprovalFile(trial,alias)),pending ? 0 : 0x120089);
         }
 
         FileStream OpenRotationAdminEvidence(string name)
@@ -127,17 +146,22 @@ public static partial class LimitlessTrialRenewal20261128
             catch { handle.Dispose();throw; }
         }
 
-        public FileStream ReadRotationStartIntent()=>OpenRotationAdminEvidence(TrialId+".admin.start-intent");
-
-        public string HashRotationHoldEvidence()
+        public FileStream ReadRotationStartIntent(string trial)
         {
+            Need(IsRotationId(trial),"HOLD_ROTATION_PRESERVED_TRIAL");
+            return OpenRotationAdminEvidence(trial+".admin.start-intent");
+        }
+
+        public string HashRotationHoldEvidence(string trial)
+        {
+            Need(IsRotationId(trial),"HOLD_ROTATION_PRESERVED_TRIAL");
             Check();
             if(!rotationEvidencePinned){ Add(Evidence,false,0x1200ab); rotationEvidencePinned=true; }
             var hashes=new SortedDictionary<string,string>(StringComparer.Ordinal);
-            foreach(string path in Directory.EnumerateFiles(Evidence,TrialId+".admin.hold-*"))
+            foreach(string path in Directory.EnumerateFiles(Evidence,trial+".admin.hold-*"))
             {
                 string name=Path.GetFileName(path);
-                string prefix=TrialId+".admin.hold-";
+                string prefix=trial+".admin.hold-";
                 Need(name.StartsWith(prefix,StringComparison.Ordinal) && IsRotationId(name.Substring(prefix.Length)),
                     "HOLD_ROTATION_HOLD_FILE");
                 using(var file=OpenRotationAdminEvidence(name))

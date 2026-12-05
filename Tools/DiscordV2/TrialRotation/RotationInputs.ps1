@@ -40,7 +40,8 @@ function New-TrialRotationInputs($Prior,$OldRecovery,$Identity,$Preserved,$Prior
     $recovery=[ordered]@{}
     foreach($name in $OldRecovery.Keys){$recovery[$name]=$OldRecovery[$name]}
     $recovery.Profile='DISCORD_V2_EXISTING_TASK_RECOVERY_V2'
-    $recovery.PriorTrialId=$Prior.TrialId
+    # The existing Task action still points to the original registration across all rotations.
+    $recovery.PriorTrialId=if($OldRecovery.Contains('PriorTrialId')){$OldRecovery.PriorTrialId}else{$Prior.TrialId}
     $recovery.TrialId=$TrialId
     $recovery.NextTrialSha256=Get-TrialRenewalSha $contract
     $recovery.NextSupervisorSha256=$image

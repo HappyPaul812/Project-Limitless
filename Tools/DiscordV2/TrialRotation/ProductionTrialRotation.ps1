@@ -8,12 +8,12 @@ class ProductionTrialRotation {
     [System.Collections.IDictionary]$Plan
 
     [System.Collections.IDictionary] ReadPreserved([string]$id) {
-        if($id -cne 'deef7539de5b4efcb30e062f9b734342'){throw 'HOLD_ROTATION_CONSUMED_LEGACY_ID'}
+        if($id -cnotmatch '^(?!0{32}$)[a-f0-9]{32}$'){throw 'HOLD_ROTATION_CONSUMED_TRIAL_ID'}
         $approval=$null
         $hashes=[ordered]@{}
         foreach($leaf in 'Approval','Window','Signature'){
-            $pending=Read-TrialRenewalStream ($this.Native.ReadPreservedRotationApproval($leaf,$true)) 4096
-            $installed=Read-TrialRenewalStream ($this.Native.ReadPreservedRotationApproval($leaf,$false)) 4096
+            $pending=Read-TrialRenewalStream ($this.Native.ReadPreservedRotationApproval($id,$leaf,$true)) 4096
+            $installed=Read-TrialRenewalStream ($this.Native.ReadPreservedRotationApproval($id,$leaf,$false)) 4096
             $hashes["Pending$leaf"]=Get-TrialRenewalSha $pending
             $hashes["Installed$leaf"]=Get-TrialRenewalSha $installed
             if($leaf -ceq 'Approval'){$approval=Read-TrialRenewalJson $installed}
@@ -21,7 +21,7 @@ class ProductionTrialRotation {
         if($approval.TrialId -cne $id -or $approval.Operation -cne '--start-once' -or
             $approval.ApprovalId -cnotmatch '^(?!0{32}$)[a-f0-9]{32}$'){throw 'HOLD_ROTATION_PRIOR_APPROVAL'}
         $ledger=Read-TrialRenewalStream ($this.Native.ReadOriginalConsumption($approval.ApprovalId)) 512
-        $intent=Read-TrialRenewalStream ($this.Native.ReadRotationStartIntent()) 4096
+        $intent=Read-TrialRenewalStream ($this.Native.ReadRotationStartIntent($id)) 4096
         $record=Read-TrialRenewalJson $intent
         if([Text.Encoding]::UTF8.GetString($ledger) -cne ($approval.ApprovalId+"`n"+$hashes.InstalledWindow+"`n") -or
             $record.Status -cne 'START_CONSUMED' -or $record.TrialId -cne $id -or
@@ -30,7 +30,7 @@ class ProductionTrialRotation {
         }
         $hashes.StartConsumption=Get-TrialRenewalSha $ledger
         $hashes.StartIntent=Get-TrialRenewalSha $intent
-        $hashes.FailureEvidence=$this.Native.HashRotationHoldEvidence()
+        $hashes.FailureEvidence=$this.Native.HashRotationHoldEvidence($id)
         $hashes['Probe.exe']=Get-TrialRenewalSha (Read-TrialRenewalStream ($this.Native.ReadCode('Probe.exe')) 16777216)
         return $hashes
     }
@@ -81,7 +81,9 @@ class ProductionTrialRotation {
     [void] Begin([string]$priorSha,[string]$id,[byte[]]$raw,[byte[]]$signature,[DateTimeOffset]$deadline){
         $this.Native.BeginRotation($priorSha,$id,$raw,$signature,$deadline)
         foreach($name in $this.Plan.Next.Keys){
-            $this.Native.StageRotationFile($name,$this.Staged[$name],$this.Plan.Next[$name],$deadline)
+            if(!$this.Plan.Prior.Contains($name) -or $this.Plan.Prior[$name] -cne $this.Plan.Next[$name]){
+                $this.Native.StageRotationFile($name,$this.Staged[$name],$this.Plan.Next[$name],$deadline)
+            }
         }
     }
 
@@ -104,7 +106,9 @@ class ProductionTrialRotation {
         $names=@($plan.Next.Keys)
         [Array]::Reverse($names)
         foreach($name in $names){
-            $this.Native.RestoreRotationFile($name,[string]$plan.Prior[$name],$plan.Next[$name])
+            if(!$plan.Prior.Contains($name) -or $plan.Prior[$name] -cne $plan.Next[$name]){
+                $this.Native.RestoreRotationFile($name,[string]$plan.Prior[$name],$plan.Next[$name])
+            }
         }
         $this.Match($plan.NextId,$plan.Prior)
     }

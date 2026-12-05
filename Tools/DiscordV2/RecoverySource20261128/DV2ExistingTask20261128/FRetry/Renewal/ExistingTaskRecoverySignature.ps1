@@ -18,6 +18,9 @@ function Assert-ExistingTaskRecoverySignature {
     $bound=@('TrialId','PriorTrialSha256','NextTrialSha256','PriorSupervisorSha256','NextSupervisorSha256','ProbeSha256',
         'WorkerSid','TaskPath','CodeRoot','EvidenceRoot','TaskFingerprintSha256','RegisterIntentSha256','HoldEvidenceSha256',
         'PriorConsumptionSha256','PriorApprovalId','RegistrationDiagnosticSha256','RecoveryId','NextTrialExpiresUtc')
+    $v2=$Observed.Contains('PriorTrialId')
+    if($v2){$bound+=@('PriorTrialId')}
+    $profile=if($v2){'DISCORD_V2_EXISTING_TASK_RECOVERY_V2'}else{'DISCORD_V2_EXISTING_TASK_RECOVERY_V1'}
     $keys=@('Profile','IssuedUtc','ExpiresUtc')+$bound
     $doc=[Text.Json.JsonDocument]::Parse([ReadOnlyMemory[byte]]::new($Payload))
     try {
@@ -29,7 +32,7 @@ function Assert-ExistingTaskRecoverySignature {
                 throw 'HOLD_TASK_RECOVERY_FIELDS'
             }
         }
-        if($seen.Count -ne $keys.Count -or $r.GetProperty('Profile').GetString() -cne 'DISCORD_V2_EXISTING_TASK_RECOVERY_V1'){
+        if($seen.Count -ne $keys.Count -or $r.GetProperty('Profile').GetString() -cne $profile){
             throw 'HOLD_TASK_RECOVERY_FIELDS'
         }
         foreach($name in $bound){
@@ -40,6 +43,11 @@ function Assert-ExistingTaskRecoverySignature {
         $issued=[DateTimeOffset]::ParseExact($r.GetProperty('IssuedUtc').GetString(),'o',[Globalization.CultureInfo]::InvariantCulture)
         $expires=[DateTimeOffset]::ParseExact($r.GetProperty('ExpiresUtc').GetString(),'o',[Globalization.CultureInfo]::InvariantCulture)
         $trialEnd=[DateTimeOffset]::ParseExact($r.GetProperty('NextTrialExpiresUtc').GetString(),'o',[Globalization.CultureInfo]::InvariantCulture)
+        if($v2 -and ($issued.Offset -ne [TimeSpan]::Zero -or $expires.Offset -ne [TimeSpan]::Zero -or
+            $trialEnd.Offset -ne [TimeSpan]::Zero -or $r.GetProperty('PriorTrialId').GetString() -cnotmatch '^(?!0{32}$)[a-f0-9]{32}$' -or
+            $r.GetProperty('PriorTrialId').GetString() -ceq $r.GetProperty('TrialId').GetString())){
+            throw 'HOLD_TASK_RECOVERY_V2_ID_OR_UTC'
+        }
         if($issued -gt $Now -or $Now -ge $expires -or $expires -gt $trialEnd -or ($expires-$issued).TotalMinutes -gt 5){
             throw 'HOLD_TASK_RECOVERY_WINDOW'
         }
