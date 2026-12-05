@@ -30,6 +30,12 @@ Supervisor 단독 NativeAOT AMD64 PASS. 미서명 7,939,584 bytes, SHA-256 ebf6e
 
 NO_GO / MANUAL / EXECUTION_HOLD. F 성공 기준 전부 유지. 기존 ACL 및 소비 증거 보존.
 
+### Windows 격리 관리자 수렴 실측
+
+ActionWait 0/180ms에서 Disable COM 완료 8.3271/8.8894ms, 마지막 Running(4)/인스턴스 1 관측 종료 912.5911/1171.2028ms, 최초 Disabled(1)/인스턴스 0 관측 종료 943.7513/1201.4451ms. 둘 다 Converged=true, 잔여 프로세스 0 및 격리 Task 제거 확인. 시각 기준은 Disable 호출 시작입니다.
+
+격리의 Running 상태에는 인스턴스 1이 계속 표시됐습니다. 운영에서 예산이 적용된 조합은 Running/인스턴스 0이므로 이 결과만으로 같은 상태의 수렴 시간이나 운영 예산 확대를 정당화할 수 없습니다. 100ms 예산과 엄격 검증 유지. Worker 106은 별도 격리 관측으로 유지하며 운영 귀속은 미확정입니다. 제품 빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 신규 Trial F HOLD · 관리자 70 및 HANDLE 단계 90 · 2026-12-05
 
 44201a18 복구 후 새 Trial 07b4f67ccdeb43749f7207f6adc0416a, 인스턴스 영수증 ab497bd6-790c-410e-b0fc-83991f543247. COM Run 0/인스턴스 반환. 비활성 직후 State 4/인스턴스 0 조합이 초기 관측과 세 번의 재조회에 지속되어 관리자 70. 종료 후 Task/Worker 비활성, 인스턴스 및 제품 프로세스 0. 직전 시험의 관리자 0은 그 시험에 한정됩니다.
