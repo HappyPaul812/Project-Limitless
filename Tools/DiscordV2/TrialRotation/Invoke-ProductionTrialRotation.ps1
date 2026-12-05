@@ -1,7 +1,7 @@
 #Requires -Version 7.5
 param(
     [Parameter(Mandatory)][ValidatePattern('^(?!0{32}$)[a-f0-9]{32}$')][string]$TrialId,
-    [ValidateSet('Prepare','Review','Apply','Restore')][string]$Mode='Review',
+    [ValidateSet('Prepare','Review','Apply','Restore','RecordWrapperHold','AttestHistoricalWrapperHold')][string]$Mode='Review',
     [ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit
 )
 $ErrorActionPreference='Stop'
@@ -30,8 +30,8 @@ $inputs=@{
     'TrialRotationPolicy.ps1'='32998D0E5DB49C43B4B52F2CE3F777166244FA15ACDB2087DBE11D3575B9ACB8'
     'RotationSignedProducts.ps1'='9763C7D72A9BB2F79A1A1B04A528D281FC5D6CB0B8FF41B7EE9A205467FA7DF5'
     'RotationInputs.ps1'='D1AB7084D5F3BD5494D760BA232344E2F7C747C1A3E9D59584BF5D4568A7BC21'
-    'ProductionTrialRotation.ps1'='8B1B31079E8F73AAF91CAFE021AA2018B6E05F81A1D58E3347CB08494C8CCCCA'
-    'ProductionRotationStore.cs'='A2DBD5CEB2F6A3BC7EB88466FF73042A23FADD3BF008BA26A5901E8350997141'
+    'ProductionTrialRotation.ps1'='374DB6464F9DAB0DFCC4A992EDA0760FEBA9EBAEA553B61C73252C72A86CC985'
+    'ProductionRotationStore.cs'='CCC6A3BAA6D7279D41EF543195B4F57E20496F1D9905935BFFA14C3330C428EB'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/StoreBase.cs'='5AFBC264AE81007807DEF77FF495DB74B8C3C2ADF442DAAD183AA135E2041B3A'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/TrialRenewalStore.cs'='8B885F5AD62E5E46B4C51AC0F8F833363B52DFBDC6577F9F5D47F22B1A8BDA7C'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/ExistingTaskRecoverySignature.ps1'='78F20D1AA736DB595B260965C4147E725FADD239CBC16A7AB5787069F48DFF47'
@@ -100,11 +100,46 @@ try {
                 [ordered]@{WorkerSid=$b.Worker;TaskPath=$b.TaskPath;TaskArgumentSha=$plan.TaskArgumentSha
                     TaskFingerprintSha=$row[0].Substring('TASK_FINGERPRINT_SHA256='.Length)
                     WorkerDisabled=$b.WorkerDisabled;TaskDisabled=!$task.Enabled;Instances=$task.GetInstances(0).Count
+                    SchedulerLastTaskResult=[long]$task.LastTaskResult
                     UnresolvedProcessPaths=@($running|Where-Object {!$_.ExecutablePath}).Count
                     RemainingProductProcesses=@($running|Where-Object {
                         $_.ExecutablePath -ieq (Join-Path $b.CodeRoot 'Supervisor.exe') -or
                         $_.ExecutablePath -ieq (Join-Path $b.CodeRoot 'Probe.exe')
                     }).Count}
+            }
+            if($Mode -in @('RecordWrapperHold','AttestHistoricalWrapperHold')){
+                $currentRaw=Read-TrialRenewalStream ($store.ReadRotationActive($TrialId,'TrialContract.json')) 4096
+                $current=Read-TrialRenewalJson $currentRaw
+                if($current.TrialId -cne $TrialId){throw 'HOLD_WRAPPER_ACTIVE_TRIAL'}
+                $head=Read-CommittedHead $store $adapter $TrialId $key $pin ([DateTimeOffset]::UtcNow)
+                $plan=$head.Plan
+                $hashes=$adapter.ReadPreservedInputs($TrialId)
+                $record=$adapter.ReadWrapperBinding($TrialId,$hashes)
+                if($record.ContractSha -cne (Get-TrialRenewalSha $currentRaw) -or
+                    $record.Fingerprint -cne $plan.TaskFingerprintSha){throw 'HOLD_WRAPPER_ACTIVE_BINDING'}
+                $adapter.ReadBackTask($plan)
+                $snapshot=& $adapter.Observe
+                $record.Schema='LIMITLESS_V2_WRAPPER_HOLD_V1'
+                $record.Origin=if($Mode -eq 'RecordWrapperHold'){'AutomaticWrapper'}else{'OperatorAttestedHistorical'}
+                $record.Reason='HOLD_EXECUTION_DRAIN_OR_FINAL_EVIDENCE'
+                $record.ControllerExit=0
+                $record.SchedulerLastTaskResult=$snapshot.SchedulerLastTaskResult
+                $record.RecordedUtc=[DateTimeOffset]::UtcNow.ToString('o')
+                $expected=$adapter.ReadWrapperBinding($TrialId,$hashes)
+                Assert-WrapperHoldRecord $record $expected
+                if($Mode -eq 'AttestHistoricalWrapperHold'){
+                    if((Read-Host '실제 이전 출력에서 관리자 0 및 최종 증거 대기 HOLD를 확인하고 별도 승인 후 ATTEST-HISTORICAL-WRAPPER-HOLD 입력') -cne 'ATTEST-HISTORICAL-WRAPPER-HOLD'){
+                        throw 'HOLD_WRAPPER_ATTESTATION_APPROVAL'
+                    }
+                }
+                $adapter.ReadBackTask($plan)
+                $again=$adapter.ReadPreservedInputs($TrialId)
+                foreach($name in $hashes.Keys){if($hashes[$name] -cne $again[$name]){throw 'HOLD_WRAPPER_INPUT_CHANGED'}}
+                Assert-WrapperHoldRecord $record ($adapter.ReadWrapperBinding($TrialId,$again))
+                $store.WriteWrapperHold($TrialId,[Text.Encoding]::UTF8.GetBytes(($record | ConvertTo-Json -Compress)))
+                $null=$adapter.ReadPreserved($TrialId)
+                'PROTECTED_WRAPPER_HOLD_RECORDED'
+                return
             }
             if($Mode -eq 'Prepare'){
                 $registeredId='deef7539de5b4efcb30e062f9b734342'

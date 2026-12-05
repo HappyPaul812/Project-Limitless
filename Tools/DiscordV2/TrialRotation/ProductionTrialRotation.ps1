@@ -1,13 +1,41 @@
 #Requires -Version 7.5
 # Native owns path selection, protection and handle-based moves. This adapter binds the signed
 # bytes and independent Task observations to the shared transition policy.
+function Assert-WrapperHoldRecord($Record,[System.Collections.IDictionary]$Binding) {
+    Assert-TrialRenewalFields $Record (@($Binding.Keys)+@('Schema','Origin','Reason','ControllerExit','SchedulerLastTaskResult','RecordedUtc'))
+    if($Record.Schema -cne 'LIMITLESS_V2_WRAPPER_HOLD_V1' -or
+        $Record.Origin -cnotin @('AutomaticWrapper','OperatorAttestedHistorical') -or
+        $Record.Reason -cne 'HOLD_EXECUTION_DRAIN_OR_FINAL_EVIDENCE' -or
+        $Record.ControllerExit -isnot [long] -and $Record.ControllerExit -isnot [int] -or
+        $Record.ControllerExit -ne 0 -or
+        ($Record.SchedulerLastTaskResult -isnot [int] -and $Record.SchedulerLastTaskResult -isnot [long])){
+        throw 'HOLD_WRAPPER_RECORD_SHAPE'
+    }
+    if($Record.Origin -ceq 'OperatorAttestedHistorical' -and
+        ($Record.TrialId -cne 'e0e64d8903164cadb19d4b44434a5c05' -or
+         $Record.InstanceId -cne '7b0ff61d-edae-41c3-bb96-c9947d18d89b' -or
+         $Record.SchedulerLastTaskResult -ne 81)){throw 'HOLD_HISTORICAL_WRAPPER_SCOPE'}
+    foreach($name in $Binding.Keys){
+        if($Record[$name] -cne $Binding[$name]){throw 'HOLD_WRAPPER_RECORD_BINDING'}
+    }
+    if((Read-TrialRenewalUtc $Record.RecordedUtc) -gt [DateTimeOffset]::UtcNow){throw 'HOLD_WRAPPER_RECORD_TIME'}
+}
+
+function Get-RotationFailureEvidenceHash([string]$Legacy,[string]$Wrapper) {
+    if(!$Wrapper){
+        if(!$Legacy){throw 'HOLD_ROTATION_HOLD_EVIDENCE_MISSING'}
+        return $Legacy
+    }
+    Get-TrialRenewalSha ([Text.Encoding]::ASCII.GetBytes("WRAPPER_HOLD_V1`nADMIN=$Legacy`nWRAPPER=$Wrapper`n"))
+}
+
 class ProductionTrialRotation {
     [object]$Native
     [System.Collections.IDictionary]$Staged
     [scriptblock]$Observe
     [System.Collections.IDictionary]$Plan
 
-    [System.Collections.IDictionary] ReadPreserved([string]$id) {
+    [System.Collections.IDictionary] ReadPreservedInputs([string]$id) {
         if($id -cnotmatch '^(?!0{32}$)[a-f0-9]{32}$'){throw 'HOLD_ROTATION_CONSUMED_TRIAL_ID'}
         $approval=$null
         $hashes=[ordered]@{}
@@ -30,8 +58,37 @@ class ProductionTrialRotation {
         }
         $hashes.StartConsumption=Get-TrialRenewalSha $ledger
         $hashes.StartIntent=Get-TrialRenewalSha $intent
-        $hashes.FailureEvidence=$this.Native.HashRotationHoldEvidence($id)
         $hashes['Probe.exe']=Get-TrialRenewalSha (Read-TrialRenewalStream ($this.Native.ReadCode('Probe.exe')) 16777216)
+        return $hashes
+    }
+
+    [System.Collections.IDictionary] ReadWrapperBinding([string]$id,[System.Collections.IDictionary]$hashes) {
+        $intentRaw=Read-TrialRenewalStream ($this.Native.ReadRotationStartIntent($id)) 4096
+        $intent=Read-TrialRenewalJson $intentRaw
+        $instanceRaw=Read-TrialRenewalStream ($this.Native.ReadRotationInstance($id)) 4096
+        $instance=Read-TrialRenewalJson $instanceRaw
+        if((Get-TrialRenewalSha $intentRaw) -cne $hashes.StartIntent -or $instance.Status -cne 'INSTANCE_RETURNED' -or
+            $instance.TrialId -cne $id -or $instance.ContractSha -cne $intent.ContractSha -or
+            $instance.ApprovalId -cne $intent.ApprovalId -or $instance.Fingerprint -cne $intent.Fingerprint -or
+            $instance.Instance -cnotmatch '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' -or
+            [guid]$instance.Instance -eq [guid]::Empty){throw 'HOLD_WRAPPER_INSTANCE_BINDING'}
+        return [ordered]@{TrialId=$id;ContractSha=$intent.ContractSha;ApprovalId=$intent.ApprovalId;
+            InstanceId=$instance.Instance;Fingerprint=$intent.Fingerprint;StartIntentSha=$hashes.StartIntent;
+            InstanceSha=(Get-TrialRenewalSha $instanceRaw);ConsumptionSha=$hashes.StartConsumption;
+            ApprovalSha=$hashes.InstalledApproval;WindowSha=$hashes.InstalledWindow}
+    }
+
+    [System.Collections.IDictionary] ReadPreserved([string]$id) {
+        $hashes=$this.ReadPreservedInputs($id)
+        $wrapper=$this.Native.ReadWrapperHold($id)
+        $wrapperSha=''
+        if($null -ne $wrapper){
+            $raw=Read-TrialRenewalStream $wrapper 4096
+            Assert-WrapperHoldRecord (Read-TrialRenewalJson $raw) ($this.ReadWrapperBinding($id,$hashes))
+            $wrapperSha=Get-TrialRenewalSha $raw
+        }
+        $legacy=$this.Native.HashRotationHoldEvidence($id,($wrapperSha -ne ''))
+        $hashes.FailureEvidence=Get-RotationFailureEvidenceHash $legacy $wrapperSha
         return $hashes
     }
 

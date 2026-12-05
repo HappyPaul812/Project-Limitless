@@ -189,6 +189,7 @@ if (([DateTimeOffset]::UtcNow.AddSeconds(100)) -ge $expiry -or ([DateTimeOffset]
 }
 $startAttempted=$false
 $startError=$null
+$controllerExit=$null
 try {
     & $tool --install-operation --start-once
     if ($LASTEXITCODE -ne 0){throw 'HOLD_START_SIDECARS_NO_RETRY'}
@@ -240,6 +241,13 @@ try {
             if ($after.Enabled) {throw 'HOLD_TASK_DISABLE_READBACK'}
             'TASK_DISABLED_READBACK'
             "TASK_INSTANCES_READBACK=$($after.GetInstances(0).Count)"
+            if($UseExistingTaskRecovery -and $controllerExit -eq 0 -and
+                $startError -and $startError.Exception.Message -ceq 'HOLD_EXECUTION_DRAIN_OR_FINAL_EVIDENCE'){
+                $recorder=Join-Path $PSScriptRoot '../../../TrialRotation/Invoke-ProductionTrialRotation.ps1'
+                if((Get-FileHash -LiteralPath $recorder).Hash -cne '460F5385CD46D801C541FC4CDFA0860F50A7060FC5B5DA653EACF366351FF10C'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
+                & 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File $recorder -Mode RecordWrapperHold -TrialId $trial.TrialId
+                if($LASTEXITCODE -ne 0){throw 'HOLD_WRAPPER_RECORD_WRITE'}
+            }
         }
     } catch {
         if (!$startError) { throw }

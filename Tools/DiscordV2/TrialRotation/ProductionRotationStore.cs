@@ -152,7 +152,34 @@ public static partial class LimitlessTrialRenewal20261128
             return OpenRotationAdminEvidence(trial+".admin.start-intent");
         }
 
-        public string HashRotationHoldEvidence(string trial)
+        string WrapperHoldPath(string trial)
+        {
+            Need(IsRotationId(trial),"HOLD_ROTATION_PRESERVED_TRIAL");
+            return Path.Combine(Code,trial+".wrapper.hold.json");
+        }
+
+        public FileStream ReadRotationInstance(string trial)
+        {
+            Need(IsRotationId(trial),"HOLD_ROTATION_PRESERVED_TRIAL");
+            return OpenRotationAdminEvidence(trial+".admin.instance");
+        }
+
+        public FileStream ReadWrapperHold(string trial)
+        {
+            string path=WrapperHoldPath(trial);
+            if(!Exists(path))return null;
+            Need(!Exists(Path.Combine(Evidence,trial+".final")),"HOLD_ROTATION_UNEXPECTED_FINAL_EVIDENCE");
+            return OpenRead(path,0);
+        }
+
+        public void WriteWrapperHold(string trial,byte[] record)
+        {
+            string path=WrapperHoldPath(trial);
+            Need(!Exists(Path.Combine(Evidence,trial+".final")),"HOLD_ROTATION_UNEXPECTED_FINAL_EVIDENCE");
+            WriteNew(path,record,DateTimeOffset.UtcNow.AddSeconds(15),0,4096);
+        }
+
+        public string HashRotationHoldEvidence(string trial,bool hasValidatedWrapper)
         {
             Need(IsRotationId(trial),"HOLD_ROTATION_PRESERVED_TRIAL");
             Check();
@@ -167,7 +194,8 @@ public static partial class LimitlessTrialRenewal20261128
                 using(var file=OpenRotationAdminEvidence(name))
                     hashes.Add(name,Hash(file));
             }
-            Need(hashes.Count>0,"HOLD_ROTATION_HOLD_EVIDENCE_MISSING");
+            Need(hashes.Count>0 || hasValidatedWrapper,"HOLD_ROTATION_HOLD_EVIDENCE_MISSING");
+            if(hashes.Count==0)return "";
             var result=new StringBuilder();
             foreach(var entry in hashes) result.Append(entry.Key).Append(' ').Append(entry.Value).Append('\n');
             using(var text=new MemoryStream(Encoding.ASCII.GetBytes(result.ToString()),false))return Hash(text);

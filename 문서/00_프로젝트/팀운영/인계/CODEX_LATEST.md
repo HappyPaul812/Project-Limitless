@@ -1,3 +1,15 @@
+## Discord V2 래퍼 HOLD 증거 연계 및 재개 준비 · 2026-12-05
+
+cef1fb59 후속. 보호 Code 경로에 별도 .wrapper.hold.json을 CREATE_NEW·flush·검증으로 기록합니다. 관리자 .admin.hold-*와 구분하고, Trial/계약/승인 ID, 시작 의도·인스턴스·소비 원장·설치 승인/Window의 지문을 연계합니다. 보존 서명 계획에 래퍼와 관리자 증거의 별도 항목을 해시로 묶습니다. 관리자 증거만 있는 이전 계획의 해시는 그대로입니다. 기존 실패 증거의 생성·대체·삭제 없음.
+
+앞으로 관리자 0 뒤 래퍼 최종 증거/드레인 HOLD가 발생하고 Task·Worker가 안전하면 자동 보호 기록을 시도합니다. 과거 e0e64d89 기록은 정확 Trial/인스턴스·현재 Scheduler 81을 대조하고, 운영자가 직접 확인한 출력에 근거해 별도 OperatorAttestedHistorical 기록으로만 보존합니다. 실제 최초 로그를 재생성하지 않습니다. 누락·변조·원장/승인 재사용 거부, 새 서명 계획 수용(동일 Supervisor 교체 없음) 신규 표적 3 PASS. 스토어 및 관리자 진입점 컴파일/구문 확인.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Invoke-WorkerAncestorAclF.ps1' -Mode ResumeAfterWrapperHold
+~~~
+
+ATTEST-HISTORICAL-WRAPPER-HOLD는 이전 관리자 0 및 최종 증거 대기 HOLD를 확인한 운영자의 별도 확인입니다. 이후 PREPARE-NEW-FAKE-ONLY-TRIAL과 기존 독립 발급·전환·F 승인 프롬프트를 유지합니다. ACL 재적용 없이 현재 후보 SDDL과 Code/Evidence 보존을 확인하고 기존 서명 제품을 재사용합니다. 관리자 실행·새 증거 쓰기·F는 미수행. 운영 ACL/제품 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 운영 최소 ACL PASS 및 신규 Trial PREPARE HOLD · 2026-12-05
 
 5328d205 실행 결과: 운영 최소 ACL 정확 적용 PASS, 실제 Worker 제한 SID 0, 6개 경로 제품 보호 검사 및 금지 권한 차단 PASS. Worker/Task 비활성·idle 확인. 적용 ACL은 유지. 이후 신규 Trial ID 465215de936144c89d2f318e2d732fd1 PREPARE에서 HOLD_ROTATION_HOLD_EVIDENCE_MISSING. 새 입력/시작 승인 발급 및 F 실행에 도달하지 않았고 활성 Trial은 e0e64d8903164cadb19d4b44434a5c05입니다.
