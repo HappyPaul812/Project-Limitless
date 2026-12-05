@@ -26,7 +26,7 @@ internal static class TrialEntryGate
     internal static void Validate(byte[] raw,string sha,string mode,byte[] operationRaw,AdmissionBinding binding,
         Func<DateTimeOffset> now,Func<string,int,byte[]> trust,Action<TrialContract> verifyReadOnly,
         Func<AccountObservation> account,CancellationToken cancellation=default, CurrentFakeOnlyContract.ExecutionWindow? window=null,
-        Action<Step>? observe=null)
+        Action<Step>? observe=null,Action<NativeTrialPolicy.AccountFailure>? observeAccountFailure=null)
     {
         observe?.Invoke(Step.Contract);
         cancellation.ThrowIfCancellationRequested();
@@ -46,7 +46,13 @@ internal static class TrialEntryGate
         observe?.Invoke(Step.TrustAfterRead);
         FakeOnlyPolicy.Evidence(c,now(),trust,window:window);
         observe?.Invoke(Step.Authorize);
-        NativeTrialPolicy.Authorize(c,sha,mode,a,observed,now(),binding,window);
+        try{NativeTrialPolicy.Authorize(c,sha,mode,a,observed,now(),binding,window);}
+        catch(InvalidOperationException error) when(error.Message=="TRIAL_ACCOUNT_HOLD" && observeAccountFailure is not null)
+        {
+            if(NativeTrialPolicy.DiagnoseAccount(observed,c.Scope!.WorkerSid,c.ExpiresUtc) is { } failure)
+                observeAccountFailure(failure);
+            throw;
+        }
         cancellation.ThrowIfCancellationRequested();
     }
 }

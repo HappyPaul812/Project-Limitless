@@ -80,6 +80,33 @@ internal static partial class AdmissionTests
         return failed==0 && passed==1 ? 0 : 1;
     }
 
+    private static int AccountRuntimeStageDelta()
+    {
+        Test("final-account-predicates-identify-first-denial",()=>
+        {
+            var c=Candidate();
+            var f=Trusted(c);
+            var ok=f.Account();
+            foreach(var (account,code) in new[]{
+                (ok with{Sid="OTHER"},140),(ok with{Enabled=false,Locked=true},141),
+                (ok with{Locked=true},142),(ok with{ExpiresUtc=c.ExpiresUtc.AddTicks(-1)},143),
+                (ok with{BatchKnown=false,BatchAllowed=false},144),(ok with{BatchAllowed=false},145)})
+            {
+                NativeTrialPolicy.AccountFailure? actual=null;
+                var raw=Raw(c);
+                Reject(()=>TrialEntryGate.Validate(raw,Hash(raw),"--supervise",
+                    JsonSerializer.SerializeToUtf8Bytes(Grant(c),ApprovalJson.Default.OperationApproval),Binding,
+                    ()=>f.Now,f.IsolationEvidence,_=>{},()=>account,observeAccountFailure:failure=>actual=failure),
+                    "TRIAL_ACCOUNT_HOLD");
+                Check(actual is { } failed && (int)ReleaseAdmission.EntryAccountFinalStage(failed)==code);
+            }
+        });
+        Test("account-read-phases-have-distinct-exits",()=>
+            Check(Enum.GetValues<AccountNative.ReadStep>().Select(step=>(int)ReleaseAdmission.EntryAccountReadStage(step))
+                .SequenceEqual(Enumerable.Range(130,9))));
+        return failed==0 && passed==2 ? 0 : 1;
+    }
+
     private static void ValidateEntry(TrialContract c,FakeBackend f,OperationApproval grant)
         =>TrialEntryGate.Validate(Raw(c),Hash(Raw(c)),"--supervise",JsonSerializer.SerializeToUtf8Bytes(grant,ApprovalJson.Default.OperationApproval),Binding,
             ()=>f.Now,f.IsolationEvidence,x=>f.Preflight(x,false),f.Account);

@@ -1,6 +1,12 @@
 #Requires -Version 7.5
-param([switch]$CompileOnly,[switch]$VerifyApplied)
+param([switch]$CompileOnly,[switch]$VerifyApplied,[switch]$AccountReadOnly)
 $ErrorActionPreference='Stop'
+if($AccountReadOnly -and $VerifyApplied){throw 'HOLD_WORKER_DIAGNOSTIC_MODE'}
+if($AccountReadOnly){
+    $reader=Join-Path $PSScriptRoot 'WorkerAccountReadDiagnostic.ps1'
+    if((Get-FileHash -LiteralPath $reader).Hash -cne '39B6E1019D4B1736A62B70B414A868EFB6B18166538E281AB04B338C0A38B18D'){throw 'HOLD_WORKER_ACCOUNT_READER_PIN'}
+    . $reader
+}
 . (Join-Path $PSScriptRoot 'WorkerAncestorFullPolicy.ps1')
 Add-Type -TypeDefinition @"
 using System;
@@ -77,7 +83,8 @@ function Confirm-DisabledTask{
 }
 Confirm-DisabledTask
 if($worker.Enabled){throw 'HOLD_TEST_WORKER_NOT_DISABLED'}
-if((Read-Host 'Worker 일시 활성화·배치 토큰 조회·비활성 복귀 별도 승인 후 CHECK-WORKER-PATH-TOKEN 입력') -cne 'CHECK-WORKER-PATH-TOKEN'){
+$confirmation=if($AccountReadOnly){'CHECK-WORKER-ACCOUNT-91'}else{'CHECK-WORKER-PATH-TOKEN'}
+if((Read-Host "Worker 일시 활성화·배치 토큰 조회·비활성 복귀 별도 승인 후 $confirmation 입력") -cne $confirmation){
     throw 'HOLD_WORKER_PATH_TOKEN_APPROVAL'
 }
 
@@ -95,12 +102,17 @@ $token=$null
 $activationAttempted=$false
 try{
     if(!$password -or $password.Length -eq 0){throw 'HOLD_EMPTY_PASSWORD'}
-    if(!$VerifyApplied){New-FixtureDirectory $fixture 0x1200A9}
+    if(!$VerifyApplied -and !$AccountReadOnly){New-FixtureDirectory $fixture 0x1200A9}
     Confirm-DisabledTask
     if((Get-LocalUser -SID $sid).Enabled){throw 'HOLD_WORKER_STATE_CHANGED'}
     $activationAttempted=$true
     Enable-LocalUser -SID $sid
     $token=[WorkerBatchPathToken]::Acquire($worker.Name,$password)
+    if($AccountReadOnly){
+        $null=[WorkerBatchPathToken]::RestrictingSidCount($token,$sid.Value)
+        [WorkerAccountReadDiagnostic]::Probe($token,$sid.Value) | ConvertTo-Json -Compress
+        return
+    }
     Disable-LocalUser -SID $sid
     if((Get-LocalUser -SID $sid).Enabled){throw 'HOLD_WORKER_DISABLE_READBACK'}
     $count=[WorkerBatchPathToken]::RestrictingSidCount($token,$sid.Value)

@@ -2,6 +2,8 @@
 // ID를 아는 것만으로 실행 권리가 생기지 않습니다. 보호된 계약/신뢰/동작 승인 검증이 모두 필요합니다.
 internal static class NativeTrialPolicy
 {
+    internal enum AccountFailure { Sid, DisabledOrPasswordExpired, Locked, Expiry, BatchUnknown, BatchDenied }
+
     internal static bool IsTrialId(string value)
         => Guid.TryParseExact(value,"N",out var id) && id != Guid.Empty && id.ToString("N") == value;
 
@@ -58,6 +60,14 @@ internal static class NativeTrialPolicy
     internal static bool AccountAllowed(AccountObservation account, DateTimeOffset trialExpiry)
         => account.Enabled && !account.Locked && account.ExpiresUtc >= trialExpiry
             && account.BatchKnown && account.BatchAllowed;
+
+    internal static AccountFailure? DiagnoseAccount(AccountObservation account,string expectedSid,DateTimeOffset expiry)
+        => account.Sid!=expectedSid ? AccountFailure.Sid :
+            !account.Enabled ? AccountFailure.DisabledOrPasswordExpired :
+            account.Locked ? AccountFailure.Locked :
+            account.ExpiresUtc<expiry ? AccountFailure.Expiry :
+            !account.BatchKnown ? AccountFailure.BatchUnknown :
+            !account.BatchAllowed ? AccountFailure.BatchDenied : null;
 
     internal static void AuthorizeThen(TrialContract c, string sha, string mode, OperationApproval approval,
         AccountObservation account, DateTimeOffset now, AdmissionBinding binding, Action action)

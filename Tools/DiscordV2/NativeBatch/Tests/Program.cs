@@ -35,6 +35,7 @@ internal static partial class AdmissionTests
         if(args is ["--disable-settle-delta"])return DisableSettleDelta();
         if(args is ["--prevention-profile-delta"])return PreventionProfileDelta();
         if(args is ["--entry-stage-delta"])return EntryStageDelta();
+        if(args is ["--account-runtime-stage-delta"])return AccountRuntimeStageDelta();
         if(args is ["--handle-identity-windows"])return HandleConvergenceDelta(windowsOnly:true);
         if(args is ["--handle-address-free-comparison"])return HandleAddressFreeComparison();
         if(args is ["--post-run-diagnostic-delta"])return PostRunDiagnosticDelta();

@@ -38,7 +38,12 @@ internal sealed class ReleaseAdmission : IDisposable
         CensusTokenMissing=113, CensusTokenDuplicate=114, CensusTokenObjectZero=115,
         EntryContract=116, EntryApproval=117, EntryTrust=118, EntryImages=119,
         EntryWindowOrScope=120, EntryAccount=121, EntryTrustRecheck=122, EntryAuthorize=123,
-        EntryAccountAccessDenied=124
+        EntryAccountAccessDenied=124,
+        EntryReadSid=130, EntryReadUser=131, EntryReadLocalGroups=132, EntryReadGlobalGroups=133,
+        EntryReadPrivilegedGroups=134, EntryReadLsaPolicy=135, EntryReadBatchAllow=136,
+        EntryReadBatchDeny=137, EntryReadBatchEvaluation=138,
+        EntryFinalSid=140, EntryFinalDisabled=141, EntryFinalLocked=142,
+        EntryFinalExpiry=143, EntryFinalBatchUnknown=144, EntryFinalBatchDenied=145
     }
 
     internal static ReleaseAdmission Acquire(string contractPath,string contractSha,Action<Stage> report)
@@ -120,14 +125,19 @@ internal sealed class ReleaseAdmission : IDisposable
                 RequireProductWindow();
                 CheckScope(null);
             },()=> {
-                try{return AccountNative.Read(DateTimeOffset.UtcNow,false);}
+                AccountNative.ReadStep? accountStep=null;
+                try{return AccountNative.Read(DateTimeOffset.UtcNow,false,diagnose ? step=>{
+                    accountStep=step;
+                    report(EntryAccountReadStage(step));
+                } : null);}
                 catch(System.ComponentModel.Win32Exception error) when(diagnose)
                 {
-                    if(error.NativeErrorCode==5)report(Stage.EntryAccountAccessDenied);
-                    WriteHandleDiagnostic($"WORKER_ENTRY_ACCOUNT_WIN32_{error.NativeErrorCode}");
+                    if(accountStep is null && error.NativeErrorCode==5)report(Stage.EntryAccountAccessDenied);
+                    WriteHandleDiagnostic($"WORKER_ENTRY_ACCOUNT_{accountStep}_WIN32_{error.NativeErrorCode}");
                     throw;
                 }
-            },window:executionWindow,observe:diagnose ? step=>report(EntryFailureStage(step)) : null);
+            },window:executionWindow,observe:diagnose ? step=>report(EntryFailureStage(step)) : null,
+            observeAccountFailure:diagnose ? failure=>report(EntryAccountFinalStage(failure)) : null);
         // 읽기 HANDLE만 복제하여 외부 위험 HANDLE을 먼저 검사합니다. 아직 DACL/영구 기록은 바꾸지 않습니다.
         process=DuplicateForCensus(Native.GetCurrentProcess(),Stage.DuplicateProcess,Stage.DuplicateProcessDenied,report);
         thread=DuplicateForCensus(Native.GetCurrentThread(),Stage.DuplicateThread,Stage.DuplicateThreadDenied,report);
@@ -192,6 +202,31 @@ internal sealed class ReleaseAdmission : IDisposable
         TrialEntryGate.Step.TrustAfterRead => Stage.EntryTrustRecheck,
         TrialEntryGate.Step.Authorize => Stage.EntryAuthorize,
         _ => Stage.EntryPolicy
+    };
+
+    internal static Stage EntryAccountReadStage(AccountNative.ReadStep step) => step switch
+    {
+        AccountNative.ReadStep.Sid => Stage.EntryReadSid,
+        AccountNative.ReadStep.User => Stage.EntryReadUser,
+        AccountNative.ReadStep.LocalGroups => Stage.EntryReadLocalGroups,
+        AccountNative.ReadStep.GlobalGroups => Stage.EntryReadGlobalGroups,
+        AccountNative.ReadStep.PrivilegedGroups => Stage.EntryReadPrivilegedGroups,
+        AccountNative.ReadStep.LsaPolicy => Stage.EntryReadLsaPolicy,
+        AccountNative.ReadStep.BatchAllow => Stage.EntryReadBatchAllow,
+        AccountNative.ReadStep.BatchDeny => Stage.EntryReadBatchDeny,
+        AccountNative.ReadStep.BatchEvaluation => Stage.EntryReadBatchEvaluation,
+        _ => Stage.EntryAccount
+    };
+
+    internal static Stage EntryAccountFinalStage(NativeTrialPolicy.AccountFailure failure) => failure switch
+    {
+        NativeTrialPolicy.AccountFailure.Sid => Stage.EntryFinalSid,
+        NativeTrialPolicy.AccountFailure.DisabledOrPasswordExpired => Stage.EntryFinalDisabled,
+        NativeTrialPolicy.AccountFailure.Locked => Stage.EntryFinalLocked,
+        NativeTrialPolicy.AccountFailure.Expiry => Stage.EntryFinalExpiry,
+        NativeTrialPolicy.AccountFailure.BatchUnknown => Stage.EntryFinalBatchUnknown,
+        NativeTrialPolicy.AccountFailure.BatchDenied => Stage.EntryFinalBatchDenied,
+        _ => Stage.EntryAuthorize
     };
 
     private static nint DuplicateForCensus(nint source,Stage stage,Stage denied,Action<Stage> report)

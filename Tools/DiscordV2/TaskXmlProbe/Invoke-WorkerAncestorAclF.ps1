@@ -85,7 +85,7 @@ function Confirm-AppliedWorker($State){
     Assert-SafeIdle
     Assert-Applied $State
     $check=Join-Path $PSScriptRoot 'Test-ActualWorkerPathContract.ps1'
-    if((Get-FileHash -LiteralPath $check).Hash -cne '6D5D94AD3AD57A29E89410BD2E24404C1A94A8B1CB5FA806FFB7D5DEDFCB2C64'){throw 'HOLD_APPLIED_WORKER_CHECK_PIN'}
+    if((Get-FileHash -LiteralPath $check).Hash -cne '2A7023C7DF73CC924D90C98C834196DFBD5736234EB8D6A0FC801170AF9FD15E'){throw 'HOLD_APPLIED_WORKER_CHECK_PIN'}
     & 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File $check -VerifyApplied
     if($LASTEXITCODE -ne 0){throw "HOLD_APPLIED_WORKER_VERIFICATION_$LASTEXITCODE"}
     Assert-SafeIdle
@@ -144,7 +144,7 @@ if($Mode -eq 'ResumeAfterWrapperHold'){
     $state=Read-Journal
     Assert-Applied $state
     $recorder=Join-Path $PSScriptRoot '../TrialRotation/Invoke-ProductionTrialRotation.ps1'
-    if((Get-FileHash -LiteralPath $recorder).Hash -cne 'A921FB4AC58EF1D17969CF17BABA02426D6F04B3C8BFA2622DD3ECAD8CD06DA5'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
+    if((Get-FileHash -LiteralPath $recorder).Hash -cne '4B0CCC81FA502D5A4F8BF6915D0886802D5384045CA77B0D215ACF41C0B394B0'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
     & 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File $recorder -Mode AttestHistoricalWrapperHold -TrialId $expectedPrior
     if($LASTEXITCODE -ne 0){throw 'HOLD_WRAPPER_ATTESTATION'}
     Invoke-NewTrial $state

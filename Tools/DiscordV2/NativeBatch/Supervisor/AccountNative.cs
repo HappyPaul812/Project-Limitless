@@ -6,6 +6,8 @@ using System.Text;
 // 로컬 계정과 이미 존재하는 권리만 조회합니다. 계정/암호/그룹/LSA 변경 API는 없습니다.
 internal static class AccountNative
 {
+    internal enum ReadStep { Sid, User, LocalGroups, GlobalGroups, PrivilegedGroups, LsaPolicy, BatchAllow, BatchDeny, BatchEvaluation }
+
     [StructLayout(LayoutKind.Sequential)] internal struct User4
     {
         internal nint Name,Password;internal uint PasswordAge,Privilege;internal nint Home,Comment;internal uint Flags;internal nint Script;internal uint AuthFlags;
@@ -29,11 +31,13 @@ internal static class AccountNative
     private static void Net(uint error){if(error!=0)throw new Win32Exception((int)error);}
     private static void Lsa(uint error){if(error!=0)throw new Win32Exception((int)LsaNtStatusToWinError(error));}
     private static byte[] SidBytes(string text){var sid=new SecurityIdentifier(text);byte[] bytes=new byte[sid.BinaryLength];sid.GetBinaryForm(bytes,0);return bytes;}
-    internal static AccountObservation Read(DateTimeOffset now,bool requireDirectBatch)
+    internal static AccountObservation Read(DateTimeOffset now,bool requireDirectBatch,Action<ReadStep>? observe=null)
     {
+        observe?.Invoke(ReadStep.Sid);
         var name=new StringBuilder(256);var domain=new StringBuilder(256);uint nc=256,dc=256;
         AdmissionWindows.Check(LookupAccountSidW(null,SidBytes(Native.Worker),name,ref nc,domain,ref dc,out int use));
         AdmissionPolicy.Require(use==1 && domain.ToString().Equals(Environment.MachineName,StringComparison.OrdinalIgnoreCase),"ACCOUNT_NOT_LOCAL_USER");
+        observe?.Invoke(ReadStep.User);
         Net(NetUserGetInfo(null,name.ToString(),4,out nint info));
         User4 user;
         try{user=Marshal.PtrToStructure<User4>(info);AdmissionPolicy.Require(user.Sid!=0 && new SecurityIdentifier(user.Sid).Value==Native.Worker,"ACCOUNT_SID_MISMATCH");}
@@ -41,6 +45,7 @@ internal static class AccountNative
         var groups=new HashSet<string>(StringComparer.Ordinal){Native.Worker,"S-1-1-0","S-1-5-11","S-1-5-3","S-1-5-113"};
         void AddGroups(bool local)
         {
+            observe?.Invoke(local?ReadStep.LocalGroups:ReadStep.GlobalGroups);
             uint status;uint count,total;nint buffer;
             if(local)status=NetUserGetLocalGroups(null,name.ToString(),0,1,out buffer,uint.MaxValue,out count,out total);
             else status=NetUserGetGroups(null,name.ToString(),0,out buffer,uint.MaxValue,out count,out total);
@@ -60,11 +65,17 @@ internal static class AccountNative
             finally{if(buffer!=0)NetApiBufferFree(buffer);}
         }
         AddGroups(true);AddGroups(false);
+        observe?.Invoke(ReadStep.PrivilegedGroups);
         AdmissionPolicy.Require(!groups.Overlaps(new[]{"S-1-5-32-544","S-1-5-32-547","S-1-5-32-548","S-1-5-32-549","S-1-5-32-550","S-1-5-32-551"}),"ACCOUNT_PRIVILEGED_GROUP");
+        observe?.Invoke(ReadStep.LsaPolicy);
         var attributes=new ObjectAttributes{Length=(uint)Marshal.SizeOf<ObjectAttributes>()};Lsa(LsaOpenPolicy(0,ref attributes,0x801,out nint policy));
         try
         {
-            var allow=Rights(policy,"SeBatchLogonRight");var deny=Rights(policy,"SeDenyBatchLogonRight");
+            observe?.Invoke(ReadStep.BatchAllow);
+            var allow=Rights(policy,"SeBatchLogonRight");
+            observe?.Invoke(ReadStep.BatchDeny);
+            var deny=Rights(policy,"SeDenyBatchLogonRight");
+            observe?.Invoke(ReadStep.BatchEvaluation);
             var batch=Batch(groups,allow,deny,KnownNonMember);
             // Password 등록이 간접권리를 직접권리로 바꾸는 경로를 허용하지 않습니다.
             if(requireDirectBatch)AdmissionPolicy.Require(allow.Contains(Native.Worker),"DIRECT_BATCH_REQUIRED_NO_GRANT");

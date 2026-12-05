@@ -15,7 +15,7 @@ public static partial class LimitlessTrialRenewal20261128
         string rotationCase;
         string rotationId;
         bool rotationRootsPinned, rotationSigningPinned, supervisorSigningPinned;
-        const string SupervisorSigning = @"C:\ProgramData\LimitlessDiscordV2SupervisorPreventionV1Signing20261205";
+        const string SupervisorSigning = @"C:\ProgramData\LimitlessDiscordV2SupervisorWorkerEntrySigning20261205";
         SafeFileHandle rotationLease;
 
         static bool IsRotationId(string id) => Guid.TryParseExact(id,"N",out Guid parsed) &&
