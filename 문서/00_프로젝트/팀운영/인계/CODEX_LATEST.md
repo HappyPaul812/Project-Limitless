@@ -1,3 +1,9 @@
+## Discord V2 신규 TrialId 제품 두 종 서명 PASS · 2026-12-05
+
+제품 e2fa2fbc Supervisor·DeploymentAdmin 보호 서명 각각 1회 및 즉시 검증 PASS. 운영 Trial 입력 발급·교체·F 일괄 패키지 미완료. 실제 운영 교체·발급·F 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[서명 결과](../../Discord_V2_NativeAOT_Rotation_Candidates_20261205.md)
+
 ## Discord V2 상승 관리자 격리 PASS 및 NativeAOT 후보 · 2026-12-05
 
 상승 ACL 실제 NTFS 4 PASS, 소스 e2fa2fbcceb725698cf6cba6e555d11dd8391a3e. Supervisor·DeploymentAdmin만 미서명 NativeAOT 후보 제작, PE32+ AMD64와 SHA 검증. 보호 일괄 서명 명령 준비, 운영 Trial 입력 발급 및 교체·F 명령 패키지 미완료. 실제 서명 및 운영 변경 0. NO_GO / MANUAL / EXECUTION_HOLD.
