@@ -1,3 +1,9 @@
+## Discord V2 보호 전환 PASS 및 실제 F HOLD · 2026-12-05
+
+제품 e2fa2fbc, 실행 패키지 75464a9b. 신규 Trial·보호 전환·시작 승인 설치 PASS. F 컨트롤러 70, COM Run 표식과 인스턴스·최종 Evidence 없음. 독립 복귀 후 Worker·Task 비활성, 인스턴스·잔류 0. 원인 UNKNOWN, 사용된 승인·증거 보존. 다음은 COM 이전 공통 검증의 격리 진단입니다. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[관리자 출력 및 초기 분석](Discord_V2_F_Actual_Hold_20261205.md)
+
 ## Discord V2 보호 전환·FAKE_ONLY 단발 명령 준비 · 2026-12-05
 
 운영 스크립트 75464a9bc91d3af334da9d82daa6d1f665135527. 신규 서명 Trial 입력 발급, 전환 Review·Apply, 단발 시작 승인 및 F를 한 관리자 명령에 연결했습니다. 입력/순서 격리 표적 PASS. 네 단계 별도 승인 필요. 실제 발급·교체·F 실행 0. NO_GO / MANUAL / EXECUTION_HOLD.
