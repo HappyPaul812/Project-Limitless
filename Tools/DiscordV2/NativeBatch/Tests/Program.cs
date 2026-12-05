@@ -127,6 +127,32 @@ internal static partial class AdmissionTests
         });
         Test("admin-unapproved-or-expired-operation",()=>{var f=new FakeBackend{GrantApproved=false};Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);f.GrantApproved=true;f.GrantExpiry=Now;Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);});
         Test("admin-unknown-batch-and-expiry",()=>{var f=new FakeBackend();f.AccountState=f.AccountState with{BatchKnown=false};Reject(()=>Execute(f,"--register-only"));f.AccountState=f.AccountState with{BatchKnown=true,ExpiresUtc=Now};Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);});
+        Test("b2-signed-policy-evidence",()=>{
+            using var key=System.Security.Cryptography.RSA.Create(2048);
+            string pin=ProtectedDeployment.Hash(key.ExportSubjectPublicKeyInfo());
+            string sha=new('a',64);
+            var binding=new CurrentFakeOnlyContract.BatchEvidenceBinding(new string('f',32),
+                sha,sha,sha,Binding.WorkerSid,sha,sha,sha);
+            DateTimeOffset utc=Now.ToUniversalTime();
+            var proof=new CurrentFakeOnlyContract.BatchEvidence(binding,sha,utc,utc.AddSeconds(20));
+            byte[] raw=proof.Encode();
+            byte[] Sign(byte[] data)=>key.SignData(data,System.Security.Cryptography.HashAlgorithmName.SHA256,
+                System.Security.Cryptography.RSASignaturePadding.Pss);
+            byte[] signature=Sign(raw);
+            void Verify(byte[] data,byte[] sig,DateTimeOffset at,CurrentFakeOnlyContract.BatchEvidenceBinding expected)
+                =>Check(CurrentFakeOnlyContract.BatchEvidence.Verify(data,sig,key,pin,expected,at,
+                    Now.AddSeconds(-1),Now.AddSeconds(30))==proof);
+            Verify(raw,signature,Now,binding);
+            Reject(()=>Verify(raw,signature,proof.ExpiresUtc,binding));
+            Reject(()=>Verify(raw,signature,Now.AddTicks(-1),binding));
+            Reject(()=>Verify(raw,signature,Now,binding with {TrialId=new string('e',32)}));
+            Reject(()=>Verify(raw,signature,Now,binding with {ApprovalSha=new string('b',64)}));
+            Reject(()=>Verify([],signature,Now,binding));
+            byte[] altered=(byte[])raw.Clone();
+            altered[0]=(byte)'X';
+            Reject(()=>Verify(altered,signature,Now,binding));
+            Reject(()=>Verify(altered,Sign(altered),Now,binding));
+        });
         Test("b2-batch-policy-hash",()=>{
             string worker=Binding.WorkerSid;
             string hash=AccountNative.BatchPolicyHash([worker,"S-1-5-3"],[worker],[]);

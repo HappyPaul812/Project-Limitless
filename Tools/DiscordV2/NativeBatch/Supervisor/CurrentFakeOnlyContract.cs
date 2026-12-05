@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text.Json;
+using System.Globalization;
+using System.Text;
 
 // 새 제품 계약을 검증해도 기존 실행 정책이나 개별 작업 승인까지 통과한 것은 아닙니다.
 internal static class CurrentFakeOnlyContract
@@ -11,6 +13,56 @@ internal static class CurrentFakeOnlyContract
     internal const string Tool = Root + @"\Control\DeploymentTool\Limitless.DeploymentAdmin.exe";
     internal const string Approvals = Root + @"\Control\Approvals";
     internal const string Signer = "2a6d0a7d31e7642df209b6cbe12fa628500663f540eb6bd557cac2aca2d31f7c";
+
+    // B2 증거가 참조하는 승인 입력은 각각 기존 검증을 통과한 바이트의 지문입니다.
+    internal sealed record BatchEvidenceBinding(string TrialId, string TrialSha, string ApprovalSha,
+        string WindowSha, string WorkerSid, string TaskFingerprint, string SupervisorSha, string ProbeSha);
+
+    internal sealed record BatchEvidence(BatchEvidenceBinding Binding, string PolicySha,
+        DateTimeOffset ObservedUtc, DateTimeOffset ExpiresUtc)
+    {
+        private const string Profile = "DISCORD_V2_FAKE_ONLY_BATCH_EVIDENCE_B2";
+
+        internal byte[] Encode()
+        {
+            string[] fields = [Profile, Binding.TrialId, Binding.TrialSha,
+                Binding.ApprovalSha, Binding.WindowSha, Binding.WorkerSid, Binding.TaskFingerprint,
+                Binding.SupervisorSha, Binding.ProbeSha, PolicySha,
+                ObservedUtc.ToString("O", CultureInfo.InvariantCulture),
+                ExpiresUtc.ToString("O", CultureInfo.InvariantCulture)];
+            AdmissionPolicy.Require(fields.All(field => field.Length > 0 && field.All(c => c is >= '!' and <= '~')),
+                "B2_EVIDENCE_FIELDS");
+            return Encoding.ASCII.GetBytes(string.Join('\n', fields) + "\n");
+        }
+
+        internal static BatchEvidence Verify(byte[] raw, byte[] signature, RSA signer, string signerPin,
+            BatchEvidenceBinding expected, DateTimeOffset now, DateTimeOffset windowStarts, DateTimeOffset windowExpires)
+        {
+            AdmissionPolicy.Require(raw.Length is > 0 and <= 4096 && signature.Length is > 0 and <= 4096 &&
+                ProtectedDeployment.Hash(signer.ExportSubjectPublicKeyInfo()) == signerPin &&
+                signer.VerifyData(raw, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pss),
+                "B2_EVIDENCE_SIGNATURE");
+            string[] fields = Encoding.Latin1.GetString(raw).Split('\n');
+            AdmissionPolicy.Require(fields.Length == 13 && fields[0] == Profile && fields[12] == "",
+                "B2_EVIDENCE_FIELDS");
+            var binding = new BatchEvidenceBinding(fields[1], fields[2], fields[3], fields[4],
+                fields[5], fields[6], fields[7], fields[8]);
+            AdmissionPolicy.Require(binding == expected &&
+                NativeTrialPolicy.IsTrialId(binding.TrialId) && binding.TrialId != NativeTrialPolicy.CandidateTrialId &&
+                new[] { binding.TrialSha, binding.ApprovalSha, binding.WindowSha, binding.TaskFingerprint,
+                    binding.SupervisorSha, binding.ProbeSha, fields[9] }.All(AdmissionPolicy.Sha),
+                "B2_EVIDENCE_BINDING");
+            if (!DateTimeOffset.TryParseExact(fields[10], "O", CultureInfo.InvariantCulture, DateTimeStyles.None, out var observed)
+                || !DateTimeOffset.TryParseExact(fields[11], "O", CultureInfo.InvariantCulture, DateTimeStyles.None, out var expires))
+                throw new InvalidOperationException("B2_EVIDENCE_WINDOW");
+            AdmissionPolicy.Require(observed.Offset == TimeSpan.Zero && expires.Offset == TimeSpan.Zero &&
+                windowStarts <= observed && observed <= now && now < expires && expires <= windowExpires,
+                "B2_EVIDENCE_WINDOW");
+            var verified = new BatchEvidence(binding, fields[9], observed, expires);
+            AdmissionPolicy.Require(raw.AsSpan().SequenceEqual(verified.Encode()), "B2_EVIDENCE_FIELDS");
+            return verified;
+        }
+    }
 
     internal static string ExecutionName(string trialId, string mode)
     {
