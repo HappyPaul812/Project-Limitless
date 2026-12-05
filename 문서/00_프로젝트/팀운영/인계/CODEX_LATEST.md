@@ -1,3 +1,9 @@
+## Discord V2 수정 Supervisor 서명 PASS 및 신규 Trial 재전환 준비 · 2026-12-05
+
+제품 566d1667 단독 보호 서명/검증 PASS. 패키지 31f3f343b55757c107a0998d93c768e4f8d905ca, 신규 재전환 3 PASS. 기존 DeploymentAdmin·Probe 및 이전 소비 증거 보존. 실제 재전환·발급·F 승인 대기. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[서명 근거 및 관리자 명령](../../Discord_V2_Enabled_Xml_Trial_Rollover_20261205.md)
+
 ## Discord V2 Enabled 생략 실측 및 수정 후보 · 2026-12-05
 
 격리 Windows에서 Enabled 생략 및 공통 TASK_XML_CARDINALITY 재현. Supervisor 수정 566d1667faf9c3a59b4e871ace0bbc19c05cd166, 신규 표적 4 PASS 및 단독 NativeAOT 빌드. 추가 서명·신규→신규 보호 전환·F 재실행 보류. NO_GO / MANUAL / EXECUTION_HOLD.
