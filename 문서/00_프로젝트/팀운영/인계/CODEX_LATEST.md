@@ -1,3 +1,10 @@
+## Discord V2 B2 호출별 난수 실측 최종 판정 · 2026-12-05
+
+dfe5262d 기준. 제공된 실제 Windows 격리 로그에서 RunArgumentTest=true, NonceVisibleInCommandLine=true, CandidateLink=false를 확인했습니다. 129의 action PID는 동일 HANDLE에서 관측한 PID와 일치했으나 Activity·Related·Instance는 비었습니다. 200·201의 인스턴스 GUID는 COM 영수증과 일치했습니다. 129와 200/201 사이 독립 상관 키는 관측되지 않았습니다. 200/201 EnginePID의 수치 일치는 실제 action 귀속 증거에 사용하지 않습니다.
+
+Run 인자 치환은 실측됐지만 명령줄에서 난수를 읽을 수 있으므로 비밀 또는 실행 증명으로 취급할 수 없습니다. 복제 공격 자체를 재현하지 않았습니다. 격리 대화형 토큰 결과를 Worker Batch 토큰으로 일반화하지 않습니다. 개방된 명령줄 값을 쓰는 동일 난수 시험과 같은 ETW 필드의 재수집은 반복하지 않습니다.
+
+다음 세션 재개 지시문. 기존 Task·ACL 및 NoIpc 계약 안에서 인스턴스와 실제 action 프로세스를 독립적으로 결합하는 신뢰된 관측 경계가 확보된 경우에만 귀속 검증을 재개하세요. 해당 경계가 현재 제약 안에서 확보되지 않으면 대표의 별도 설계 결정을 받으세요. 현재 B2 COM Run 전 HOLD 유지. B2 F 미실행, 제품 SHA 및 운영 F 명령 없음. 기존 소비 승인·실패 증거 보존. 실제 AI 운영 승인 없음. NO_GO / MANUAL / EXECUTION_HOLD.
 ## Discord V2 B2 마감 및 다음 세션 재개 · 2026-12-05
 
 7b4cbdbc 기준. 기존 격리 측정기에 COM Run Arg0 256비트 난수 주입과 실제 action 프로세스 명령줄 노출 여부를 확인하는 모드를 추가했습니다. 난수 원문은 기록하지 않습니다. 현재 운영 Task의 보호 action 인자는 고정되어 있어 새 운용 설계에는 별도 보호 지문 계약이 필요합니다. PowerShell 구문 PASS. 실제 격리 실행은 상승 관리자 조작 대기입니다.
