@@ -12,6 +12,14 @@ d3e3a1cd 기준. 구조 검사 6 PASS 보존. 실제 Windows CreateFileW에 제�
 
 인메모리 컴파일 PASS. 현재 토큰은 비상승으로 HOLD_TEST_ADMIN_REQUIRED, 실제 HANDLE 결과는 대기 중입니다. 상위 폴더의 좁은 읽기 부여와 기존 권한 모델을 유지하는 대안 비교는 실측 후 확정합니다. 운영 ACL·제품·Task 변경, 빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
 
+### Windows 격리 실측 결과
+
+동일 0x120080 요청에서 관리자/SYSTEM 전용 상위 폴더는 Win32 5(ACCESS_DENIED), Code/Evidence 직접 열기는 모두 0. 상위 ACE 0x120080과 0x120000은 각각 성공, READ_CONTROL 제외 0x100080과 SYNCHRONIZE 제외 0x020080은 Win32 5. ExpectedRowsPass=false는 FILE_READ_ATTRIBUTES 제외 시 거부로 예측한 한 행이 실제로 성공했기 때문입니다. 0x120000은 이 격리 조건에서 성공한 가장 작은 시험 마스크이며, 운영 Worker에 대해 입증된 값은 아닙니다.
+
+다섯 모델에서 상위 폴더 파일·디렉터리 생성, delete-child, 속성 쓰기, 삭제, DACL·소유자 변경은 Win32 5. Code 파일 생성 접근 5, Evidence 파일 생성 접근 0. 기존 허용/거부 경계가 유지됐습니다.
+
+후속 후보는 필요한 보호 상위 두 폴더에만 비상속 Worker 읽기 권한을 한정하여 검증하는 것입니다. 요청과 동일한 0x120080은 상위 열기 성공을 설명하는 직접 후보이고, 0x120000은 추가 실측 대상입니다. 제품 요청 마스크에서 속성 비트를 제거하는 것만으로는 현재 Admin/SYSTEM 전용 폴더의 READ_CONTROL·SYNCHRONIZE 부족이 해결되지 않습니다. 현재 규칙과 ACL은 수정하지 않았습니다. 실제 Worker 배치 토큰과 최초 실패 경로는 여전히 미관측. 운영 변경·빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 종료 81 보호 경로 조사 · 2026-12-05
 
 8864f165 기준. 관리자 0 및 상태 수렴 PASS 유지. 81은 Worker가 Stage.ProtectedPaths에 진입한 뒤 Code와 Evidence의 루트부터 leaf까지 PinDirectoryTree를 실행하는 전 구간입니다. HANDLE 열기·파일 종류/reparse·최종 경로·상속 가능 HANDLE 검사, OWNER/DACL 읽기, 소유자·DACL 보호·ACE 권한 검사, 실제 Worker 토큰 AccessCheck를 포함합니다. 마지막 단계에서 유효 변경 권한을 거부하고 Evidence leaf에는 파일 생성 권한을 요구합니다. 동일 GUID 종료 이벤트는 확보되지 않았습니다.
