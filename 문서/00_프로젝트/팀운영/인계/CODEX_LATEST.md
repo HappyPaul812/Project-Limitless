@@ -1,3 +1,7 @@
+## Discord V2 F XML·SDDL 구성요소 분리 · 2026-12-05
+
+912c0984 후속. 기존 격리 실측 재사용, 합성 Enabled 생략만 지문 유지. 설정 순서와 허용 ACE 순서를 각각 바꾸면 XML·SDDL 구성요소 단독 불일치 재현. 운영 차이 미채집, 읽기 전용 명령 준비. 제품 변경 없음. [비교 및 명령](../../Discord_V2_Fingerprint_Components_20261205.md)
+
 ## Discord V2 Enabled 수정 후 실제 F HOLD · 2026-12-05
 
 Supervisor 566d1667. 신규 Trial 시작 승인 설치 PASS, F 컨트롤러 70. 활성 Task의 서명 지문 대조에서 MUTATION_TASK_CHANGED, COM Run·인스턴스·최종 증거 없음. Worker·Task 비활성 복귀 및 잔류 0. 원인 필드 UNKNOWN. 추가 실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
