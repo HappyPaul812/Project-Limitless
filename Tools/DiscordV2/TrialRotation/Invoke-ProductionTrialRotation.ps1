@@ -52,6 +52,8 @@ foreach($name in $inputs.Keys){
 Add-Type -Path (Join-Path $legacy 'FRetry/Renewal/StoreBase.cs'),(Join-Path $legacy 'FRetry/Renewal/TrialRenewalStore.cs'),
     (Join-Path $PSScriptRoot 'ProductionRotationStore.cs') -CompilerOptions '/define:INSTALLER_SIGNING'
 
+Import-Module -Name (Join-Path $env:windir 'System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.LocalAccounts/1.0.0.0/Microsoft.PowerShell.LocalAccounts.psd1') -ErrorAction Stop
+
 function Read-Binding {
     $rows=@(& $bindingReader)
     if($rows[0] -cne 'PRODUCT_NATIVE_BINDING_LOCAL_VALUES_VERIFIED_ORIGINAL_RECEIPT_UNVERIFIED'){throw 'HOLD_ROTATION_BINDING'}
