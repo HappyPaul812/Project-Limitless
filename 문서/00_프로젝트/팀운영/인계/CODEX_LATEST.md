@@ -14,6 +14,10 @@ Supervisor 단독 NativeAOT AMD64 PASS. 미서명 7,933,952 bytes, SHA-256 ed665
 
 대표 승인 후 같은 명령의 -ReadOnly를 제거하면 보호 서명·교체·신규 승인·F 통합 절차입니다. 현 제품의 CREATE_NEW 전역 소비 파일이 있으면 서명 전에 HOLD하며 어떤 소비 기록도 이동·삭제하지 않습니다. 서명 프롬프트는 SIGN-F-RESOLUTION-SUPERVISOR. 이후 단계의 개별 승인 유지. 실제 서명·교체·신규 승인 발급·F 재실행 미수행. NO_GO / MANUAL / EXECUTION_HOLD.
 
+### Worker 소비 파일 관리자 읽기 결과
+
+Trial 5a6d061dbbc3442386096b5207c71eff, 인스턴스 8013b45d-b55e-4cd0-afc8-398fdb9d664f. .supervisor-once ABSENT. 관리자 시작 의도와 인스턴스 영수증은 존재하며 .created-once/.generation/.exclusivity/.final은 없습니다. 조회 시점에 기존 Worker 소비 파일 충돌 조건은 관측되지 않았습니다. 이전 73의 귀속과 실패 하위 단계는 미확정이며, Worker 소비 생성 전 또는 생성 시점 실패 가능성이 남습니다. 기존 관리자 시작 승인 재사용 금지. 대표 승인 후에만 신규 후보 서명 및 신규 Trial 절차 진행. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 F 진단 후보 실행 HOLD · 2026-12-05
 
 8472ed67 단발, Trial 5a6d061dbbc3442386096b5207c71eff, 인스턴스 영수증 8013b45d-b55e-4cd0-afc8-398fdb9d664f. COM Run 성공. 비활성 직후 Enabled=0, State=4(Running), 인스턴스 0, 관련 조회 HRESULT 모두 0. 이 조합에서 일반 상태 판정이 거부되어 관리자 70. 이후 Worker·Task 비활성, 인스턴스·제품 프로세스 0. 일시적 불일치를 실측했으나 발생 메커니즘은 미확정입니다.
