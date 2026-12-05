@@ -1,3 +1,20 @@
+## Discord V2 B2 마감 및 다음 세션 재개 · 2026-12-05
+
+7b4cbdbc 기준. 기존 격리 측정기에 COM Run Arg0 256비트 난수 주입과 실제 action 프로세스 명령줄 노출 여부를 확인하는 모드를 추가했습니다. 난수 원문은 기록하지 않습니다. 현재 운영 Task의 보호 action 인자는 고정되어 있어 새 운용 설계에는 별도 보호 지문 계약이 필요합니다. PowerShell 구문 PASS. 실제 격리 실행은 상승 관리자 조작 대기입니다.
+
+관리자 PowerShell 7.5 명령
+
+    & 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Measure-IsolatedSchedulerAttribution.ps1' -RunArgument
+
+격리 승인 문구는 MEASURE-B2-RUN-ARGUMENT입니다. 운영 Task·ACL·채널은 변경하지 않습니다.
+
+다음 세션 재개 지시문
+
+1. 위 격리 실행 JSON을 확인합니다. 명령줄에서 난수가 보이면 난수를 비밀로 사용하거나 일치만으로 귀속 처리할 수 없습니다. CandidateLink=false면 기존 ETW 상관 키 결손도 남아 있습니다.
+2. 신뢰된 독립 관측으로 action 프로세스를 귀속하고 생성 시각·SID·AuthenticationId를 HANDLE과 대조할 수 있을 때만, 복제·재사용·다른 인스턴스 거부 시험으로 진행합니다. 구조적 장애가 남으면 HOLD입니다.
+3. 통과 후 B2 Worker 소비·사전/사후 정책·종결 판정을 연결하고 통합 검증합니다. 변경 제품만 NativeAOT 빌드 및 SHA256 산출하고 별도 승인으로 서명·교체·신규 승인·F 단발 시험을 진행합니다. F PASS 즉시 신규 개발을 중단합니다.
+
+B2 F 미실행, 제품 SHA 및 운영 F 명령 없음. Issue #66 댓글 재시도 없음. NO_GO / MANUAL / EXECUTION_HOLD. 실제 AI 운영 승인 없음.
 ## Discord V2 B2 실제 격리 ETW 결과 · 2026-12-05
 
 ae775b60 기준. 관리자 격리 실측 INTERACTIVE_FIXTURE에서 COM 인스턴스 2d9c26e5-8698-4940-bc16-ec6f7b522235, HANDLE action PID 41276, 생성 FILETIME 134409457596618770, AuthenticationId 1368712011, SID 일치 확인. 129의 ProcessId는 41276이며 Activity/Related/Instance는 비어 있었습니다. 200/201의 Activity와 TaskInstanceId는 COM GUID와 일치했고 EnginePID는 이 시험에서만 action PID와 수치상 같았습니다. CandidateLink=false. 129와 200을 잇는 독립 상관 키가 관측되지 않았으므로 귀속 미입증입니다. 같은 수집을 위해 운영 Operational 채널을 켤 근거가 없습니다.

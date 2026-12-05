@@ -1,6 +1,6 @@
 #Requires -Version 7.5
 [CmdletBinding()]
-param([switch]$ParseOnly)
+param([switch]$ParseOnly,[switch]$RunArgument)
 $ErrorActionPreference='Stop'
 if($ParseOnly){return}
 $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
@@ -10,7 +10,8 @@ try {
     }
     $sid=$identity.User.Value
 }finally{$identity.Dispose()}
-if((Read-Host '무해 격리 Task 1개와 단기 Scheduler ETW 수집 승인 후 MEASURE-B2-ATTRIBUTION 입력') -cne 'MEASURE-B2-ATTRIBUTION'){
+$phrase=if($RunArgument){'MEASURE-B2-RUN-ARGUMENT'}else{'MEASURE-B2-ATTRIBUTION'}
+if((Read-Host "무해 격리 Task 1개와 단기 Scheduler ETW 수집 승인 후 $phrase 입력") -cne $phrase){
     throw 'HOLD_ISOLATED_APPROVAL'
 }
 
@@ -60,7 +61,9 @@ $definition.Settings.ExecutionTimeLimit='PT20S'
 $action=$definition.Actions.Create(0)
 $action.Path='C:\Program Files\PowerShell\7\pwsh.exe'
 if(!(Test-Path -LiteralPath $action.Path -PathType Leaf)){throw 'HOLD_FIXTURE_PWSH'}
-$action.Arguments="-NoProfile -NonInteractive -Command `"`$null='$name'; Start-Sleep -Seconds 12`""
+$marker=if($RunArgument){'$'+'(Arg0)'}else{$name}
+$nonce=if($RunArgument){[Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))}
+$action.Arguments="-NoProfile -NonInteractive -Command `"`$null='$name'; `$null='$marker'; Start-Sleep -Seconds 12`""
 $expectedArgs=[string]$action.Arguments
 $task=$null
 $process=$null
@@ -71,7 +74,7 @@ try {
     $traceStarted=$true
     $task=$folder.RegisterTaskDefinition($name,$definition,2,$sid,$null,3,'O:BAG:SYD:P(A;;FA;;;SY)(A;;FA;;;BA)')
     $start=[DateTimeOffset]::UtcNow
-    $run=$task.Run($null)
+    $run=if($RunArgument){$task.Run([string]$nonce)}else{$task.Run($null)}
     if(!$run -or $run.Path -cne $taskPath -or [guid]$run.InstanceGuid -eq [guid]::Empty){throw 'HOLD_ISOLATED_INSTANCE'}
     $guid=[guid]$run.InstanceGuid
     $watch=[Diagnostics.Stopwatch]::StartNew()
@@ -92,6 +95,7 @@ try {
         $observed.CreatedFileTime -lt $start.UtcDateTime.ToFileTimeUtc()){
         throw 'HOLD_ISOLATED_PROCESS_REUSED'
     }
+    $nonceVisible=$RunArgument -and $affirm[0].CommandLine.Contains($nonce,[StringComparison]::Ordinal)
     if(!$process.WaitForExit(16000)){throw 'HOLD_ISOLATED_PROCESS_DRAIN'}
     Start-Sleep -Milliseconds 300
     & logman stop $name -ets | Out-Null
@@ -120,7 +124,8 @@ try {
     $candidate=[bool]($sharedActivity -and $launch[0].ProcessId -eq [string]$actionPid)
     [ordered]@{Fixture=$name;Token='INTERACTIVE_FIXTURE';ReceiptInstance=$guid;ActionPid=$actionPid;
         CreatedFileTime=$observed.CreatedFileTime;AuthenticationId=$observed.AuthenticationId;SidMatch=$true;
-        Events=$events;CandidateLink=$candidate} | ConvertTo-Json -Depth 6
+        Events=$events;RunArgumentTest=[bool]$RunArgument;NonceVisibleInCommandLine=$nonceVisible;
+        CandidateLink=$candidate} | ConvertTo-Json -Depth 6
 }finally{
     try{
         if($task){
