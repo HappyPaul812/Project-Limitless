@@ -28,7 +28,8 @@ internal static class HandleCensus
         }
         return entries;
     }
-    internal static void Check(IReadOnlyDictionary<nint,uint> handles,Action<int,uint>? observeQuery=null)
+    internal static void Check(IReadOnlyDictionary<nint,uint> handles,Action<int,uint>? observeQuery=null,
+        Action<uint>? observeOwnAccess=null)
     {
         AdmissionPolicy.Require(nint.Size==8,"HANDLE_ABI_X64_REQUIRED");
         uint size=1024*1024;
@@ -49,6 +50,7 @@ internal static class HandleCensus
                 {
                     var found=entries.Where(e=>e.Pid==self && e.Handle==(ulong)(nuint)pair.Key).ToArray();
                     AdmissionPolicy.Require(found.Length==1 && found[0].Object!=0,"HANDLE_IDENTITY_REDACTED_OR_UNKNOWN");
+                    observeOwnAccess?.Invoke(found[0].Access);
                     objects[found[0].Object]=objects.GetValueOrDefault(found[0].Object)|pair.Value;
                 }
                 // SYSTEM/관리자라는 추측으로 외부 handle을 예외 처리하지 않습니다.

@@ -258,16 +258,68 @@ internal static partial class AdmissionTests
             f.Bind();
             f.Backend.AfterDisable=()=>{f.Backend.Instances=[];f.Backend.StateOverride=4;f.Backend.Xml=f.Backend.Xml.Replace("Supervisor.exe","Different.exe");};
             Reject(()=>f.Start(),"TASK_ACTION_BINDING");
-            Check(!f.Backend.Diagnostics.Contains("START_DISABLE_TRANSITION_READ_AGAIN"));
+            Check(!f.Backend.Diagnostics.Any(line=>line.StartsWith("START_DISABLE_TRANSITION_READ_AGAIN")));
         });
         Test("worker-admission-exit-codes-distinguish-substages",()=>
         {
-            var stages=Enum.GetValues<ReleaseAdmission.Stage>();
+            var stages=Enum.GetValues<ReleaseAdmission.Stage>().Where(stage=>(int)stage<=96);
             Check(stages.Select(stage=>Program.WorkerExit(Program.WorkerStage.Admission,stage)).SequenceEqual(Enumerable.Range(80,17)));
             Check(Program.WorkerExit(Program.WorkerStage.Admission,null)==73);
             Check(Program.WorkerExit(Program.WorkerStage.Budget,ReleaseAdmission.Stage.FinalRecheck)==74);
         });
         Console.WriteLine($"POST_RUN_RESOLUTION: {passed} PASS / {failed} FAIL; WINDOWS_MUTATIONS=0");
+        return failed==0 && passed>0 ? 0 : 1;
+    }
+
+    private static int HandleConvergenceDelta()
+    {
+        Test("post-run-read-deadline-rejects-unresolved-state",()=>
+        {
+            using var f=new RotationFixture();
+            f.Bind();
+            f.Backend.AfterDisable=()=>{f.Backend.Instances=[];f.Backend.StateOverride=4;};
+            Reject(()=>f.Start(),"TASK_STATE_OR_INSTANCE_UNKNOWN");
+            Check(f.Backend.RunCalls==1 && f.Backend.DisableCalls==1 &&
+                f.Backend.Diagnostics.Any(line=>line.StartsWith("START_DISABLE_TRANSITION_ELAPSED_MS_")));
+        });
+        Test("worker-census-failures-remain-distinct-holds",()=>
+        {
+            Check((int)ReleaseAdmission.CensusFailure("HANDLE_QUERY_UNKNOWN")==99);
+            Check((int)ReleaseAdmission.CensusFailure("HANDLE_IDENTITY_REDACTED_OR_UNKNOWN")==100);
+            Check((int)ReleaseAdmission.CensusFailure("EXTERNAL_DANGEROUS_HANDLE")==101);
+            Check(Program.WorkerExit(Program.WorkerStage.Admission,ReleaseAdmission.Stage.DuplicateProcessDenied)==102);
+            Check(Program.WorkerExit(Program.WorkerStage.Admission,ReleaseAdmission.Stage.DuplicateThreadDenied)==103);
+        });
+        Test("windows-isolated-handle-census-reports-query-or-granted-masks",()=>
+        {
+            nint self=Native.GetCurrentProcess(),process=0,thread=0;
+            try
+            {
+                AdmissionWindows.Check(AdmissionWindows.DuplicateHandle(self,self,self,out process,0,false,2));
+                AdmissionWindows.Check(AdmissionWindows.DuplicateHandle(self,Native.GetCurrentThread(),self,out thread,0,false,2));
+                var status=new List<int>();
+                var granted=new List<uint>();
+                try
+                {
+                    HandleCensus.Check(new Dictionary<nint,uint>{{process,AdmissionPolicy.ProcessDanger},{thread,AdmissionPolicy.ThreadDanger}},
+                        (result,_)=>status.Add(result),granted.Add);
+                }
+                catch(InvalidOperationException error) when(ReleaseAdmission.CensusFailure(error.Message) is
+                    ReleaseAdmission.Stage.CensusQuery or ReleaseAdmission.Stage.CensusOwnIdentity)
+                {
+                    Check(status.Count>0);
+                    Console.WriteLine($"WINDOWS_CENSUS_HOLD STAGE={(int)ReleaseAdmission.CensusFailure(error.Message)} NTSTATUS=0x{unchecked((uint)status.Last()):X8}");
+                    return;
+                }
+                Check(status.Last()==0 && granted.Count==2 && granted.All(mask=>mask!=0));
+            }
+            finally
+            {
+                if(process!=0)Native.CloseHandle(process);
+                if(thread!=0)Native.CloseHandle(thread);
+            }
+        });
+        Console.WriteLine($"HANDLE_CONVERGENCE: {passed} PASS / {failed} FAIL; WINDOWS_MUTATIONS=0");
         return failed==0 && passed>0 ? 0 : 1;
     }
 

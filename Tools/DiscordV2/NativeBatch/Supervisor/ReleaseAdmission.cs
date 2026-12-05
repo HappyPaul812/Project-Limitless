@@ -27,7 +27,9 @@ internal sealed class ReleaseAdmission : IDisposable
         Identity=80, ProtectedPaths=81, Contract=82, Inputs=83, ProductSignature=84,
         RecoveryTrust=85, ExecutionWindow=86, CommittedTransition=87, StartReceipts=88,
         Scope=89, HandleCensus=90, EntryPolicy=91, Consumption=92, Recheck=93, Hardening=94,
-        FinalRecheck=95, ExclusivityRecord=96
+        FinalRecheck=95, ExclusivityRecord=96, DuplicateProcess=97, DuplicateThread=98,
+        CensusQuery=99, CensusOwnIdentity=100, CensusForeignRights=101,
+        DuplicateProcessDenied=102, DuplicateThreadDenied=103
     }
 
     internal static ReleaseAdmission Acquire(string contractPath,string contractSha,Action<Stage> report)
@@ -105,12 +107,22 @@ internal sealed class ReleaseAdmission : IDisposable
                 RequireProductWindow();
                 CheckScope(null);
             },()=>AccountNative.Read(DateTimeOffset.UtcNow,false),window:executionWindow);
-        report(Stage.HandleCensus);
         // 읽기 HANDLE만 복제하여 외부 위험 HANDLE을 먼저 검사합니다. 아직 DACL/영구 기록은 바꾸지 않습니다.
-        AdmissionWindows.Check(AdmissionWindows.DuplicateHandle(Native.GetCurrentProcess(),Native.GetCurrentProcess(),Native.GetCurrentProcess(),out process,0,false,2));
-        AdmissionWindows.Check(AdmissionWindows.DuplicateHandle(Native.GetCurrentProcess(),Native.GetCurrentThread(),Native.GetCurrentProcess(),out thread,0,false,2));
+        process=DuplicateForCensus(Native.GetCurrentProcess(),Stage.DuplicateProcess,Stage.DuplicateProcessDenied,report);
+        thread=DuplicateForCensus(Native.GetCurrentThread(),Stage.DuplicateThread,Stage.DuplicateThreadDenied,report);
         watched.Add(process,AdmissionPolicy.ProcessDanger);watched.Add(thread,AdmissionPolicy.ThreadDanger);watched.Add(token,AdmissionPolicy.TokenDanger);
-        HandleCensus.Check(watched);
+        report(Stage.CensusQuery);
+        try
+        {
+            HandleCensus.Check(watched,(status,needed)=>
+                WriteHandleDiagnostic($"WORKER_HANDLE_QUERY_NTSTATUS_0x{unchecked((uint)status):X8}_BYTES_{needed}"),
+                access=>WriteHandleDiagnostic($"WORKER_HANDLE_OWN_GRANTED_0x{access:X8}"));
+        }
+        catch(InvalidOperationException error)
+        {
+            report(CensusFailure(error.Message));
+            throw;
+        }
         report(Stage.EntryPolicy);
         ValidateEntry();
         // 완전한 읽기 승인 후 첫 영구 변경입니다. 중복은 CREATE_NEW에서 거부하여 DACL 변경도 하지 않습니다.
@@ -133,6 +145,31 @@ internal sealed class ReleaseAdmission : IDisposable
             evidence.Write(Encoding.UTF8.GetBytes("FAKE_ONLY_EXECUTION_V1\nGLOBAL_SID_ABSENCE_UNKNOWN\n"));((FileStream)evidence).Flush(true);
         }
     }
+    private static nint DuplicateForCensus(nint source,Stage stage,Stage denied,Action<Stage> report)
+    {
+        report(stage);
+        nint self=Native.GetCurrentProcess();
+        bool success=AdmissionWindows.DuplicateHandle(self,source,self,out nint duplicate,0,false,2);
+        int error=success ? 0 : Marshal.GetLastWin32Error();
+        if(error==5)report(denied);
+        WriteHandleDiagnostic($"WORKER_{stage}_DUPLICATE_SAME_ACCESS_RESULT_{(success?1:0)}_WIN32_{error}");
+        if(!success)throw new System.ComponentModel.Win32Exception(error);
+        return duplicate;
+    }
+
+    private static void WriteHandleDiagnostic(string line)
+    {
+        try{Console.Error.WriteLine(line);}
+        catch(IOException){}
+    }
+
+    internal static Stage CensusFailure(string reason) => reason switch
+    {
+        "HANDLE_IDENTITY_REDACTED_OR_UNKNOWN" or "HANDLE_OBJECT_UNKNOWN" => Stage.CensusOwnIdentity,
+        "EXTERNAL_DANGEROUS_HANDLE" => Stage.CensusForeignRights,
+        _ => Stage.CensusQuery
+    };
+
     private void PinDirectoryTree(string path,bool evidence)
     {
         var chain=new Stack<string>();for(DirectoryInfo? d=new(path);d is not null;d=d.Parent)chain.Push(d.FullName);

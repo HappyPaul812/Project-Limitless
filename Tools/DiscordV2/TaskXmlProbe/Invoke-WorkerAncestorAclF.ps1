@@ -1,5 +1,5 @@
 #Requires -Version 7.5
-param([ValidateSet('Review','Apply','Restore','Run','ResumeAfterWrapperHold')][string]$Mode='Review',[switch]$CompileOnly)
+param([ValidateSet('Review','Apply','Restore','Run','ResumeAfterWrapperHold','VerifyAppliedAcl')][string]$Mode='Review',[switch]$CompileOnly)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'WorkerAncestorFullPolicy.ps1')
 if($CompileOnly){'WORKER_ACL_SEQUENCE_COMPILED_NO_OPERATING_ACCESS';return}
@@ -123,6 +123,11 @@ function Invoke-NewTrial($State){
     if($exit -ne 0){throw 'HOLD_F_SEQUENCE_NO_RETRY'}
 }
 Assert-SafeIdle
+if($Mode -eq 'VerifyAppliedAcl'){
+    Assert-Applied (Read-Journal)
+    'WORKER_ANCESTOR_ACL_APPLIED_EXACT_READ_ONLY'
+    return
+}
 if($Mode -eq 'Restore'){
     $state=Read-Journal
     if((Read-Host '별도 ACL 원복 승인 후 RESTORE-WORKER-ANCESTOR-ACL 입력') -cne 'RESTORE-WORKER-ANCESTOR-ACL'){return}
@@ -139,7 +144,7 @@ if($Mode -eq 'ResumeAfterWrapperHold'){
     $state=Read-Journal
     Assert-Applied $state
     $recorder=Join-Path $PSScriptRoot '../TrialRotation/Invoke-ProductionTrialRotation.ps1'
-    if((Get-FileHash -LiteralPath $recorder).Hash -cne '460F5385CD46D801C541FC4CDFA0860F50A7060FC5B5DA653EACF366351FF10C'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
+    if((Get-FileHash -LiteralPath $recorder).Hash -cne 'AEC245F2EAD54EE26A9C8D5FC11A5AD03ED8E933A26F1F1B94BF38870FCCC672'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
     & 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File $recorder -Mode AttestHistoricalWrapperHold -TrialId $expectedPrior
     if($LASTEXITCODE -ne 0){throw 'HOLD_WRAPPER_ATTESTATION'}
     Invoke-NewTrial $state

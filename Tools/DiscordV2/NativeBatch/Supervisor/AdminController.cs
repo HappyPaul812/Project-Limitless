@@ -201,16 +201,17 @@ internal static class AdminController
                         {
                             // Disable 직후 관측된 이 조합은 읽기만 재시도합니다. 등록 지문 변경은 즉시 차단합니다.
                             var readbackBudget=System.Diagnostics.Stopwatch.StartNew();
-                            for(int retry=0;retry<4 && !after.Enabled && after.State==4 && after.Instances.Length==0;retry++)
+                            while(!after.Enabled && after.State==4 && after.Instances.Length==0)
                             {
                                 AdmissionPolicy.Require(backend.TaskFingerprint(after,contract,sha,binding,safetyDisable:true)==current,
                                     "START_DISABLE_OR_BINDING_HOLD");
                                 if(readbackBudget.ElapsedMilliseconds>=100)break;
                                 Thread.Sleep(15);
                                 if(readbackBudget.ElapsedMilliseconds>=100)break;
-                                backend.StartDiagnostic("START_DISABLE_TRANSITION_READ_AGAIN");
+                                backend.StartDiagnostic($"START_DISABLE_TRANSITION_READ_AGAIN_ELAPSED_MS_{readbackBudget.ElapsedMilliseconds}");
                                 after=backend.ObserveAfterDisable() ?? throw new InvalidOperationException("START_READBACK_MISSING");
                             }
+                            backend.StartDiagnostic($"START_DISABLE_TRANSITION_ELAPSED_MS_{readbackBudget.ElapsedMilliseconds}");
                         }
                         if(running!=Guid.Empty)
                             backend.StartDiagnostic(after.Instances.Length==0 ? "START_READBACK_RETURNED_INSTANCE_NOT_LISTED" :
