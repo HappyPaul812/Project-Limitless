@@ -22,6 +22,10 @@ Worker 제한 SID 0, 비관리 배치 토큰 확인. 운영 C:\ / ProgramData �
 
 프롬프트 CHECK-WORKER-PATH-TOKEN은 Worker 일시 활성화·배치 토큰 취득·비활성 복귀에만 적용됩니다. 실제 토큰 후보 PASS와 운영 상태 일치를 확인한 뒤에만 별도 ACL 적용·원복과 기존 서명 제품 재사용 신규 Trial/F 실행본을 확정합니다. 운영 ACL·Task 변경, 제품 수정·빌드·서명, F 재실행 및 신규 승인 발급 없음. NO_GO / MANUAL / EXECUTION_HOLD.
 
+### 운영 ACL 읽기 전용 Review 결과
+
+WORKER_ANCESTOR_ACL_REVIEW_NO_WRITES 확인. Limitless 0x120000 및 DiscordV2 0x120080 비상속 Worker allow만 추가하는 후보가 실제 토큰 격리 PASS 조합과 동일합니다. 두 후보 모두 O:BA, G:SY, D:P 및 기존 SYSTEM/Administrators ACE 유지. Code/Evidence는 변경 대상이 아닙니다. 운영 ACL 적용과 F 실행은 별도 대표 승인 대기. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 경로 호출별 진단과 ACL 정확 원복 · 2026-12-05
 
 ae815180 기준. CallMatrix는 같은 격리 ACL에서 Administrators deny-only + 추가 restricting SID 유무 두 토큰을 비교합니다. 실제 Worker는 별도 계정의 배치 로그온용 비관리 토큰이라는 기존 확인을 재사용합니다. 대체 토큰의 계정 SID·로그온 그룹은 실제 Worker와 다르므로 운영 등가를 주장하지 않습니다. 운영 계정·토큰 활성화 없음.
