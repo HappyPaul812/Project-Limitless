@@ -1,3 +1,9 @@
+## Discord V2 B안 첫 F 단발: 관리자 0 및 Worker 91 HOLD · 2026-12-05
+
+736af915, B 예방 V1 Trial 667769f315f74beb8c6e15b63ee155df 및 인스턴스 53a4f729-682f-4244-8e95-de7274233eb1. COM Run 0 및 인스턴스 영수증. 비활성 Running/0에서 240ms에 Disabled/0 수렴 및 관리자 종료 0, 관리자 1.5초 보완 실측 통과. .final 대기 HOLD에 보호 래퍼 증거 자동 기록 PROTECTED_WRAPPER_HOLD_RECORDED 확인.
+
+SchedulerLastTaskResult 91은 초기 HANDLE 검사 뒤 영구 Worker 소비 앞의 ValidateEntry 구간입니다. 계약/승인/신뢰 재검증, 이미지/범위, 계정 조회 및 Authorize 하위 원인 미확정. 동일 GUID 종료 이벤트는 Operational 비활성으로 없음. Worker 소비·created-once·final 없음, Probe 125·Job drain 미입증. 최종 Worker/Task 비활성, 인스턴스 및 잔여 제품 프로세스 0. B F HOLD, A PASS 판정 없음. 재실행·운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 대표 승인 B안 예방 계약 V1 구현 · 2026-12-05
 
 736af915. A안 보존, 별도 보호 서명된 Trial에만 B 선택. 외부 HANDLE 관측 UNKNOWN·비정상 즉시 정리 미보장, 자체 검증과 Job 종료/최종 증거 필수. B 성공 전용 표식 적용. 관리자 1.5초/기존 3 PASS 유지. 신규 4 PASS, Supervisor 단독 NativeAOT 및 미서명 SHA 확인. [계약과 승인 실행본](../../Discord_V2_Prevention_Trial_V1_20261205.md)
