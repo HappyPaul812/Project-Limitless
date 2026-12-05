@@ -1,5 +1,5 @@
 #Requires -Version 7.5
-param([switch]$CompileOnly)
+param([switch]$CompileOnly,[switch]$FullPolicy)
 $ErrorActionPreference='Stop'
 Add-Type -TypeDefinition @"
 using System;
@@ -51,6 +51,9 @@ public static class WorkerAncestorHandleProbe
         });
 }
 "@ -CompilerOptions '/nullable:enable'
+if($FullPolicy){
+    . (Join-Path $PSScriptRoot 'WorkerAncestorFullPolicy.ps1')
+}
 if($CompileOnly){'WORKER_DIRECTORY_PROBE_COMPILED_NO_FIXTURE';return}
 $actor=[Security.Principal.WindowsIdentity]::GetCurrent()
 try {
@@ -72,6 +75,10 @@ function New-FixtureDirectory([string]$Path,[uint32]$SubjectMask){
 $token=[WorkerAncestorHandleProbe]::Restricted()
 try {
     New-FixtureDirectory $fixture 0x1200A9
+    if($FullPolicy){
+        Test-WorkerAncestorFullPolicy $fixture $token $subject
+        return
+    }
     $forbidden=[ordered]@{CreateSubdirectory=4;DeleteChild=0x40;WriteAttributes=0x100;Delete=0x10000;WriteDacl=0x40000;WriteOwner=0x80000}
     $rows=@(foreach($variant in ([ordered]@{AdminOnly=0;ExactMask=0x120080;MinusAttributes=0x120000;MinusReadControl=0x100080;MinusSynchronize=0x020080}).GetEnumerator()){
         $parent=Join-Path $fixture $variant.Key

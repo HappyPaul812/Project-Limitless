@@ -1,3 +1,15 @@
+## Discord V2 Worker 81 전체 경로 최소 ACL 검증 · 2026-12-05
+
+5f7c93e4 기준. 예정 변경은 보호된 두 상위 폴더 C:\ProgramData\Limitless와 C:\ProgramData\Limitless\DiscordV2에만 Worker SID 비상속 allow 0x120000 한 개씩 추가하는 것입니다. Code/Evidence, 소유자, 기존 ACE·보호 플래그, Task 정의/지문 및 제품 바이트는 변경 대상이 아닙니다. 제품 Descriptor의 ancestor 금지 마스크와 후보 권한은 겹치지 않습니다. 실제 Worker 조건에서 통과는 미확정입니다.
+
+격리 FullPolicy 모드는 고정된 실제 제품 Pin·RequireFinalPath·Descriptor·AccessCheck를 메모리에서 재사용합니다. 관리자 deny-only 대체 토큰으로 두 상위 경로, Code/Evidence를 검사합니다. baseline Win32 5, 후보 후 전체 검사, 유효 금지 권한, Evidence만 파일 생성 허용, leaf 설명자 동일·정확 원복을 확인합니다. 생산 배치 토큰은 사용하지 않습니다. 컴파일 PASS. 기본 및 샌드박스 외부 세션에서 상승 관리자 토큰이 없어 실제 검증은 관리자 실행 결과 대기입니다.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Test-WorkerAncestorHandles.ps1' -FullPolicy
+~~~
+
+운영 적용안은 독립된 승인 아래 변경 전 두 폴더의 보안 설명자 원본을 보존하고, 보호 플래그·소유자·기존 ACE 및 Code/Evidence 설명자가 그대로임을 검증한 뒤 신규 Trial을 사용합니다. 실패 시 변경분 두 ACE만 원복하고, 원본과 대조하며 중간에 외부 변경이 감지되면 자동 덮어쓰기를 중단합니다. 통합 운영 명령 제출은 전체 격리 결과 확인 이후로 보류합니다. 기존 관리자 0·COM Run·지문·구조 6 PASS 보호. 제품 수정·빌드·서명·운영 ACL 변경·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 81 상위 HANDLE 격리 실측 준비 · 2026-12-05
 
 d3e3a1cd 기준. 구조 검사 6 PASS 보존. 실제 Windows CreateFileW에 제품과 같은 0x120080·share=1·OPEN_EXISTING·directory/reparse 플래그를 적용하는 격리 진단을 추가했습니다. 임의 격리 구조에 관리자/SYSTEM 전용 상위 폴더와 Code/Evidence 권한을 재현합니다. 관리자 그룹 deny-only 및 제한 SID를 적용한 격리 대체 토큰입니다. 실제 운영 Worker 배치 토큰이나 계정 활성화를 사용하지 않습니다.
