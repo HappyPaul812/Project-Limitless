@@ -1,3 +1,9 @@
+## Discord V2 운영 보호 저장소 어댑터 · 2026-12-05
+
+소스 0c0be6333518cebef1faac67e08e535e10d9fca8. 운영 ACL 쓰기 및 두 후보 검증 경계 구현, 신규 표적 4 PASS. 운영 관리자 진입점과 상승 격리 경계·전체 호환성 미결. NativeAOT 및 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[검증 및 인계](../../Discord_V2_Production_Rotation_20261205.md)
+
 ## Discord V2 실제 NTFS 격리 전환 · 2026-12-05
 
 소스 8a1af777f81bdce46970c11a16fbcb4cc1b91423. 격리 Windows NTFS 5 PASS, 제품 완료 표식 1 PASS. 운영 ACL 적용 전환 어댑터와 서명 입력 연결 미완료. NativeAOT 및 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
