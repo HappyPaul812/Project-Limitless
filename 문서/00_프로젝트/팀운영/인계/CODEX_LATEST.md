@@ -1,3 +1,15 @@
+## Discord V2 실제 Worker 실측 PASS 및 운영 ACL 적용 대기 · 2026-12-05
+
+Worker 제한 SID 0, 비관리 배치 토큰 확인. 운영 C:\ / ProgramData 정상, C:\ProgramData\Limitless에서 최초 CreateFileW(0x120080) Win32 5, DiscordV2도 5, Code/Evidence는 정상 열기·정규화·설명자 조회. 실제 토큰 격리 후보 Parent 0x120000 및 App 0x120080 비상속 ACE 전체 5행 PASS. 금지 변경 권한 허용 없음, Evidence만 파일 생성, Code/Evidence 불변과 SetFileSecurityW 원복 정확 PASS. Worker/Task 비활성·idle 확인.
+
+통합 운영 도구 Review는 읽기 전용, Apply는 보호 저널에 원본을 먼저 flush하고 두 상위 폴더만 적용, Restore는 정확 원복, Run은 적용 후보 재대조 후 신규 Trial 절차만 재개합니다. 별도 승인 후 적용 전에 baseline ACL·Worker·Task·이전 Trial을 재대조하고, 모든 쓰기는 대상 원본 일치 후 수행합니다. 원복은 인식한 원본/후보일 때만 수행합니다. Code/Evidence 변경 금지. 현재 서명 Supervisor와 보호 서명 Manifest의 SHA 및 source가 같을 때만 신규 전환으로 넘깁니다. 기존 DeploymentAdmin·Probe 보존. 실제 운영 Apply/Restore/Run 미실행. 컴파일 및 파서 PASS.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Invoke-WorkerAncestorAclF.ps1' -Mode Review
+~~~
+
+별도 적용 승인 후 -Mode Apply 및 APPLY-WORKER-ANCESTOR-ACL. F 절차 진행 승인 후 PREPARE-NEW-FAKE-ONLY-TRIAL, 실제 잔여 위험 승인 근거, ISSUE-PROTECTED-TRIAL-INPUTS, Review PASS 후 APPLY-PROTECTED-TRIAL-ROTATION, ISSUE-V2-OPERATION-SIDECARS, START-ONE-FAKE-ONLY. 별도 ACL 원복 승인 후 -Mode Restore 및 RESTORE-WORKER-ANCESTOR-ACL. FAIL 시 F 자동 재시도 없음. 재빌드·재서명 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 운영 Worker 배치 토큰 대조 준비 · 2026-12-05
 
 56d161cc 기준. 기존 Worker 바인딩 및 운영 Task 비활성·인스턴스 0을 읽어 확인합니다. 비활성 Worker 계정의 실제 배치 토큰을 얻기 위해 별도 일시 활성화 승인 입력이 필요합니다. 암호는 관리자 콘솔에서 SecureString으로 직접 받고, 배치 토큰을 연 즉시 계정을 다시 비활성화합니다. 제품이나 Task를 시작하지 않으며 실패 시에도 비활성 원복을 확인합니다.
