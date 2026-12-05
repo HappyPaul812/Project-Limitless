@@ -7,16 +7,15 @@ class ProductionTrialRotation {
     [scriptblock]$Observe
     [System.Collections.IDictionary]$Plan
 
-    [void] AssertPreserved([string]$id,[object]$expected) {
+    [System.Collections.IDictionary] ReadPreserved([string]$id) {
         if($id -cne 'deef7539de5b4efcb30e062f9b734342'){throw 'HOLD_ROTATION_CONSUMED_LEGACY_ID'}
         $approval=$null
+        $hashes=[ordered]@{}
         foreach($leaf in 'Approval','Window','Signature'){
             $pending=Read-TrialRenewalStream ($this.Native.ReadPreservedRotationApproval($leaf,$true)) 4096
             $installed=Read-TrialRenewalStream ($this.Native.ReadPreservedRotationApproval($leaf,$false)) 4096
-            if((Get-TrialRenewalSha $pending) -cne $expected["Pending$leaf"] -or
-                (Get-TrialRenewalSha $installed) -cne $expected["Installed$leaf"]){
-                throw 'HOLD_ROTATION_PRESERVED_APPROVAL'
-            }
+            $hashes["Pending$leaf"]=Get-TrialRenewalSha $pending
+            $hashes["Installed$leaf"]=Get-TrialRenewalSha $installed
             if($leaf -ceq 'Approval'){$approval=Read-TrialRenewalJson $installed}
         }
         if($approval.TrialId -cne $id -or $approval.Operation -cne '--start-once' -or
@@ -24,14 +23,22 @@ class ProductionTrialRotation {
         $ledger=Read-TrialRenewalStream ($this.Native.ReadOriginalConsumption($approval.ApprovalId)) 512
         $intent=Read-TrialRenewalStream ($this.Native.ReadRotationStartIntent()) 4096
         $record=Read-TrialRenewalJson $intent
-        if([Text.Encoding]::UTF8.GetString($ledger) -cne ($approval.ApprovalId+"`n"+$expected.InstalledWindow+"`n") -or
+        if([Text.Encoding]::UTF8.GetString($ledger) -cne ($approval.ApprovalId+"`n"+$hashes.InstalledWindow+"`n") -or
             $record.Status -cne 'START_CONSUMED' -or $record.TrialId -cne $id -or
-            $record.ContractSha -cne $approval.ContractSha -or $record.ApprovalId -cne $approval.ApprovalId -or
-            (Get-TrialRenewalSha $ledger) -cne $expected.StartConsumption -or
-            (Get-TrialRenewalSha $intent) -cne $expected.StartIntent -or
-            $this.Native.HashRotationHoldEvidence() -cne $expected.FailureEvidence -or
-            (Get-TrialRenewalSha (Read-TrialRenewalStream ($this.Native.ReadCode('Probe.exe')) 16777216)) -cne $expected['Probe.exe']){
+            $record.ContractSha -cne $approval.ContractSha -or $record.ApprovalId -cne $approval.ApprovalId){
             throw 'HOLD_ROTATION_PRESERVED_EVIDENCE'
+        }
+        $hashes.StartConsumption=Get-TrialRenewalSha $ledger
+        $hashes.StartIntent=Get-TrialRenewalSha $intent
+        $hashes.FailureEvidence=$this.Native.HashRotationHoldEvidence()
+        $hashes['Probe.exe']=Get-TrialRenewalSha (Read-TrialRenewalStream ($this.Native.ReadCode('Probe.exe')) 16777216)
+        return $hashes
+    }
+
+    [void] AssertPreserved([string]$id,[object]$expected) {
+        $actual=$this.ReadPreserved($id)
+        foreach($name in $actual.Keys){
+            if($actual[$name] -cne $expected[$name]){throw 'HOLD_ROTATION_PRESERVED_EVIDENCE'}
         }
     }
 

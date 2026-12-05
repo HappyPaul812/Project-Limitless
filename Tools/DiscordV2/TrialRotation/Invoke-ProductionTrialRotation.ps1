@@ -1,7 +1,7 @@
 #Requires -Version 7.5
 param(
     [Parameter(Mandatory)][ValidatePattern('^(?!0{32}$)[a-f0-9]{32}$')][string]$TrialId,
-    [ValidateSet('Review','Apply','Restore')][string]$Mode='Review',
+    [ValidateSet('Prepare','Review','Apply','Restore')][string]$Mode='Review',
     [ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit
 )
 $ErrorActionPreference='Stop'
@@ -29,10 +29,12 @@ $inputs=@{
     '../TrialRenewal/TrialRenewalPolicy.ps1'='A2DEB8D60733D753A44CC8AEC7AF68BEDC6107DD22645F037226D3079CE558C2'
     'TrialRotationPolicy.ps1'='3137A2EE64968B4FC6FE67B9CB659AD9525F9BB2F846C981385D6AF2BC65F0AF'
     'RotationSignedProducts.ps1'='A3F39B52A95317437D600F526E3716A85563417B8B222F58CB4DEF3BCFF1F26D'
-    'ProductionTrialRotation.ps1'='9605990D7387D72097B2DFF0350F1AC17750006D8C7D4E3ED7AC7117624E1F7E'
-    'ProductionRotationStore.cs'='A47A6A602BADAE38923CCCCAE8EC14F6B8854ABEB362118F53E6433840E95B70'
+    'RotationInputs.ps1'='733A7081332B7F18336CBCCF74118C53B9FA7EBE9EC334A72D5F1BB3BC2793EA'
+    'ProductionTrialRotation.ps1'='70402C7CD6E190FAB3D48D94BEA75CD02BED5EC634306A74CA1CCA5BC29E258B'
+    'ProductionRotationStore.cs'='638968D29074D8A20461CB849D62C7C68E77B35442891CAA31BA4D7C2CBAF67E'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/StoreBase.cs'='5AFBC264AE81007807DEF77FF495DB74B8C3C2ADF442DAAD183AA135E2041B3A'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/TrialRenewalStore.cs'='8B885F5AD62E5E46B4C51AC0F8F833363B52DFBDC6577F9F5D47F22B1A8BDA7C'
+    '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/ExistingTaskRecoverySignature.ps1'='A0FB36184A297FDF35A43C0921F5CFF22D22F6DA075D4826AE32BD64CAD8E160'
     '../RecoverySource20261128/DV2ExistingTask20261128/Inspection/Read-ExistingTaskProductFingerprint.ps1'='30A93CC70C3F66DD8A39A9C1792B1AA195BF340D21DF0E7F41E0247E672235DA'
 }
 foreach($name in $inputs.Keys){
@@ -44,6 +46,8 @@ foreach($name in $inputs.Keys){
 . (Join-Path $PSScriptRoot '../TrialRenewal/TrialRenewalPolicy.ps1')
 . (Join-Path $PSScriptRoot 'TrialRotationPolicy.ps1')
 . (Join-Path $PSScriptRoot 'RotationSignedProducts.ps1')
+. (Join-Path $PSScriptRoot 'RotationInputs.ps1')
+. (Join-Path $legacy 'FRetry/Renewal/ExistingTaskRecoverySignature.ps1')
 . (Join-Path $PSScriptRoot 'ProductionTrialRotation.ps1')
 Add-Type -Path (Join-Path $legacy 'FRetry/Renewal/StoreBase.cs'),(Join-Path $legacy 'FRetry/Renewal/TrialRenewalStore.cs'),
     (Join-Path $PSScriptRoot 'ProductionRotationStore.cs') -CompilerOptions '/define:INSTALLER_SIGNING'
@@ -69,18 +73,6 @@ try {
         $key=[Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPublicKey($cert)
         try{
             if(!$key){throw 'HOLD_ROTATION_PUBLIC_KEY'}
-            if($Mode -eq 'Restore'){
-                $raw=Read-TrialRenewalStream ($store.ReadRotationJournal($TrialId,'Plan.json')) 8192
-                $sig=Read-TrialRenewalStream ($store.ReadRotationJournal($TrialId,'Plan.sig')) 4096
-            }else{
-                $raw=Read-TrialRenewalStream ($store.ReadRotationIncoming($TrialId,'Plan.json')) 8192
-                $sig=Read-TrialRenewalStream ($store.ReadRotationIncoming($TrialId,'Plan.sig')) 4096
-            }
-            $verified=Read-TrialRotationPlan $adapter $raw $sig $key $pin ([DateTimeOffset]::UtcNow) -RecoveryRead:($Mode -eq 'Restore')
-            $plan=$verified.Plan
-            if($plan.NextId -cne $TrialId -or $binding.Worker -cne $plan.WorkerSid -or $binding.TaskPath -cne $plan.TaskPath){
-                throw 'HOLD_ROTATION_OBSERVED_ID'
-            }
             $readback=Join-Path $legacy 'Inspection/Read-ExistingTaskProductFingerprint.ps1'
             $adapter.Observe={
                 $b=Read-Binding
@@ -99,6 +91,85 @@ try {
                         $_.ExecutablePath -ieq (Join-Path $b.CodeRoot 'Supervisor.exe') -or
                         $_.ExecutablePath -ieq (Join-Path $b.CodeRoot 'Probe.exe')
                     }).Count}
+            }
+            if($Mode -eq 'Prepare'){
+                $priorId='deef7539de5b4efcb30e062f9b734342'
+                $priorHashes=[ordered]@{}
+                $priorRaw=Read-TrialRenewalStream ($store.ReadRotationActive($TrialId,'TrialContract.json')) 4096
+                $priorHashes['TrialContract.json']=Get-TrialRenewalSha $priorRaw
+                $prior=Read-TrialRenewalJson $priorRaw
+                if($prior.TrialId -cne $priorId -or (Read-TrialRenewalUtc $prior.ExpiresUtc) -gt [DateTimeOffset]::UtcNow){
+                    throw 'HOLD_ROTATION_PRIOR_TRIAL_LIVE_OR_CHANGED'
+                }
+                foreach($name in 'Supervisor.exe','Limitless.DeploymentAdmin.exe'){
+                    $priorHashes[$name]=Get-TrialRenewalSha (Read-TrialRenewalStream ($store.ReadRotationActive($TrialId,$name)) 16777216)
+                }
+                $oldRaw=Read-TrialRenewalStream ($store.ReadExistingTaskRecovery('ExistingTaskRecovery.v1.json')) 8192
+                $oldSig=Read-TrialRenewalStream ($store.ReadExistingTaskRecovery('ExistingTaskRecovery.v1.sig')) 4096
+                $old=Read-TrialRenewalJson $oldRaw
+                $historic=Read-TrialRenewalUtc $old.IssuedUtc
+                $null=Assert-ExistingTaskRecoverySignature $oldRaw $oldSig $key $pin $old $historic
+                if((Read-TrialRenewalUtc $old.ExpiresUtc) -gt [DateTimeOffset]::UtcNow -or
+                    $old.TrialId -cne $priorId -or $old.NextTrialSha256 -cne $priorHashes['TrialContract.json'] -or
+                    $old.NextSupervisorSha256 -cne $priorHashes['Supervisor.exe'] -or
+                    $old.WorkerSid -cne $binding.Worker -or $old.TaskPath -cne $binding.TaskPath -or
+                    $old.CodeRoot -cne $binding.CodeRoot -or $old.EvidenceRoot -cne $binding.EvidenceRoot){
+                    throw 'HOLD_ROTATION_HISTORIC_READBACK'
+                }
+                $plan=@{WorkerSid=$binding.Worker;TaskPath=$binding.TaskPath;TaskArgumentSha=$old.PriorTrialSha256;TaskFingerprintSha=$old.TaskFingerprintSha256}
+                $adapter.ReadBackTask($plan)
+                $preserved=$adapter.ReadPreserved($priorId)
+                $products=Read-RotationSignedProducts $store $SourceCommit {param($name) Assert-RotationProductAuthenticode $name}
+                $store.CheckRotationPaths($TrialId)
+                $basis=Read-Host '동일 SID 비신뢰 코드·자격 증명 공유·다른 실행기 검토 및 잔여 위험 승인 근거를 32~2000자로 입력'
+                if($basis.Trim().Length -lt 32 -or $basis.Length -gt 2000){throw 'HOLD_ROTATION_BASIS'}
+                if((Read-Host '별도 Trial 입력 발급 승인 후 ISSUE-PROTECTED-TRIAL-INPUTS 입력') -cne 'ISSUE-PROTECTED-TRIAL-INPUTS'){
+                    throw 'HOLD_ROTATION_ISSUE_APPROVAL'
+                }
+                $adapter.ReadBackTask($plan)
+                $adapter.Match($TrialId,$priorHashes)
+                $adapter.AssertPreserved($priorId,$preserved)
+                $identity=@{WorkerSid=$binding.Worker;TaskPath=$binding.TaskPath;CodeRoot=$binding.CodeRoot;EvidenceRoot=$binding.EvidenceRoot}
+                $private=Get-Item -LiteralPath 'Cert:\LocalMachine\My\437423567AD4B703578F231E34A06592B38DB4EB'
+                try{
+                    $issued=[DateTimeOffset]::UtcNow
+                    if((Get-TrialRenewalSha $private.RawData) -cne (Get-TrialRenewalSha $cert.RawData) -or
+                        $issued.UtcDateTime -lt $private.NotBefore.ToUniversalTime() -or $issued.AddMinutes(15).UtcDateTime -ge $private.NotAfter.ToUniversalTime()){
+                        throw 'HOLD_ROTATION_ISSUANCE_CERT'
+                    }
+                    $signer=[Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($private)
+                    try{
+                        if(!$signer){throw 'HOLD_ROTATION_PRIVATE_KEY'}
+                        $package=New-TrialRotationInputs $prior $old $identity $preserved $priorHashes $products $TrialId $basis $issued $signer
+                        $null=Read-TrialRotationPlan $adapter $package.PlanRaw $package.Documents['Plan.sig'] $key $pin ([DateTimeOffset]::UtcNow)
+                        $ordered=[string[]]@($package.Documents.Keys)
+                        $contents=[byte[][]]::new($ordered.Length)
+                        for($i=0;$i -lt $ordered.Length;$i++){$contents[$i]=$package.Documents[$ordered[$i]]}
+                        $store.PublishRotationIncoming($TrialId,$ordered,$contents,$package.Deadline)
+                        foreach($name in $ordered){
+                            $bytes=Read-TrialRenewalStream ($store.ReadRotationIncoming($TrialId,$name))
+                            if((Get-TrialRenewalSha $bytes) -cne (Get-TrialRenewalSha $package.Documents[$name])){
+                                throw 'HOLD_ROTATION_INPUT_READBACK'
+                            }
+                        }
+                        'TRIAL_ROTATION_INPUTS_ISSUED_NO_PRODUCT_REPLACEMENT'
+                        "NEXT_TRIAL_ID=$TrialId"
+                        "RECOVERY_EXPIRES_UTC=$($package.Deadline.ToString('o'))"
+                        return
+                    }finally{if($signer){$signer.Dispose()}}
+                }finally{$private.Dispose()}
+            }
+            if($Mode -eq 'Restore'){
+                $raw=Read-TrialRenewalStream ($store.ReadRotationJournal($TrialId,'Plan.json')) 8192
+                $sig=Read-TrialRenewalStream ($store.ReadRotationJournal($TrialId,'Plan.sig')) 4096
+            }else{
+                $raw=Read-TrialRenewalStream ($store.ReadRotationIncoming($TrialId,'Plan.json')) 8192
+                $sig=Read-TrialRenewalStream ($store.ReadRotationIncoming($TrialId,'Plan.sig')) 4096
+            }
+            $verified=Read-TrialRotationPlan $adapter $raw $sig $key $pin ([DateTimeOffset]::UtcNow) -RecoveryRead:($Mode -eq 'Restore')
+            $plan=$verified.Plan
+            if($plan.NextId -cne $TrialId -or $binding.Worker -cne $plan.WorkerSid -or $binding.TaskPath -cne $plan.TaskPath){
+                throw 'HOLD_ROTATION_OBSERVED_ID'
             }
             $observation=& $adapter.Observe
             $adapter.ReadBackTask($plan)

@@ -216,7 +216,9 @@ try {
     if ($nowTask.GetInstances(0).Count -ne 0 -or !(Test-Path -LiteralPath $finalPath -PathType Leaf)) {
         throw 'HOLD_EXECUTION_DRAIN_OR_FINAL_EVIDENCE'
     }
-    if ($nowTask.LastTaskResult -ne 0 -or [IO.File]::ReadAllText($finalPath) -cne ('TOKEN_PROBE_ONLY_COMPLETE'+[char]10)) {
+    $supervisorExit=[int64]$nowTask.LastTaskResult
+    "SUPERVISOR_TASK_EXIT=$supervisorExit"
+    if ($supervisorExit -ne 0 -or [IO.File]::ReadAllText($finalPath) -cne ('TOKEN_PROBE_ONLY_COMPLETE'+[char]10)) {
         throw 'HOLD_EXECUTION_RESULT'
     }
 } catch {
@@ -237,10 +239,17 @@ try {
             }
             if ($after.Enabled) {throw 'HOLD_TASK_DISABLE_READBACK'}
             'TASK_DISABLED_READBACK'
+            "TASK_INSTANCES_READBACK=$($after.GetInstances(0).Count)"
         }
     } catch {
         if (!$startError) { throw }
         Write-Warning ('HOLD_START_RECOVERY ' + $_.Exception.Message)
     }
 }
+$productRootPaths=@($supervisor,(Join-Path $code 'Probe.exe'))
+$processes=@(Get-CimInstance Win32_Process -Filter "Name='Supervisor.exe' OR Name='Probe.exe'")
+if(@($processes|Where-Object {!$_.ExecutablePath -or $_.ExecutablePath -in $productRootPaths}).Count -ne 0){
+    throw 'HOLD_EXECUTION_REMAINING_OR_UNRESOLVED_PROCESS'
+}
 'SUPERVISOR_EXIT_0_PROBE_EXIT_125_AND_JOB_DRAIN_EVIDENCE_VERIFIED'
+"FINAL_EVIDENCE_SHA256=$((Get-FileHash -LiteralPath $finalPath).Hash.ToLowerInvariant())"

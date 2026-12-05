@@ -224,6 +224,30 @@ public static partial class LimitlessTrialRenewal20261128
             }
         }
 
+        public void PublishRotationIncoming(string id,string[] names,byte[][] contents,DateTimeOffset deadline)
+        {
+            CheckRotationPaths(id);
+            string[] allowed={id+".fake-only-trust.json",id+".fake-only-trust-basis.txt",
+                id+".ExistingTaskRecovery.v2.json",id+".ExistingTaskRecovery.v2.sig","TrialContract.json","Plan.sig","Plan.json"};
+            Need(names.Length==allowed.Length && contents.Length==allowed.Length && DateTimeOffset.UtcNow<deadline,
+                "HOLD_ROTATION_INCOMING_BUNDLE");
+            for(int index=0;index<allowed.Length;index++)
+                Need(names[index]==allowed[index] && contents[index]!=null && contents[index].Length>0 &&
+                    contents[index].Length<=(names[index].EndsWith(".sig",StringComparison.Ordinal)?4096:16384),
+                    "HOLD_ROTATION_INCOMING_MEMBER");
+            if(!incomingPinned)
+            {
+                if(!Exists(RotationIncoming))CreateDirectoryNew(RotationIncoming);
+                else Add(RotationIncoming,false);
+                incomingPinned=true;
+            }
+            string directory=Path.Combine(RotationIncoming,id);
+            CreateDirectoryNew(directory);
+            // The signed plan is visible only after its referenced documents and signature have been flushed.
+            for(int index=0;index<allowed.Length;index++)
+                WriteNew(Path.Combine(directory,names[index]),contents[index],deadline,0);
+        }
+
         public void ReopenUncommittedRotation(string priorSha,string id)
         {
             PinRotationRoots();

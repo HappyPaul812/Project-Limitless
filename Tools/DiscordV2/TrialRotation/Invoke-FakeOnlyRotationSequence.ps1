@@ -1,0 +1,59 @@
+#Requires -Version 7.5
+$ErrorActionPreference='Stop'
+$PSNativeCommandUseErrorActionPreference=$false
+$pwsh='C:\Program Files\PowerShell\7\pwsh.exe'
+$source='e2fa2fbcceb725698cf6cba6e555d11dd8391a3e'
+$prep=Join-Path $PSScriptRoot '../RecoverySource20261128/DV2Fix20261128/TaskPrep'
+$rotation=Join-Path $PSScriptRoot 'Invoke-ProductionTrialRotation.ps1'
+$issuer=Join-Path $prep 'Issue-V2TaskOperationSidecars.ps1'
+$runner=Join-Path $prep 'Invoke-V2TaskPrepared.ps1'
+# 자식 콘솔의 운영 로그를 그대로 표시하고 실패 뒤에 다음 쓰기 단계로 진행하지 않습니다.
+function Invoke-CheckedStep([string]$Name,[string[]]$Arguments){
+    & $pwsh -NoProfile -File @Arguments
+    if($LASTEXITCODE -ne 0){throw "HOLD_ROTATION_SEQUENCE_$Name (exit $LASTEXITCODE)"}
+}
+$actor=[Security.Principal.WindowsIdentity]::GetCurrent()
+try {
+    if(!([Security.Principal.WindowsPrincipal]::new($actor)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){
+        throw 'HOLD_ROTATION_ADMIN_TOKEN'
+    }
+}finally{$actor.Dispose()}
+$sources=@{
+    'Invoke-ProductionTrialRotation.ps1'='D196B10F79BF7F08188A7273D354E1915285613B3553CFC47A8F2B8CF95FD8ED'
+    '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Issue-V2TaskOperationSidecars.ps1'='0F798AF63C3A4771488D6F1E92993C43A9C25DB4A6C5A9222F761B0498CEE24C'
+    '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Invoke-V2TaskPrepared.ps1'='C8E867A9614BFA2DDDFBC97E68FE5293984973B503A6A031FB7AC538A88B2825'
+    '../RecoverySource20261128/DV2Fix20261128/TaskPrep/Test-V2ArchivedEvidenceWriteBoundary.ps1'='B27E2444D00B753CA9B9692481A8C41CADDEB5FC31AAED89F07F50D743FE8772'
+}
+foreach($name in $sources.Keys){
+    if((Get-FileHash -LiteralPath (Join-Path $PSScriptRoot $name)).Hash -cne $sources[$name]){
+        throw 'HOLD_ROTATION_SEQUENCE_SOURCE_PIN'
+    }
+}
+# 승인 단계나 복구에 필요한 ID를 수기 전사하지 않습니다.
+$trialId=[Guid]::NewGuid().ToString('N')
+"NEXT_TRIAL_ID=$trialId"
+Invoke-CheckedStep 'PREPARE' @($rotation,'-Mode','Prepare','-TrialId',$trialId,'-SourceCommit',$source)
+Invoke-CheckedStep 'REVIEW' @($rotation,'-Mode','Review','-TrialId',$trialId,'-SourceCommit',$source)
+try{
+    Invoke-CheckedStep 'APPLY' @($rotation,'-Mode','Apply','-TrialId',$trialId,'-SourceCommit',$source)
+}catch{
+    Write-Warning "HOLD_ROTATION_TRANSITION_NO_RETRY TRIAL_ID=$trialId"
+    throw
+}
+Invoke-CheckedStep 'START_APPROVAL_REVIEW' @($issuer,'-Operation','Start','-UseExistingTaskRecovery')
+Invoke-CheckedStep 'START_APPROVAL' @($issuer,'-Operation','Start','-UseExistingTaskRecovery','-IssueAfterExplicitApproval')
+$startError=$null
+try {
+    Invoke-CheckedStep 'FAKE_ONLY' @($runner,'-Mode','Run','-UseExistingTaskRecovery')
+} catch {
+    $startError=$_
+    throw
+} finally {
+    try {
+        # 실행 결과가 HOLD여도 계정·Task 상태와 최종 증거를 같이 표시합니다.
+        Invoke-CheckedStep 'FINAL_READBACK' @($runner,'-Mode','Inspect')
+    } catch {
+        if(!$startError){throw}
+        Write-Warning $_.Exception.Message
+    }
+}
