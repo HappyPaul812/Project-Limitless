@@ -1,3 +1,10 @@
+## Discord V2 B2 실제 격리 ETW 결과 · 2026-12-05
+
+ae775b60 기준. 관리자 격리 실측 INTERACTIVE_FIXTURE에서 COM 인스턴스 2d9c26e5-8698-4940-bc16-ec6f7b522235, HANDLE action PID 41276, 생성 FILETIME 134409457596618770, AuthenticationId 1368712011, SID 일치 확인. 129의 ProcessId는 41276이며 Activity/Related/Instance는 비어 있었습니다. 200/201의 Activity와 TaskInstanceId는 COM GUID와 일치했고 EnginePID는 이 시험에서만 action PID와 수치상 같았습니다. CandidateLink=false. 129와 200을 잇는 독립 상관 키가 관측되지 않았으므로 귀속 미입증입니다. 같은 수집을 위해 운영 Operational 채널을 켤 근거가 없습니다.
+
+지원되는 별도 설계 후보는 IRegisteredTask::Run의 Arg0 치환으로 호출별 난수를 action에 전달하는 방식입니다. 현재 보호 Task의 action 인자는 고정되어 있으며 이 설계에는 B2 전용 action과 서명 지문 계약 변경이 필요합니다. 난수만으로는 Worker 귀속을 인정하지 않으며, 관리자 승인 및 COM 반환 영수증과 결합하고 실제 프로세스 HANDLE·토큰을 검증하며 난수 복제·다른 실행기·재사용을 격리에서 거부할 수 있는지 먼저 입증해야 합니다. 기존 Task 변경은 수행하지 않았습니다. 출처 https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-iregisteredtask-run
+
+B2 COM Run 전 HOLD 유지. 통합 실행·NativeAOT 후보·제품 SHA·F 운영 명령 미발급. Issue #66 댓글 미게시/재시도 없음. NO_GO / MANUAL / EXECUTION_HOLD.
 ## Discord V2 B2 격리 ETW 실측 준비 · 2026-12-05
 
 77df65c5 기준. 운영 이벤트 채널을 건드리지 않는 단기 Scheduler ETW와 임시 무해 Task를 묶은 Measure-IsolatedSchedulerAttribution.ps1을 추가했습니다. ETW의 129/200/201/202와 COM 인스턴스 GUID를 수집하고, 129와 200 사이 ActivityID/RelatedActivityID가 실제로 연결되며 129 PID가 격리 프로세스 HANDLE과 일치할 때만 후보 연결을 표시합니다. HANDLE을 유지한 상태에서 생성 시각과 실제 토큰 SID/AuthenticationId를 읽습니다. 200의 EnginePID는 보고용입니다. 파일은 수집 후 정리하고 운영 이벤트 채널은 변경하지 않습니다.
