@@ -51,6 +51,7 @@ internal static class Program
     {
         var wall = Stopwatch.StartNew();
         WorkerStage stage=WorkerStage.Entry;
+        ReleaseAdmission.Stage? admissionStage=null;
         try
         {
             Native.Need(!ReleaseAdmissionImplemented, "HOLD_GLOBAL_RELEASE_NOT_SUPPORTED");
@@ -60,7 +61,7 @@ internal static class Program
                     stage=WorkerStage.Location;
                     Native.Need(Environment.ProcessPath == Path.Combine(Native.CodeRoot, "Supervisor.exe"), "SUPERVISOR_LOCATION");
                     stage=WorkerStage.Admission;
-                    using var admission = ReleaseAdmission.Acquire(args[2], args[4]);
+                    using var admission = ReleaseAdmission.Acquire(args[2], args[4], current=>admissionStage=current);
                     stage=WorkerStage.Budget;
                     Native.Need(wall.ElapsedMilliseconds < 5000, "PRECREATE_BUDGET");
                     return Supervise(admission, admission.Identity, wall, ref stage);
@@ -86,8 +87,15 @@ internal static class Program
             Console.Error.WriteLine($"HOLD_RECOVERY_INSPECTION_HRESULT_0x{unchecked((uint)error.HResult):X8}");
             return 70;
         }
-        catch { return args.Length>0 && args[0]=="--supervise" ? (int)stage : 70; }
+        catch
+        {
+            if(args.Length==0 || args[0]!="--supervise")return 70;
+            return WorkerExit(stage,admissionStage);
+        }
     }
+    internal static int WorkerExit(WorkerStage stage,ReleaseAdmission.Stage? admissionStage)
+        => stage==WorkerStage.Admission && admissionStage is not null ? (int)admissionStage.Value : (int)stage;
+
     private static void DurableNew(string path, byte[] bytes)
     {
         // CREATE_NEW 실패를 성공으로 덮어쓰지 않으며 기존 승인소비와 별개 trial 기록만 씁니다.

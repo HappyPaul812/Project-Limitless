@@ -233,6 +233,44 @@ internal static partial class AdmissionTests
         return failed==0 && passed>0 ? 0 : 1;
     }
 
+    private static int PostRunResolutionDelta()
+    {
+        Test("disable-transient-running-zero-must-converge",()=>
+        {
+            using var f=new RotationFixture();
+            f.Bind();
+            int reads=0;
+            f.Backend.AfterDisable=()=>f.Backend.Instances=[];
+            f.Backend.BeforeDisableObservation=()=>f.Backend.StateOverride=++reads==1 ? 4 : 1;
+            Check(f.Start()==0 && reads==2 && f.Backend.RunCalls==1 && f.Backend.DisableCalls==1);
+        });
+        Test("disable-persistent-running-zero-remains-hold",()=>
+        {
+            using var f=new RotationFixture();
+            f.Bind();
+            f.Backend.AfterDisable=()=>{f.Backend.Instances=[];f.Backend.StateOverride=4;};
+            Reject(()=>f.Start(),"TASK_STATE_OR_INSTANCE_UNKNOWN");
+            Check(f.Backend.RunCalls==1 && f.Backend.DisableCalls==1);
+        });
+        Test("disable-transition-must-retain-owned-fingerprint",()=>
+        {
+            using var f=new RotationFixture();
+            f.Bind();
+            f.Backend.AfterDisable=()=>{f.Backend.Instances=[];f.Backend.StateOverride=4;f.Backend.Xml=f.Backend.Xml.Replace("Supervisor.exe","Different.exe");};
+            Reject(()=>f.Start(),"TASK_ACTION_BINDING");
+            Check(!f.Backend.Diagnostics.Contains("START_DISABLE_TRANSITION_READ_AGAIN"));
+        });
+        Test("worker-admission-exit-codes-distinguish-substages",()=>
+        {
+            var stages=Enum.GetValues<ReleaseAdmission.Stage>();
+            Check(stages.Select(stage=>Program.WorkerExit(Program.WorkerStage.Admission,stage)).SequenceEqual(Enumerable.Range(80,17)));
+            Check(Program.WorkerExit(Program.WorkerStage.Admission,null)==73);
+            Check(Program.WorkerExit(Program.WorkerStage.Budget,ReleaseAdmission.Stage.FinalRecheck)==74);
+        });
+        Console.WriteLine($"POST_RUN_RESOLUTION: {passed} PASS / {failed} FAIL; WINDOWS_MUTATIONS=0");
+        return failed==0 && passed>0 ? 0 : 1;
+    }
+
     private static int PostRunDiagnosticDelta()
     {
         Test("post-run-diagnostic-identifies-returned-instance-before-state-hold",()=>

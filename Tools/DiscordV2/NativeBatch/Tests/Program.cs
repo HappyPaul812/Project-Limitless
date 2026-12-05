@@ -28,6 +28,7 @@ internal static partial class AdmissionTests
     {
         if(args.FirstOrDefault()=="--windows-boundary")return WindowsBoundaryTests.Run(args.Skip(1).ToArray());
         if(args.FirstOrDefault()=="--windows-handle-peer")return WindowsBoundaryTests.Peer(args.Skip(1).ToArray());
+        if(args is ["--post-run-resolution-delta"])return PostRunResolutionDelta();
         if(args is ["--post-run-diagnostic-delta"])return PostRunDiagnosticDelta();
         if(args is ["--enabled-indent-delta"])return EnabledIndentDelta();
         if(args is ["--enabled-omission-delta"])return EnabledOmissionDelta();
@@ -228,7 +229,8 @@ internal static partial class AdmissionTests
             => Rotation is null ? TaskPolicy.Validate(task,c,sha,binding,safetyDisable:safetyDisable) :
                 ExistingTaskRecovery.Fingerprint(Rotation,task,c,binding,safetyDisable,ref recoveredEnabledAnchor);
         internal readonly List<string> Diagnostics=[];
-        internal Action? AfterDisable, OnRun;
+        internal Action? AfterDisable, OnRun, BeforeDisableObservation;
+        public TaskObservation? ObserveAfterDisable(){BeforeDisableObservation?.Invoke();return Observe();}
         public void StartDiagnostic(string status)=>Diagnostics.Add(status);
         public void Enable(bool value){var m=value?TaskMutation.Enable:TaskMutation.SafetyDisable;BeforeMutation?.Invoke(m);MutationBoundary?.Check(m);if(value)EnableCalls++;else DisableCalls++;Enabled=value;if(value)OnEnable?.Invoke();else AfterDisable?.Invoke();}
         public Guid Run(){BeforeMutation?.Invoke(TaskMutation.Run);MutationBoundary?.Check(TaskMutation.Run);RunCalls++;Instances=[Guid.NewGuid()];OnRun?.Invoke();if(FailRun)throw new IOException("run-response-lost");return Instances[0];}

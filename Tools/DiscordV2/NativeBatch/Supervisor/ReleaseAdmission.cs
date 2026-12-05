@@ -21,19 +21,31 @@ internal sealed class ReleaseAdmission : IDisposable
     internal Native.TokenStats Identity { get; private set; }
     internal AdmissionWindows.KernelSecurity Security { get; }=new(Native.Worker);
 
-    internal static ReleaseAdmission Acquire(string contractPath,string contractSha)
+    // 스케줄러에 고정 단계 번호만 남깁니다. 서명 자료나 오류 원문은 출력하지 않습니다.
+    internal enum Stage
     {
+        Identity=80, ProtectedPaths=81, Contract=82, Inputs=83, ProductSignature=84,
+        RecoveryTrust=85, ExecutionWindow=86, CommittedTransition=87, StartReceipts=88,
+        Scope=89, HandleCensus=90, EntryPolicy=91, Consumption=92, Recheck=93, Hardening=94,
+        FinalRecheck=95, ExclusivityRecord=96
+    }
+
+    internal static ReleaseAdmission Acquire(string contractPath,string contractSha,Action<Stage> report)
+    {
+        report(Stage.Identity);
         var admission=new ReleaseAdmission();
-        try {admission.Prepare(contractPath,contractSha);return admission;}
+        try {admission.Prepare(contractPath,contractSha,report);return admission;}
         catch {admission.Dispose();throw;}
     }
-    private void Prepare(string contractPath,string taskArgumentSha)
+    private void Prepare(string contractPath,string taskArgumentSha,Action<Stage> report)
     {
         AdmissionPolicy.Require(AdmissionPolicy.Sha(taskArgumentSha),"CONTRACT_HASH_FORMAT");
         Native.NoImpersonation();Identity=Native.Identity(Native.GetCurrentProcess());
         token=AdmissionWindows.Token(Native.GetCurrentProcess());AdmissionWindows.LimitedToken(token);
 
+        report(Stage.ProtectedPaths);
         PinDirectoryTree(Native.CodeRoot,false);PinDirectoryTree(Native.EvidenceRoot,true);
+        report(Stage.Contract);
         var contract=PinFile(contractPath);byte[] raw=ReadSmall(contract,4096);
         string contractSha=Hash(raw);
         Contract=System.Text.Json.JsonSerializer.Deserialize(raw,ContractJson.Default.TrialContract) ?? throw new InvalidOperationException("CONTRACT_NULL");
@@ -42,11 +54,13 @@ internal sealed class ReleaseAdmission : IDisposable
         bool newTrial = Contract.TrialId != NativeTrialPolicy.CandidateTrialId;
         AdmissionPolicy.Require(NativeTrialPolicy.IsTrialId(Contract.TrialId) &&
             (!newTrial || taskArgumentSha != contractSha), "TRIAL_ID_NOT_ADMITTED");
+        report(Stage.Inputs);
         var startApproval=PinFile(Path.Combine(Native.CodeRoot,OperationApproval.FileName(Contract.TrialId,"--start-once")));
         byte[] operationRaw=ReadSmall(startApproval,4096);
         var supervisor=PinFile(Path.Combine(Native.CodeRoot,"Supervisor.exe"));
         var probe=PinFile(Path.Combine(Native.CodeRoot,"Probe.exe"));
         AdmissionPolicy.Require(Hash(supervisor)==Contract.SupervisorSha256 && Hash(probe)==Contract.ProbeSha256,"IMAGE_SHA");
+        report(Stage.ProductSignature);
         ExistingTaskRecovery.Verified? recovery = null;
         using (var signer = RSA.Create())
         {
@@ -57,9 +71,11 @@ internal sealed class ReleaseAdmission : IDisposable
                 ProductAuthenticode.ApprovedCertificateSha, CurrentFakeOnlyContract.Signer);
 
             signer.ImportSubjectPublicKeyInfo(signerKey, out _);
+            report(Stage.RecoveryTrust);
             if (taskArgumentSha != contractSha)
                 recovery = ExistingTaskRecovery.Read(ReadTrust, signer, CurrentFakeOnlyContract.Signer,
                     AdmissionBinding.Current, Contract, contractSha, taskArgumentSha, DateTimeOffset.UtcNow);
+            report(Stage.ExecutionWindow);
             string executionName = CurrentFakeOnlyContract.ExecutionName(Contract.TrialId,"--start-once");
             executionWindow = CurrentFakeOnlyContract.ExecutionWindow.Verify(ReadTrust(executionName+".json",4096),
                 ReadTrust(executionName+".sig",4096), signer, CurrentFakeOnlyContract.Signer,
@@ -67,17 +83,20 @@ internal sealed class ReleaseAdmission : IDisposable
                 contractSha, Hash(operationRaw));
             if (newTrial)
             {
+                report(Stage.CommittedTransition);
                 ExistingTaskRecovery.RequireWindow(recovery!,executionWindow);
                 ExistingTaskRecovery.RequireCommitted(ReadTrust,signer,CurrentFakeOnlyContract.Signer,
                     Contract,contractSha,recovery!,DateTimeOffset.UtcNow);
             }
         }
+        report(Stage.StartReceipts);
         AdmissionPolicy.Contract(raw,DateTimeOffset.UtcNow,AdmissionBinding.Current,window:executionWindow);
         NativeTrialPolicy.Shape(Contract,"--supervise",DateTimeOffset.UtcNow,executionWindow);
         var operation=OperationApproval.Validate(operationRaw,Contract.TrialId,contractSha,"--start-once",DateTimeOffset.UtcNow,false,executionWindow);
         startOperation=operation;
         var registration=recovery?.Receipt??ControlRecord("registered");startIntent=ControlRecord("start-intent");
         ReceiptPolicy.Start(registration,startIntent,operation,Contract.TrialId,contractSha);
+        report(Stage.Scope);
         CheckScope(null);
         // 계약·이미지·신뢰 자료·실제 계정을 읽기 검증하기 전에는 DACL을 바꾸지 않습니다.
         void ValidateEntry()=>TrialEntryGate.Validate(raw,contractSha,"--supervise",operationRaw,AdmissionBinding.Current,
@@ -86,23 +105,30 @@ internal sealed class ReleaseAdmission : IDisposable
                 RequireProductWindow();
                 CheckScope(null);
             },()=>AccountNative.Read(DateTimeOffset.UtcNow,false),window:executionWindow);
+        report(Stage.HandleCensus);
         // 읽기 HANDLE만 복제하여 외부 위험 HANDLE을 먼저 검사합니다. 아직 DACL/영구 기록은 바꾸지 않습니다.
         AdmissionWindows.Check(AdmissionWindows.DuplicateHandle(Native.GetCurrentProcess(),Native.GetCurrentProcess(),Native.GetCurrentProcess(),out process,0,false,2));
         AdmissionWindows.Check(AdmissionWindows.DuplicateHandle(Native.GetCurrentProcess(),Native.GetCurrentThread(),Native.GetCurrentProcess(),out thread,0,false,2));
         watched.Add(process,AdmissionPolicy.ProcessDanger);watched.Add(thread,AdmissionPolicy.ThreadDanger);watched.Add(token,AdmissionPolicy.TokenDanger);
         HandleCensus.Check(watched);
+        report(Stage.EntryPolicy);
         ValidateEntry();
         // 완전한 읽기 승인 후 첫 영구 변경입니다. 중복은 CREATE_NEW에서 거부하여 DACL 변경도 하지 않습니다.
         // 실패/취소/프로세스종료 후에도 남기며 기존 소비 기록은 삭제/초기화하지 않습니다.
+        report(Stage.Consumption);
         consumption=AdmissionConsumption.Acquire(Native.EvidenceRoot,Encoding.UTF8.GetBytes(Contract.TrialId+"\n"+contractSha+"\n"),AdmissionWindows.CreateRecord);
+        report(Stage.Recheck);
         ValidateEntry();
+        report(Stage.Hardening);
         Security.Harden(process,AdmissionWindows.KernelKind.Process);Security.Harden(thread,AdmissionWindows.KernelKind.Thread);
         using(var tokenSecurity=new AdmissionWindows.KernelSecurity(Native.Worker,queryToken:true))tokenSecurity.Harden(token,AdmissionWindows.KernelKind.Token);
         foreach(var handle in watched.Keys)NonInherited(handle);
         HandleCensus.Check(watched);
+        report(Stage.FinalRecheck);
         ValidateEntry();
         if(Contract.FakeOnlyIsolation is not null)
         {
+            report(Stage.ExclusivityRecord);
             using var evidence=AdmissionWindows.CreateRecord(Path.Combine(Native.EvidenceRoot,Contract.TrialId+".exclusivity"));
             evidence.Write(Encoding.UTF8.GetBytes("FAKE_ONLY_EXECUTION_V1\nGLOBAL_SID_ABSENCE_UNKNOWN\n"));((FileStream)evidence).Flush(true);
         }

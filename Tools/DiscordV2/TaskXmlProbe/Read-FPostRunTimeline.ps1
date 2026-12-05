@@ -1,11 +1,13 @@
 #Requires -Version 7.5
 param(
     [DateTimeOffset]$StartUtc=[DateTimeOffset]::Parse('2026-12-05T04:07:30Z'),
-    [DateTimeOffset]$EndUtc=[DateTimeOffset]::Parse('2026-12-05T04:09:30Z')
+    [DateTimeOffset]$EndUtc=[DateTimeOffset]::Parse('2026-12-05T04:09:30Z'),
+    [switch]$CheckConsumptionOnly
 )
 $ErrorActionPreference='Stop'
 $root='C:\ProgramData\Limitless\DiscordV2'
-$trial=Get-Content -Raw -LiteralPath (Join-Path $root 'Code/TrialContract.json') | ConvertFrom-Json
+$contractPath=Join-Path $root 'Code/TrialContract.json'
+$trial=Get-Content -Raw -LiteralPath $contractPath | ConvertFrom-Json
 if($trial.TrialId -cnotmatch '^[a-f0-9]{32}$' -or !$trial.Scope.TaskPath){throw 'HOLD_TIMELINE_TRIAL_BINDING'}
 $start=$StartUtc
 $end=$EndUtc
@@ -19,6 +21,23 @@ $files=foreach($suffix in '.admin.start-intent','.admin.instance','.created-once
         if($receipt.TrialId -eq $trial.TrialId){$instance=[guid]$receipt.Instance}
     }
     [ordered]@{Name=$suffix;Present=($null -ne $item);WriteUtc=$item.LastWriteTimeUtc}
+}
+$consumption=try{
+    $lease=Get-Item -LiteralPath (Join-Path $evidence '.supervisor-once') -ErrorAction Stop
+    $contractSha=(Get-FileHash -LiteralPath $contractPath).Hash.ToLowerInvariant()
+    $expected=[Text.Encoding]::UTF8.GetBytes($trial.TrialId+"`n"+$contractSha+"`n")
+    $expectedSha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($expected))
+    $classification=if($lease.Length -ne $expected.Length){'UNEXPECTED_LENGTH'}
+        elseif((Get-FileHash -LiteralPath $lease.FullName).Hash -ceq $expectedSha){'CURRENT_TRIAL_MATCH'}
+        else{'DIFFERENT_CONTENT'}
+    [ordered]@{Status=$classification;WriteUtc=$lease.LastWriteTimeUtc}
+}catch [Management.Automation.ItemNotFoundException]{
+    [ordered]@{Status='ABSENT';WriteUtc=$null}
+}
+if($CheckConsumptionOnly){
+    [ordered]@{TrialId=$trial.TrialId;ReceiptInstance=$instance;Evidence=@($files);WorkerConsumption=$consumption} |
+        ConvertTo-Json -Depth 5
+    return
 }
 $log='Microsoft-Windows-TaskScheduler/Operational'
 $channel=Get-WinEvent -ListLog $log
@@ -46,4 +65,4 @@ $timeline=@(foreach($event in ($events | Sort-Object TimeCreated,RecordId)){
 })
 [ordered]@{TrialId=$trial.TrialId;TaskPath=$trial.Scope.TaskPath;ReceiptInstance=$instance;
     ChannelEnabled=$channel.IsEnabled;WindowStartUtc=$start;WindowEndUtc=$end;
-    Evidence=@($files);Timeline=$timeline} | ConvertTo-Json -Depth 6
+    Evidence=@($files);WorkerConsumption=$consumption;Timeline=$timeline} | ConvertTo-Json -Depth 6
