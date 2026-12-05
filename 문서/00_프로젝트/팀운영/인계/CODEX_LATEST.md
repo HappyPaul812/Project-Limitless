@@ -1,3 +1,11 @@
+## Discord V2 관리자 복귀 PASS 및 Worker 경로 단계 HOLD · 2026-12-05
+
+b2c44ccd 단발 F, Trial e0e64d8903164cadb19d4b44434a5c05, 인스턴스 7b0ff61d-edae-41c3-bb96-c9947d18d89b. COM Run 성공. Enabled=0/State=4/인스턴스 0에서 두 번 재조회 후 State=1/인스턴스 0, 서명 지문 확인 및 관리자 종료 0. 관리자 70 복귀 문제의 수정 경계를 실측 PASS로 기록합니다.
+
+F는 HOLD. 래퍼가 인스턴스 0과 .final을 함께 기다리는 최대 92초 경로에서 종료했습니다. Worker/Task 비활성, 인스턴스 및 제품 프로세스 0. 소비 파일 및 .created-once/.final 부재. Probe 125·Job drain 미입증.
+
+SchedulerLastTaskResult 81은 Worker의 ProtectedPaths 단계와 일치합니다. 해당 단계는 Code/Evidence와 각 상위 경로의 HANDLE 고정·보안 설명자·Worker 유효 권한 및 Evidence 생성 권한을 확인합니다. Operational 비활성으로 동일 GUID 종료 귀속과 구체적인 경로·검사 실패는 미확정입니다. 경로 정책 변경이나 재실행 없이 이 경계만 후속 진단합니다. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 F 종료 70·73 집중 해결 후보 · 2026-12-05
 
 소스 b2c44ccd5d920a347d63a8a5e3e4bb7a1aadba8e. 실제로 관측한 Enabled=0/State=4/Instances=0과 성공한 Run 반환을 전제로만 소유 지문 확인 후 최대 4회, 15ms 간격과 100ms 재조회 시작 예산을 적용합니다. 마지막 관측은 기존 엄격 판정을 통과해야 하며 재시작이나 재비활성화를 하지 않습니다. 모의 격리 신규 4 PASS. 수렴·지속 HOLD·지문 변조 즉시 거부 및 세부 종료 코드 매핑 검증. 실제 Windows에서 이 상태가 발생하는 내부 순서는 미확정입니다.
