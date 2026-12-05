@@ -7,7 +7,7 @@ $sourcePins=@{
     '../RecoverySource20261128/DV2ExistingTask20261128/Inspection/ReadbackAdapter.cs'='2EAA87D8C3900793913D9485750B275380C5B3746DB7325119344243E1C07234'
     '../NativeBatch/Supervisor/TaskPolicy.cs'='7F5609DAE1570B91855D99FF4CC23F2ED36643267F48C251F2422F0A3EF3553E'
     'TaskXmlProbe.cs'='F9DE115229AB14C5F76980B5FF9AD3853ED08AB3ADC67DE91A3A1BEA3A8BCBE4'
-    'TaskFingerprintComponents.cs'='3A39B6EE3C4647C3AC3044AF75B159857ECD4620041A0E8831D694B8AFD8242A'
+    'TaskFingerprintComponents.cs'='55B550A0B522C7D62BF221A6E16795A02FF44685F46FE8E77B1DD5D4296E7834'
     '../TrialRenewal/TrialRenewalPolicy.ps1'='A2DEB8D60733D753A44CC8AEC7AF68BEDC6107DD22645F037226D3079CE558C2'
     '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/ExistingTaskRecoverySignature.ps1'='78F20D1AA736DB595B260965C4147E725FADD239CBC16A7AB5787069F48DFF47'
 }
@@ -16,10 +16,24 @@ foreach($name in $sourcePins.Keys){
         throw 'HOLD_TASK_COMPONENT_SOURCE_PIN'
     }
 }
-Add-Type -Path (Join-Path $legacy 'Inspection/ReadbackAdapter.cs'),
-    (Join-Path $base 'NativeBatch/Supervisor/TaskPolicy.cs'),
-    (Join-Path $PSScriptRoot 'TaskXmlProbe.cs'),
-    (Join-Path $PSScriptRoot 'TaskFingerprintComponents.cs') -CompilerOptions '/nullable:enable'
+$sources=@(
+    (Get-Content -LiteralPath (Join-Path $legacy 'Inspection/ReadbackAdapter.cs') -Raw),
+    (Get-Content -LiteralPath (Join-Path $base 'NativeBatch/Supervisor/TaskPolicy.cs') -Raw),
+    (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'TaskXmlProbe.cs') -Raw),
+    (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'TaskFingerprintComponents.cs') -Raw)
+)
+# Hook only the hash input of the pinned product source in this diagnostic assembly.
+$target='return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical))).ToLowerInvariant();'
+if([regex]::Matches($sources[1],[regex]::Escape($target)).Count -ne 1){throw 'HOLD_TASK_COMPONENT_CAPTURE_SITE'}
+$sources[1]=$sources[1].Replace($target,"TaskFingerprintComponents.CaptureCanonical(canonical);`n        $target")
+$usingPattern='(?m)^(?:global )?using ([A-Za-z][A-Za-z0-9.]*);\r?$'
+$names=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+$classes=foreach($source in $sources){
+    foreach($match in [regex]::Matches($source,$usingPattern)){$null=$names.Add($match.Groups[1].Value)}
+    [regex]::Replace($source,$usingPattern,'')
+}
+$headers=foreach($name in $names){"using $name;"}
+Add-Type -TypeDefinition ((@($headers)+@($classes)) -join "`n") -CompilerOptions '/nullable:enable'
 if($SelfTest){
     [TaskFingerprintComponents]::SelfTest() | ConvertTo-Json -Depth 6 -Compress
     return

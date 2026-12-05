@@ -13,30 +13,24 @@ public static class TaskFingerprintComponents
     private static string Hash(string value)
         => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
 
+    [ThreadStatic]
+    private static string? capturedCanonical;
+
+    // The diagnostic compile adds this observer at the production hash boundary, without changing its return value.
+    internal static void CaptureCanonical(string canonical) => capturedCanonical=canonical;
+
     private static Result Measure(string scenario,TaskObservation snapshot,TrialContract prior,AdmissionBinding binding,
         string taskSha,string signed,int? anchor)
     {
+        capturedCanonical=null;
         string actual=TaskPolicy.ValidateRecovered(snapshot,prior,taskSha,binding,priorTrialId:prior.TrialId,disabledEnabledIndex:anchor);
-        // Report the policy inputs independently, and require byte-for-byte agreement with the product digest.
-        var root=XElement.Parse(snapshot.Xml);
-        var principal=root.Element(Ns+"Principals")!.Element(Ns+"Principal")!;
-        if(principal.Element(Ns+"RunLevel") is null)principal.Add(new XElement(Ns+"RunLevel","LeastPrivilege"));
+        string canonical=capturedCanonical ?? throw new InvalidOperationException("DIAGNOSTIC_CAPTURE_MISSING");
+        capturedCanonical=null;
+        int separator=canonical.LastIndexOf('\n');
+        if(separator<0 || Hash(canonical)!=actual)throw new InvalidOperationException("DIAGNOSTIC_CAPTURE_INVALID");
+        string xml=canonical[..separator], sddl=canonical[(separator+1)..];
+        var root=XElement.Parse(xml);
         var settings=root.Element(Ns+"Settings")!;
-        if(snapshot.Enabled && settings.Element(Ns+"Enabled") is null && anchor is int index)
-        {
-            var fields=settings.Elements().ToArray();
-            var enabled=new XElement(Ns+"Enabled","true");
-            if(index==fields.Length) settings.Add(enabled);
-            else fields[index].AddBeforeSelf(enabled);
-        }
-        foreach(var (name,value) in new (string,string)[]{
-            ("AllowHardTerminate","true"),("StartWhenAvailable","false"),("RunOnlyIfNetworkAvailable","false"),
-            ("AllowStartOnDemand","true"),("RunOnlyIfIdle","false"),("WakeToRun","false"),("Priority","7")})
-            if(settings.Element(Ns+name) is null)settings.Add(new XElement(Ns+name,value));
-        settings.Element(Ns+"Enabled")!.Value="false";
-        string xml=root.ToString(SaveOptions.DisableFormatting);
-        string sddl=new RawSecurityDescriptor(snapshot.Sddl).GetSddlForm(AccessControlSections.Owner|AccessControlSections.Access);
-        if(Hash(xml+"\n"+sddl)!=actual)throw new InvalidOperationException("DIAGNOSTIC_CANONICAL_DIVERGED");
         return new(scenario,actual,Hash(xml),Hash(sddl),actual==signed,
             settings.Elements().Select(e=>e.Name.LocalName).ToArray(),
             root.Elements().ToDictionary(e=>e.Name.LocalName,e=>Hash(e.ToString(SaveOptions.DisableFormatting))));
