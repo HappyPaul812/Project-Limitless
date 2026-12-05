@@ -1,3 +1,9 @@
+## Discord V2 B안 배치 권리 검증 계약 보완 기획 검토 · 2026-12-05
+
+92630d62 기준. 새 FAKE_ONLY 버전에서 관리자 Run 직전 allow/deny·계정 그룹 확인과 보호 서명, Worker 실제 Batch/SID/Session0, 종료 후 사후 정책/증거를 결합하는 최소 변경 후보를 검토했습니다. 기존 A/B V1 유지. 두 시점 사이 일시 변경 후 원복은 검출 불가, 동등성 주장 없음. 대표 기획 승인 전 구현 없음. [기획 검토서](../../Discord_V2_Batch_Rights_Contract_Review_20261205.md)
+
+NO_GO / MANUAL / EXECUTION_HOLD. 운영 변경·빌드·서명·F·AI/IPC 실행 없음.
+
 ## Discord V2 BatchAllow 권한 및 대체 계약 검토 · 2026-12-05
 
 789c639c 후속. 제품 0x801은 공식 LSA 열거 요청 권한입니다. 실제 배치 토큰 취득 및 정책 HANDLE 열기와 BatchAllow Win32 5를 구분했습니다. 사전 관리자 allow/deny와 실제 토큰 결합은 보호 서명 증거로 바인딩 가능하지만, 실행 직전 정책 변경을 현 조건과 같은 수준으로 검증할 수 없습니다. 권한 확대·실행 조건 변경 없음. [검토 보고서](../../Discord_V2_BatchAllow_Access_Denied_20261205.md)
