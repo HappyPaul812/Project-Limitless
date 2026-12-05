@@ -48,10 +48,9 @@ internal static class HandleCensus
                 var objects=new Dictionary<ulong,uint>();
                 foreach(var pair in handles)
                 {
-                    var found=entries.Where(e=>e.Pid==self && e.Handle==(ulong)(nuint)pair.Key).ToArray();
-                    AdmissionPolicy.Require(found.Length==1 && found[0].Object!=0,"HANDLE_IDENTITY_REDACTED_OR_UNKNOWN");
-                    observeOwnAccess?.Invoke(found[0].Access);
-                    objects[found[0].Object]=objects.GetValueOrDefault(found[0].Object)|pair.Value;
+                    var found=FindOwned(entries,self,pair.Key);
+                    observeOwnAccess?.Invoke(found.Access);
+                    objects[found.Object]=objects.GetValueOrDefault(found.Object)|pair.Value;
                 }
                 // SYSTEM/관리자라는 추측으로 외부 handle을 예외 처리하지 않습니다.
                 // Scheduler가 위험 권리 handle을 유지하는 경우도 실제 시험은 HOLD가 됩니다.
@@ -60,6 +59,15 @@ internal static class HandleCensus
             finally{Marshal.FreeHGlobal(p);}
         }
         throw new InvalidOperationException("HANDLE_CENSUS_UNSTABLE");
+    }
+
+    internal static HandleEntry FindOwned(IReadOnlyList<HandleEntry> entries,ulong self,nint handle)
+    {
+        var found=entries.Where(e=>e.Pid==self && e.Handle==(ulong)(nuint)handle).ToArray();
+        AdmissionPolicy.Require(found.Length>0,"HANDLE_OWN_RECORD_MISSING");
+        AdmissionPolicy.Require(found.Length==1,"HANDLE_OWN_RECORD_DUPLICATE");
+        AdmissionPolicy.Require(found[0].Object!=0,"HANDLE_OWN_OBJECT_ZERO");
+        return found[0];
     }
 
     internal static void Exclusive(uint? child,Action<uint,string,string,int>? observe=null)

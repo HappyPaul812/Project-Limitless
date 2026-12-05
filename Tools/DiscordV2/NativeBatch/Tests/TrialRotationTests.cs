@@ -271,9 +271,9 @@ internal static partial class AdmissionTests
         return failed==0 && passed>0 ? 0 : 1;
     }
 
-    private static int HandleConvergenceDelta()
+    private static int HandleConvergenceDelta(bool windowsOnly=false)
     {
-        Test("post-run-read-deadline-rejects-unresolved-state",()=>
+        if(!windowsOnly)Test("post-run-read-deadline-rejects-unresolved-state",()=>
         {
             using var f=new RotationFixture();
             f.Bind();
@@ -282,7 +282,7 @@ internal static partial class AdmissionTests
             Check(f.Backend.RunCalls==1 && f.Backend.DisableCalls==1 &&
                 f.Backend.Diagnostics.Any(line=>line.StartsWith("START_DISABLE_TRANSITION_ELAPSED_MS_")));
         });
-        Test("worker-census-failures-remain-distinct-holds",()=>
+        if(!windowsOnly)Test("worker-census-failures-remain-distinct-holds",()=>
         {
             Check((int)ReleaseAdmission.CensusFailure("HANDLE_QUERY_UNKNOWN")==99);
             Check((int)ReleaseAdmission.CensusFailure("HANDLE_IDENTITY_REDACTED_OR_UNKNOWN")==100);
@@ -305,7 +305,9 @@ internal static partial class AdmissionTests
                         (result,_)=>status.Add(result),granted.Add);
                 }
                 catch(InvalidOperationException error) when(ReleaseAdmission.CensusFailure(error.Message) is
-                    ReleaseAdmission.Stage.CensusQuery or ReleaseAdmission.Stage.CensusOwnIdentity)
+                    ReleaseAdmission.Stage.CensusQuery or ReleaseAdmission.Stage.CensusOwnIdentity or
+                    ReleaseAdmission.Stage.CensusOwnMissing or ReleaseAdmission.Stage.CensusOwnDuplicate or
+                    ReleaseAdmission.Stage.CensusOwnObjectZero)
                 {
                     Check(status.Count>0);
                     Console.WriteLine($"WINDOWS_CENSUS_HOLD STAGE={(int)ReleaseAdmission.CensusFailure(error.Message)} NTSTATUS=0x{unchecked((uint)status.Last()):X8}");
@@ -321,6 +323,22 @@ internal static partial class AdmissionTests
         });
         Console.WriteLine($"HANDLE_CONVERGENCE: {passed} PASS / {failed} FAIL; WINDOWS_MUTATIONS=0");
         return failed==0 && passed>0 ? 0 : 1;
+    }
+
+    private static int HandleIdentityDelta()
+    {
+        Test("owned-handle-record-distinguishes-missing-duplicate-zero",()=>
+        {
+            var own=new HandleEntry(50,10,20,2);
+            Reject(()=>HandleCensus.FindOwned([own with{Pid=11}],10,20),"HANDLE_OWN_RECORD_MISSING");
+            Reject(()=>HandleCensus.FindOwned([own,own],10,20),"HANDLE_OWN_RECORD_DUPLICATE");
+            Reject(()=>HandleCensus.FindOwned([own with{Object=0}],10,20),"HANDLE_OWN_OBJECT_ZERO");
+            Check(HandleCensus.FindOwned([own],10,20)==own);
+            Check((int)ReleaseAdmission.CensusFailure("HANDLE_OWN_RECORD_MISSING")==104);
+            Check((int)ReleaseAdmission.CensusFailure("HANDLE_OWN_RECORD_DUPLICATE")==105);
+            Check((int)ReleaseAdmission.CensusFailure("HANDLE_OWN_OBJECT_ZERO")==106);
+        });
+        return failed==0 && passed==1 ? 0 : 1;
     }
 
     private static int PostRunDiagnosticDelta()

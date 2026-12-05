@@ -29,7 +29,8 @@ internal sealed class ReleaseAdmission : IDisposable
         Scope=89, HandleCensus=90, EntryPolicy=91, Consumption=92, Recheck=93, Hardening=94,
         FinalRecheck=95, ExclusivityRecord=96, DuplicateProcess=97, DuplicateThread=98,
         CensusQuery=99, CensusOwnIdentity=100, CensusForeignRights=101,
-        DuplicateProcessDenied=102, DuplicateThreadDenied=103
+        DuplicateProcessDenied=102, DuplicateThreadDenied=103,
+        CensusOwnMissing=104, CensusOwnDuplicate=105, CensusOwnObjectZero=106
     }
 
     internal static ReleaseAdmission Acquire(string contractPath,string contractSha,Action<Stage> report)
@@ -165,6 +166,9 @@ internal sealed class ReleaseAdmission : IDisposable
 
     internal static Stage CensusFailure(string reason) => reason switch
     {
+        "HANDLE_OWN_RECORD_MISSING" => Stage.CensusOwnMissing,
+        "HANDLE_OWN_RECORD_DUPLICATE" => Stage.CensusOwnDuplicate,
+        "HANDLE_OWN_OBJECT_ZERO" => Stage.CensusOwnObjectZero,
         "HANDLE_IDENTITY_REDACTED_OR_UNKNOWN" or "HANDLE_OBJECT_UNKNOWN" => Stage.CensusOwnIdentity,
         "EXTERNAL_DANGEROUS_HANDLE" => Stage.CensusForeignRights,
         _ => Stage.CensusQuery

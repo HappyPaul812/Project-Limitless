@@ -1,3 +1,15 @@
+## Discord V2 Worker 자체 HANDLE 106 재현과 상태 수렴 실측 준비 · 2026-12-05
+
+96b43db2 기준. Worker 식별 100을 동일 PID+복제 HANDLE 레코드 누락 104, 중복 105, 정확히 한 레코드의 객체 주소 0은 106으로 구분했습니다. 신규 합성 표적 1 PASS와 비상승 Windows 자체 HANDLE 진단 표적 1 PASS. Windows에서 자체 프로세스/스레드 복제 및 NTSTATUS 0 뒤 106으로 fail-closed하는 것을 실측했습니다. 운영 Worker 결과의 같은 하위 원인은 미확정입니다. 시스템 내부 ABI는 안정 계약이 아니며, CompareObjectHandles는 이미 보유한 두 HANDLE의 동일성 확인에 유용하지만 접근 못 하는 외부 핸들의 완전한 검사를 대체할 수 없습니다. 권한 부여·정책 완화 없음.
+
+관리자 70의 18/49/81ms는 재조회 시작, 112ms는 최종 처리 후입니다. 새 진단은 관리자 승인 하에 무트리거 격리 Task에서 무해한 짧은 동작 두 가지의 Disable 호출 시간과 조회 시작·State 반환·인스턴스 반환·잔여 프로세스를 분리 출력합니다. 운영 Task는 사용하지 않습니다. 임의 시험 Task만 정리합니다. 구문 PASS, 관리자 실측 대기. 측정 전 제품 100ms 예산 및 엄격 상태 판단 유지.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Measure-IsolatedTaskConvergence.ps1'
+~~~
+
+확인 입력 MEASURE-ISOLATED-CONVERGENCE. 제품 통합 후보 빌드·서명·운영 교체·신규 F는 격리 상태 수렴 실측과 HANDLE 해결 경계 분리 후 결정합니다. 운영 ACL/증거 변경·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 F HOLD · HANDLE 자체 식별 단계 100 · 2026-12-05
 
 e3a4b342 후보 단발, Trial 9178913cca974674aa4b108af02bdbeb. COM Run HRESULT 0 및 인스턴스 영수증 확인. 비활성 이후 State=4/0이 18·49·81ms에 시작한 재조회에서도 유지됐고, 끝 관측 처리 시점 112ms에 관리자 70. 기존 100ms는 재조회 시작 예산입니다. 별도의 최종 읽기에서 Worker·Task 비활성, 인스턴스·제품 프로세스 0.
