@@ -1,3 +1,9 @@
+## Discord V2 F HOLD · HANDLE 자체 식별 단계 100 · 2026-12-05
+
+e3a4b342 후보 단발, Trial 9178913cca974674aa4b108af02bdbeb. COM Run HRESULT 0 및 인스턴스 영수증 확인. 비활성 이후 State=4/0이 18·49·81ms에 시작한 재조회에서도 유지됐고, 끝 관측 처리 시점 112ms에 관리자 70. 기존 100ms는 재조회 시작 예산입니다. 별도의 최종 읽기에서 Worker·Task 비활성, 인스턴스·제품 프로세스 0.
+
+SchedulerLastTaskResult 100은 자체 HANDLE 식별 분기와 일치합니다. 운영 동일 GUID 종료 이벤트와 stderr가 없어 누락·중복 레코드 또는 0 객체 주소 중 어느 조건인지 미확정입니다. 격리 100과 일치하지만 운영 귀속은 미확정입니다. .created-once/.final 및 Worker 소비 없음, Probe 125·Job drain 미입증. F HOLD, 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 관리자 70/Worker 90 진단 후보 · 2026-12-05
 
 25d4d5c3 후속 제품 e3a4b342. 이전 시험은 State=4/0에서 2회 재조회 후 State=1/0, 최근은 초기+3회 끝까지 4/0. 원래 100ms와 횟수 기준 중 무엇이 먼저 소진되었는지는 미기록. 새 방식은 기존 100ms 단조 예산만으로 제한 재조회하며 실제 관측 소요시간을 남깁니다. 확인된 Run과 4/0 조합, 기존 지문, 최종 기존 상태 정책을 요구합니다. 실제 스케줄러 수렴 원인은 미확정, 운영 재실행 없음.
