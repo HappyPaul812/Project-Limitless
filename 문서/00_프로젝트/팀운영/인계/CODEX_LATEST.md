@@ -1,3 +1,13 @@
+## Discord V2 Worker 자체 HANDLE 주소 0 집중 검증 · 2026-12-05
+
+b29fca0c 기준. 관리자 70은 미해결, 기존 격리 실측과 100ms 예산·엄격 상태 검사 유지. 같은 Task 시험 미반복.
+
+기존 104 누락 / 105 중복 / 106 주소 0 단계 유지. 최초 own 실패에 PROCESS/THREAD/TOKEN 종류와 고정 이유만 stderr에 추가합니다. 운영 stderr 수집과 실제 Worker 종료 귀속은 미확인입니다. 비상승 Windows 격리 신규 표적 1 PASS. 자기 프로세스·스레드·토큰은 모두 NtQuerySystemInformation NTSTATUS 0 및 유일 레코드의 객체 주소 0(HOLD). 이 범위에서 누락·중복과 구분됐습니다. 실제 Worker는 비관리 배치 토큰이고 테스트는 비상승 세션 토큰이므로 계정/그룹/프로세스 생성 경로까지 동등하지 않습니다. 주소가 반환되지 않은 Windows 내부 조건은 미확정입니다.
+
+문서화된 Kernelbase CompareObjectHandles로 동일 프로세스의 두 HANDLE 일치 및 스레드/토큰 불일치를 실측했습니다. 이미 보유한 HANDLE 비교에만 적용됩니다. 관측 불가능한 외부 HANDLE의 동일 객체/위험 권한을 모두 검증할 대체 수단을 입증하지 못했으므로 기존 검사를 유지합니다. https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-compareobjecthandles https://learn.microsoft.com/en-us/windows/win32/api/winternl/nf-winternl-ntquerysysteminformation
+
+운영 ACL/Task 변경·제품 빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 자체 HANDLE 106 재현과 상태 수렴 실측 준비 · 2026-12-05
 
 96b43db2 기준. Worker 식별 100을 동일 PID+복제 HANDLE 레코드 누락 104, 중복 105, 정확히 한 레코드의 객체 주소 0은 106으로 구분했습니다. 신규 합성 표적 1 PASS와 비상승 Windows 자체 HANDLE 진단 표적 1 PASS. Windows에서 자체 프로세스/스레드 복제 및 NTSTATUS 0 뒤 106으로 fail-closed하는 것을 실측했습니다. 운영 Worker 결과의 같은 하위 원인은 미확정입니다. 시스템 내부 ABI는 안정 계약이 아니며, CompareObjectHandles는 이미 보유한 두 HANDLE의 동일성 확인에 유용하지만 접근 못 하는 외부 핸들의 완전한 검사를 대체할 수 없습니다. 권한 부여·정책 완화 없음.

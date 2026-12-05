@@ -325,6 +325,52 @@ internal static partial class AdmissionTests
         return failed==0 && passed>0 ? 0 : 1;
     }
 
+    [System.Runtime.InteropServices.DllImport("Kernelbase.dll")]
+    private static extern bool CompareObjectHandles(nint first,nint second);
+
+    private static int HandleAddressFreeComparison()
+    {
+        Test("windows-own-object-identity-without-address",()=>
+        {
+            nint self=Native.GetCurrentProcess(),process=0,duplicate=0,thread=0,token=0;
+            try
+            {
+                AdmissionWindows.Check(AdmissionWindows.DuplicateHandle(self,self,self,out process,0,false,2));
+                AdmissionWindows.Check(AdmissionWindows.DuplicateHandle(self,process,self,out duplicate,0,false,2));
+                AdmissionWindows.Check(AdmissionWindows.DuplicateHandle(self,Native.GetCurrentThread(),self,out thread,0,false,2));
+                token=AdmissionWindows.Token(self);
+                Check(CompareObjectHandles(process,duplicate));
+                Check(!CompareObjectHandles(process,thread) && !CompareObjectHandles(process,token));
+                foreach(var (role,handle,mask) in new[]{
+                    ("PROCESS",process,AdmissionPolicy.ProcessDanger),("THREAD",thread,AdmissionPolicy.ThreadDanger),
+                    ("TOKEN",token,AdmissionPolicy.TokenDanger)})
+                {
+                    string? ownFailure=null;
+                    int query=0;
+                    try
+                    {
+                        HandleCensus.Check(new Dictionary<nint,uint>{{handle,mask}},(status,_)=>query=status,
+                            observeOwnFailure:(observed,reason)=>{
+                                Check(observed==handle);
+                                ownFailure=reason;
+                            });
+                        Console.WriteLine($"{role}: CENSUS_PASS");
+                    }
+                    catch(InvalidOperationException error) when(ownFailure==error.Message)
+                    {
+                        Check(query==0);
+                        Console.WriteLine($"{role}: {ownFailure}; NTSTATUS=0x{unchecked((uint)query):X8}");
+                    }
+                }
+            }
+            finally
+            {
+                foreach(var handle in new[]{token,thread,duplicate,process})if(handle!=0)Native.CloseHandle(handle);
+            }
+        });
+        return failed==0 && passed==1 ? 0 : 1;
+    }
+
     private static int HandleIdentityDelta()
     {
         Test("owned-handle-record-distinguishes-missing-duplicate-zero",()=>

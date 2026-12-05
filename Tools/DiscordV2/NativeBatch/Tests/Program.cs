@@ -32,6 +32,7 @@ internal static partial class AdmissionTests
         if(args is ["--handle-convergence-delta"])return HandleConvergenceDelta();
         if(args is ["--handle-identity-delta"])return HandleIdentityDelta();
         if(args is ["--handle-identity-windows"])return HandleConvergenceDelta(windowsOnly:true);
+        if(args is ["--handle-address-free-comparison"])return HandleAddressFreeComparison();
         if(args is ["--post-run-diagnostic-delta"])return PostRunDiagnosticDelta();
         if(args is ["--enabled-indent-delta"])return EnabledIndentDelta();
         if(args is ["--enabled-omission-delta"])return EnabledOmissionDelta();

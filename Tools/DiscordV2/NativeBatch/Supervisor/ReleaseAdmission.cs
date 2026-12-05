@@ -117,7 +117,8 @@ internal sealed class ReleaseAdmission : IDisposable
         {
             HandleCensus.Check(watched,(status,needed)=>
                 WriteHandleDiagnostic($"WORKER_HANDLE_QUERY_NTSTATUS_0x{unchecked((uint)status):X8}_BYTES_{needed}"),
-                access=>WriteHandleDiagnostic($"WORKER_HANDLE_OWN_GRANTED_0x{access:X8}"));
+                access=>WriteHandleDiagnostic($"WORKER_HANDLE_OWN_GRANTED_0x{access:X8}"),
+                (handle,reason)=>WriteHandleDiagnostic($"WORKER_HANDLE_OWN_{OwnHandleRole(handle)}_{reason}"));
         }
         catch(InvalidOperationException error)
         {
@@ -157,6 +158,9 @@ internal sealed class ReleaseAdmission : IDisposable
         if(!success)throw new System.ComponentModel.Win32Exception(error);
         return duplicate;
     }
+
+    private string OwnHandleRole(nint handle) =>
+        handle==process ? "PROCESS" : handle==thread ? "THREAD" : handle==token ? "TOKEN" : "UNKNOWN";
 
     private static void WriteHandleDiagnostic(string line)
     {

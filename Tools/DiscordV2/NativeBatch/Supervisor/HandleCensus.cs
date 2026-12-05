@@ -29,7 +29,7 @@ internal static class HandleCensus
         return entries;
     }
     internal static void Check(IReadOnlyDictionary<nint,uint> handles,Action<int,uint>? observeQuery=null,
-        Action<uint>? observeOwnAccess=null)
+        Action<uint>? observeOwnAccess=null,Action<nint,string>? observeOwnFailure=null)
     {
         AdmissionPolicy.Require(nint.Size==8,"HANDLE_ABI_X64_REQUIRED");
         uint size=1024*1024;
@@ -48,7 +48,13 @@ internal static class HandleCensus
                 var objects=new Dictionary<ulong,uint>();
                 foreach(var pair in handles)
                 {
-                    var found=FindOwned(entries,self,pair.Key);
+                    HandleEntry found;
+                    try{found=FindOwned(entries,self,pair.Key);}
+                    catch(InvalidOperationException error)
+                    {
+                        observeOwnFailure?.Invoke(pair.Key,error.Message);
+                        throw;
+                    }
                     observeOwnAccess?.Invoke(found.Access);
                     objects[found.Object]=objects.GetValueOrDefault(found.Object)|pair.Value;
                 }
