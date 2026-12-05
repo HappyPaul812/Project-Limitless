@@ -1,3 +1,9 @@
+## Discord V2 Enabled 생략 실측 및 수정 후보 · 2026-12-05
+
+격리 Windows에서 Enabled 생략 및 공통 TASK_XML_CARDINALITY 재현. Supervisor 수정 566d1667faf9c3a59b4e871ace0bbc19c05cd166, 신규 표적 4 PASS 및 단독 NativeAOT 빌드. 추가 서명·신규→신규 보호 전환·F 재실행 보류. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[실측과 후보](../../Discord_V2_Enabled_Xml_Fix_20261205.md)
+
 ## Discord V2 Task XML 실측 도구 준비 · 2026-12-05
 
 기준 4caaae59, 소스/COM 슬롯·컴파일 PASS. 시험용 Task 생성·활성/비활성·삭제 승인 대기, 원인 UNKNOWN. [관리자 명령과 안전 경계](../../Discord_V2_Task_Xml_Isolated_Probe_20261205.md)

@@ -1,3 +1,9 @@
+## Discord V2 Enabled 생략 실측 및 수정 후보 · 2026-12-05
+
+격리 Windows에서 Enabled 생략 및 공통 TASK_XML_CARDINALITY 재현. Supervisor 수정 566d1667faf9c3a59b4e871ace0bbc19c05cd166, 신규 표적 4 PASS 및 단독 NativeAOT 빌드. 추가 서명·신규→신규 보호 전환·F 재실행 보류. NO_GO / MANUAL / EXECUTION_HOLD.
+
+[실측과 후보](Discord_V2_Enabled_Xml_Fix_20261205.md)
+
 ## Discord V2 보호 전환 PASS 및 실제 F HOLD · 2026-12-05
 
 제품 e2fa2fbc, 실행 패키지 75464a9b. 신규 Trial·보호 전환·시작 승인 설치 PASS. F 컨트롤러 70, COM Run 표식과 인스턴스·최종 Evidence 없음. 독립 복귀 후 Worker·Task 비활성, 인스턴스·잔류 0. 원인 UNKNOWN, 사용된 승인·증거 보존. 다음은 COM 이전 공통 검증의 격리 진단입니다. NO_GO / MANUAL / EXECUTION_HOLD.
