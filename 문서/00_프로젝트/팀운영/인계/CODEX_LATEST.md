@@ -1,3 +1,21 @@
+## Discord V2 F 실행 진단 후보 · 2026-12-05
+
+제품 소스 8472ed676b6e8341641c4690c3b400199edabde2. 비활성 직후 Enabled, State, GetInstances, Count, Instance Item의 HRESULT와 해당 수치를 출력합니다. COM 반환 인스턴스가 조회 목록에서 일치·불일치·미관측인지 기록합니다. Worker 초기 실패의 Scheduler 종료 코드는 71 진입, 72 경로 확인, 73 승인, 74 예산, 75 최초 증거 생성이며 이후 기존 실패는 70입니다. 승인 전 새 파일 쓰기나 예외 원문 출력은 없습니다.
+
+신규 표적 1 PASS. 동일 인스턴스 관측을 상태 불일치 HOLD보다 먼저 기록했고 기존 HOLD를 유지했습니다. Supervisor NativeAOT AMD64, CLR 헤더 없음, 미서명 7,930,880 bytes. SHA-256 9e30eea09b68991a0e9ee63b3bd73c8542d742798632f9a4b947343ed6fe716c. DeploymentAdmin·Probe 미빌드·미서명.
+
+대표 승인 후 관리자 PowerShell 복붙 실행본입니다. 실제 서명·교체·발급·실행은 미수행입니다.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\.qa\post-run-supervisor-20261205\Invoke-PostRunSupervisorF.ps1'
+~~~
+
+프롬프트별 별도 승인 입력은 SIGN-POST-RUN-SUPERVISOR, PREPARE-NEW-FAKE-ONLY-TRIAL, 실제 잔여 위험 승인 근거 32~2000자, ISSUE-PROTECTED-TRIAL-INPUTS, Review PASS 후 APPLY-PROTECTED-TRIAL-ROTATION, ISSUE-V2-OPERATION-SIDECARS, START-ONE-FAKE-ONLY 순서입니다. 서명 완료 표식 POST_RUN_SUPERVISOR_SIGNED_VERIFIED.
+
+단발 후 기존 Scheduler 이벤트를 읽어 instance 영수증과 GUID를 대조합니다. Operational 채널을 변경하지 않습니다. 동일 GUID의 종료 이벤트가 없으면 LastTaskResult를 해당 인스턴스의 확정 종료 코드로 판정하지 않습니다. F의 COM Run, 인스턴스, Supervisor 0, Probe 125, Job drain, 최종 Evidence, Task 및 Worker 비활성 복귀 기준을 유지합니다.
+
+FAKE_ONLY / NoAi / NoIpc. NO_GO / MANUAL / EXECUTION_HOLD. 원격 푸시 없음.
+
 ## Discord V2 F 실행 후 상태·Worker 종료 집중 진단 · 2026-12-05
 
 기준 86afccf2. COM Run/지문 통과 보호. 로컬 비상승 환경에서 Scheduler Operational 채널과 보호 Trial 파일 모두 읽기 권한 거부. 관리자 PowerShell에서 기존 시험 04:07:30–04:09:30 UTC 범위와 운영 Task/instance GUID 및 증거 시간만 읽습니다. 채널 설정이나 Task 상태는 변경하지 않습니다.
