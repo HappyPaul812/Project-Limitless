@@ -1,3 +1,17 @@
+## Discord V2 Worker 81 상위 HANDLE 격리 실측 준비 · 2026-12-05
+
+d3e3a1cd 기준. 구조 검사 6 PASS 보존. 실제 Windows CreateFileW에 제품과 같은 0x120080·share=1·OPEN_EXISTING·directory/reparse 플래그를 적용하는 격리 진단을 추가했습니다. 임의 격리 구조에 관리자/SYSTEM 전용 상위 폴더와 Code/Evidence 권한을 재현합니다. 관리자 그룹 deny-only 및 제한 SID를 적용한 격리 대체 토큰입니다. 실제 운영 Worker 배치 토큰이나 계정 활성화를 사용하지 않습니다.
+
+관리자 PowerShell에서 한 번 실행합니다.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Test-WorkerAncestorHandles.ps1'
+~~~
+
+상위 직접 열기와 하위 Code/Evidence 접근을 각각 확인하고, 정확한 마스크와 각 비트 하나를 제외한 대안을 비교합니다. 상위 파일·하위 디렉터리 생성, 삭제, ACL 및 소유자 변경 권한의 HANDLE 요청을 검증합니다. 실제 파일 생성 여부는 권한 검사용 HANDLE 요청으로만 판단합니다. 임의 격리 폴더만 생성하고 종료 시 제거합니다.
+
+인메모리 컴파일 PASS. 현재 토큰은 비상승으로 HOLD_TEST_ADMIN_REQUIRED, 실제 HANDLE 결과는 대기 중입니다. 상위 폴더의 좁은 읽기 부여와 기존 권한 모델을 유지하는 대안 비교는 실측 후 확정합니다. 운영 ACL·제품·Task 변경, 빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 종료 81 보호 경로 조사 · 2026-12-05
 
 8864f165 기준. 관리자 0 및 상태 수렴 PASS 유지. 81은 Worker가 Stage.ProtectedPaths에 진입한 뒤 Code와 Evidence의 루트부터 leaf까지 PinDirectoryTree를 실행하는 전 구간입니다. HANDLE 열기·파일 종류/reparse·최종 경로·상속 가능 HANDLE 검사, OWNER/DACL 읽기, 소유자·DACL 보호·ACE 권한 검사, 실제 Worker 토큰 AccessCheck를 포함합니다. 마지막 단계에서 유효 변경 권한을 거부하고 Evidence leaf에는 파일 생성 권한을 요구합니다. 동일 GUID 종료 이벤트는 확보되지 않았습니다.
