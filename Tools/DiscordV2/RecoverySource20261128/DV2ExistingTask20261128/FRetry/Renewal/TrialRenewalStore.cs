@@ -26,7 +26,7 @@ public static partial class LimitlessTrialRenewal20261128
         Win(SetFileInformationByHandle(handle,3,info,(uint)info.Length));
     }
     // 제품 경로를 직접 받지 않습니다. 실제 쓰기는 아래 세 계약 파일과 새 보호 영수증으로 제한됩니다.
-    public sealed class Store : IDisposable
+    public sealed partial class Store : IDisposable
     {
         const string Runtime = @"C:\ProgramData\Limitless\DiscordV2";
         const string Code = Runtime + @"\Code";
@@ -354,10 +354,10 @@ public static partial class LimitlessTrialRenewal20261128
             WriteNew(Path.Combine(Code,"Supervisor.exe"),bytes,deadline,0x1200a9);
         }
 
-        void WriteNew(string path, byte[] bytes, DateTimeOffset deadline, int mask)
+        void WriteNew(string path, byte[] bytes, DateTimeOffset deadline, int mask, int maximum=0)
         {
             Check();
-            Need(DateTimeOffset.UtcNow < deadline && bytes != null && bytes.Length > 0 && bytes.Length <= (mask==0x1200a9?16777216:16384),
+            Need(DateTimeOffset.UtcNow < deadline && bytes != null && bytes.Length > 0 && bytes.Length <= (maximum>0?maximum:mask==0x1200a9?16777216:16384),
                 "HOLD_RENEWAL_WRITE_WINDOW");
             string sddl = mask == 0 ? InitialSddl : InitialSddl + $"(A;;0x{mask:x8};;;{worker})";
             IntPtr sd; uint size;
