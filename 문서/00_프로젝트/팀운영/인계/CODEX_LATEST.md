@@ -1,3 +1,9 @@
+## Discord V2 F 진단 후보 실행 HOLD · 2026-12-05
+
+8472ed67 단발, Trial 5a6d061dbbc3442386096b5207c71eff, 인스턴스 영수증 8013b45d-b55e-4cd0-afc8-398fdb9d664f. COM Run 성공. 비활성 직후 Enabled=0, State=4(Running), 인스턴스 0, 관련 조회 HRESULT 모두 0. 이 조합에서 일반 상태 판정이 거부되어 관리자 70. 이후 Worker·Task 비활성, 인스턴스·제품 프로세스 0. 일시적 불일치를 실측했으나 발생 메커니즘은 미확정입니다.
+
+SchedulerLastTaskResult 73은 이 후보의 ReleaseAdmission.Acquire 단계 코드와 일치합니다. Operational 비활성 및 동일 GUID 종료 이벤트 부재로 귀속은 미확정입니다. .created-once 및 최종 증거 없음. ReleaseAdmission의 계약/이미지·신뢰 자료·실제 계정·HANDLE·단발 소비 내부의 정확한 실패 지점은 미확정입니다. 후속은 두 경계를 분리해 승인 경계 최초 실패를 좁히고, 상태 조합 보호를 유지한 격리 복귀 검증입니다. F 재실행과 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 F 실행 진단 후보 · 2026-12-05
 
 제품 소스 8472ed676b6e8341641c4690c3b400199edabde2. 비활성 직후 Enabled, State, GetInstances, Count, Instance Item의 HRESULT와 해당 수치를 출력합니다. COM 반환 인스턴스가 조회 목록에서 일치·불일치·미관측인지 기록합니다. Worker 초기 실패의 Scheduler 종료 코드는 71 진입, 72 경로 확인, 73 승인, 74 예산, 75 최초 증거 생성이며 이후 기존 실패는 70입니다. 승인 전 새 파일 쓰기나 예외 원문 출력은 없습니다.
