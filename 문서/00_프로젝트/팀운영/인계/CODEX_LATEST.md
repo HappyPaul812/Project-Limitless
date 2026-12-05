@@ -1,3 +1,9 @@
+## Discord V2 보안 계약 적정성 감사 · 2026-12-05
+
+2cefec64 기준. 최초 위협은 기존 위험 HANDLE 간섭과 외부 Job 참조에 의한 종료 지연입니다. NoIpc 기원은 고정 진단 경로를 기존 IPC Host·업무/AI/네트워크에서 분리하는 요구입니다. 현행 계약 유지와 제한 FAKE_ONLY 예방 계약을 비교했습니다. 예방안은 동등하지 않으며 별도 대표 승인이 필요합니다. [대표 판단용 감사 보고서](../../Discord_V2_Security_Contract_Audit_20261205.md)
+
+기존 계약·관리자 1.5초 보완과 모의 3 PASS 유지. 구현·운영 변경 및 시험 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 독립 HANDLE 검증 주체 타당성 결론 · 2026-12-05
 
 11015778 후속. Worker 권한 확대 없는 주체 분리는 가능하나, 접근 불가 포함 전체 관측, Job HANDLE 비보유, 검사와 실행 사이 경쟁의 동등 통제, NoIpc 안의 실시간 판정 전달은 미입증입니다. 기존 보호 Trial·영수증·서명·소비 원장은 판정 바인딩 및 보존에 재사용 가능하지만 관측 완전성과 전달 권한은 별도입니다. [설계 검토](../../Discord_V2_Handle_Security_Alternatives_20261205.md)
