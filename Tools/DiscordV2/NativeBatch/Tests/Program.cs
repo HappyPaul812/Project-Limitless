@@ -127,6 +127,14 @@ internal static partial class AdmissionTests
         });
         Test("admin-unapproved-or-expired-operation",()=>{var f=new FakeBackend{GrantApproved=false};Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);f.GrantApproved=true;f.GrantExpiry=Now;Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);});
         Test("admin-unknown-batch-and-expiry",()=>{var f=new FakeBackend();f.AccountState=f.AccountState with{BatchKnown=false};Reject(()=>Execute(f,"--register-only"));f.AccountState=f.AccountState with{BatchKnown=true,ExpiresUtc=Now};Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);});
+        Test("b2-batch-policy-hash",()=>{
+            string worker=Binding.WorkerSid;
+            string hash=AccountNative.BatchPolicyHash([worker,"S-1-5-3"],[worker],[]);
+            Check(hash==AccountNative.BatchPolicyHash(["S-1-5-3",worker],[worker],[]));
+            Check(hash!=AccountNative.BatchPolicyHash([worker],[worker],[]));
+            Check(hash!=AccountNative.BatchPolicyHash([worker,"S-1-5-3"],[],[worker]));
+            Check(hash!=AccountNative.BatchPolicyHash([worker,"S-1-5-3"],[worker],["S-1-5-32-545"]));
+        });
         Test("batch-unresolved-context-sid-is-unknown-not-absent",()=>{HashSet<string> members=[Binding.WorkerSid];Check(AccountNative.Batch(members,[Binding.WorkerSid],["unknown-context"],_=>false)==(false,false));Check(AccountNative.Batch(members,[Binding.WorkerSid],[Binding.WorkerSid],_=>false)==(true,false));Check(AccountNative.Batch(members,[Binding.WorkerSid],["other-local-user"],_=>true)==(true,true));});
         Test("f-start-com-return-preserves-hresult-and-pointer-state",()=>
         {

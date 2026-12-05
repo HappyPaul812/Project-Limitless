@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Security.Principal;
 using System.Text;
 
@@ -32,7 +33,18 @@ internal static class AccountNative
     private static void Lsa(uint error){if(error!=0)throw new Win32Exception((int)LsaNtStatusToWinError(error));}
     private static byte[] SidBytes(string text){var sid=new SecurityIdentifier(text);byte[] bytes=new byte[sid.BinaryLength];sid.GetBinaryForm(bytes,0);return bytes;}
     internal static AccountObservation Read(DateTimeOffset now,bool requireDirectBatch,Action<ReadStep>? observe=null)
+        => Read(now,requireDirectBatch,observe,out _,capturePolicy:false);
+
+    internal static (AccountObservation Account,string PolicySha256) ReadBatchPolicy(DateTimeOffset now,bool requireDirectBatch)
     {
+        var account=Read(now,requireDirectBatch,null,out string? hash,capturePolicy:true);
+        return (account,hash ?? throw new InvalidOperationException("B2_POLICY_HASH_MISSING"));
+    }
+
+    private static AccountObservation Read(DateTimeOffset now,bool requireDirectBatch,Action<ReadStep>? observe,
+        out string? policyHash,bool capturePolicy)
+    {
+        policyHash=null;
         observe?.Invoke(ReadStep.Sid);
         var name=new StringBuilder(256);var domain=new StringBuilder(256);uint nc=256,dc=256;
         AdmissionWindows.Check(LookupAccountSidW(null,SidBytes(Native.Worker),name,ref nc,domain,ref dc,out int use));
@@ -79,6 +91,7 @@ internal static class AccountNative
             var batch=Batch(groups,allow,deny,KnownNonMember);
             // Password 등록이 간접권리를 직접권리로 바꾸는 경로를 허용하지 않습니다.
             if(requireDirectBatch)AdmissionPolicy.Require(allow.Contains(Native.Worker),"DIRECT_BATCH_REQUIRED_NO_GRANT");
+            if(capturePolicy)policyHash=BatchPolicyHash(groups,allow,deny);
             DateTimeOffset expiry=user.Expires==uint.MaxValue?DateTimeOffset.MaxValue:DateTimeOffset.FromUnixTimeSeconds(user.Expires);
             return new(Native.Worker,(user.Flags&2)==0 && user.PasswordExpired==0,(user.Flags&0x10)!=0,expiry,batch.Known,batch.Allowed);
         }
@@ -86,6 +99,22 @@ internal static class AccountNative
     }
     // 실제 logon token에 붙을 문맥 SID를 NetUser 그룹 목록만으로 부재라고 단정하지 않습니다.
     // 회원 아님을 확인할 수 없는 allow/deny SID는 UNKNOWN/HOLD로 남깁니다.
+    internal static string BatchPolicyHash(HashSet<string> members,HashSet<string> allow,HashSet<string> deny)
+    {
+        var canonical=new StringBuilder("DISCORD_V2_B2_BATCH_POLICY_V1\n");
+        Append("members",members);
+        Append("allow",allow);
+        Append("deny",deny);
+        return Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(canonical.ToString())));
+
+        void Append(string section,HashSet<string> values)
+        {
+            canonical.Append(section).Append('\n');
+            foreach(string sid in values.OrderBy(value=>value,StringComparer.Ordinal))
+                canonical.Append(sid).Append('\n');
+        }
+    }
+
     internal static (bool Known,bool Allowed) Batch(HashSet<string> members,HashSet<string> allow,HashSet<string> deny,Func<string,bool> knownNonMember)
     {
         if(deny.Overlaps(members))return(true,false);
