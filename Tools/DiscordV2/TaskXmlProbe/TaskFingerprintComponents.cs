@@ -185,6 +185,15 @@ public static class TaskFingerprintComponents
             !measured.After.MatchesSigned || measured.BeforeEnabled.Kind!="Whitespace" ||
             measured.ActiveNeighborGap.Whitespace!=measured.BeforeEnabled.Whitespace || measured.RestoreRejection is not null)
             throw new InvalidOperationException("DIAGNOSTIC_MEASURED_SETTINGS_ASSERT");
+        string changedXml=active.Xml.Replace("--contract-sha ","--changed-sha ",StringComparison.Ordinal);
+        try
+        {
+            TaskPolicy.ValidateRecovered(RestoreEnabledIndent(
+                new(before.Xml,before.Sddl,false,[],1),new(changedXml,active.Sddl,true,[],3)),
+                prior,sha,binding);
+            throw new Exception("DIAGNOSTIC_ARGUMENT_TAMPER_ACCEPTED");
+        }
+        catch(InvalidOperationException error) when(error.Message=="TASK_ACTION_BINDING") { }
         return measured;
     }
 
