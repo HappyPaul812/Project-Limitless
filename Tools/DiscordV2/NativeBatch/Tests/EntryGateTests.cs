@@ -40,6 +40,46 @@ internal static partial class AdmissionTests
         Console.WriteLine($"ENTRY_GATE_DELTA: {passed} PASS / {failed} FAIL; NATIVE_MAIN=0; WINDOWS_MUTATIONS=0; REAL_CONSUMPTION=0; NATIVEAOT_BUILDS=0");
         return failed==0?0:1;
     }
+    private static int EntryStageDelta()
+    {
+        Test("entry-observer-keeps-first-failed-step",()=>
+        {
+            foreach(var (expected,reason) in new[]{
+                (TrialEntryGate.Step.Contract,"ENTRY_CONTRACT_SHA"),
+                (TrialEntryGate.Step.Approval,"OPERATION_APPROVAL_BINDING"),
+                (TrialEntryGate.Step.TrustBeforeRead,"FAKE_TRUST_HASH"),
+                (TrialEntryGate.Step.ReadOnly,"IMAGE_SHA"),
+                (TrialEntryGate.Step.Account,"ACCOUNT_READ_FIXTURE"),
+                (TrialEntryGate.Step.TrustAfterRead,"FAKE_TRUST_HASH"),
+                (TrialEntryGate.Step.Authorize,"TRIAL_ACCOUNT_HOLD")})
+            {
+                var c=Candidate();
+                var f=Trusted(c);
+                var raw=Raw(c);
+                var grant=Grant(c);
+                if(expected==TrialEntryGate.Step.Approval)grant.Operation="--register-only";
+                byte[] trust=f.IsolationFiles[c.TrialId+".fake-only-trust.json"];
+                if(expected==TrialEntryGate.Step.TrustBeforeRead)trust[0]=0;
+                TrialEntryGate.Step? actual=null;
+                try
+                {
+                    TrialEntryGate.Validate(raw,expected==TrialEntryGate.Step.Contract ? new('d',64) : Hash(raw),
+                        "--supervise",JsonSerializer.SerializeToUtf8Bytes(grant,ApprovalJson.Default.OperationApproval),Binding,
+                        ()=>f.Now,f.IsolationEvidence,_=>{
+                            if(expected==TrialEntryGate.Step.ReadOnly)throw new IOException("IMAGE_SHA");
+                            if(expected==TrialEntryGate.Step.TrustAfterRead)trust[0]=0;
+                        },()=>{
+                            if(expected==TrialEntryGate.Step.Account)throw new IOException("ACCOUNT_READ_FIXTURE");
+                            return expected==TrialEntryGate.Step.Authorize ? f.Account() with{BatchAllowed=false} : f.Account();
+                        },observe:step=>actual=step);
+                    throw new Exception("UNEXPECTED_ENTRY_PASS");
+                }
+                catch(Exception error) when(error.Message==reason){Check(actual==expected);}
+            }
+        });
+        return failed==0 && passed==1 ? 0 : 1;
+    }
+
     private static void ValidateEntry(TrialContract c,FakeBackend f,OperationApproval grant)
         =>TrialEntryGate.Validate(Raw(c),Hash(Raw(c)),"--supervise",JsonSerializer.SerializeToUtf8Bytes(grant,ApprovalJson.Default.OperationApproval),Binding,
             ()=>f.Now,f.IsolationEvidence,x=>f.Preflight(x,false),f.Account);

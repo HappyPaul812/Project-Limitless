@@ -144,7 +144,7 @@ if($Mode -eq 'ResumeAfterWrapperHold'){
     $state=Read-Journal
     Assert-Applied $state
     $recorder=Join-Path $PSScriptRoot '../TrialRotation/Invoke-ProductionTrialRotation.ps1'
-    if((Get-FileHash -LiteralPath $recorder).Hash -cne 'A9A6B2C019D0562D0CED6634FD60E97C50ED3D80DC4747B1E14E3E75E489FE0C'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
+    if((Get-FileHash -LiteralPath $recorder).Hash -cne 'A921FB4AC58EF1D17969CF17BABA02426D6F04B3C8BFA2622DD3ECAD8CD06DA5'){throw 'HOLD_WRAPPER_RECORDER_PIN'}
     & 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File $recorder -Mode AttestHistoricalWrapperHold -TrialId $expectedPrior
     if($LASTEXITCODE -ne 0){throw 'HOLD_WRAPPER_ATTESTATION'}
     Invoke-NewTrial $state

@@ -35,7 +35,10 @@ internal sealed class ReleaseAdmission : IDisposable
         CensusOwnMissing=104, CensusOwnDuplicate=105, CensusOwnObjectZero=106,
         CensusProcessMissing=107, CensusProcessDuplicate=108, CensusProcessObjectZero=109,
         CensusThreadMissing=110, CensusThreadDuplicate=111, CensusThreadObjectZero=112,
-        CensusTokenMissing=113, CensusTokenDuplicate=114, CensusTokenObjectZero=115
+        CensusTokenMissing=113, CensusTokenDuplicate=114, CensusTokenObjectZero=115,
+        EntryContract=116, EntryApproval=117, EntryTrust=118, EntryImages=119,
+        EntryWindowOrScope=120, EntryAccount=121, EntryTrustRecheck=122, EntryAuthorize=123,
+        EntryAccountAccessDenied=124
     }
 
     internal static ReleaseAdmission Acquire(string contractPath,string contractSha,Action<Stage> report)
@@ -110,12 +113,21 @@ internal sealed class ReleaseAdmission : IDisposable
             FakeOnlyPolicy.IsPreventionBasis(ReadTrust(Contract.TrialId+".fake-only-trust-basis.txt",16384));
         AdmissionPolicy.Require(!PreventionOnly || (newTrial && recovery is not null),"PREVENTION_COMMITTED_TRIAL_REQUIRED");
         // 계약·이미지·신뢰 자료·실제 계정을 읽기 검증하기 전에는 DACL을 바꾸지 않습니다.
-        void ValidateEntry()=>TrialEntryGate.Validate(raw,contractSha,"--supervise",operationRaw,AdmissionBinding.Current,
+        void ValidateEntry(bool diagnose=false)=>TrialEntryGate.Validate(raw,contractSha,"--supervise",operationRaw,AdmissionBinding.Current,
             ()=>DateTimeOffset.UtcNow,ReadTrust,c=> {
                 AdmissionPolicy.Require(Hash(supervisor)==c.SupervisorSha256 && Hash(probe)==c.ProbeSha256,"IMAGE_SHA");
+                if(diagnose)report(Stage.EntryWindowOrScope);
                 RequireProductWindow();
                 CheckScope(null);
-            },()=>AccountNative.Read(DateTimeOffset.UtcNow,false),window:executionWindow);
+            },()=> {
+                try{return AccountNative.Read(DateTimeOffset.UtcNow,false);}
+                catch(System.ComponentModel.Win32Exception error) when(diagnose)
+                {
+                    if(error.NativeErrorCode==5)report(Stage.EntryAccountAccessDenied);
+                    WriteHandleDiagnostic($"WORKER_ENTRY_ACCOUNT_WIN32_{error.NativeErrorCode}");
+                    throw;
+                }
+            },window:executionWindow,observe:diagnose ? step=>report(EntryFailureStage(step)) : null);
         // 읽기 HANDLE만 복제하여 외부 위험 HANDLE을 먼저 검사합니다. 아직 DACL/영구 기록은 바꾸지 않습니다.
         process=DuplicateForCensus(Native.GetCurrentProcess(),Stage.DuplicateProcess,Stage.DuplicateProcessDenied,report);
         thread=DuplicateForCensus(Native.GetCurrentThread(),Stage.DuplicateThread,Stage.DuplicateThreadDenied,report);
@@ -148,7 +160,7 @@ internal sealed class ReleaseAdmission : IDisposable
             throw;
         }
         report(Stage.EntryPolicy);
-        ValidateEntry();
+        ValidateEntry(diagnose:true);
         // 완전한 읽기 승인 후 첫 영구 변경입니다. 중복은 CREATE_NEW에서 거부하여 DACL 변경도 하지 않습니다.
         // 실패/취소/프로세스종료 후에도 남기며 기존 소비 기록은 삭제/초기화하지 않습니다.
         report(Stage.Consumption);
@@ -170,6 +182,18 @@ internal sealed class ReleaseAdmission : IDisposable
                 "FAKE_ONLY_EXECUTION_V1\nGLOBAL_SID_ABSENCE_UNKNOWN\n"));((FileStream)evidence).Flush(true);
         }
     }
+    internal static Stage EntryFailureStage(TrialEntryGate.Step step) => step switch
+    {
+        TrialEntryGate.Step.Contract => Stage.EntryContract,
+        TrialEntryGate.Step.Approval => Stage.EntryApproval,
+        TrialEntryGate.Step.TrustBeforeRead => Stage.EntryTrust,
+        TrialEntryGate.Step.ReadOnly => Stage.EntryImages,
+        TrialEntryGate.Step.Account => Stage.EntryAccount,
+        TrialEntryGate.Step.TrustAfterRead => Stage.EntryTrustRecheck,
+        TrialEntryGate.Step.Authorize => Stage.EntryAuthorize,
+        _ => Stage.EntryPolicy
+    };
+
     private static nint DuplicateForCensus(nint source,Stage stage,Stage denied,Action<Stage> report)
     {
         report(stage);

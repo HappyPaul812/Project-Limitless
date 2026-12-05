@@ -1,3 +1,17 @@
+## Discord V2 B안 Worker 91 진입 단계 집중 진단 · 2026-12-05
+
+0e88c454 기준. 91은 초기 HANDLE 검사 완료 후 및 Worker 영구 소비 전 ValidateEntry입니다. 계약 SHA/형식/프로필·시간, 작업 승인 sha/결합/유효시각, 보호 신뢰 근거, 핀된 이미지 SHA 재읽기, 실행 창/범위, 로컬 SID·계정 플래그·그룹·배치 LSA 권리 읽기, 읽기 뒤 신뢰 재검증 및 최종 SID/활성/잠금/만료/배치 권리 승인을 포함합니다. B안 버전은 별도 보호 근거에 있으며 설치된 승인과 Trial SHA가 결합됩니다. 기존 증거는 초기 검증 구간 통과를 시사하되 하위 원인이나 Scheduler 결과의 GUID 귀속을 확정할 수 없습니다.
+
+기존 판정과 순서 유지. 진입 최초 실패는 계약 116, 시작 승인 117, 신뢰 118, 이미지 119, 실행 창/범위 120, 실제 계정 읽기 121(Win32 5는 124), 신뢰 재검증 122, 최종 승인 123으로 분리합니다. 신규 표적 1 PASS(7 실패 분기). 관리자 수렴 및 ACL·제품 운영 변경 없음. 원인 미확정이므로 NativeAOT 빌드·서명·교체·새 F 없음.
+
+관리자 통합 읽기 명령은 이전 보호 전환 서명/현재 Trial·인스턴스/승인 소비/창 서명/제품 SHA/A-B 보호 근거/이전 시각 유효 범위를 대조합니다. Worker 배치 토큰의 실효 권한 및 런타임 거부는 현재 관리자 읽기로 소급 증명할 수 없습니다. 구문 PASS, 관리자 조회 미실행.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TrialRotation\Invoke-ProductionTrialRotation.ps1' -Mode AuditPreventionEntry -TrialId 667769f315f74beb8c6e15b63ee155df
+~~~
+
+NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 B안 첫 F 단발: 관리자 0 및 Worker 91 HOLD · 2026-12-05
 
 736af915, B 예방 V1 Trial 667769f315f74beb8c6e15b63ee155df 및 인스턴스 53a4f729-682f-4244-8e95-de7274233eb1. COM Run 0 및 인스턴스 영수증. 비활성 Running/0에서 240ms에 Disabled/0 수렴 및 관리자 종료 0, 관리자 1.5초 보완 실측 통과. .final 대기 HOLD에 보호 래퍼 증거 자동 기록 PROTECTED_WRAPPER_HOLD_RECORDED 확인.

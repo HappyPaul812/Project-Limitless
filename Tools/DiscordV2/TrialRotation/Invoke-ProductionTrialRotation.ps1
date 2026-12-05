@@ -1,7 +1,7 @@
 #Requires -Version 7.5
 param(
     [Parameter(Mandatory)][ValidatePattern('^(?!0{32}$)[a-f0-9]{32}$')][string]$TrialId,
-    [ValidateSet('Prepare','Review','Apply','Restore','RecordWrapperHold','AttestHistoricalWrapperHold')][string]$Mode='Review',
+    [ValidateSet('Prepare','Review','Apply','Restore','RecordWrapperHold','AttestHistoricalWrapperHold','AuditPreventionEntry')][string]$Mode='Review',
     [ValidatePattern('^[a-f0-9]{40}$')][string]$SourceCommit,
     [switch]$PreventionTrial
 )
@@ -107,6 +107,50 @@ try {
                         $_.ExecutablePath -ieq (Join-Path $b.CodeRoot 'Supervisor.exe') -or
                         $_.ExecutablePath -ieq (Join-Path $b.CodeRoot 'Probe.exe')
                     }).Count}
+            }
+            if($Mode -eq 'AuditPreventionEntry'){
+                if($TrialId -cne '667769f315f74beb8c6e15b63ee155df'){throw 'HOLD_ENTRY_AUDIT_TRIAL'}
+                $now=[DateTimeOffset]::UtcNow
+                $head=Read-CommittedHead $store $adapter $TrialId $key $pin $now
+                $plan=$head.Plan
+                $adapter.ReadBackTask($plan)
+                $preserved=$adapter.ReadPreserved($TrialId)
+                $bound=$adapter.ReadWrapperBinding($TrialId,$preserved)
+                if($bound.InstanceId -cne '53a4f729-682f-4244-8e95-de7274233eb1' -or
+                    $bound.ContractSha -cne $plan.Next['TrialContract.json']){throw 'HOLD_ENTRY_AUDIT_INSTANCE'}
+                $contractRaw=Read-TrialRenewalStream ($store.ReadRotationActive($TrialId,'TrialContract.json')) 4096
+                $contract=Read-TrialRenewalJson $contractRaw
+                $approval=Read-TrialRenewalJson (Read-TrialRenewalStream ($store.ReadPreservedRotationApproval($TrialId,'Approval',$false)) 4096)
+                $windowRaw=Read-TrialRenewalStream ($store.ReadPreservedRotationApproval($TrialId,'Window',$false)) 4096
+                $signature=Read-TrialRenewalStream ($store.ReadPreservedRotationApproval($TrialId,'Signature',$false)) 4096
+                if(!$key.VerifyData($windowRaw,$signature,[Security.Cryptography.HashAlgorithmName]::SHA256,
+                    [Security.Cryptography.RSASignaturePadding]::Pss)){throw 'HOLD_ENTRY_AUDIT_WINDOW_SIGNATURE'}
+                $window=Read-TrialRenewalJson $windowRaw
+                $trustName="$TrialId.fake-only-trust.json"
+                $basisName="$TrialId.fake-only-trust-basis.txt"
+                $trustRaw=Read-TrialRenewalStream ($store.ReadRotationActive($TrialId,$trustName)) 4096
+                $basis=Read-TrialRenewalStream ($store.ReadRotationActive($TrialId,$basisName)) 16384
+                $trust=Read-TrialRenewalJson $trustRaw
+                if($contract.TrialId -cne $TrialId -or $contract.FakeOnlyIsolation.TrustEvidenceSha256 -cne (Get-TrialRenewalSha $trustRaw) -or
+                    $trust.BasisSha256 -cne (Get-TrialRenewalSha $basis) -or !([Text.Encoding]::UTF8.GetString($basis)).StartsWith(
+                        "DISCORD_V2_FAKE_ONLY_PREVENTION_V1`nFOREIGN_HANDLE_COVERAGE_UNKNOWN`nABNORMAL_IMMEDIATE_CLEANUP_NOT_GUARANTEED`n",[StringComparison]::Ordinal)){
+                    throw 'HOLD_ENTRY_AUDIT_PREVENTION_BINDING'
+                }
+                if($window.Profile -cne 'DISCORD_V2_FAKE_ONLY_EXECUTION_V2' -or
+                    $window.TrialContractSha256 -cne $bound.ContractSha -or $window.OperationApprovalSha256 -cne $bound.ApprovalSha -or
+                    $window.SupervisorSha256 -cne $plan.Next['Supervisor.exe'] -or $contract.SupervisorSha256 -cne $window.SupervisorSha256 -or
+                    $window.ProbeSha256 -cne $preserved['Probe.exe'] -or $contract.ProbeSha256 -cne $window.ProbeSha256 -or
+                    $window.Mode -cne 'FAKE_ONLY' -or !$window.NoAi -or !$window.NoIpc){
+                    throw 'HOLD_ENTRY_AUDIT_SIGNATURE_BINDING'
+                }
+                $at=[DateTimeOffset]::Parse('2026-12-05T09:23:32.4517963Z')
+                if((Read-TrialRenewalUtc $window.NotBeforeUtc) -gt $at -or (Read-TrialRenewalUtc $window.ExpiresUtc) -le $at -or
+                    (Read-TrialRenewalUtc $approval.ExpiresUtc) -le $at -or (Read-TrialRenewalUtc $trust.ExpiresUtc) -le $at -or
+                    (Read-TrialRenewalUtc $contract.ExpiresUtc) -le $at){throw 'HOLD_ENTRY_AUDIT_HISTORICAL_TIME'}
+                [ordered]@{TrialId=$TrialId;ReceiptInstance=$bound.InstanceId;EvidenceAtUtc=$at;PreventionBinding='PASS';
+                    SignedWindowAndConsumption='PASS';ProtectedInstalledImageHashes='PASS';HistoricalWindow='PASS';
+                    ActualWorkerAuthorization='NOT_OBSERVED';Writes=0} | ConvertTo-Json -Compress
+                return
             }
             if($Mode -in @('RecordWrapperHold','AttestHistoricalWrapperHold')){
                 $currentRaw=Read-TrialRenewalStream ($store.ReadRotationActive($TrialId,'TrialContract.json')) 4096
