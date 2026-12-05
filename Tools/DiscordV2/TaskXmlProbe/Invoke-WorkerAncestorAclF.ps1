@@ -81,6 +81,16 @@ function Assert-Applied($State){
     Assert-Leaves $State
     foreach($row in $State.Paths){if((Read-Sddl $row.Path) -cne $row.Candidate){throw "HOLD_ACL_CANDIDATE_NOT_CURRENT $($row.Path)"}}
 }
+function Confirm-AppliedWorker($State){
+    Assert-SafeIdle
+    Assert-Applied $State
+    $check=Join-Path $PSScriptRoot 'Test-ActualWorkerPathContract.ps1'
+    if((Get-FileHash -LiteralPath $check).Hash -cne '6D5D94AD3AD57A29E89410BD2E24404C1A94A8B1CB5FA806FFB7D5DEDFCB2C64'){throw 'HOLD_APPLIED_WORKER_CHECK_PIN'}
+    & 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File $check -VerifyApplied
+    if($LASTEXITCODE -ne 0){throw "HOLD_APPLIED_WORKER_VERIFICATION_$LASTEXITCODE"}
+    Assert-SafeIdle
+    Assert-Applied $State
+}
 function Restore-Exact($State){
     Assert-SafeIdle
     Assert-Leaves $State
@@ -119,7 +129,12 @@ if($Mode -eq 'Restore'){
     Restore-Exact $state
     return
 }
-if($Mode -eq 'Run'){Invoke-NewTrial (Read-Journal);return}
+if($Mode -eq 'Run'){
+    $state=Read-Journal
+    Confirm-AppliedWorker $state
+    Invoke-NewTrial $state
+    return
+}
 
 $prior=Get-Content -LiteralPath "$root\Code\TrialContract.json" -Raw | ConvertFrom-Json
 if($prior.TrialId -cne $expectedPrior -or $prior.Scope.WorkerSid -cne $worker.Value){throw 'HOLD_WORKER_ACL_PRIOR_TRIAL'}
@@ -161,7 +176,7 @@ try{
 $state=Read-Journal
 try{
     foreach($row in $state.Paths){Set-ExactDacl $row.Path $row.Original $row.Candidate}
-    Assert-Applied $state
+    Confirm-AppliedWorker $state
 }catch{
     try{Restore-Exact $state}catch{Write-Warning $_.Exception.Message}
     throw

@@ -1,3 +1,13 @@
+## Discord V2 최소 ACL 적용 승인 및 실제 Worker 검증 게이트 · 2026-12-05
+
+ccb118e9 이후 대표 ACL 최소 적용 승인. 운영 적용본에 ACL 적용 직후 실제 Worker 배치 토큰으로 6개 경로의 제품 HANDLE·경로·Descriptor·유효 권한 확인을 강제했습니다. 상위 변경 경로 파일/디렉터리 생성·쓰기·삭제·ACL/소유자 변경 불허, Code 생성 금지, Evidence 파일 생성 유지, Worker/Task 비활성 및 정확 ACL 재대조 뒤에만 신규 Trial 절차를 시작합니다. 실제 토큰 취득은 별도 일시 활성화 승인과 SecureString 입력으로 이루어지며 취득 즉시 비활성화합니다. Apply 중 검증 실패 시 기존 저널의 정확 원복을 시도하고 F를 실행하지 않습니다. 재시도 없음.
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Invoke-WorkerAncestorAclF.ps1' -Mode Apply
+~~~
+
+APPLY-WORKER-ANCESTOR-ACL → CHECK-WORKER-PATH-TOKEN → 전용 Worker 암호 → WORKER_APPLIED_PATH_CONTRACT_PASS와 비활성 확인 → 별도 PREPARE-NEW-FAKE-ONLY-TRIAL → 실제 잔여 위험 검토 근거 → ISSUE-PROTECTED-TRIAL-INPUTS → Review PASS 및 APPLY-PROTECTED-TRIAL-ROTATION → ISSUE-V2-OPERATION-SIDECARS → 별도 START-ONE-FAKE-ONLY. F는 COM Run과 관리자 0, Worker 경로 보호, Probe 125, Job drain, 최종 Evidence, 비활성 복귀를 모두 요구합니다. 동일 서명 제품을 사용하며 제품 재빌드·재서명 없음. 실행본 및 자식 컴파일 PASS, 관리자 실제 실행 결과 대기. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 실제 Worker 실측 PASS 및 운영 ACL 적용 대기 · 2026-12-05
 
 Worker 제한 SID 0, 비관리 배치 토큰 확인. 운영 C:\ / ProgramData 정상, C:\ProgramData\Limitless에서 최초 CreateFileW(0x120080) Win32 5, DiscordV2도 5, Code/Evidence는 정상 열기·정규화·설명자 조회. 실제 토큰 격리 후보 Parent 0x120000 및 App 0x120080 비상속 ACE 전체 5행 PASS. 금지 변경 권한 허용 없음, Evidence만 파일 생성, Code/Evidence 불변과 SetFileSecurityW 원복 정확 PASS. Worker/Task 비활성·idle 확인.

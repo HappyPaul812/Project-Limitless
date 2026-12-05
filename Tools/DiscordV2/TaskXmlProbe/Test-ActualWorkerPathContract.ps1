@@ -1,5 +1,5 @@
 #Requires -Version 7.5
-param([switch]$CompileOnly)
+param([switch]$CompileOnly,[switch]$VerifyApplied)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'WorkerAncestorFullPolicy.ps1')
 Add-Type -TypeDefinition @"
@@ -95,7 +95,7 @@ $token=$null
 $activationAttempted=$false
 try{
     if(!$password -or $password.Length -eq 0){throw 'HOLD_EMPTY_PASSWORD'}
-    New-FixtureDirectory $fixture 0x1200A9
+    if(!$VerifyApplied){New-FixtureDirectory $fixture 0x1200A9}
     Confirm-DisabledTask
     if((Get-LocalUser -SID $sid).Enabled){throw 'HOLD_WORKER_STATE_CHANGED'}
     $activationAttempted=$true
@@ -106,6 +106,33 @@ try{
     $count=[WorkerBatchPathToken]::RestrictingSidCount($token,$sid.Value)
     "WORKER_RESTRICTING_SID_COUNT=$count"
     if($count -ne 0){throw 'HOLD_WORKER_TOKEN_DIFFERS_FROM_PASS_FIXTURE'}
+    if($VerifyApplied){
+        foreach($path in 'C:\','C:\ProgramData','C:\ProgramData\Limitless','C:\ProgramData\Limitless\DiscordV2',$binding.CodeRoot,$binding.EvidenceRoot){
+            $evidence=$path -ieq $binding.EvidenceRoot
+            $ancestor=$path -notin @($binding.CodeRoot,$binding.EvidenceRoot)
+            $changedAncestor=$path -in @('C:\ProgramData\Limitless','C:\ProgramData\Limitless\DiscordV2')
+            try{$sd=[WorkerFullPathNative]::Read($token,$path)}
+            catch{throw "HOLD_APPLIED_WORKER_PATH $path $($_.Exception.GetBaseException().Message)"}
+            $policy=[WorkerPathDescriptorReview]::Check($sd,$sid.Value,$evidence,$ancestor)
+            if($policy -cne 'PASS'){throw "HOLD_APPLIED_WORKER_DESCRIPTOR $path $policy"}
+            [uint32]$mutation=0xD0040
+            if(!$ancestor){$mutation=$mutation -bor $(if($evidence){0x114}else{0x116})}
+            if($changedAncestor){$mutation=$mutation -bor 0x116}
+            for([uint32]$bit=1;$bit -le 0x80000;$bit=$bit -shl 1){
+                if(($mutation -band $bit) -and [WorkerFullPathNative]::Grants($sd,$token,$bit)){
+                    throw ('HOLD_APPLIED_WORKER_MUTATION {0} 0x{1:X8}' -f $path,$bit)
+                }
+            }
+            $create=[WorkerFullPathNative]::Grants($sd,$token,2)
+            if(($evidence -and !$create) -or (!$ancestor -and !$evidence -and $create) -or
+                ($changedAncestor -and $create)){
+                throw "HOLD_APPLIED_WORKER_FILE_CREATE $path"
+            }
+            "WORKER_APPLIED_PATH_PASS=$path"
+        }
+        'WORKER_APPLIED_PATH_CONTRACT_PASS'
+        return
+    }
     $operating=@(foreach($path in 'C:\','C:\ProgramData','C:\ProgramData\Limitless','C:\ProgramData\Limitless\DiscordV2',$binding.CodeRoot,$binding.EvidenceRoot){
         [ordered]@{Path=$path;Steps=[WorkerFullPathNative]::Probe($token,$path)}
     })
