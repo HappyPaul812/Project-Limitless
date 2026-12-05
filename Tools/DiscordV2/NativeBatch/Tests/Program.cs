@@ -127,6 +127,36 @@ internal static partial class AdmissionTests
         });
         Test("admin-unapproved-or-expired-operation",()=>{var f=new FakeBackend{GrantApproved=false};Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);f.GrantApproved=true;f.GrantExpiry=Now;Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);});
         Test("admin-unknown-batch-and-expiry",()=>{var f=new FakeBackend();f.AccountState=f.AccountState with{BatchKnown=false};Reject(()=>Execute(f,"--register-only"));f.AccountState=f.AccountState with{BatchKnown=true,ExpiresUtc=Now};Reject(()=>Execute(f,"--register-only"));Check(f.RegisterCalls==0);});
+        Test("b2-final-attribution",()=>{
+            string sha=new('a',64);
+            var binding=new CurrentFakeOnlyContract.BatchEvidenceBinding(new string('f',32),
+                sha,sha,sha,Binding.WorkerSid,sha,sha,sha);
+            DateTimeOffset utc=Now.ToUniversalTime();
+            var proof=new CurrentFakeOnlyContract.BatchEvidence(binding,sha,utc,utc.AddSeconds(20));
+            var process=new CurrentFakeOnlyContract.BatchProcess(900,10000,123);
+            Guid instance=Guid.NewGuid();
+            var scheduler=new CurrentFakeOnlyContract.SchedulerAction(instance,Binding.TaskPath,process);
+            var worker=new CurrentFakeOnlyContract.BatchWorker(instance,binding.TrialId,binding.ApprovalSha,
+                ProtectedDeployment.Hash(proof.Encode()),binding.WorkerSid,4,0,process);
+            var account=new AccountObservation(binding.WorkerSid,false,false,utc.AddHours(1),true,true);
+            void Complete(CurrentFakeOnlyContract.SchedulerAction? action,CurrentFakeOnlyContract.BatchWorker observed,
+                string policy,bool drain=true,int processes=0,int probe=125,bool finalEvidence=true)
+                =>proof.RequireCompletion(action,observed,instance,Binding.TaskPath,account,policy,utc,
+                    0,0,probe,drain,finalEvidence,true,0,processes);
+            Complete(scheduler,worker,sha);
+            Reject(()=>Complete(null,worker,sha));
+            Reject(()=>Complete(scheduler with {Instance=Guid.NewGuid()},worker,sha));
+            Reject(()=>Complete(scheduler,worker with {Process=process with {Pid=901}},sha));
+            Reject(()=>Complete(scheduler,worker with {Process=process with {CreatedFileTime=10001}},sha));
+            Reject(()=>Complete(scheduler,worker with {Process=process with {AuthenticationId=124}},sha));
+            Reject(()=>Complete(scheduler,worker with {LogonType=2},sha));
+            Reject(()=>Complete(scheduler,worker with {ApprovalSha=new string('b',64)},sha));
+            Reject(()=>Complete(scheduler,worker,new string('b',64)));
+            Reject(()=>Complete(scheduler,worker,sha,drain:false));
+            Reject(()=>Complete(scheduler,worker,sha,processes:1));
+            Reject(()=>Complete(scheduler,worker,sha,probe:0));
+            Reject(()=>Complete(scheduler,worker,sha,finalEvidence:false));
+        });
         Test("b2-install-policy",()=>{
             string sha=new('a',64);
             var binding=new CurrentFakeOnlyContract.BatchEvidenceBinding(new string('f',32),

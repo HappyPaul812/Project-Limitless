@@ -18,6 +18,13 @@ internal static class CurrentFakeOnlyContract
     internal sealed record BatchEvidenceBinding(string TrialId, string TrialSha, string ApprovalSha,
         string WindowSha, string WorkerSid, string TaskFingerprint, string SupervisorSha, string ProbeSha);
 
+    // 작업 엔진 PID와 Worker PID를 혼용하지 않습니다. 호출자는 보호된 Windows 관측으로
+    // 인스턴스와 실제 action 프로세스를 연결한 뒤에만 SchedulerAction을 제공해야 합니다.
+    internal sealed record BatchProcess(uint Pid, long CreatedFileTime, ulong AuthenticationId);
+    internal sealed record SchedulerAction(Guid Instance, string TaskPath, BatchProcess Process);
+    internal sealed record BatchWorker(Guid Instance, string TrialId, string ApprovalSha, string EvidenceSha,
+        string Sid, uint LogonType, uint SessionId, BatchProcess Process);
+
     internal sealed record BatchEvidence(BatchEvidenceBinding Binding, string PolicySha,
         DateTimeOffset ObservedUtc, DateTimeOffset ExpiresUtc)
     {
@@ -28,6 +35,31 @@ internal static class CurrentFakeOnlyContract
             => AdmissionPolicy.Require(account.Sid == Binding.WorkerSid && account.Enabled == expectedEnabled &&
                 !account.Locked && now < account.ExpiresUtc && account.BatchKnown && account.BatchAllowed &&
                 currentPolicySha == PolicySha, "B2_BATCH_POLICY_HOLD");
+
+        internal void RequireWorker(SchedulerAction? action, BatchWorker worker, Guid returnedInstance,
+            string taskPath)
+        {
+            AdmissionPolicy.Require(action is not null && returnedInstance != Guid.Empty &&
+                action.Instance == returnedInstance && action.TaskPath == taskPath &&
+                worker.Instance == returnedInstance && worker.Process == action.Process &&
+                worker.Process is { Pid: > 0, CreatedFileTime: > 0, AuthenticationId: > 0 } &&
+                worker.TrialId == Binding.TrialId && worker.ApprovalSha == Binding.ApprovalSha &&
+                worker.EvidenceSha == ProtectedDeployment.Hash(Encode()) && worker.Sid == Binding.WorkerSid &&
+                worker.LogonType == 4 && worker.SessionId == 0, "B2_WORKER_ATTRIBUTION_HOLD");
+        }
+
+        // 배치 정책 일치는 실행·Job 정리·비활성 복귀 증거를 대신하지 않습니다.
+        internal void RequireCompletion(SchedulerAction? action, BatchWorker worker, Guid returnedInstance,
+            string taskPath, AccountObservation finalAccount, string finalPolicySha, DateTimeOffset now,
+            int controllerExit, int workerExit, int probeExit, bool jobDrained, bool finalEvidence,
+            bool taskDisabled, int taskInstances, int remainingProductProcesses)
+        {
+            RequireWorker(action,worker,returnedInstance,taskPath);
+            RequirePolicy(finalAccount,finalPolicySha,now,expectedEnabled:false);
+            AdmissionPolicy.Require(controllerExit == 0 && workerExit == 0 && probeExit == 125 && jobDrained &&
+                finalEvidence && taskDisabled && taskInstances == 0 && remainingProductProcesses == 0,
+                "B2_COMPLETION_HOLD");
+        }
 
         internal byte[] Encode()
         {

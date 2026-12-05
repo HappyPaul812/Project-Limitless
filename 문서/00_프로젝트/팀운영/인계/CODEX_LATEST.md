@@ -1,3 +1,12 @@
+## Discord V2 B2 실행 귀속 및 종결 판정 · 2026-12-05
+
+d37f1c31 기준. B2 판정 코드에 신뢰된 Scheduler action 관측과 Worker 관측의 동일 GUID·PID·프로세스 생성 시각·AuthenticationId 검증을 추가했습니다. Trial·승인 SHA·B2 증거 SHA·Worker SID·Batch 유형·Session 0도 일치해야 합니다. 최종 판정은 실제 관리자 정책 조회 결과와 사전 SHA 일치, 관리자·Worker 0, Probe 125, Job drain, 최종 증거, Task·Worker 비활성, 인스턴스 및 잔여 프로세스 0을 함께 요구합니다. 신규 모의 표적 1 PASS. GUID 단독, PID 재사용, 다른 로그온 세션, 승인·정책 불일치 및 정리 증거 누락을 거부했습니다.
+
+런타임 차단점은 Windows에서 Scheduler 인스턴스를 실제 action 프로세스에 연결하는 신뢰된 관측입니다. Microsoft 문서에서 EnginePID는 작업 엔진 PID입니다. 현재 COM 래퍼는 GUID와 Task 경로만 검증하고, 기존 시험의 Operational 채널은 꺼져 있어 보존 기록에서 대응 action을 얻을 수 없습니다. 엔진 PID·동일 SID·GUID 또는 생성 시각 근접을 실제 Worker 귀속으로 인정하지 않습니다. 다음 통합 검증의 전제는 별도 Windows 격리 시험에서 Scheduler 제공 action 생성 관측이 GUID와 action PID를 유일하게 연결하는지 확인하고, 프로세스 HANDLE의 생성 시간·토큰 AuthenticationId와 교차 검증하는 것입니다. 관측 실패·중복·누락은 HOLD입니다.
+
+Worker 소비 및 운영 사후 판정의 호출 연결은 미결입니다. B2 COM Run 전 HOLD 유지. NativeAOT 및 관리자 실행 명령 미발급. 운영 채널·ACL·Task 변경이나 실제 F 실행 없음. GitHub Issue #66 댓글은 미게시 상태이며 재시도하지 않았습니다.
+
+출처 https://learn.microsoft.com/en-us/windows/win32/api/taskschd/nf-taskschd-irunningtask-get_enginepid
 ## Discord V2 B2 발급 및 보호 스테이징 · 2026-12-05
 
 9f2b290e 기준. B2 전용 Trial 서명 프리픽스, 별도 승인 문구, 상승 관리자 읽기 전용 정책 조회, 서명된 실행 창에 결합된 배치 증거 발급 및 보호 PendingOperations 파일명 허용을 연결했습니다. 기존 A·B 발급 선택을 유지하고 동시 B/B2 선택을 거부합니다. B2 서명 전환 모의 표적 1 PASS 및 변경 PowerShell 구문 PASS. 운영 서명이나 파일 쓰기는 하지 않았습니다.
