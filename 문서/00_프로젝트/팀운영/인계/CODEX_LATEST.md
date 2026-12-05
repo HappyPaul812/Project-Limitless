@@ -1,3 +1,9 @@
+## Discord V2 신규 Trial F HOLD · 관리자 70 및 HANDLE 단계 90 · 2026-12-05
+
+44201a18 복구 후 새 Trial 07b4f67ccdeb43749f7207f6adc0416a, 인스턴스 영수증 ab497bd6-790c-410e-b0fc-83991f543247. COM Run 0/인스턴스 반환. 비활성 직후 State 4/인스턴스 0 조합이 초기 관측과 세 번의 재조회에 지속되어 관리자 70. 종료 후 Task/Worker 비활성, 인스턴스 및 제품 프로세스 0. 직전 시험의 관리자 0은 그 시험에 한정됩니다.
+
+SchedulerLastTaskResult 90은 후보 ReleaseAdmission의 HANDLE 단계에 대응합니다. Process/Thread DuplicateHandle 또는 HandleCensus(자체 핸들 및 외부 위험 핸들 검사) 내부의 어느 지점인지는 미확정. Operational 비활성과 동일 GUID 종료 이벤트 부재로 결과 귀속은 미확정입니다. Worker 소비·created-once·final 모두 부재. Probe 125·Job drain 미입증. 현재 시작 의도 및 인스턴스 영수증부터 유지합니다. 기존 운영 ACL 경로 6 PASS 보호, ACL/제품 변경·F 재시도 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 래퍼 HOLD 증거 연계 및 재개 준비 · 2026-12-05
 
 cef1fb59 후속. 보호 Code 경로에 별도 .wrapper.hold.json을 CREATE_NEW·flush·검증으로 기록합니다. 관리자 .admin.hold-*와 구분하고, Trial/계약/승인 ID, 시작 의도·인스턴스·소비 원장·설치 승인/Window의 지문을 연계합니다. 보존 서명 계획에 래퍼와 관리자 증거의 별도 항목을 해시로 묶습니다. 관리자 증거만 있는 이전 계획의 해시는 그대로입니다. 기존 실패 증거의 생성·대체·삭제 없음.
