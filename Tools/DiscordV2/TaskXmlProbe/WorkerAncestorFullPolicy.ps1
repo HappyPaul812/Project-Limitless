@@ -53,10 +53,37 @@ $nativeParts
         });
     public static bool Grants(byte[] descriptor,SafeAccessTokenHandle token,uint access)
         => Allowed(descriptor,token.DangerousGetHandle(),access);
+
+    public sealed record Steps(int OpenWin32,int? AttributeWin32,int? NormalizedWin32,
+        string? NormalizedPath,int? OpenedNameWin32,int? DescriptorWin32,int? HandleFlagsWin32);
+
+    public static Steps Probe(SafeAccessTokenHandle token,string path) =>
+        WindowsIdentity.RunImpersonated(token,() => {
+            using var handle=CreateFileW(path,0x120080,1,0,3,0x02200000,0);
+            if(handle.IsInvalid)
+                return new Steps(Marshal.GetLastWin32Error(),null,null,null,null,null,null);
+            int attributes=GetFileInformationByHandleEx(handle,9,out _,8) ? 0 : Marshal.GetLastWin32Error();
+            var name=new StringBuilder(32768);
+            uint normalized=GetFinalPathNameByHandleW(handle,name,(uint)name.Capacity,0);
+            int normalizedError=normalized==0 ? Marshal.GetLastWin32Error() : 0;
+            string? normalizedPath=normalized>0 && normalized<name.Capacity ? name.ToString() : null;
+            name.Clear();
+            uint opened=GetFinalPathNameByHandleW(handle,name,(uint)name.Capacity,8);
+            int openedError=opened==0 ? Marshal.GetLastWin32Error() : 0;
+            uint sdError=GetSecurityInfo(handle.DangerousGetHandle(),1,7,out _,out _,out _,out _,out var sd);
+            if(sd!=0)LocalFree(sd);
+            int flags=Native.GetHandleInformation(handle.DangerousGetHandle(),out _) ? 0 : Marshal.GetLastWin32Error();
+            return new Steps(0,attributes,normalizedError,normalizedPath,openedError,(int)sdError,flags);
+        });
+
+    [DllImport("advapi32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
+    private static extern bool SetFileSecurityW(string path,uint information,byte[] descriptor);
+    public static int RestoreDacl(string path,byte[] descriptor)
+        => SetFileSecurityW(path,0x80000004,descriptor) ? 0 : Marshal.GetLastWin32Error();
 }
 "@ -CompilerOptions '/nullable:enable'
 
-function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject){
+function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject,[switch]$CallMatrix){
     $parent=Join-Path $Fixture 'ProtectedParent'
     $app=Join-Path $parent 'ProtectedApp'
     $code=Join-Path $app 'Code'
@@ -83,6 +110,24 @@ function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject){
         $acl.AddAccessRule($rule)
         [IO.FileSystemAclExtensions]::SetAccessControl([IO.DirectoryInfo]::new($path),$acl)
         [ordered]@{Path=$path;Before=$before[$path];Applied=(Get-Acl -LiteralPath $path).GetSecurityDescriptorSddlForm($sections)}
+    })
+    $calls=@(if($CallMatrix){
+        $denyOnly=[WorkerAncestorHandleProbe]::Restricted($false)
+        try{
+            foreach($mode in ([ordered]@{RestrictingSid=$Token;DenyOnly=$denyOnly}).GetEnumerator()){
+                foreach($path in $Fixture,$parent,$app,$code,$evidence){
+                    $steps=[WorkerFullPathNative]::Probe($mode.Value,$path)
+                    $firstFailure=if($steps.OpenWin32){'CreateFileW'}
+                        elseif($steps.AttributeWin32){'GetFileInformationByHandleEx'}
+                        elseif($steps.NormalizedWin32){'GetFinalPathNameByHandleW_Normalized'}
+                        elseif($steps.NormalizedPath -ine ('\\?\'+[IO.Path]::GetFullPath($path))){'NormalizedPathMismatch'}
+                        elseif($steps.HandleFlagsWin32){'GetHandleInformation'}
+                        elseif($steps.DescriptorWin32){'GetSecurityInfo'}
+                    [ordered]@{Token=$mode.Key;Path=$path;DesiredAccess='0x00120080';SecurityInformation=7;
+                        FirstProductCallFailure=$firstFailure;Steps=$steps}
+                }
+            }
+        }finally{$denyOnly.Dispose()}
     })
     $rows=@(foreach($path in $Fixture,$parent,$app,$code,$evidence){
         $isEvidence=$path -eq $evidence
@@ -114,12 +159,18 @@ function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject){
     $rollback=@(foreach($path in $parent,$app){
         $restore=[Security.AccessControl.DirectorySecurity]::new()
         $restore.SetSecurityDescriptorSddlForm($before[$path],[Security.AccessControl.AccessControlSections]::Access)
-        [IO.FileSystemAclExtensions]::SetAccessControl([IO.DirectoryInfo]::new($path),$restore)
+        $restoreWin32=if($CallMatrix){
+            [WorkerFullPathNative]::RestoreDacl($path,$restore.GetSecurityDescriptorBinaryForm())
+        }else{
+            [IO.FileSystemAclExtensions]::SetAccessControl([IO.DirectoryInfo]::new($path),$restore)
+            0
+        }
         $restored=(Get-Acl -LiteralPath $path).GetSecurityDescriptorSddlForm($sections)
-        [ordered]@{Path=$path;Before=$before[$path];Restored=$restored;Matches=($restored -ceq $before[$path])}
+        [ordered]@{Path=$path;Before=$before[$path];Restored=$restored;RestoreWin32=$restoreWin32;
+            Matches=($restoreWin32 -eq 0 -and $restored -ceq $before[$path])}
     })
     [ordered]@{Token='RESTRICTED_FIXTURE_SUBSTITUTE_NOT_PRODUCTION_BATCH_TOKEN';BaselineWin32=$baselineWin32;
-        Candidate='0x00120000_NON_INHERITING';Rows=$rows;AclChanges=$aclChanges;Rollback=$rollback;Leaves=$leavesUnchanged;
+        Candidate='0x00120000_NON_INHERITING';Rows=$rows;Calls=$calls;AclChanges=$aclChanges;Rollback=$rollback;Leaves=$leavesUnchanged;
         RollbackExact=($false -notin $rollback.Matches);LeafDescriptorsUnchanged=($false -notin $leavesUnchanged.Matches);
         Pass=($baselineWin32 -eq 5 -and $false -notin $leavesUnchanged.Matches -and $false -notin $rollback.Matches -and @($rows | Where-Object {!$_.Pass}).Count -eq 0)} |
         ConvertTo-Json -Depth 6

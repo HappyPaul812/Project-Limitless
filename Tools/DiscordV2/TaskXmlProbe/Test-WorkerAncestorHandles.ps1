@@ -1,6 +1,7 @@
 #Requires -Version 7.5
-param([switch]$CompileOnly,[switch]$FullPolicy)
+param([switch]$CompileOnly,[switch]$FullPolicy,[switch]$CallMatrix)
 $ErrorActionPreference='Stop'
+if($CallMatrix){$FullPolicy=$true}
 Add-Type -TypeDefinition @"
 using System;
 using System.ComponentModel;
@@ -22,7 +23,7 @@ public static class WorkerAncestorHandleProbe
     private static extern SafeFileHandle CreateFileW(string path,uint access,uint share,IntPtr security,
         uint mode,uint flags,IntPtr template);
 
-    public static SafeAccessTokenHandle Restricted()
+    public static SafeAccessTokenHandle Restricted(bool useRestrictingSid)
     {
         using var identity=WindowsIdentity.GetCurrent();
         var administrators=new SecurityIdentifier("S-1-5-32-544");
@@ -35,7 +36,7 @@ public static class WorkerAncestorHandleProbe
         try {
             var disabled=new SidEntry{Sid=admin.AddrOfPinnedObject()};
             var restricted=new SidEntry{Sid=self.AddrOfPinnedObject()};
-            if(!CreateRestrictedToken(identity.Token,1,1,ref disabled,0,IntPtr.Zero,1,ref restricted,out var token))
+            if(!CreateRestrictedToken(identity.Token,1,1,ref disabled,0,IntPtr.Zero,useRestrictingSid ? 1U : 0U,ref restricted,out var token))
                 throw new Win32Exception(Marshal.GetLastWin32Error());
             return token;
         } finally { self.Free();admin.Free(); }
@@ -76,11 +77,11 @@ function New-FixtureDirectory([string]$Path,[uint32]$SubjectMask){
     $acl.SetSecurityDescriptorSddlForm($baseAcl+$suffix)
     $null=[IO.FileSystemAclExtensions]::CreateDirectory($acl,$Path)
 }
-$token=[WorkerAncestorHandleProbe]::Restricted()
+$token=[WorkerAncestorHandleProbe]::Restricted($true)
 try {
     New-FixtureDirectory $fixture 0x1200A9
     if($FullPolicy){
-        Test-WorkerAncestorFullPolicy $fixture $token $subject
+        Test-WorkerAncestorFullPolicy $fixture $token $subject -CallMatrix:$CallMatrix
         return
     }
     $forbidden=[ordered]@{CreateSubdirectory=4;DeleteChild=0x40;WriteAttributes=0x100;Delete=0x10000;WriteDacl=0x40000;WriteOwner=0x80000}

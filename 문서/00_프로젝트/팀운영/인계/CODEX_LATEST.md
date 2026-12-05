@@ -1,3 +1,17 @@
+## Discord V2 Worker 경로 호출별 진단과 ACL 정확 원복 · 2026-12-05
+
+ae815180 기준. CallMatrix는 같은 격리 ACL에서 Administrators deny-only + 추가 restricting SID 유무 두 토큰을 비교합니다. 실제 Worker는 별도 계정의 배치 로그온용 비관리 토큰이라는 기존 확인을 재사용합니다. 대체 토큰의 계정 SID·로그온 그룹은 실제 Worker와 다르므로 운영 등가를 주장하지 않습니다. 운영 계정·토큰 활성화 없음.
+
+CreateFileW 요청 0x120080, 속성/정규화 경로/열린 이름/GetSecurityInfo(OWNER|GROUP|DACL)/HANDLE 속성의 Win32를 분리합니다. 열린 이름은 진단 전용이고 제품의 정상 경로 기준은 정규화 경로입니다. ProtectedApp에서 관측된 5의 최초 실패 호출을 출력하도록 했습니다.
+
+기존 DACL 적용 및 원복 후 P에서 PAI가 됐습니다. AI는 Windows 자동 상속 제어 비트입니다. 새 시험은 격리 폴더에만 SetFileSecurityW로 보호 DACL 원복 후 Owner/Group/ACE/제어 플래그 SDDL의 정확 일치 및 Win32를 확인합니다. 아직 원복 PASS는 확인되지 않았습니다. Microsoft Learn: https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format
+
+~~~powershell
+& 'C:\Program Files\PowerShell\7\pwsh.exe' -NoProfile -File 'F:\study\codex\Project-Limitless\.discord-f-work\Tools\DiscordV2\TaskXmlProbe\Test-WorkerAncestorHandles.ps1' -CallMatrix
+~~~
+
+컴파일 PASS. 새 비교·복구 실측은 관리자 출력 대기. 운영 적용안은 전체 경로·원복 PASS 전까지 보류합니다. 운영 ACL·제품 변경, 빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 81 전체 경로 최소 ACL 검증 · 2026-12-05
 
 5f7c93e4 기준. 예정 변경은 보호된 두 상위 폴더 C:\ProgramData\Limitless와 C:\ProgramData\Limitless\DiscordV2에만 Worker SID 비상속 allow 0x120000 한 개씩 추가하는 것입니다. Code/Evidence, 소유자, 기존 ACE·보호 플래그, Task 정의/지문 및 제품 바이트는 변경 대상이 아닙니다. 제품 Descriptor의 ancestor 금지 마스크와 후보 권한은 겹치지 않습니다. 실제 Worker 조건에서 통과는 미확정입니다.
