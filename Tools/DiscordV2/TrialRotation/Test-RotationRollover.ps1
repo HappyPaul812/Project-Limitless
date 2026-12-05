@@ -1,9 +1,34 @@
 #Requires -Version 7.5
+param([switch]$EntrypointOnly)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot '../TrialRenewal/TrialRenewalPolicy.ps1')
 . (Join-Path $PSScriptRoot 'TrialRotationPolicy.ps1')
 . (Join-Path $PSScriptRoot 'RotationInputs.ps1')
 . (Join-Path $PSScriptRoot '../RecoverySource20261128/DV2ExistingTask20261128/FRetry/Renewal/ExistingTaskRecoverySignature.ps1')
+
+if($EntrypointOnly){
+    . (Join-Path $PSScriptRoot 'RotationSignedProducts.ps1')
+    $path=Join-Path $PSScriptRoot 'Invoke-ProductionTrialRotation.ps1'
+    $tokens=$null
+    $errors=$null
+    $ast=[System.Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)
+    if($errors){throw 'HOLD_ROTATION_ENTRYPOINT_PARSE'}
+    $local=@($ast.FindAll({param($node)
+        $node -is [System.Management.Automation.Language.FunctionDefinitionAst]
+    },$true)|ForEach-Object Name)
+    $commands=@($ast.FindAll({param($node)
+        $node -is [System.Management.Automation.Language.CommandAst]
+    },$true)|ForEach-Object {$_.GetCommandName()}|Where-Object {$_ -and $_ -ne '.'})
+    foreach($name in $commands){
+        if($name -notin $local -and !(Get-Command -Name $name -ErrorAction SilentlyContinue)){
+            throw "HOLD_ROTATION_ENTRYPOINT_UNBOUND $name"
+        }
+    }
+    $headCalls=@($commands | Where-Object {$_ -ceq 'Read-CommittedHead'})
+    if($headCalls.Count -ne 2){throw 'HOLD_ROTATION_ENTRYPOINT_HEAD_CALLS'}
+    'PASS production entrypoint resolves commands and binds both committed-head reads'
+    return
+}
 
 class RolloverStore {
     [hashtable] $Files=@{}

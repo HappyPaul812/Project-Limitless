@@ -122,7 +122,7 @@ try {
                 $supervisorOnly=$priorId -cne $registeredId
                 $oldHead=$null
                 if($supervisorOnly){
-                    $oldHead=Read-CommittedRotationHead $store $adapter $priorId $key $pin ([DateTimeOffset]::UtcNow)
+                    $oldHead=Read-CommittedHead $store $adapter $priorId $key $pin ([DateTimeOffset]::UtcNow)
                     $oldRaw=Read-TrialRenewalStream ($store.ReadRotationActive($priorId,"$priorId.ExistingTaskRecovery.v2.json")) 8192
                     $oldSig=Read-TrialRenewalStream ($store.ReadRotationActive($priorId,"$priorId.ExistingTaskRecovery.v2.sig")) 4096
                     if((Get-TrialRenewalSha $oldRaw) -cne $oldHead.Plan.Next["$priorId.ExistingTaskRecovery.v2.json"] -or
@@ -220,7 +220,7 @@ try {
             }
             $supervisorOnly=$plan.PriorId -cne 'deef7539de5b4efcb30e062f9b734342'
             if($supervisorOnly){
-                $null=Read-CommittedRotationHead $store $adapter $plan.PriorId $key $pin ([DateTimeOffset]::UtcNow)
+                $null=Read-CommittedHead $store $adapter $plan.PriorId $key $pin ([DateTimeOffset]::UtcNow)
                 if($plan.Prior['Limitless.DeploymentAdmin.exe'] -cne $plan.Next['Limitless.DeploymentAdmin.exe']){
                     throw 'HOLD_ROTATION_DEPLOYMENT_ADMIN_PRESERVE'
                 }

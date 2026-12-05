@@ -20,3 +20,9 @@
 - START-ONE-FAKE-ONLY · 기존 Task·Worker에서 단발 FAKE_ONLY 및 비활성 복귀.
 
 HOLD 발생 시 재실행 없이 전체 출력과 TrialId를 보존. 성공 판정은 COM Run 호출/반환 HRESULT 및 인스턴스, 관리자 및 Worker Supervisor 종료 0, Probe 125·Job drain의 완료 증거, Worker/Task 비활성 및 잔류 0입니다. 첫 오류와 복귀 오류를 구분합니다. 실제 재전환·발급·F·AI 실행 0. NO_GO / MANUAL / EXECUTION_HOLD, FAKE_ONLY / NoAi / NoIpc. LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
+## 첫 PREPARE 진입 오류 및 수정
+
+대표 관리자 출력의 임시 ID d9456bd2556045009b045dcad6c8be64에서 호출 이름 Read-CommittedRotationHead가 실제 정의인 Read-CommittedHead와 달라 PREPARE가 중단됐습니다. 이 호출은 보호 입력 발급 승인 프롬프트와 PublishRotationIncoming보다 앞섭니다. 입력 발급, 제품 교체, 시작 승인 및 F 호출에 도달하지 않았습니다. 이전 운영 Trial의 승인·소비·증거는 보존 대상입니다.
+
+Prepare와 Apply의 두 호출 이름을 맞추고 상위 실행본 소스 핀을 갱신했습니다. 관리자 호출 AST의 명령 해석 및 두 지점의 committed-head 사용 신규 표적 PASS. 기존 3건 반복 및 운영 실행 없음. 새 임시 ID로 명령을 다시 실행하면 각 단계에서 여전히 명시 승인을 요구합니다.
