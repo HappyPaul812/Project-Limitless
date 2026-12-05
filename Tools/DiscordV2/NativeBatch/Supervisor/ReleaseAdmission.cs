@@ -30,7 +30,10 @@ internal sealed class ReleaseAdmission : IDisposable
         FinalRecheck=95, ExclusivityRecord=96, DuplicateProcess=97, DuplicateThread=98,
         CensusQuery=99, CensusOwnIdentity=100, CensusForeignRights=101,
         DuplicateProcessDenied=102, DuplicateThreadDenied=103,
-        CensusOwnMissing=104, CensusOwnDuplicate=105, CensusOwnObjectZero=106
+        CensusOwnMissing=104, CensusOwnDuplicate=105, CensusOwnObjectZero=106,
+        CensusProcessMissing=107, CensusProcessDuplicate=108, CensusProcessObjectZero=109,
+        CensusThreadMissing=110, CensusThreadDuplicate=111, CensusThreadObjectZero=112,
+        CensusTokenMissing=113, CensusTokenDuplicate=114, CensusTokenObjectZero=115
     }
 
     internal static ReleaseAdmission Acquire(string contractPath,string contractSha,Action<Stage> report)
@@ -113,16 +116,21 @@ internal sealed class ReleaseAdmission : IDisposable
         thread=DuplicateForCensus(Native.GetCurrentThread(),Stage.DuplicateThread,Stage.DuplicateThreadDenied,report);
         watched.Add(process,AdmissionPolicy.ProcessDanger);watched.Add(thread,AdmissionPolicy.ThreadDanger);watched.Add(token,AdmissionPolicy.TokenDanger);
         report(Stage.CensusQuery);
+        Stage? ownFailure=null;
         try
         {
             HandleCensus.Check(watched,(status,needed)=>
                 WriteHandleDiagnostic($"WORKER_HANDLE_QUERY_NTSTATUS_0x{unchecked((uint)status):X8}_BYTES_{needed}"),
                 access=>WriteHandleDiagnostic($"WORKER_HANDLE_OWN_GRANTED_0x{access:X8}"),
-                (handle,reason)=>WriteHandleDiagnostic($"WORKER_HANDLE_OWN_{OwnHandleRole(handle)}_{reason}"));
+                (handle,reason)=>{
+                    string role=OwnHandleRole(handle);
+                    ownFailure=OwnCensusFailure(role,reason);
+                    WriteHandleDiagnostic($"WORKER_HANDLE_OWN_{role}_{reason}");
+                });
         }
         catch(InvalidOperationException error)
         {
-            report(CensusFailure(error.Message));
+            report(ownFailure ?? CensusFailure(error.Message));
             throw;
         }
         report(Stage.EntryPolicy);
@@ -161,6 +169,21 @@ internal sealed class ReleaseAdmission : IDisposable
 
     private string OwnHandleRole(nint handle) =>
         handle==process ? "PROCESS" : handle==thread ? "THREAD" : handle==token ? "TOKEN" : "UNKNOWN";
+
+    // Scheduler의 마지막 종료 코드만 남아도 대상과 실패 조건을 함께 식별합니다.
+    internal static Stage OwnCensusFailure(string role,string reason) => (role,CensusFailure(reason)) switch
+    {
+        ("PROCESS",Stage.CensusOwnMissing) => Stage.CensusProcessMissing,
+        ("PROCESS",Stage.CensusOwnDuplicate) => Stage.CensusProcessDuplicate,
+        ("PROCESS",Stage.CensusOwnObjectZero) => Stage.CensusProcessObjectZero,
+        ("THREAD",Stage.CensusOwnMissing) => Stage.CensusThreadMissing,
+        ("THREAD",Stage.CensusOwnDuplicate) => Stage.CensusThreadDuplicate,
+        ("THREAD",Stage.CensusOwnObjectZero) => Stage.CensusThreadObjectZero,
+        ("TOKEN",Stage.CensusOwnMissing) => Stage.CensusTokenMissing,
+        ("TOKEN",Stage.CensusOwnDuplicate) => Stage.CensusTokenDuplicate,
+        ("TOKEN",Stage.CensusOwnObjectZero) => Stage.CensusTokenObjectZero,
+        (_,var failure) => failure
+    };
 
     private static void WriteHandleDiagnostic(string line)
     {

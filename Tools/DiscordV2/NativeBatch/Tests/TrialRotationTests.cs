@@ -371,6 +371,21 @@ internal static partial class AdmissionTests
         return failed==0 && passed==1 ? 0 : 1;
     }
 
+    private static int HandleRoleExitDelta()
+    {
+        Test("worker-exit-identifies-handle-role-and-failure-without-stderr",()=>
+        {
+            int expected=107;
+            foreach(string role in new[]{"PROCESS","THREAD","TOKEN"})
+            foreach(string reason in new[]{"HANDLE_OWN_RECORD_MISSING","HANDLE_OWN_RECORD_DUPLICATE","HANDLE_OWN_OBJECT_ZERO"})
+                Check(Program.WorkerExit(Program.WorkerStage.Admission,
+                    ReleaseAdmission.OwnCensusFailure(role,reason))==expected++);
+            Check(ReleaseAdmission.OwnCensusFailure("UNKNOWN","HANDLE_OWN_OBJECT_ZERO")==ReleaseAdmission.Stage.CensusOwnObjectZero);
+            Check(ReleaseAdmission.OwnCensusFailure("PROCESS","EXTERNAL_DANGEROUS_HANDLE")==ReleaseAdmission.Stage.CensusForeignRights);
+        });
+        return failed==0 && passed==1 ? 0 : 1;
+    }
+
     private static int HandleIdentityDelta()
     {
         Test("owned-handle-record-distinguishes-missing-duplicate-zero",()=>
