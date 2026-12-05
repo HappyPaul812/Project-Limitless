@@ -12,6 +12,12 @@ CreateFileW 요청 0x120080, 속성/정규화 경로/열린 이름/GetSecurityIn
 
 컴파일 PASS. 새 비교·복구 실측은 관리자 출력 대기. 운영 적용안은 전체 경로·원복 PASS 전까지 보류합니다. 운영 ACL·제품 변경, 빌드·서명·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
 
+### CallMatrix 관리자 실측 결과
+
+SetFileSecurityW 보호 DACL 복구 Win32 0 및 두 상위 폴더 SDDL 정확 원복 PASS. Code/Evidence 설명자 불변. 전후 보안 설명자 Owner/Group/ACE/P 동일. 제한 SID 있는 대체 토큰은 네 경로 정규화/열린 이름 모두 Win32 5이며 HANDLE·속성·GetSecurityInfo는 성공. 제한 SID를 빼고 관리자 deny-only만 둔 토큰에서는 네 경로 전체 성공. 두 토큰 모두 ProtectedApp의 최초 실패가 CreateFileW(0x120080) Win32 5로 동일합니다. 전체 PASS는 아직 false, 운영 Worker와 동일한 토큰임을 보인 것은 아닙니다.
+
+다음 표적은 추가 restricting SID 없는 대체 토큰의 제품 검사에서 ProtectedParent는 0x120000을 유지하고 ProtectedApp만 FILE_READ_ATTRIBUTES 한 비트를 추가한 0x120080으로 비교하는 것입니다. 두 토큰의 진단 및 원복을 같이 남깁니다. 새 표적 인메모리 컴파일 PASS, 관리자 실측 대기. 운영 ACL과 제품 변경 및 F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker 81 전체 경로 최소 ACL 검증 · 2026-12-05
 
 5f7c93e4 기준. 예정 변경은 보호된 두 상위 폴더 C:\ProgramData\Limitless와 C:\ProgramData\Limitless\DiscordV2에만 Worker SID 비상속 allow 0x120000 한 개씩 추가하는 것입니다. Code/Evidence, 소유자, 기존 ACE·보호 플래그, Task 정의/지문 및 제품 바이트는 변경 대상이 아닙니다. 제품 Descriptor의 ancestor 금지 마스크와 후보 권한은 겹치지 않습니다. 실제 Worker 조건에서 통과는 미확정입니다.

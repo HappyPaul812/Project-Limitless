@@ -1,6 +1,7 @@
 #Requires -Version 7.5
-param([switch]$CompileOnly,[switch]$FullPolicy,[switch]$CallMatrix)
+param([switch]$CompileOnly,[switch]$FullPolicy,[switch]$CallMatrix,[switch]$AppExactMask)
 $ErrorActionPreference='Stop'
+if($AppExactMask){$CallMatrix=$true}
 if($CallMatrix){$FullPolicy=$true}
 Add-Type -TypeDefinition @"
 using System;
@@ -77,11 +78,11 @@ function New-FixtureDirectory([string]$Path,[uint32]$SubjectMask){
     $acl.SetSecurityDescriptorSddlForm($baseAcl+$suffix)
     $null=[IO.FileSystemAclExtensions]::CreateDirectory($acl,$Path)
 }
-$token=[WorkerAncestorHandleProbe]::Restricted($true)
+$token=[WorkerAncestorHandleProbe]::Restricted(!$AppExactMask)
 try {
     New-FixtureDirectory $fixture 0x1200A9
     if($FullPolicy){
-        Test-WorkerAncestorFullPolicy $fixture $token $subject -CallMatrix:$CallMatrix
+        Test-WorkerAncestorFullPolicy $fixture $token $subject -CallMatrix:$CallMatrix -AppExactMask:$AppExactMask
         return
     }
     $forbidden=[ordered]@{CreateSubdirectory=4;DeleteChild=0x40;WriteAttributes=0x100;Delete=0x10000;WriteDacl=0x40000;WriteOwner=0x80000}

@@ -83,7 +83,7 @@ $nativeParts
 }
 "@ -CompilerOptions '/nullable:enable'
 
-function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject,[switch]$CallMatrix){
+function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject,[switch]$CallMatrix,[switch]$AppExactMask){
     $parent=Join-Path $Fixture 'ProtectedParent'
     $app=Join-Path $parent 'ProtectedApp'
     $code=Join-Path $app 'Code'
@@ -106,15 +106,18 @@ function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject,[switch]
     $aclChanges=@(foreach($path in $parent,$app){
         $acl=Get-Acl -LiteralPath $path
         $before[$path]=$acl.GetSecurityDescriptorSddlForm($sections)
-        $rule=[Security.AccessControl.FileSystemAccessRule]::new([Security.Principal.SecurityIdentifier]::new($Subject),[Security.AccessControl.FileSystemRights]0x120000,'None','None','Allow')
+        $mask=if($AppExactMask -and $path -eq $app){0x120080}else{0x120000}
+        $rule=[Security.AccessControl.FileSystemAccessRule]::new([Security.Principal.SecurityIdentifier]::new($Subject),[Security.AccessControl.FileSystemRights]$mask,'None','None','Allow')
         $acl.AddAccessRule($rule)
         [IO.FileSystemAclExtensions]::SetAccessControl([IO.DirectoryInfo]::new($path),$acl)
         [ordered]@{Path=$path;Before=$before[$path];Applied=(Get-Acl -LiteralPath $path).GetSecurityDescriptorSddlForm($sections)}
     })
     $calls=@(if($CallMatrix){
-        $denyOnly=[WorkerAncestorHandleProbe]::Restricted($false)
+        $other=[WorkerAncestorHandleProbe]::Restricted([bool]$AppExactMask)
+        $modes=if($AppExactMask){[ordered]@{RestrictingSid=$other;DenyOnly=$Token}}
+            else{[ordered]@{RestrictingSid=$Token;DenyOnly=$other}}
         try{
-            foreach($mode in ([ordered]@{RestrictingSid=$Token;DenyOnly=$denyOnly}).GetEnumerator()){
+            foreach($mode in $modes.GetEnumerator()){
                 foreach($path in $Fixture,$parent,$app,$code,$evidence){
                     $steps=[WorkerFullPathNative]::Probe($mode.Value,$path)
                     $firstFailure=if($steps.OpenWin32){'CreateFileW'}
@@ -127,7 +130,7 @@ function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject,[switch]
                         FirstProductCallFailure=$firstFailure;Steps=$steps}
                 }
             }
-        }finally{$denyOnly.Dispose()}
+        }finally{$other.Dispose()}
     })
     $rows=@(foreach($path in $Fixture,$parent,$app,$code,$evidence){
         $isEvidence=$path -eq $evidence
@@ -169,8 +172,10 @@ function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject,[switch]
         [ordered]@{Path=$path;Before=$before[$path];Restored=$restored;RestoreWin32=$restoreWin32;
             Matches=($restoreWin32 -eq 0 -and $restored -ceq $before[$path])}
     })
-    [ordered]@{Token='RESTRICTED_FIXTURE_SUBSTITUTE_NOT_PRODUCTION_BATCH_TOKEN';BaselineWin32=$baselineWin32;
-        Candidate='0x00120000_NON_INHERITING';Rows=$rows;Calls=$calls;AclChanges=$aclChanges;Rollback=$rollback;Leaves=$leavesUnchanged;
+    [ordered]@{Token=if($AppExactMask){'DENY_ONLY_FIXTURE_SUBSTITUTE_NOT_PRODUCTION_BATCH_TOKEN'}else{'RESTRICTED_FIXTURE_SUBSTITUTE_NOT_PRODUCTION_BATCH_TOKEN'};
+        BaselineWin32=$baselineWin32;
+        Candidate=if($AppExactMask){'PARENT_0x00120000_APP_0x00120080_NON_INHERITING'}else{'0x00120000_NON_INHERITING'};
+        Rows=$rows;Calls=$calls;AclChanges=$aclChanges;Rollback=$rollback;Leaves=$leavesUnchanged;
         RollbackExact=($false -notin $rollback.Matches);LeafDescriptorsUnchanged=($false -notin $leavesUnchanged.Matches);
         Pass=($baselineWin32 -eq 5 -and $false -notin $leavesUnchanged.Matches -and $false -notin $rollback.Matches -and @($rows | Where-Object {!$_.Pass}).Count -eq 0)} |
         ConvertTo-Json -Depth 6
