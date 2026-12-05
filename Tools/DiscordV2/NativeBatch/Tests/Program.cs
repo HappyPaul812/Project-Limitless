@@ -28,6 +28,7 @@ internal static partial class AdmissionTests
     {
         if(args.FirstOrDefault()=="--windows-boundary")return WindowsBoundaryTests.Run(args.Skip(1).ToArray());
         if(args.FirstOrDefault()=="--windows-handle-peer")return WindowsBoundaryTests.Peer(args.Skip(1).ToArray());
+        if(args is ["--enabled-omission-delta"])return EnabledOmissionDelta();
         if(args is ["--trial-rotation-integrated"])return RotationIntegratedDelta();
         if(args is ["--trial-rotation-commit"])return RotationCommitDelta();
         if(args is ["--trial-rotation-readback"])return RotationReadbackDelta();
@@ -208,7 +209,10 @@ internal static partial class AdmissionTests
         public TaskObservation? Observe()
         {
             if(!Present)return null;
-            var xml=XElement.Parse(Xml);xml.Descendants().Single(e=>e.Name.LocalName=="Enabled").Value=Enabled?"true":"false";
+            var xml=XElement.Parse(Xml);
+            var enabled=xml.Descendants().Single(e=>e.Name.LocalName=="Enabled");
+            if(Enabled && OmitEnabledWhenTrue) enabled.Remove();
+            else enabled.Value=Enabled?"true":"false";
             return new(xml.ToString(SaveOptions.DisableFormatting),TaskPolicy.Sddl,Enabled,Instances,StateOverride??(Instances.Length>0?4:Enabled?3:1));
         }
         public ControlReceipt? Receipt(string name)=>Records.GetValueOrDefault(name);
@@ -216,9 +220,11 @@ internal static partial class AdmissionTests
         public void Register(string xml,string sddl,CancellationToken cancellation){cancellation.ThrowIfCancellationRequested();BeforeRegister?.Invoke();MutationBoundary?.AfterPassword();BeforeRegisterCommit?.Invoke();MutationBoundary?.Check(TaskMutation.Register);Check(!Present);RegisterCalls++;Xml=BadReadback?xml.Replace("PT90S","PT91S"):xml;Present=true;}
         public CurrentFakeOnlyContract.ExecutionWindow? SignedOperationWindow { get; set; }
         internal ExistingTaskRecovery.Verified? Rotation;
+        private int? recoveredEnabledIndex;
+        internal bool OmitEnabledWhenTrue;
         public string TaskFingerprint(TaskObservation task, TrialContract c, string sha, AdmissionBinding binding, bool safetyDisable=false)
             => Rotation is null ? TaskPolicy.Validate(task,c,sha,binding,safetyDisable:safetyDisable) :
-                TaskPolicy.ValidateRecovered(task,c,Rotation.PriorTrialSha,binding,safetyDisable,Rotation.PriorTrialId);
+                ExistingTaskRecovery.Fingerprint(Rotation,task,c,binding,safetyDisable,ref recoveredEnabledIndex);
         internal readonly List<string> Diagnostics=[];
         internal Action? AfterDisable, OnRun;
         public void StartDiagnostic(string status)=>Diagnostics.Add(status);

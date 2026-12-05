@@ -233,6 +233,66 @@ internal static partial class AdmissionTests
         return failed==0 && passed>0 ? 0 : 1;
     }
 
+    private static int EnabledOmissionDelta()
+    {
+        Test("enabled-omission-recovered-start-and-disable",()=>
+        {
+            using var f=new RotationFixture();
+            f.Bind();
+            f.Backend.OmitEnabledWhenTrue=true;
+            Check(f.Start()==0 && f.Backend.RunCalls==1 && f.Backend.DisableCalls==1 && !f.Backend.Enabled);
+        });
+        Test("enabled-omission-safety-disable-accepts-transition-state-run-rejects",()=>
+        {
+            using var f=new RotationFixture();
+            f.Bind();
+            f.Backend.OmitEnabledWhenTrue=true;
+            f.Backend.OnEnable=()=>f.Backend.StateOverride=2;
+            f.Backend.AfterDisable=()=>f.Backend.StateOverride=null;
+            Reject(()=>f.Start(),"TASK_STATE_OR_INSTANCE_UNKNOWN");
+            Check(f.Backend.RunCalls==0 && f.Backend.DisableCalls==1 && !f.Backend.Enabled);
+        });
+        Test("enabled-omission-requires-signed-disabled-anchor-and-com-enabled",()=>
+        {
+            using var f=new RotationFixture();
+            var recovery=f.Recover(f.PriorSha);
+            var prior=f.Backend.Observe()!;
+            const string node="<Enabled>false</Enabled>";
+            var missing=prior with {Xml=prior.Xml.Replace(node,"")};
+            int? anchor=null;
+            Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,missing with {Enabled=true,State=3},f.Next,f.Scope,false,ref anchor),
+                "TASK_XML_CARDINALITY");
+            var unsigned=recovery.Receipt.Fingerprint;
+            recovery.Receipt.Fingerprint=new string('0',64);
+            ExistingTaskRecovery.Fingerprint(recovery,prior,f.Next,f.Scope,false,ref anchor);
+            Check(anchor is null);
+            recovery.Receipt.Fingerprint=unsigned;
+            Check(ExistingTaskRecovery.Fingerprint(recovery,prior,f.Next,f.Scope,false,ref anchor)==unsigned && anchor.HasValue);
+            Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,missing,f.Next,f.Scope,true,ref anchor),"TASK_XML_CARDINALITY");
+        });
+        Test("enabled-omission-keeps-action-settings-and-acl-validation",()=>
+        {
+            using var f=new RotationFixture();
+            var recovery=f.Recover(f.PriorSha);
+            var prior=f.Backend.Observe()!;
+            int? anchor=null;
+            ExistingTaskRecovery.Fingerprint(recovery,prior,f.Next,f.Scope,false,ref anchor);
+            var active=prior with {Xml=prior.Xml.Replace("<Enabled>false</Enabled>",""),Enabled=true,State=3};
+            Check(ExistingTaskRecovery.Fingerprint(recovery,active,f.Next,f.Scope,false,ref anchor)==f.Fingerprint);
+            foreach(bool safety in new[]{false,true})
+            {
+                Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,active with {Xml=active.Xml.Replace("Supervisor.exe","Different.exe")},
+                    f.Next,f.Scope,safety,ref anchor),"TASK_ACTION_BINDING");
+                Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,active with {Xml=active.Xml.Replace("PT90S","PT91S")},
+                    f.Next,f.Scope,safety,ref anchor),"TASK_SETTING");
+                Reject(()=>ExistingTaskRecovery.Fingerprint(recovery,active with {Sddl=active.Sddl+"(A;;FA;;;"+f.Scope.WorkerSid+")"},
+                    f.Next,f.Scope,safety,ref anchor),"TASK_NONADMIN_ACE");
+            }
+        });
+        Console.WriteLine($"ENABLED_OMISSION: {passed} PASS / {failed} FAIL; WINDOWS_MUTATIONS=0");
+        return failed==0 && passed>0 ? 0 : 1;
+    }
+
     private static int TrialRotationDelta()
     {
         Test("rotation-signed-new-trial-controller-worker-job-and-disabled",()=>

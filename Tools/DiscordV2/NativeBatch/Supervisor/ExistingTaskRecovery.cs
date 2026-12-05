@@ -70,6 +70,18 @@ internal static class ExistingTaskRecovery
             expiry-issued<=TimeSpan.FromMinutes(5),"TRIAL_ROTATION_COMMIT_WINDOW");
     }
 
+    // The lease learns the XML position only from an idle, disabled Task matching the signed fingerprint.
+    internal static string Fingerprint(Verified recovery, TaskObservation task, TrialContract contract,
+        AdmissionBinding binding, bool safetyDisable, ref int? enabledIndex)
+    {
+        string hash=TaskPolicy.ValidateRecovered(task,contract,recovery.PriorTrialSha,binding,
+            safetyDisable,recovery.PriorTrialId,enabledIndex);
+        if (enabledIndex is null && !task.Enabled && !safetyDisable && task.Instances.Length==0 &&
+            hash==recovery.Receipt.Fingerprint)
+            enabledIndex=TaskPolicy.ReadDisabledEnabledIndex(task);
+        return hash;
+    }
+
     internal static void RequireDisabledTask(Verified recovery, TaskObservation task, TrialContract contract, AdmissionBinding binding)
     {
         AdmissionPolicy.Require(!task.Enabled && task.Instances.Length==0 &&

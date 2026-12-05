@@ -73,6 +73,8 @@ internal static class AdminController
             OperationCanceledException => "CANCELLED",
             InvalidOperationException { Message: "TASK_SETTING" or "TASK_STATE_OR_INSTANCE_UNKNOWN" or
                 "START_DISABLE_OR_BINDING_HOLD" or "START_READBACK_MISSING" or "MUTATION_SAFETY_TASK_CHANGED" or
+                "TASK_XML_CARDINALITY" or "TASK_ENABLED_ANCHOR_OUT_OF_RANGE" or "TASK_DISABLED_ENABLED_ANCHOR" or
+                "MUTATION_TASK_CHANGED" or "COM_NULL" or "COM_INSTANCE_LIMIT" or "COM_INSTANCE_GUID" or
                 "MUTATION_START_PHASE" or "MUTATION_START_NOT_IDLE" or "MUTATION_SAFETY_LEASE_MISSING" or
                 "RUN_TASK_PATH" or "RUN_GUID_UNKNOWN" or "RUN_NULL_INSTANCE" or "START_INSTANCE_UNKNOWN" or
                 "OPERATION_APPROVAL_EXPIRED" or "FAKE_V2_WINDOW_HOLD" } => error.Message,

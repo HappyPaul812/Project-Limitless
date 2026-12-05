@@ -7,7 +7,7 @@ $adapter=Join-Path $base 'RecoverySource20261128/DV2ExistingTask20261128/Inspect
 $policy=Join-Path $base 'NativeBatch/Supervisor/TaskPolicy.cs'
 if((Get-FileHash -LiteralPath $probe).Hash -cne 'F9DE115229AB14C5F76980B5FF9AD3853ED08AB3ADC67DE91A3A1BEA3A8BCBE4'){throw 'HOLD_TASK_XML_SOURCE_PIN'}
 if((Get-FileHash -LiteralPath $adapter).Hash -cne '2EAA87D8C3900793913D9485750B275380C5B3746DB7325119344243E1C07234'){throw 'HOLD_TASK_XML_SOURCE_PIN'}
-if((Get-FileHash -LiteralPath $policy).Hash -cne 'DF5F8BB42981BEFC2299823A97AF432809CBCC9371E2C3A7AF11457DA9E60E19'){throw 'HOLD_TASK_XML_SOURCE_PIN'}
+if((Get-FileHash -LiteralPath $policy).Hash -cne '7F5609DAE1570B91855D99FF4CC23F2ED36643267F48C251F2422F0A3EF3553E'){throw 'HOLD_TASK_XML_SOURCE_PIN'}
 Add-Type -Path $adapter,$policy,$probe -CompilerOptions '/nullable:enable'
 if(!$ExecuteAfterExplicitApproval){
     'TASK_XML_PROBE_COMPILED_NO_WINDOWS_TASK_ACCESS'

@@ -26,19 +26,44 @@ internal static class TaskPolicy
         catch(FormatException){return false;}
         catch(OverflowException){return false;}
     }
-    internal static string ValidateRecovered(TaskObservation task,TrialContract c,string taskArgumentSha,AdmissionBinding b,bool safetyDisable=false,string? priorTrialId=null)
+    private static XDocument ReadTaskXml(string xml)
+    {
+        using var input=XmlReader.Create(new StringReader(xml),
+            new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=65536});
+        return XDocument.Load(input);
+    }
+
+    internal static int ReadDisabledEnabledIndex(TaskObservation task)
+    {
+        var settings=ReadTaskXml(task.Xml).Root?.Element(Ns+"Settings");
+        var fields=settings?.Elements().ToArray() ?? [];
+        int index=Array.FindIndex(fields,element=>element.Name==Ns+"Enabled" && element.Value=="false");
+        AdmissionPolicy.Require(!task.Enabled && index>=0,"TASK_DISABLED_ENABLED_ANCHOR");
+        return index;
+    }
+
+    internal static string ValidateRecovered(TaskObservation task,TrialContract c,string taskArgumentSha,AdmissionBinding b,
+        bool safetyDisable=false,string? priorTrialId=null,int? disabledEnabledIndex=null)
     {
         // 서명 시 별도 COM 읽기에서 확인한 Windows 생략 형태를 복원합니다.
         // 복원 결과 전체는 서명된 fingerprint와 시작 전 및 직전에 일치해야 합니다.
-        using var input=XmlReader.Create(new StringReader(task.Xml),
-            new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=65536});
-        var doc=XDocument.Load(input);
+        var doc=ReadTaskXml(task.Xml);
         var principal=doc.Root?.Element(Ns+"Principals")?.Element(Ns+"Principal");
         if(principal is not null && principal.Element(Ns+"RunLevel") is null)
             principal.Add(new XElement(Ns+"RunLevel","LeastPrivilege"));
         var settings=doc.Root?.Element(Ns+"Settings");
         if(settings is not null)
         {
+            // Windows omits the default Enabled=true. Restore only that omission at the position
+            // captured from a disabled readback that already matched the signed fingerprint.
+            if(task.Enabled && disabledEnabledIndex is int index && settings.Element(Ns+"Enabled") is null)
+            {
+                var fields=settings.Elements().ToArray();
+                AdmissionPolicy.Require(index>=0 && index<=fields.Length,"TASK_ENABLED_ANCHOR_OUT_OF_RANGE");
+                var enabled=new XElement(Ns+"Enabled","true");
+                if (index==fields.Length) settings.Add(enabled);
+                else fields[index].AddBeforeSelf(enabled);
+            }
             foreach(var (name,value) in new (string,string)[]{
                 ("AllowHardTerminate","true"),("StartWhenAvailable","false"),("RunOnlyIfNetworkAvailable","false"),
                 ("AllowStartOnDemand","true"),("RunOnlyIfIdle","false"),("WakeToRun","false"),("Priority","7")})
