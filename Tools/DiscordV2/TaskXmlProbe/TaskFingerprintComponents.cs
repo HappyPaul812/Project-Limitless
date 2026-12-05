@@ -1,6 +1,7 @@
 using System.Security.AccessControl;
 using System.Security.Cryptography;
 using System.Text;
+using System.Xml;
 using System.Xml.Linq;
 
 public static class TaskFingerprintComponents
@@ -8,10 +9,21 @@ public static class TaskFingerprintComponents
     private static readonly XNamespace Ns="http://schemas.microsoft.com/windows/2004/02/mit/task";
 
     public sealed record Result(string Scenario,string ProductFingerprint,string XmlSha256,string SddlSha256,
-        bool MatchesSigned,string[] SettingOrder,Dictionary<string,string> Sections);
+        bool MatchesSigned,string[] SettingOrder,Dictionary<string,string> Sections,
+        int RootIndentNodes, string RootIndentNeutralXmlSha256);
 
     private static string Hash(string value)
         => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
+
+    private static XElement ReadWithProductParser(string xml)
+    {
+        using var input=XmlReader.Create(new StringReader(xml),
+            new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=65536});
+        return XDocument.Load(input).Root ?? throw new InvalidOperationException("DIAGNOSTIC_XML_ROOT");
+    }
+
+    private static bool IsRootIndent(XNode node)
+        => node.GetType()==typeof(XText) && ((XText)node).Value.All(c=>c is ' ' or '\t' or '\r' or '\n');
 
     [ThreadStatic]
     private static string? capturedCanonical;
@@ -29,11 +41,14 @@ public static class TaskFingerprintComponents
         int separator=canonical.LastIndexOf('\n');
         if(separator<0 || Hash(canonical)!=actual)throw new InvalidOperationException("DIAGNOSTIC_CAPTURE_INVALID");
         string xml=canonical[..separator], sddl=canonical[(separator+1)..];
-        var root=XElement.Parse(xml);
+        var root=ReadWithProductParser(xml);
         var settings=root.Element(Ns+"Settings")!;
+        var indent=root.Nodes().Where(IsRootIndent).ToArray();
+        foreach(var node in indent)node.Remove();
         return new(scenario,actual,Hash(xml),Hash(sddl),actual==signed,
             settings.Elements().Select(e=>e.Name.LocalName).ToArray(),
-            root.Elements().ToDictionary(e=>e.Name.LocalName,e=>Hash(e.ToString(SaveOptions.DisableFormatting))));
+            root.Elements().ToDictionary(e=>e.Name.LocalName,e=>Hash(e.ToString(SaveOptions.DisableFormatting))),
+            indent.Length,Hash(root.ToString(SaveOptions.DisableFormatting)));
     }
 
     public static Result[] FromDisabled(TaskXmlProbe.Snapshot disabled,string priorId,string priorSha,
@@ -66,7 +81,11 @@ public static class TaskFingerprintComponents
         dacl.InsertAce(1,ace);
         string reversed=sd.GetSddlForm(AccessControlSections.Owner|AccessControlSections.Access);
         var acl=Measure("SYNTHETIC_ALLOW_ACE_ORDER",active with{Sddl=reversed},prior,binding,priorSha,signed,index);
-        return [before,omission,reorder,acl];
+        var preserving=ReadWithProductParser(disabled.Xml);
+        preserving.Element(Ns+"Settings")!.Element(Ns+"Enabled")!.Remove();
+        var preservedFormat=Measure("SYNTHETIC_ENABLED_OMISSION_PRODUCT_PARSER",
+            active with{Xml=preserving.ToString(SaveOptions.DisableFormatting)},prior,binding,priorSha,signed,index);
+        return [before,omission,reorder,acl,preservedFormat];
     }
 
     public static Result[] SelfTest()
@@ -84,6 +103,22 @@ public static class TaskFingerprintComponents
             results[2].XmlSha256==results[0].XmlSha256 || results[2].SddlSha256!=results[0].SddlSha256 ||
             results[3].XmlSha256!=results[0].XmlSha256 || results[3].SddlSha256==results[0].SddlSha256)
             throw new InvalidOperationException("DIAGNOSTIC_COMPONENT_ASSERT");
-        return results;
+        var indented=XElement.Parse(xml);
+        foreach(var section in indented.Elements().ToArray())
+            section.AddBeforeSelf(new XText("\n  "));
+        indented.Add(new XText("\n"));
+        string withIndent=indented.ToString(SaveOptions.DisableFormatting);
+        var indentedSnapshot=new TaskXmlProbe.Snapshot{Xml=withIndent,Sddl=TaskPolicy.Sddl,State=1};
+        string signedIndented=TaskPolicy.ValidateRecovered(baseline with{Xml=withIndent},prior,sha,binding);
+        var compare=FromDisabled(indentedSnapshot,id,sha,binding.WorkerSid,binding.TaskPath,binding.CodeRoot,binding.EvidenceRoot,signedIndented);
+        var observed=compare[0];
+        var dropped=compare[1];
+        var retained=compare[4];
+        if(observed.RootIndentNodes==0 || dropped.RootIndentNodes!=0 || dropped.MatchesSigned ||
+            dropped.RootIndentNeutralXmlSha256!=observed.RootIndentNeutralXmlSha256 ||
+            !dropped.Sections.SequenceEqual(observed.Sections) || dropped.SddlSha256!=observed.SddlSha256 ||
+            !retained.MatchesSigned || retained.XmlSha256!=observed.XmlSha256)
+            throw new InvalidOperationException("DIAGNOSTIC_ROOT_INDENT_ASSERT");
+        return compare;
     }
 }

@@ -1,3 +1,7 @@
+## Discord V2 지문 루트 공백 분리 진단 · 2026-12-05
+
+관리자 비활성 기준 서명 지문 일치. 이전 합성 Enabled 생략 읽기의 전체 XML만 차이, 모든 섹션/SDDL 동일. 파서 루트 공백 차이 신규 표적 재현 및 보존 시 일치. 실제 활성 원본 미관측. [진단 결과 및 읽기 전용 명령](../../Discord_V2_Fingerprint_Root_Whitespace_20261205.md)
+
 ## Discord V2 F XML·SDDL 구성요소 분리 · 2026-12-05
 
 912c0984 후속. 기존 격리 실측 재사용, 합성 Enabled 생략만 지문 유지. 설정 순서와 허용 ACE 순서를 각각 바꾸면 XML·SDDL 구성요소 단독 불일치 재현. 운영 차이 미채집, 읽기 전용 명령 준비. 제품 변경 없음. [비교 및 명령](../../Discord_V2_Fingerprint_Components_20261205.md)
