@@ -1,3 +1,9 @@
+## Discord V2 F HOLD · 프로세스 HANDLE 주소 0 코드 109 · 2026-12-05
+
+832d02c3 제품 단발, Trial 275e5ab1962d4afab41fcd0ec9869bb0, 인스턴스 085db62b-0262-47ef-8c71-bc104f473f4f. COM Run HRESULT 0. 비활성 Running/0이 재조회 시작 30/62/94ms 이후에도 지속, 마지막 처리 126ms 및 관리자 70. 100ms는 재조회 시작 예산. 후속 Worker/Task 비활성, 인스턴스/제품 프로세스 0.
+
+SchedulerLastTaskResult 109는 프로세스 자체 HANDLE 레코드가 하나이고 객체 주소 필드가 0인 분기에 해당합니다. Operational 비활성으로 동일 GUID 종료 이벤트는 없으므로 해당 인스턴스에 대한 귀속 미확정. 격리 주소 0과 부합, Windows 내부 이유 미확정. Worker 소비 기록·created-once·final 부재, Probe 125·Job drain 미입증. 재실행 및 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Worker HANDLE 107~115 F 시험 준비 · 2026-12-05
 
 제품 832d02c3546ec8d81c31d79584afe19e8396c460 Supervisor 단독 AMD64 NativeAOT PASS. 미서명 7,942,656 bytes, SHA-256 f255ef5712f0de18bbe13439db1fce5e3c7c52efa50bd2969782a5c8474e6412. 신규 서명 경로를 기존 절차에 고정하고, 이전 보호 서명 결과는 보존합니다. DeploymentAdmin·Probe 재빌드·재서명 없음. 기존 매핑 검증 재실행 없음.
