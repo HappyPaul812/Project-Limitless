@@ -1,3 +1,9 @@
+## Discord V2 F COM Run 성공 후 HOLD · 2026-12-05
+
+후보 소스 `3466d44e` 적용 후 단발 출력에서 `START_COM_RUN_CALL`, `HRESULT 0x00000000`, non-null 반환, `.admin.instance` 확인. 등록 지문 경계를 통과했습니다. 비활성 호출 뒤 즉시 관측의 일반 Task 상태 검사가 `TASK_STATE_OR_INSTANCE_UNKNOWN`을 내어 관리자 Supervisor 70. 당시 State/Instances 조합은 출력에 없으므로 정확한 조합은 미확인입니다. 이후 읽기에서 Task와 Worker 비활성, 인스턴스와 남은 제품 프로세스 0.
+
+SchedulerLastTaskResult 70도 별도로 관측됐고 Worker `.created-once` 및 최종 Evidence가 없습니다. Worker 진입 실패 상세는 미확인입니다. Probe 125 / Job drain 미입증, F HOLD. 다음 확인은 해당 시각에 이미 기록된 Task Scheduler 이벤트를 읽어 상태·인스턴스 전환 및 워커 종료를 대조하고, 비활성 복귀의 지문 확인과 실행 인스턴스 drain 판정을 구분하는 격리 표적으로 좁힙니다. 재시험, 승인 재사용, 운영 변경 없음. NO_GO / MANUAL / EXECUTION_HOLD.
+
 ## Discord V2 Supervisor 공백 복원 후보 · 2026-12-05
 
 제품 소스 `3466d44e346a5255f2170376011e49a5794012fd`. 서명 지문과 일치한 유휴 비활성 관측에서 Enabled 위치, 이웃, 구분자를 저장합니다. 정상 Windows 생략만 복원하고 전체 XML 및 SDDL 지문을 적용합니다. 신규 표적 1 PASS. 정상 활성 Run 및 SafetyDisable, 비활성 복귀, 앵커 없는 활성·변조 공백·실행 인자·시간 제한·Worker 쓰기 ACE 거부를 포함합니다. Supervisor만 NativeAOT PASS. AMD64 및 CLR 헤더 없음, 7,926,784 bytes, 미서명 SHA-256 `7dfd0069600224a2aedba624cc0fbb73ce089d08f6b563a02cbaed029f38386c`. DeploymentAdmin과 Probe 재빌드·재서명 없음.
