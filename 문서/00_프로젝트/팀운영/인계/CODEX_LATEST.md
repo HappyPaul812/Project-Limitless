@@ -10,6 +10,10 @@
 
 운영 적용안은 독립된 승인 아래 변경 전 두 폴더의 보안 설명자 원본을 보존하고, 보호 플래그·소유자·기존 ACE 및 Code/Evidence 설명자가 그대로임을 검증한 뒤 신규 Trial을 사용합니다. 실패 시 변경분 두 ACE만 원복하고, 원본과 대조하며 중간에 외부 변경이 감지되면 자동 덮어쓰기를 중단합니다. 통합 운영 명령 제출은 전체 격리 결과 확인 이후로 보류합니다. 기존 관리자 0·COM Run·지문·구조 6 PASS 보호. 제품 수정·빌드·서명·운영 ACL 변경·F 재실행 없음. NO_GO / MANUAL / EXECUTION_HOLD.
 
+### 전체 경로 시험의 FINAL_PATH_CHANGED 보완
+
+첫 FullPolicy는 F: 작업트리에서 제품의 최종 경로 비교에 실패했습니다. 반환값이 없으므로 Win32 조회 실패와 경로 문자열 불일치 중 어느 쪽인지 미확정입니다. FullPolicy 임시 폴더를 운영 경로와 분리된 ProgramData 아래 임의 형제 경로로 옮겨 운영과 같은 볼륨에서 측정합니다. 비교 정책을 유지하며, 실패 행에 경로·예상/반환 문자열·Win32를 기록하고 정확 복구 판독까지 수행합니다. 같은 -FullPolicy 명령을 사용합니다. 컴파일 PASS, 관리자 실측 대기. 제품·운영 ACL 변경 없음.
+
 ## Discord V2 Worker 81 상위 HANDLE 격리 실측 준비 · 2026-12-05
 
 d3e3a1cd 기준. 구조 검사 6 PASS 보존. 실제 Windows CreateFileW에 제품과 같은 0x120080·share=1·OPEN_EXISTING·directory/reparse 플래그를 적용하는 격리 진단을 추가했습니다. 임의 격리 구조에 관리자/SYSTEM 전용 상위 폴더와 Code/Evidence 권한을 재현합니다. 관리자 그룹 deny-only 및 제한 SID를 적용한 격리 대체 토큰입니다. 실제 운영 Worker 배치 토큰이나 계정 활성화를 사용하지 않습니다.

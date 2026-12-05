@@ -62,7 +62,11 @@ try {
     }
     $subject=$actor.User.Value
 }finally{$actor.Dispose()}
-$workingRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
+$workingRoot=if($FullPolicy){
+    (Resolve-Path -LiteralPath ([Environment]::GetFolderPath('CommonApplicationData'))).Path
+}else{
+    [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../..'))
+}
 $fixture=Join-Path $workingRoot ('.worker-handle-fixture-'+[guid]::NewGuid().ToString('N'))
 if(Test-Path -LiteralPath $fixture){throw 'HOLD_TEST_FIXTURE_EXISTS'}
 $baseAcl='O:BAG:SYD:P(A;;FA;;;SY)(A;;FA;;;BA)'

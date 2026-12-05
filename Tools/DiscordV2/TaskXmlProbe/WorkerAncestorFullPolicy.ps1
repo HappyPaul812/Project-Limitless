@@ -14,6 +14,17 @@ $parts=foreach($pattern in $patterns){
     if(!$match.Success){throw ("HOLD_WORKER_FULL_POLICY_SOURCE_SHAPE: "+$pattern)}
     $match.Value
 }
+# 제품의 비교 조건을 유지하고 격리 로그에만 Win32 및 비교 결과를 더합니다.
+$nativeParts=$parts -join "`n"
+$check='        AdmissionPolicy.Require(length>0 && length<final.Capacity && string.Equals(final.ToString(),"\\\\?\\"+Path.GetFullPath(path),StringComparison.OrdinalIgnoreCase),failure);'
+$detail=@'
+        int error=length==0 ? Marshal.GetLastWin32Error() : 0;
+        string expected="\\\\?\\"+Path.GetFullPath(path);
+        AdmissionPolicy.Require(length>0 && length<final.Capacity && string.Equals(final.ToString(),expected,StringComparison.OrdinalIgnoreCase),
+            $"{failure}; Win32={error}; Expected={expected}; Returned={final}");
+'@
+if(!$nativeParts.Contains($check)){throw 'HOLD_FINAL_PATH_CAPTURE_SITE'}
+$nativeParts=$nativeParts.Replace($check,$detail)
 Add-Type -TypeDefinition @"
 using System;
 using System.IO;
@@ -34,7 +45,7 @@ public static class WorkerFullPathNative {
         [DllImport("kernel32.dll",SetLastError=true)] internal static extern bool GetHandleInformation(nint handle,out uint flags);
         [DllImport("kernel32.dll")] internal static extern bool CloseHandle(nint handle);
     }
-$($parts -join "`n")
+$nativeParts
     public static byte[] Read(SafeAccessTokenHandle token,string path) =>
         WindowsIdentity.RunImpersonated(token,() => {
             using var handle=Pin(path,true);
@@ -72,7 +83,14 @@ function Test-WorkerAncestorFullPolicy($Fixture,$Token,[string]$Subject){
     $rows=@(foreach($path in $Fixture,$parent,$app,$code,$evidence){
         $isEvidence=$path -eq $evidence
         $ancestor=$path -notin @($code,$evidence)
-        $sd=[WorkerFullPathNative]::Read($Token,$path)
+        try {
+            $sd=[WorkerFullPathNative]::Read($Token,$path)
+        } catch {
+            $cause=$_.Exception.GetBaseException()
+            [ordered]@{Name=[IO.Path]::GetFileName($path);Path=$path;Pass=$false;Failure=$cause.Message;
+                Win32=if($cause -is [ComponentModel.Win32Exception]){$cause.NativeErrorCode}else{$null}}
+            continue
+        }
         $descriptor=[WorkerPathDescriptorReview]::Check($sd,$Subject,$isEvidence,$ancestor)
         [uint32]$mutation=0xD0040
         if(!$ancestor){$mutation=$mutation -bor $(if($isEvidence){0x114}else{0x116})}
