@@ -1,3 +1,7 @@
+## 2026-12-07 · Main08 Field_03 의문의 빛 조사 위치
+
+제품 `7b867393d641daf3ebb4b04d0ae27c3c96e3046d`. 빛 Transform에 흰 원·문구·거리·0.55 WU 조사 입력을 맞추고, Main09 첫 흔적을 같은 빛 좌표로 옮겼습니다. 격리된 Unity 6000.6.5f1 Field_03 Play Mode에서 표적 26 PASS, C# 오류 0건. 합성 슬롯을 사용했습니다. 다음 확인은 물리 키보드·게임패드 입력과 휠체어 직접 주행입니다. `LOCAL_COMMITTED / REMOTE_NOT_PUSHED`. [수정·표적 검증 근거](Main08_Field03_LightMarker_QA_20261207.md).
+
 ## 2026-12-04 · 추가 승인 저장 슬롯 v4 적용
 
 제품 810ba2ec. 저장 슬롯 v4 원화와 승인 투명 로고만 추가 적용. Unity 6000.6.5f1 16:9·16:10 표적 9 PASS. 설정 컨트롤러 시안과 Chapter4 F1 지면·소품 보류 유지. [적용과 검증](SlotV4_Approved_Apply_20261204.md).
