@@ -33,7 +33,8 @@ namespace ProjectLimitless.World
 
         private void Awake()
         {
-            blue = Site(BlueTraceId, "푸른 빛의 흔적", new Vector2(2.4f, -4.1f));
+            // Main08 직후 같은 빛의 흔적을 조사합니다. 감시인 옆에 옛 표식이 다시 나타나지 않게 합니다.
+            blue = Site(BlueTraceId, "푸른 빛의 흔적", MainQuest08FieldFlow.LightPosition);
             tracks = Site(TracksId, "평행한 바퀴 자국", new Vector2(3.5f, -3.1f));
             paul = Site(CompanionRosterService.PaulId, "폴", new Vector2(1.8f, -1.4f));
             structure = Site(StructureId, "가공된 석재", new Vector2(-0.3f, -3.3f));
