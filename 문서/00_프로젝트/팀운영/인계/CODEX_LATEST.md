@@ -1,3 +1,9 @@
+## 2026-12-07 · F1 환경 전체 검수 및 공용 설정 컨트롤러 v2
+
+F1 신규 13종과 승인 가로등 2종의 조립을 확인했습니다. 기존 336px 목표 대비 지면 실측 332px이고 신규 기단이 지정 2.5 WU 회전 원을 침범해 접근 배치는 PARTIAL입니다. Unity 맵 적용·NPC·몬스터 제작 보류. [환경 검수](../../F1_Environment_Complete_QA_20261207.md).
+
+공용 설정 v2 제품 06a69a3752ffe6d3ab90eea9da51c7c06eaa15d7. 승인 부품 36개를 공용 패널에 연결했고 Unity 6000.6.5f1 표적 42 PASS, 실제 16:9·16:10 오프스크린 비교판 제출. 다음 직접 확인은 원본 Game View와 물리 입력 장치입니다. Main08 7b867393·26 PASS 보호. LOCAL_COMMITTED / REMOTE_NOT_PUSHED. [설정 적용 및 증거](../../SettingsController_V2_Apply_QA_20261207.md).
+
 ## 2026-12-07 · Main08 Field_03 의문의 빛 조사 위치
 
 제품 `7b867393d641daf3ebb4b04d0ae27c3c96e3046d`. 빛 Transform에 흰 원·문구·거리·0.55 WU 조사 입력을 맞추고, Main09 첫 흔적을 같은 빛 좌표로 옮겼습니다. 격리된 Unity 6000.6.5f1 Field_03 Play Mode에서 표적 26 PASS, C# 오류 0건. 합성 슬롯을 사용했습니다. 다음 확인은 물리 키보드·게임패드 입력과 휠체어 직접 주행입니다. `LOCAL_COMMITTED / REMOTE_NOT_PUSHED`. [수정·표적 검증 근거](../../Main08_Field03_LightMarker_QA_20261207.md).
