@@ -1,5 +1,12 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / F1 환경 v2 배치 표적 보완
+
+- [Codex 03ccb628](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7466298659) 미술 승인 승계. 기존13+가로등2+지면25 원화40/40 byte KEEP. 내부 도로1행 추가 및 검수 표본 동측 확장, 기존 회전 (384,320) 유지. 동일 색상 기준 최소 지면332→460px/공통449px, 336px 본선·192px 전폭 통행·320px 회전·192px 회전 접근/3개 조사·관리 접근 띠에서 풀 및 소품 전체 alpha 침범0. 관리인 접지 후보96×64px, MAIN/MANAGER/SUB 별도192×192px. 기단 코너·도관 코너/분기 노드 원화 포함하되 표본 미배치.
+- ZIP LIMITLESS_Chapter4_F1_EnvironmentComplete_v2_TARGETED_REVIEW_20261207.zip 865713 bytes SHA256 1787ad2936d39112496231f064939e5a881914c2ec826d486ecee861ff874285, CRC55/55 Manifest53/53 SUMS54/54. [제작 보고](../../Chapter4_F1_EnvironmentComplete_v2_Layout_20261207.md) 95427a403fb1f69674f384770241ad5d520f8c0a. 대화 첨부.
+- **LAYOUT_TARGETED_OFFLINE_PASS / CODEX_RECHECK_PENDING / UNITY_NOT_APPLIED**. 실제 맵 확정/Collider/이동/NPC 크기·상호작용/스폰/Sorting/도관 소켓 미검증. NPC·몬스터 신규 원화0, Unity/main/Save/UserData 변경0. 다음 Codex 표적 검수.
+
+
 ## 2026-12-04 / F1 마력 가로등 v2 무결성 수정
 
 - [Codex 86f1de8b](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7399603261) 단독 시각/북측 오프라인 표본 PASS 보호. 원본 ZIP SHA 일치, Manifest 자기 항목 제거/실제 payload7 재해시, SHA 목록8(Manifest 포함, SUMS 자체 제외). 변경 정확히 2 메타 파일; 나머지 payload7/7 및 PNG6/6 byte KEEP.
