@@ -1,0 +1,8 @@
+# Chapter4 F1 환경 배치 v2 표적 보완 — 2026-12-07
+
+- 대표 발주, [Codex 03ccb628](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7466298659) 배치 PARTIAL 근거 확인. [승인 F1 기획](https://github.com/HappyPaul812/Project-Limitless/commit/57e9c81bef9eefad7dae8e96436c04f83393c46c) 확인: 정상→고장/기갑토끼 지정전→동쪽 출구, 서브 관리인·가로등 조사2 별도 목표. 미술 승인 보호. 원본 v1 ZIP SHA256 7e887285861cd273c5f49e263ca925c6331d1978d20e61f2c1fbdc1661c7b4cd 확인.
+- 신규 소품13+가로등2+지면v4 25 PNG byte KEEP(40/40). 가로등2는 v2 원본과 직접 비교. 기존 검수판3도 보존(2 Legacy+개요판). 원화 신규 제작/편집0. 승인 타일 내부 1행 추가, 동쪽 6열 확장 및 북측 가시 여백4행·남측 외곽1행. 검수 표본 16×11, 2048×1408px, world origin image y512, 128PPU. 실제 전체 맵 크기 확정 아님.
+- 동일 v4 색상 휴리스틱 G-R>8/G-B>20, 원본332px 재현→새 지면 열별 최소460px, 공통 지면449px. 신규 조립 전체 소품 nonzero alpha를 보수적 장애물로 계산: y352:688 336px 연속 전폭 띠 및 y416:608 192px 통행 띠, 회전 (384,320) 반경160px, 회전→본선 192px 접근, MAIN/MANAGER/SUB 192px 접근 띠 각각 풀/소품 침범0. 관리인 접지 예약 (1376,288)~(1472,352) 96×64px 후보, 본선과 분리, 예약 내 침범0. 각 조사/관리 구역 192×192px 별도 확보 및 192px 접근. 기존 코너 기단/도관 코너·분기 노드 3종은 불필요한 조립 겹침 방지 위해 배치 표본에서 제외(원화 포함 및 원본 개요판 보존).
+- Layout.json(타일 배열/개별 이미지 좌표/구역), QA_Layout.json(실측), 전체 조립판, 통행/회전판, 1280×720 원본 배율 crop, NPC·퀘스트 접근도, obstacle mask, Manifest, SUMS 포함. 실제 Collider/이동/대화 거리/NPC 규격/전투 트리거/Sorting/도관 소켓·조명 미검증, 미술/배치 최종 Codex 재검수 대기. NPC·몬스터 원화/제품 작업 없음.
+- ZIP LIMITLESS_Chapter4_F1_EnvironmentComplete_v2_TARGETED_REVIEW_20261207.zip, 865713 bytes, SHA256 1787ad2936d39112496231f064939e5a881914c2ec826d486ecee861ff874285. CRC55/55, Manifest53/53, SUMS54/54, 원화40/40 byte 일치. 자기참조 없음. 대화 첨부 납품, GitHub 문서 기록만.
+- **LAYOUT_TARGETED_OFFLINE_PASS / CODEX_RECHECK_PENDING / UNITY_NOT_APPLIED**. Unity/main/Save/UserData/#85 변경0.
