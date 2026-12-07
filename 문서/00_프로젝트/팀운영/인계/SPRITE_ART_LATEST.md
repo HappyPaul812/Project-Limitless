@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / Chapter4 장착템 최종 표적 보완 — T4 2종 실제 원화 생성, 최종 ZIP 로컬 조립 대기
+
+- Codex 검수 4cf3bcb8 원격 미푸시, Issue #135 검수 댓글7477339390 직접 확인. 통합44 원화 무결성 통과/미술 PARTIAL. T4 지적·마음 공식 T0 알파 전 픽셀 동일, 백금빛 재질·청백색 반사광 보완. 실제 RGBA128 PNG 2종 및 T0/T4 밝고 어두운 배경 비교판 docs/art-new 등록, 원격 재조회 blob 일치. [표적 보완 보고](../../Chapter4_Equipment44_FinalTargeted_Review_20261207.md), commit eb15e3cde8541a059cbbe936b3844bd4c2b9f669. 마음 T0 밝은 배경 및 T1 30px 가독성 검토 후 KEEP. 나머지42 수정 금지. 현 세션 기존 8차 ZIP CRC74/Manifest72/SHA256SUMS73/42 RGBA PASS. 로컬 조립 스크립트 구문/42 입력 검사/비교판 코드 스모크 테스트 완료, 실제 44 ZIP 조립 미실행. 최종 파일명 LIMITLESS_Chapter4_Equipment44_FINAL_TARGETED_REVIEW_20261207.zip; Codex 기존 44 통합 ZIP 및 고정 Git blob 활용. FINAL_ZIP_LOCAL_ASSEMBLY_REQUIRED / USER_ART_REVIEW_PENDING. main/Unity/Save/기획 변경0. 장착템 최종 판정 후 잡템.
+
 ## 2026-12-07 / Chapter4 장착템 8차 — 공식 문장 2종 실제 후보 PNG 생성, 44종 분리 실물 확보
 
 - 7차 ZIP 실물 SHA256 8b4c1ee2fea1ef2a43e3f6fc5552d98f45a24ff8ffd639a1a85710ca11e08af9, CRC72/72·Manifest70/70 PASS, 기존 42종 128 RGBA byte KEEP. 고정 main efe94385 공식 원본 두 개의 실제 base64 디코드, Git blob SHA1 재계산 일치, PNG CRC 및 DEFLATE Adler 검사 PASS. 재작화0.
