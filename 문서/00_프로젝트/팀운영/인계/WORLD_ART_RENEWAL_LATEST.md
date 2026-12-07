@@ -1,3 +1,12 @@
+# 2026-12-07 / 동료·파티·펫 관리 UI 독립 부품 검수 후보 — PARTIAL
+
+- 대표 게임용 UI 부품 제작 발주 및 Codex 4cf3bcb8 검수 [댓글7477340955](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7477340955) 기준. [납품 보고 ee93a873](https://github.com/HappyPaul812/Project-Limitless/commit/ee93a873fea2c2b093dd368a185bcbef52ee063c).
+- ZIP LIMITLESS_Companion_Party_Pet_UI_COMPLETE_REVIEW_20261207.zip 3225533 bytes SHA256 155dad2ccd238f30e0f251b0206ee40f44e49fd7fa86ab92af5c9fd475b4ef61. 독립 RGBA 후보87(9그룹×7상태63), 조립/상태/종합판43, CRC139/Manifest137/SHA256SUMS138/PNG130/alpha87 PASS. 두 화면비와 두 사수/동일종/대기/미영입/미래 하렌 및 스크롤 모의 표본. 대화 납품, 원격 바이너리 업로드 아님.
+- 승인 시안 ZIP 실물 및 기존 UI26부품 확보 실패, 정확한 기존 부품 재사용0. 공식 원화18개 경로 및 Git blob 확인, 실물 원화 합성0. 승인 시안 문서 기반 후보로 한정. 임시 원화 연결 영역 제품 사용 금지. 원본 재합성 도구 포함(로컬 실물 테스트 미실행). 다음은 Codex 로컬 승인 ZIP/26부품/공식 원화 비교·보존·재합성 및 미술 재검수. 실제 입력/저장/전투 미검증. 기존 기능·디자인 확정 변경 금지.
+- PARTIAL / FILE_QA_PASS / APPROVED_CONCEPT_EXACT_REUSE_HOLD / ORIGINAL_ART_COMPOSITE_HOLD / NOT_UNITY_APPLIED. 신규 캐릭터·펫 원화0, Unity/main/Save/UserData 변경0.
+
+---
+
 # 2026-12-07 / 동료·파티·펫 통합 UI 시안 납품
 
 - 기획 인계 [8b350356](https://github.com/HappyPaul812/Project-Limitless/commit/8b350356395665c2c59b22b141a512b2b29e543f), 승인 #135 7474928379, docs/planning 사수 BeastCompanion 확장 정본 blob 6d7775df400f7c08f0ca75c90616ff0d468e4906 및 동료 파티 편성 기획 확인. main PartyManagementPresenter 88ebce8f, PetFacilityPresenter db111eb6, CompanionRosterService 8975e003, BeastCompanionService 7b46f91d, WorldHudMenuPresenter 1c3a225b, DialoguePortraitCatalog ef93cc5c, SafeZonePetServiceRollout b8cb513c, BeastCompanionSystem fc70a541 직접 확인.
