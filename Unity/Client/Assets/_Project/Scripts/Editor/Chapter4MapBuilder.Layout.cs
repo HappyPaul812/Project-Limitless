@@ -131,7 +131,7 @@ namespace ProjectLimitless.EditorTools
         {
             // 경계 바깥의 짧은 안전벽은 미등록 씬이나 로드 실패로 인한 맵 이탈을 막습니다.
             Vector2 Edge(WorldBoundarySide side, float axisPx, string neighbour, string ownSpawn, string targetSpawn,
-                float width = GateWidth)
+                float width = GateWidth, Vector2? arrivalPoint = null)
             {
                 bool lateral = side == WorldBoundarySide.Left || side == WorldBoundarySide.Right;
                 Vector2 direction = side switch
@@ -149,7 +149,7 @@ namespace ProjectLimitless.EditorTools
                     Prefix + neighbour, targetSpawn);
                 Box("출입구 끝 안전벽", gate + direction * .66f,
                     lateral ? new Vector2(.3f, width) : new Vector2(width, .3f));
-                Vector2 arrival = gate - direction * 2.5f;
+                Vector2 arrival = arrivalPoint ?? (gate - direction * 2.5f);
                 Spawn(ownSpawn, arrival);
                 return arrival;
             }
@@ -173,7 +173,7 @@ namespace ProjectLimitless.EditorTools
                 case "PaulHome":
                 case "Workshop":
                     return Edge(WorldBoundarySide.Bottom, layout.width * .5f, "Lumiterra", "Spawn_FromCity",
-                        "Spawn_From" + region, 2f);
+                        "Spawn_From" + region, 2f, region == "PaulHome" ? layout.Point(704, 1050) : layout.Point(896, 1170));
                 case "F3":
                     Spawn("Spawn_GroundMaintenance", layout.Point(3360, 1664));
                     Edge(WorldBoundarySide.Right, 1216, "B1", "Spawn_FromB1", "Spawn_FromF3");
