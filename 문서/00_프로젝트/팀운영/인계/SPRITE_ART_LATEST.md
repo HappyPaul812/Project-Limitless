@@ -1,5 +1,12 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / Chapter4 장착템 7차 공식 문장 원본 조사 및 Codex 인계 (PARTIAL 42/44)
+
+- 6차 ZIP 실물 Library 반입, SHA256 699d47ef20957a12d686ee7a514faf3d51d8147b5f694bfd80e28b2db8057c68 일치, 기존 42 PNG 모두 byte KEEP 및 기존 Manifest 대조 PASS. GitHub 제품 efe94385의 공식 지적/마음 원화 2개 실제 이미지 열람 및 blob 41177d9a44df784718029dfa1b31bf51b046fa48 / 60cf9024c5cb769962fe72ec0ecabb9a7b3f38ef 일치. 지적 RGBA, 마음 RGB 검은 배경. 공식 경로는 6차 원본 참조 TSV와 일치. GitHub raw/container 반입 불가 지속, 실제 파생 PNG 0개.
+- 7차 신규 read-only 로컬 Git 검증 스크립트 complete_batch07_from_git.py: 고정 커밋에서 원본 읽기, blob 검증, 지적 알파 보존, 마음 중립 근흑 연결 성분 마스크 후보, 128 RGBA 및 비교판/Manifest/SHA 생성. 합성 RGB/RGBA 테스트 PASS, 실제 원본 처리 및 미술 검수 미실행. 마음 마스크 손상 여부 검수 필요. T1은 T0 대비 구분 개선, 30px 손잡이 가독성 약점 및 T2 유사성 미술 승인 대기. 기존 42개 변경0.
+- ZIP LIMITLESS_Chapter4_Equipment44_BATCH07_SOURCE_HANDOFF_42_PARTIAL_20261207.zip 11384308 bytes SHA256 8b4c1ee2fea1ef2a43e3f6fc5552d98f45a24ff8ffd639a1a85710ca11e08af9, CRC72/72 Manifest70/70 PASS. 대화 첨부. SOURCE_HANDOFF / PARTIAL / OFFICIAL_SOURCE_BINARY_HOLD / USER_ART_REVIEW_PENDING / UNITY_NOT_APPLIED. 다음 Codex 로컬에서 원본 실물 파생 및 검수, T1 대표 판정 후 44종 최종 승인. main/Unity/Save/기획 변경0.
+
+
 ## 2026-12-07 / Chapter4 장착템 6차 통합 PARTIAL 42/44
 
 - 기획 037e2878/8b350356. NPC v4 미술 승인 승계. Library 4차 누적 ZIP38종 및 5차 마도핵4종 실물 확보·CRC PASS. 6차 마력 지팡이 T1만 표적 변경, 기존 37+4=41개 PNG byte KEEP, 기존 T1 Reference 보호. 42종 128×128 RGBA 기술 QA PASS, 전체 128/50/40/30 비교판 포함. T1 새 실루엣은 T0 구분 개선 후보이나 얇은 손잡이·T2 유사성은 미술 검토 필요.
