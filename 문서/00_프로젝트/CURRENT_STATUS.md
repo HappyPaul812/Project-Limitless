@@ -1,6 +1,6 @@
 ## 2026-12-07 · Chapter4 환경 진행
 
-F1·F2·루미테라 외부 환경 완료. 외부 v3 최종 미술 승인을 유지하고 정정 ZIP에서 Manifest 자체 해시만 해결했습니다. f12bad3b0에 따라 다음은 루미테라 실내 환경이며 완료 후 F3 마도 산업지대를 진행합니다. NPC·몬스터 제작과 Unity 맵 적용은 별도입니다. 이전 승인 e1bdf382. [승인본·정정본·진행 순서](Chapter4_Environment_Lumiterra_V3_Approval_20261207.md).
+F1·F2·루미테라 외부와 실내 환경 완료. 실내 제작 최종 PASS, 256px 출입구·192px 통행·320px 회전·기준점 21곳·NPC 예약 4곳 확인. 다음 환경은 F3 마도 산업지대. 승인 외부 v3와 Manifest 정정본 c032f461 보존. Unity 맵 적용과 NPC·몬스터 제작은 별도입니다. [실내 검수 근거](Chapter4_Lumiterra_Interior_Final_QA_20261207.md).
 
 ## 2026-12-07 · 루미테라 환경 v3 및 스킬 목록 UI 검수
 

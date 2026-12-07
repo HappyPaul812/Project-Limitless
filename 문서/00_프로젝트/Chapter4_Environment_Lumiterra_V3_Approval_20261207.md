@@ -7,15 +7,15 @@
 | F1 | 완료 · [제작 검수 PASS](F1_Environment_V2_Final_QA_20261207.md) | 보류 |
 | F2 마력 수로 | 완료 · [제작 검수 PASS](F2_Environment_CommonDialogue_V2_Review_20261207.md) | 보류 |
 | 루미테라 외부 | 완료 · v3 최종 미술 승인 | 보류 |
-| 루미테라 실내 | 다음 환경 제작 · 완료 후 F3 진행 | 별도 |
-| F3 마도 산업지대 | 루미테라 실내 환경 완료 후 진행 | 별도 |
+| 루미테라 실내 | 완료 · [제작 최종 PASS](Chapter4_Lumiterra_Interior_Final_QA_20261207.md) | 별도 |
+| F3 마도 산업지대 | 다음 환경 제작 | 별도 |
 
 ## 루미테라 승인본
 
 - 원본 보관 위치는 `F:/Downloads/LIMITLESS_Chapter4_Lumiterra_Environment_v3_TARGETED_REVIEW_20261207.zip`입니다. 파일 SHA256 `9c4e3a59e5f5601b59d07b136399ebd1cb460d4ecb879e3c67ab95c6b393874a`가 검수본과 일치합니다. 이 해시의 원본을 승인 환경 버전으로 등록합니다.
 - 128 PPU 기준 본선 최소 유효폭 384px, 1.5 WU 연속 통행 및 2.5 WU 회전 PASS를 인계합니다. 근거는 로컬 검수 `5ee7afe6`와 [Issue #135 검수 기록](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7470220615)에 있습니다.
 - 원본 승인 ZIP은 보존했습니다. 별도 정정본에서 Manifest의 자기 참조 항목 1건을 제거하고 SHA256SUMS의 Manifest 해시만 갱신했습니다. CRC 112개, Manifest 110개, SHA256SUMS 111개 검증 통과. PNG 98개와 나머지 모든 ZIP 멤버의 바이트 일치 확인.
-- 이번 작업은 기록과 Manifest 정정입니다. 실내 환경 제작은 다음 단계이며 NPC·몬스터 제작, 실내 입장 방식, Unity 맵 적용은 별도입니다. 폴의 집과 엘디온 공방은 핵심 스토리 공간의 실내 후보입니다. 나머지 서비스 NPC는 기존 시설 앞 야외 배치를 우선 검토합니다. 시설별 실제 출입 방식은 개별 설계 시 결정합니다.
+- 이번 작업은 기록과 Manifest 정정입니다. 실내 환경 제작의 후속 검수는 위 표를 참고하고, NPC·몬스터 제작, 실내 입장 방식, Unity 맵 적용은 별도입니다. 폴의 집과 엘디온 공방은 핵심 스토리 공간의 실내 후보입니다. 나머지 서비스 NPC는 기존 시설 앞 야외 배치를 우선 검토합니다. 시설별 실제 출입 방식은 개별 설계 시 결정합니다.
 
 ## 루미테라 실내와 F3 진행 순서
 
