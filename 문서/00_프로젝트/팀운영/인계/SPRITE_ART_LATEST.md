@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / Chapter4 NPC v4 최종 검수 후보
+
+- Codex 1f661ea9 검수 댓글 및 어머니 v3 대표 승인 확인. 원격 전체 tree 9,698개 및 기존 조사 기록에서 전용 스킬 상인/북부 탑승 안내 원화 미발견. 로컬 미등록 자산 재확인 필요. 신규 512 RGBA 정지 2종 제작; 기존 대비 인물 비례가 다소 길고 가늘어 미술 승인 대기.
+- v1 실물 확보·54항목 대조 48 KEEP/6 F2 변경. v3 payload70 중67 KEEP/3 역할 메타데이터만 변경. F2 PASS·폴 어머니 v3/엘디온·기존 스탠딩8 및 환경7종 보호, 지하 서비스0. 북부 실제 배치/상호작용 미검증.
+- ZIP LIMITLESS_Chapter4_NPC_Complete_v4_FINAL_REVIEW_20261207.zip 34866328 bytes SHA256 ebbbce14225bb6717e8c2ed52060874b4a9bb33cfebf9c4486bc727e02a502e0. CRC80/80 Manifest78/78 SUMS79/79 PNG62/62 PASS. [보고](../../Chapter4_NPC_v4_Final_Review_20261207.md) 5bf3d874234945610776cbfc29128175a9b57285.
+- V4_FINAL_REVIEW_CANDIDATE / USER_ART_REVIEW_PENDING / LOCAL_SOURCE_CONFIRMATION_PENDING / UNITY_NOT_APPLIED. 다음 대표 미술 승인·Codex 원본 확인 후 장착템 일괄 제작. main/Unity/Save 변경0.
+
+
 ## 2026-12-07 / Chapter4 NPC v3 표적 보완 납품
 
 - [Codex 545f7909 검수](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7474026981), v1·v2 ZIP 실물 SHA 일치, v1 54/54 v2 동일·v3 48/54 보존·F2 관련 6개 변경. 스탠딩8/엘디온 초상화/어머니v2 보호. F2 승인 마스크 예약6144→0, 발점(400,696), 대화 후보(400,808), 접근8/8·경로 최소 반경105px. 기존 same_bank 띠 32px 남하(폭192 유지), 다른 보호구역/회전2 침범0. 환경 원본 수정0.
