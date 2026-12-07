@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-08 / Chapter4 소모품 12종 목록 확정, 8종 실물 PARTIAL 검수
+
+- 마감491df250/기획ac5c2cc4 확인. 신규4(소다 기존 ID 교체, 전류 안정제, 절연 캡슐, 가방 확장권), 기존4 원본 byte KEEP, 기존4 GitHub 원본 경로/Git blob 확인 및 로컬 반입 대기. [상세 보고](../../Chapter4_Consumables12_Review_20261208.md). 검수 ZIP PARTIAL SHA256 e3b4b99b638d2b84ce8db113784338059b600d64ca7e7cd7f7a6f1fde869981a, CRC18/18 SHA17/17. Tools/assemble.py로 최종12종 ZIP 로컬 조립 및 비교판 생성, 실패 HOLD. 중대형 회복·부활 상세 미승인 제외, 기존 가격·효과·장착템44·잡템12·Unity/main/Save 보호. 스킬 미착수.
+
 ## 2026-12-07 / Chapter4 잡템·전리품·제작재료 12종 일괄 납품
 
 - 최신 기획 3dbf5d8e 및 Codex b623ef93 댓글7480020795/대표 승인7480229939 확인. 전리품 일반6/엘리트1, 보스4, 기존 Ch3 털뭉치1 =12. 신규11/기존1 원본 byte KEEP. 128 RGBA12/12, 128/50/40/30px 비교판, Manifest/SHA256/PNG QA. ZIP LIMITLESS_Chapter4_Materials_COMPLETE_REVIEW_20261207.zip, SHA256 e4e3cb34b0f5085b2d18fdee45f79b5b3dff6284eb951afa08a9c127bf18b2d2, CRC22/22 SHA21/21. [상세 보고](../../Chapter4_Materials12_Review_20261207.md). 신규 runtime ID 미확정 후보; 실제 몬스터 최종 원화는 후속 비교. USER_ART_REVIEW_PENDING. 장착템44 보호, 소모품/스킬/main/Unity/Save 변경0. 다음 잡템 검수 후 소모품.
