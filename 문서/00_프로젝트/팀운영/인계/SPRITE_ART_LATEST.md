@@ -1,5 +1,12 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / Chapter4 장착템 6차 통합 PARTIAL 42/44
+
+- 기획 037e2878/8b350356. NPC v4 미술 승인 승계. Library 4차 누적 ZIP38종 및 5차 마도핵4종 실물 확보·CRC PASS. 6차 마력 지팡이 T1만 표적 변경, 기존 37+4=41개 PNG byte KEEP, 기존 T1 Reference 보호. 42종 128×128 RGBA 기술 QA PASS, 전체 128/50/40/30 비교판 포함. T1 새 실루엣은 T0 구분 개선 후보이나 얇은 손잡이·T2 유사성은 미술 검토 필요.
+- 지적/마음 기본 문장 2개 공식 Git blob 41177d9a44df784718029dfa1b31bf51b046fa48 / 60cf9024c5cb769962fe72ec0ecabb9a7b3f38ef, GitHub base64 조회 및 SHA 확인. 원본 바이너리 container 반입 실패; 마음 원본 PNG header RGB, 기존 투명 파생 스크립트 바로 실행 금지. 공식 문장 재작화 금지, Codex 원본 반입 및 투명 처리 검증 필요.
+- ZIP LIMITLESS_Chapter4_Equipment44_BATCH06_42_PARTIAL_REVIEW_20261207.zip 11379111 bytes SHA256 699d47ef20957a12d686ee7a514faf3d51d8147b5f694bfd80e28b2db8057c68, CRC70/70 Manifest68/68 SHA69/69. 대화 첨부. PARTIAL / USER_ART_REVIEW_PENDING / OFFICIAL_SOURCE_BINARY_HOLD / UNITY_NOT_APPLIED. 기획 수치·기존 환경/NPC/main/Unity/Save 변경0. 다음 공식 문장 확보·실물 대조와 T1 판정 후 전체44 최종 검수. 잡템 등 후속 제작 별도.
+
+
 ## 2026-12-07 / Chapter4 NPC v4 최종 검수 후보
 
 - Codex 1f661ea9 검수 댓글 및 어머니 v3 대표 승인 확인. 원격 전체 tree 9,698개 및 기존 조사 기록에서 전용 스킬 상인/북부 탑승 안내 원화 미발견. 로컬 미등록 자산 재확인 필요. 신규 512 RGBA 정지 2종 제작; 기존 대비 인물 비례가 다소 길고 가늘어 미술 승인 대기.
