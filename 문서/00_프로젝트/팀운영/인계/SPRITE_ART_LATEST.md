@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / B2 중앙 동력실 환경 일괄 납품
+
+- [B2 d7d62857](https://github.com/HappyPaul812/Project-Limitless/commit/d7d62857), [B1 최종 PASS 5288b1fe](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7472038004) 및 대표 승인 확인. 신규 RGBA13/기존16 byte KEEP. 발전 정상/폭주, 계기판, 보조 회로/안내, 제어판2, A/B/S 표식, 보스문, 평탄 전투장 인레이. Ch1~3 전수 조사 미완료.
+- 128PPU 3072×3840 표본, 본선 최소512px, 보호10/10(384/192px)·320px 회전6/6 침범0, 접근11/11 연결, 최소 반경101px. 엘리트1/보스1 구역 분리, 서브 보조 회로 전투0. 잠금문 점 모델/직경192px 모델 모두 우회 차단 및 잠금 전 8개 접근점 연결. 독립 조립/마스크 차이0. 지하 서비스/함정/피해 바닥0. 실제 Collider/문턱/전투/회로/전이/저장/재도전 미검증.
+- ZIP LIMITLESS_Chapter4_B2_EnvironmentComplete_REVIEW_20261207.zip 684126 bytes SHA256 b3574ed94c1fe406069fbebc6a0848518457fd778a00b88144819523f3e7b24d, CRC53/53 Manifest51/51 SHA52/52 PNG46/46. [제작 보고](../../Chapter4_B2_EnvironmentComplete_Delivery_20261207.md) e9e96dd1f8c3eae5e161c4b94a5bc8c4675a6813.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_CLEARANCE_PASS / CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 기존 환경/Unity/main/Save 보호, NPC·몬스터·보스·전투 배경 제작0. 환경6/7 승인, B2 검수 후 환경 종료 및 NPC 카테고리 별도.
+
+
 ## 2026-12-07 / B1 지하 마력 공급로 환경 일괄 납품
 
 - [B1 승인 2a0bdbe6](https://github.com/HappyPaul812/Project-Limitless/commit/2a0bdbe6), [F3 c0bd4a43 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7471552277) 확인. 신규 RGBA11/승인14 byte KEEP(표본·상태13/참조1). 신규 지하 바닥·벽·보강재·공급관·측정장치·B2 기둥, 기존 F3 정상/고장 설비·펌프/실내 벽등/공급함 등 재사용. Ch1~3 전수 조사 미완료.
