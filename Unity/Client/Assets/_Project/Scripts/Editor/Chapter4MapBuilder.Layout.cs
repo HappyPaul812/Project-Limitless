@@ -166,7 +166,7 @@ namespace ProjectLimitless.EditorTools
                     Edge(WorldBoundarySide.Right, 1088, "Lumiterra", "Spawn_FromCity", "Spawn_FromF2");
                     return Edge(WorldBoundarySide.Left, 1088, "F1", "Spawn_FromF1", "Spawn_FromF2");
                 case "Lumiterra":
-                    Door(1920, 720, 1760, 885, "PaulHome");
+                    Door(1920, 720, 1760, 960, "PaulHome");
                     Door(3264, 736, 3264, 981, "Workshop");
                     Edge(WorldBoundarySide.Right, 1216, "F3", "Spawn_FromF3", "Spawn_FromCity");
                     return Edge(WorldBoundarySide.Left, 1216, "F2", "Spawn_FromF2", "Spawn_FromCity");
