@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / F3 마도 산업지대 환경 일괄 납품
+
+- [F3 승인 23948052](https://github.com/HappyPaul812/Project-Limitless/commit/2394805209ddd7c5b8e8c9c0367a2cce7306cf06), [루미테라 실내 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7470472714) 확인. 신규12/기존29 byte KEEP(배치/상태39종). 기존 지면/도관/펌프/외벽 재사용, 신규 생산설비2상태·회로2상태·산업건물·지상쉼터·B1 진입부 등. 기존 Ch1~3 전수 조사 미완료.
+- 128PPU 4096×2304 표본, 본선384px/연속192px/보호11/11/회전320px 5/5 차단0, 지름192px 접근14/14 연결. NPC 예약96×64px 6곳 추가 장애물 후 동일 PASS, 최소 이격반경112px. 메인2/서브1 전투 후보와 안전 구역 분리. B1 직전 지상 쉼터, 지하 서비스0. 실제 Collider/높이/전이/회로/스폰/상호작용/저장 미검증.
+- ZIP LIMITLESS_Chapter4_F3_EnvironmentComplete_REVIEW_20261207.zip 1555635 bytes SHA256 ae44f1d3f757989c2342d47ab7264eb86e6f32902b3c7c534868f83db484fc66, CRC60/60 Manifest58/58 SUMS59/59 PNG53/53. [제작 보고](../../Chapter4_F3_EnvironmentComplete_Delivery_20261207.md) ff0a7d5160d92a8928addb4fe069673ffb1bd6c5. 대화 첨부.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_CLEARANCE_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 기존 환경/Unity/main/Save 보호, 범위 외 원화0. 다음 F3 검수 후 B1.
+
+
 ## 2026-12-07 / 루미테라 실내 환경 일괄 납품
 
 - 외부 v3 대표 최종 미술 승인 승계, Main32 가족 재회/Main33 바이저 수리·석판 연구·회로 교육 반영. 신규 RGBA22종/승인7 byte KEEP/외관 참조2. 외부 v3 수정0, 기존 과거 원화 전수 조사 미완료.
