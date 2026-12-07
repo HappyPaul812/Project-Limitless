@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / Chapter4 장착템 8차 — 공식 문장 2종 실제 후보 PNG 생성, 44종 분리 실물 확보
+
+- 7차 ZIP 실물 SHA256 8b4c1ee2fea1ef2a43e3f6fc5552d98f45a24ff8ffd639a1a85710ca11e08af9, CRC72/72·Manifest70/70 PASS, 기존 42종 128 RGBA byte KEEP. 고정 main efe94385 공식 원본 두 개의 실제 base64 디코드, Git blob SHA1 재계산 일치, PNG CRC 및 DEFLATE Adler 검사 PASS. 재작화0.
+- 실제 원본 픽셀로 128×128 RGBA 후보 2종 제작, PNG 왕복 검사 PASS. 지적 동행의 문장 원본 1306×1205 RGBA, premultiplied area 축소 후 최대 알파253인 픽셀2166개를255로 정규화; 후보 blob 5dcc4177e8c3452d08e04ebfed50569111cce0bd / SHA256 c146c144a1287d58e91b4ef5034bde9070cb16e39a741258ccb286ffe50a8bdf. 마음 이어진 심장석 원본1254×1254 RGB, 근흑 연결 성분7개 마스크 후보, 후보 blob f72af876201cb1c538e5edabb0051a9b6fca2d5a / SHA256 8d8a54081bbcd072fe508b307f39c7958b0fdef731c2e06e84e268cd926f955e. 각65737 bytes. 원본/후보 화면 열람; 심장석 마스크 밝은 배경 및 실크기 비교, T1 가독성 최종 대표 판정 대기.
+- 실제 후보 2 PNG는 docs/art-new 문서 디렉터리 Chapter4_Equipment44_Batch08_Candidates에만 등록, 제품 파일 변경0. 컨테이너 원격 반입 차단으로 ZIP 내부 42종 유지. 8차 ZIP LIMITLESS_Chapter4_Equipment44_BATCH08_42_PLUS_GITHUB_2_HANDOFF_20261207.zip 11388103 bytes SHA256 4334bacf27c092388761907f2eb3637e03b50a8237bd197599d8ac1c291812d4, CRC74/74 Manifest72/72 PASS. 신규 read-only assemble_batch08.py 구문검사 완료; 로컬 Git 원본/후보 blob SHA 대조·기존42 보존·44종 비교판/Manifest/SHA 재구성 기능, 실제 로컬 실행 미검증. 원본 PNG 및 후보 2종은 이 ZIP에 미포함.
+- 상태: 44/44 후보 실물 분리 확보 / ZIP_42_PLUS_GITHUB_2 / USER_ART_REVIEW_PENDING / UNITY_NOT_APPLIED / LOCAL_ASSEMBLY_NOT_VERIFIED. 다음 Codex가 docs/art-new fetch만 수행하고 고정 Git 객체로 통합 ZIP 생성 및 실제 44종 검수, T1·문장 미술 판정 후 잡템 순서. main/Unity/Save/기획 변경0. [상세 보고](../../Chapter4_Equipment44_Batch08_Review_20261207.md).
+
+
 ## 2026-12-07 / Chapter4 장착템 7차 공식 문장 원본 조사 및 Codex 인계 (PARTIAL 42/44)
 
 - 6차 ZIP 실물 Library 반입, SHA256 699d47ef20957a12d686ee7a514faf3d51d8147b5f694bfd80e28b2db8057c68 일치, 기존 42 PNG 모두 byte KEEP 및 기존 Manifest 대조 PASS. GitHub 제품 efe94385의 공식 지적/마음 원화 2개 실제 이미지 열람 및 blob 41177d9a44df784718029dfa1b31bf51b046fa48 / 60cf9024c5cb769962fe72ec0ecabb9a7b3f38ef 일치. 지적 RGBA, 마음 RGB 검은 배경. 공식 경로는 6차 원본 참조 TSV와 일치. GitHub raw/container 반입 불가 지속, 실제 파생 PNG 0개.
