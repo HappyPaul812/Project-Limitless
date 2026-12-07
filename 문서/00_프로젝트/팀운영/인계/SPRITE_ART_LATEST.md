@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / Chapter4 F2 마력 수로 환경 일괄 납품
+
+- [F1 d9ae94ea 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7466763531) 제작 종료, [F2 승인](https://github.com/HappyPaul812/Project-Limitless/commit/f40eeaafcf6ccb47d7473b895080e20370024c13) 반영. F1 승인 PNG38 byte KEEP(표본20), 신규 독립 RGBA24(표본18): 수로12/물2/펌프3/공급3/교량2/도시외벽2. 기존 수로/교량 검색 결과 없음, Ch1~3 과거 원화 전수 조사 미완료.
+- 128PPU 3584×2048 표본, 본선·교량 최소384px, 전폭192px 통행·320px 회전2·관리인/메인/서브3 접근 각각192px 및 동일 강변192px 보조통로·NPC 예약96×64px 모두 마스크 장애물0. 교량 밖 메인 지정전 후보 별도, 교량 전투/스폰 금지 명세. 실제 Unity 맵 크기·Collider·높이·추락·NPC/스폰/상호작용/조명 미검증.
+- ZIP LIMITLESS_Chapter4_F2_EnvironmentComplete_REVIEW_20261207.zip 1524897 bytes SHA256 a0effe6c418f866f5c598f83ac4881a214771a3652db4b330a33dd3e6baddd3c, CRC78/78 Manifest76/76 SUMS77/77 PNG72/72 RGBA62/62. [제작 보고](../../Chapter4_F2_EnvironmentComplete_Delivery_20261207.md) 04d139101f83e4eed78cea33feb3df5f8fb21025. 대화 첨부 납품.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_CLEARANCE_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 기존 F1/Save/main 보호, NPC·몬스터 등 범위 외 제작0. F2 검수 뒤 루미테라 환경.
+
+
 ## 2026-12-07 / F1 환경 v2 배치 표적 보완
 
 - [Codex 03ccb628](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7466298659) 미술 승인 승계. 기존13+가로등2+지면25 원화40/40 byte KEEP. 내부 도로1행 추가 및 검수 표본 동측 확장, 기존 회전 (384,320) 유지. 동일 색상 기준 최소 지면332→460px/공통449px, 336px 본선·192px 전폭 통행·320px 회전·192px 회전 접근/3개 조사·관리 접근 띠에서 풀 및 소품 전체 alpha 침범0. 관리인 접지 후보96×64px, MAIN/MANAGER/SUB 별도192×192px. 기단 코너·도관 코너/분기 노드 원화 포함하되 표본 미배치.
