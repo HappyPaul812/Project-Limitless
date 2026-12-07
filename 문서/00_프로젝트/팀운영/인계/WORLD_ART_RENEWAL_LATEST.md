@@ -1,3 +1,14 @@
+# 2026-12-07 / 동료·파티·펫 관리 UI v2 표적 보완 납품
+
+- 대표 직접 표적 보완 지시, [Codex b623ef93 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7480020795) 근거. [v2 상세 보고 8542905d](https://github.com/HappyPaul812/Project-Limitless/commit/8542905d05b3f650aa8d5f87b005468f24721d85).
+- 기존 승인 시안/공용 가방은행/v1 ZIP 실물 SHA 일치. 승인 UI 원본26/26 바이트 일치, 87 논리 부품 중67을 승인 원본26에 연결, v1 전용 후보20 바이트 보존. 새 대체 원화0. v1/승인 시안 ZIP 동봉, 448 배치/200 원화 위치 byte KEEP. 기존 기능·화면 상태 보호. 크기 차이는 오프라인 9-slice 렌더만.
+- 하렌 승인 투명 원본1254×1254 RGBA 역사적 승인 ZIP 실물 및 고정 main GitHub 실제 원본 Git blob 4d4f9dffed28da0671dabb7a8831ae476e9f8809 재계산 일치. PNG 원본 동봉 및 잘못된 배경형 참조 수정, 6위치 직접 합성. 다른8종 승인 시안 미리보기 복원, 나머지 참조 보호; 제품에 미리보기 사용 금지. 전체18종 실제 원본 조립은 Codex 별도 검수 필요.
+- PartyManagementPresenter/PetFacilityPresenter/WorldHudMenuPresenter 소스 직접 확인, 40화면 조작 안내 복원. 파티 Tab/Shift+Tab, 공용 방향/Enter/A, Esc/B; 펫 시설에 미구현 전용 Tab 추가 금지; 월드 Esc/B 메뉴 복귀. 기존 입력/스크롤 실제 실행 미검증, 신규 조회 상세 행 연결 검증 필요.
+- ZIP LIMITLESS_Companion_Party_Pet_UI_v2_TARGETED_REVIEW_20261207.zip 18204495 bytes SHA256 4acf10300314fc1822501a0fd74382ec9a898037e5b7305b899b2c6e483d4653. CRC112 / Manifest110 / SHA256SUMS111 / PNG100 / RGBA UI46 / Review45. 대화 납품이며 원격 바이너리 업로드 아님.
+- TARGETED_OFFLINE_CANDIDATE / APPROVED_UI_26_BYTE_MATCH / HAREN_TRANSPARENT_ORIGINAL_MATCH / INPUT_CODE_REVIEWED / NOT_UNITY_APPLIED. Codex 최종 오프라인 검수, 전체 원본 연결 및 대표 미술 승인 대기. Unity/main/Save/UserData/기획 변경0. 전체 재제작 금지.
+
+---
+
 # 2026-12-07 / 동료·파티·펫 관리 UI 독립 부품 검수 후보 — PARTIAL
 
 - 대표 게임용 UI 부품 제작 발주 및 Codex 4cf3bcb8 검수 [댓글7477340955](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7477340955) 기준. [납품 보고 ee93a873](https://github.com/HappyPaul812/Project-Limitless/commit/ee93a873fea2c2b093dd368a185bcbef52ee063c).
