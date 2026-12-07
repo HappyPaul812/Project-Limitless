@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / 루미테라 실내 환경 일괄 납품
+
+- 외부 v3 대표 최종 미술 승인 승계, Main32 가족 재회/Main33 바이저 수리·석판 연구·회로 교육 반영. 신규 RGBA22종/승인7 byte KEEP/외관 참조2. 외부 v3 수정0, 기존 과거 원화 전수 조사 미완료.
+- 128PPU 폴 집1536×1280/공방1792×1408, 출입구256px, 연속192px, 320px 회전6/6, 지름192px 모델 접근21/21. NPC 예약96×64px 4개 추가 장애물 가정에도 연결·회전 PASS. 실제 Collider/문턱/실내외 씬 전이/상호작용/NPC 규격 미검증.
+- ZIP LIMITLESS_Chapter4_Lumiterra_InteriorComplete_REVIEW_20261207.zip 665746 bytes SHA256 59f9ef7dd70b6ffb76192f13407df440e61471ebad52618e45fde2720fdacb76, CRC51/51 Manifest49/49 SHA50/50 PNG44/44. [보고](../../Chapter4_Lumiterra_InteriorComplete_Delivery_20261207.md) 96d615badf0909bb726802e4a916781b7f9d8eda. 대화 첨부.
+- **INTERIOR_CANDIDATE / OFFLINE_CLEARANCE_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 외부 v3 기술 검수 별도, NPC/몬스터/Unity/main/Save 변경0. 실내 검수 후 F3.
+
+
 ## 2026-12-07 / 루미테라 도시 환경 일괄 납품
 
 - [F2 dde41df9 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7468389104) 종료, [도시 승인 5c8a3c8d](https://github.com/HappyPaul812/Project-Limitless/commit/5c8a3c8d598290e66ee9b46e4e88048b598b9d2d) 및 자체검수안 반영. 기존25 byte KEEP(F2 24, Arbel 관목1), 신규 RGBA26, 총51 중 표본38. 통나무통 blob 검증 실패로 제외, Ch1~3 시설/포탈 등 전수 조사 미완료.
