@@ -102,12 +102,12 @@ namespace ProjectLimitless.EditorTools
             for (int x = -20; x < 20; x++)
             {
                 var position = new Vector2(x + .5f, y + .5f);
-                Place(grass[(x * 7 + y * 3) & 1], position, Vector2.one, -100, ground);
+                Place(grass[(x * 7 + y * 3) & 1], position, Vector2.one, -100, ground).transform.localPosition += Vector3.forward;
                 if (y < -3 || y > 2) continue;
                 Sprite path = y == -3 ? (x < 0 ? dirtSouth : stoneSouth)
                     : y == 2 ? (x < 0 ? dirtNorth : stoneNorth)
                     : x < -1 ? dirt : x < 1 ? transition : stone;
-                Place(path, position, Vector2.one, -99, ground);
+                Place(path, position, Vector2.one, -99, ground).transform.localPosition += Vector3.forward * .5f;
             }
 
             for (int i = 0; i < 9; i++)
@@ -119,12 +119,17 @@ namespace ProjectLimitless.EditorTools
                     new Vector2(x + .35f, -6.6f), 2.1f, new Vector2(.58f, .45f));
             }
 
-            foreach (float x in new[] { -14f, -6f, 4f, 13f })
+            // 메인 조사등은 북쪽, 서브 조사등은 관리인이 있는 남쪽에 모아 짧은 측면 왕복으로 배치합니다.
+            foreach (var (feet, broken) in new[]
             {
-                Prop(region, x == 4 || x == 13 ? "MagicStreetLamp_Broken_256x512" : "MagicStreetLamp_Active_256x512",
-                    new Vector2(x, 3.15f), .75f, new Vector2(.45f, .35f));
-                Prop(region, "LowStonePlinth_Straight_256x128", new Vector2(x + 1.15f, 3.65f),
-                    1.35f, new Vector2(1.1f, .35f));
+                (new Vector2(-14, 3.15f), false), (new Vector2(4, 3.15f), true),
+                (new Vector2(-9.5f, -3.6f), false), (new Vector2(-6.5f, -3.6f), true)
+            })
+            {
+                Prop(region, broken ? "MagicStreetLamp_Broken_256x512" : "MagicStreetLamp_Active_256x512",
+                    feet, .75f, new Vector2(.45f, .35f));
+                Prop(region, "LowStonePlinth_Straight_256x128",
+                    feet + new Vector2(1.15f, Mathf.Sign(feet.y) * .5f), 1.35f, new Vector2(1.1f, .35f));
             }
             Prop(region, "ManaConduit_Straight_256x128", new Vector2(5.2f, 3.1f), 1.35f, Vector2.zero);
             Prop(region, "QuestProp_ServiceToolkit_256x256", new Vector2(-11.5f, -3.7f), .7f, Vector2.zero);
@@ -135,8 +140,8 @@ namespace ProjectLimitless.EditorTools
             Marker("Main31 · 고장 가로등 조사", 4, 2);
             Marker("Main31 · 지정 기갑토끼 1", 7.5f, 1.6f);
             Marker("서브 · 관리인 수락 및 보고", -12.5f, -2.7f);
-            Marker("서브 · 가로등 조사 A", -6, 2);
-            Marker("서브 · 가로등 조사 B", 13, 2);
+            Marker("서브 · 가로등 조사 A", -9.5f, -2.45f);
+            Marker("서브 · 가로등 조사 B", -6.5f, -2.45f);
             Marker("서브 · 지정 기갑토끼와 전류살쾡이", -4, -4.35f);
 
         }
