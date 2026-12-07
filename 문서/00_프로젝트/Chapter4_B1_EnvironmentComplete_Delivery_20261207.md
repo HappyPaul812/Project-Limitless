@@ -1,0 +1,7 @@
+# Chapter4 B1 지하 마력 공급로 환경 일괄 납품 — 2026-12-07
+
+- 대표 발주, [B1 승인 2a0bdbe6](https://github.com/HappyPaul812/Project-Limitless/commit/2a0bdbe6), [F3 최종 PASS c0bd4a43](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7471552277), B1 승인 정본 확인. F1/F2/루미테라/F3 원화 보호.
+- 신규 독립 RGBA11종: 회청석재 바닥3/벽·경계2/보강재1/공급관·접속부2/측정장치·계기판2/B2 기둥1. F3 최종 ZIP 및 루미테라 실내 최종 ZIP의 SHA256 일치 확인, 기존 원화14종 byte KEEP(13종 표본·상태, F1 석재1종 색상 참조). 기존 정상·고장 생산설비2, 펌프3상태, 진입 표식·기둥, 공급함·상자·도구·배선·벽등·매립회로 재사용. 과거 Ch1~3 자산 전수 조사 미완료.
+- 128PPU 3072×3072 표본(24×24WU), 북→남 개념 채택. F3 복귀/제1·제2 공급로/서브 측면 순환로/측정실·스토리 포켓/B2 진입. 타일 통행 선언 및 전체 차단 원화 nonzero alpha(교체상태 합집합) 실측. 본선 열별(행마다 중앙 연결구간) 최소512px, 보호384px 본선/192px 연속·측면·접근 통로 등 사각형9/9 침범0, 회전 직경320px 5/5 침범0, 지름192px 모델 접근9/9 동일 연결성분. 고립 정비병 예약96×64px를 추가 장애물로 넣어도 동일 통과, 최소 기준점 이격반경128px. 지정전투 메인2·서브1 영역 장애물0·일반 스폰 제외 영역 중첩0. F3/B2 진입 표식 평탄 후보. 지하 서비스/함정/신규 퍼즐/호위0. Main36 전투 순서·기존 대화·보상·퀘스트 상태 계약 변경 없음.
+- ZIP LIMITLESS_Chapter4_B1_EnvironmentComplete_REVIEW_20261207.zip 414317 bytes SHA256 72b4e2089c75101de560ad439ed79a539d10041d64a4f4911518a48e80789b2f. CRC45/45 Manifest43/43 SUMS44/44 PNG38/38 해독 확인, 기존14/14 해시 일치, 조립 좌표 재합성 픽셀 일치. 1280×720 무리사이즈 crop6, 전체 조립·실측·상태 비교·원화판, 차단 마스크, Layout/QA/Reuse/적용 명세 포함. Manifest/SUMS 자기참조 없음. 대화 첨부 납품, GitHub 문서만 기록.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_CLEARANCE_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 실제 맵 크기·하강 방식·높이/Collider·Sorting·배선 소켓·상호작용·전투 트리거·NPC 규격·전이/저장/패배 복귀 미검증. NPC·몬스터 제작0, 기존 승인 환경/Unity/main/Save/UserData/#85 변경0. B1 검수 후 B2 중앙 동력실.
