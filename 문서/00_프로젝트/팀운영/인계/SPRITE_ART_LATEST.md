@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / B1 지하 마력 공급로 환경 일괄 납품
+
+- [B1 승인 2a0bdbe6](https://github.com/HappyPaul812/Project-Limitless/commit/2a0bdbe6), [F3 c0bd4a43 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7471552277) 확인. 신규 RGBA11/승인14 byte KEEP(표본·상태13/참조1). 신규 지하 바닥·벽·보강재·공급관·측정장치·B2 기둥, 기존 F3 정상/고장 설비·펌프/실내 벽등/공급함 등 재사용. Ch1~3 전수 조사 미완료.
+- 128PPU 3072×3072 표본, 북→남 양방향. 본선 최소512px, 보호9/9(384px 본선 및 192px 연속·측면·접근), 회전320px 5/5 침범0, 지름192px 접근9/9 연결. 정비병96×64px 예약 점유 후 동일 PASS(최소 반경128px). 메인2/서브1 지정전투·일반 스폰 제외 영역 중첩0. 지하 서비스/함정/신규 퍼즐0. 실제 하강·Collider/높이/전이/스폰/상호작용/저장 미검증.
+- ZIP LIMITLESS_Chapter4_B1_EnvironmentComplete_REVIEW_20261207.zip 414317 bytes SHA256 72b4e2089c75101de560ad439ed79a539d10041d64a4f4911518a48e80789b2f, CRC45/45 Manifest43/43 SUMS44/44 PNG38/38. [제작 보고](../../Chapter4_B1_EnvironmentComplete_Delivery_20261207.md) abc70fc959e7d9c3752ba1d7353ecc6428a9473e. 대화 첨부.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_CLEARANCE_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 기존 환경/Unity/main/Save 보호, NPC·몬스터 제작0. 다음 B1 검수 후 B2 중앙 동력실.
+
+
 ## 2026-12-07 / F3 마도 산업지대 환경 일괄 납품
 
 - [F3 승인 23948052](https://github.com/HappyPaul812/Project-Limitless/commit/2394805209ddd7c5b8e8c9c0367a2cce7306cf06), [루미테라 실내 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7470472714) 확인. 신규12/기존29 byte KEEP(배치/상태39종). 기존 지면/도관/펌프/외벽 재사용, 신규 생산설비2상태·회로2상태·산업건물·지상쉼터·B1 진입부 등. 기존 Ch1~3 전수 조사 미완료.
