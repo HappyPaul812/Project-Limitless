@@ -1,0 +1,6 @@
+# Chapter4 장착템 44종 — 4차 길 장비 표적 검수 (2026-12-07)
+- 승인 037e2878/8b350356 및 3차 5911d1a2 계승. 3차 ZIP SHA f7902664674ed2b73630c3474f21c054e6a2be5bd87199c0957992ec180665ed 직접 확인, 기존 장비 PNG30 byte KEEP.
+- 공식 main 재귀 tree 및 길별_캐릭터_외형.md 확인. 하렌 바이저(4d4f9dff), 세린 헤드폰(9a2534af), 전동 휠체어(148fbe52), 폴( f32d83f0), 지적 동행 문장(41177d9a), 마음 심장석(60cf9024) 원격 실제 원화 열람. 기본 지적/마음 문장은 승인 원본 존재, 신규 제작 금지. 바이너리 컨테이너 반입 실패로 독립 128px 파생 PNG 2종 HOLD. 원본 경로·blob SHA1·링크 및 검증 후 로컬 128 RGBA 파생 생성 스크립트 동봉(실제 승인 원본으로 실행 미완료).
+- 신규8: 바이저/마도 바이저, 헤드폰/공명 헤드폰, 휠체어/마도 휠체어, 지혜의 강화 문장, 회복의 강화 문장. 1774×887 RGBA 시트 분리, 독립128×128 RGBA, 최대112px 영역. 원화 30+8=38개 파일 규격 및 byte KEEP PASS. 길10 중8 실물,2 공식 원본 재사용 대기. 기본형과 강화형의 회로 디테일은 30px에서 구분 제한 가능, 강화 문장 공식 형태 유지 여부 미술 승인 필요. 원격 실제 공식 이미지와 신규 디자인 눈대조, ZIP 내부 공식 원본 실물 비교판 미완료. 로컬/타 브랜치 전수 조사 미완료.
+- ZIP LIMITLESS_Chapter4_Equipment44_BATCH04_38_PARTIAL_REVIEW_20261207.zip, 7849472 bytes, SHA256 55b1fb81353fc2cf879fcccb0fee6b7954ad2760f18ce227e2fb9c897b86320c. CRC60/60 Manifest58/58 SUMS59/59 PNG38/38 PASS. 44개 명단 및 소스 표, 실측 128/50/40/30px 비교판 포함. 대화 첨부. 최종 COMPLETE 아님.
+- PARTIAL_BATCH04_REVIEW / OFFICIAL_EMBLEM_REUSE_BINARY_HOLD_2 / USER_ART_REVIEW_PENDING / SOURCE_LOCAL_AUDIT_PENDING / UNITY_NOT_APPLIED. 다음 마도핵4 및 지적/마음 기본 문장2 원본 재사용 실물 확보, 이전 마력 지팡이 등급 차이 표적 검토 후 통합. 명칭/성능/가격/제작, 기존 환경/NPC, 잡템/소모품/스킬, Unity/main/Save 변경0.
