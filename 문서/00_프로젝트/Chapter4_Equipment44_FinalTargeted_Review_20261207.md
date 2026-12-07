@@ -1,0 +1,7 @@
+# Chapter4 장착템 44종 최종 표적 보완 — 2026-12-07
+**TARGETED_PNG_2_CREATED / FINAL_ZIP_LOCAL_ASSEMBLY_REQUIRED / USER_ART_REVIEW_PENDING / UNITY_NOT_APPLIED**
+- Codex 로컬 검수 4cf3bcb8861f0a328fd58fd0e2383270554e6112는 원격 미푸시. [Issue #135 검수 결과](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7477339390) 직접 확인: 44/44 무결성 PASS, 미술 PARTIAL. 통합 입력 ZIP SHA256 b101761552544e9eb6ec08a00dd33a40830638277992e2112d6e2b055cd5be5a. 현 세션에서 Library 8차 42+GitHub2 ZIP 확보, 원격 바이너리 컨테이너 반입 불가.
+- T4 지적/마음은 8차 공식 기본형 PNG의 모든 16,384 알파 픽셀 및 배치 동일. 공식 금속 형상의 기존 픽셀만 백금빛 재질/청백색 반사광으로 보정. 새 문양, 트레이스, 외곽 추가 없음. 실제 RGBA128 PNG 2개 생성, PNG 왕복 픽셀 대조 PASS. 지적 RGB 변경 5,234픽셀, 마음 RGB 변경 4,356픽셀, 양쪽 알파 변경0.
+- 지적 T4 blob c7ed2d7c7d46f67bc3f4bb732e2402addc45f6c4, 마음 T4 blob 24841c61887f2c08a49a285ea120c33792779010. 기본형 원본 후보 blob 5dcc4177e8c3452d08e04ebfed50569111cce0bd / f72af876201cb1c538e5edabb0051a9b6fca2d5a. T0/T4 어두운·밝은 배경 128/30 비교판 별도 등록(30 최근접 샘플 참고; 통합판은 Lanczos).
+- 마음 T0 밝은 배경 외곽 검토상 추가 수정 필요성 확인되지 않아 KEEP; 내부 원본 검정 성분 대조는 통합판에서 최종 판정. T1 마력 지팡이 실제 30px Lanczos에서 청색 헤드와 대각 자루 식별, 기존 교체 원화 KEEP. 가독성 대표 최종 판정 필요.
+- 기존 42/44 나머지 아이콘 교체 금지. 로컬 통합 시 기존 44 입력 SHA, 원본 Git blob, T4 알파 완전 일치, 나머지42 바이트 해시, 44 PNG/Manifest/SHA256/CRC, 128/50/40/30 및 공식 원본/수정 전후 비교판 검증 후 LIMITLESS_Chapter4_Equipment44_FINAL_TARGETED_REVIEW_20261207.zip 생성. 현 시점 해당 최종 ZIP 미생성, 승인 아님. 실제 T4와 비교판은 문서 전용 경로, 제품/main/Unity/Save 변경0.
