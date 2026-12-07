@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / 루미테라 도시 환경 일괄 납품
+
+- [F2 dde41df9 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7468389104) 종료, [도시 승인 5c8a3c8d](https://github.com/HappyPaul812/Project-Limitless/commit/5c8a3c8d598290e66ee9b46e4e88048b598b9d2d) 및 자체검수안 반영. 기존25 byte KEEP(F2 24, Arbel 관목1), 신규 RGBA26, 총51 중 표본38. 통나무통 blob 검증 실패로 제외, Ch1~3 시설/포탈 등 전수 조사 미완료.
+- 128PPU 4352×2560 표본, 본선 최소/공통384px·192px 통행·보호27/27·320px 회전6/6 장애물0, 지름192px 모델 연결18/18, 분수/램프 상태 교체 합집합 침범0. 북서 정원·남동 찻자리 분리, 북측 집/북동 공방/남측 서비스/동측 포탈. 안전지역 전투/스폰0. 실제 전체 맵·문턱/실내/Collider/입력/추락/상호작용/전이 미검증.
+- ZIP LIMITLESS_Chapter4_Lumiterra_EnvironmentComplete_REVIEW_20261207.zip 1805634 bytes SHA256 affae2d3e03c0b34aef32aab77f58c5b364984136a8edfc8b305126ccf67454b, CRC72/72 Manifest70/70 SUMS71/71 PNG65/65. [제작 보고](../../Chapter4_Lumiterra_EnvironmentComplete_Delivery_20261207.md) e9df11a0a23413a036c70637d5e287bfe3a19aed. 대화 첨부.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_LAYOUT_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. F1/F2/Unity/main/Save 보호, 범위 외 원화0. 도시 검수 후 F3 환경.
+
+
 ## 2026-12-07 / Chapter4 F2 마력 수로 환경 일괄 납품
 
 - [F1 d9ae94ea 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7466763531) 제작 종료, [F2 승인](https://github.com/HappyPaul812/Project-Limitless/commit/f40eeaafcf6ccb47d7473b895080e20370024c13) 반영. F1 승인 PNG38 byte KEEP(표본20), 신규 독립 RGBA24(표본18): 수로12/물2/펌프3/공급3/교량2/도시외벽2. 기존 수로/교량 검색 결과 없음, Ch1~3 과거 원화 전수 조사 미완료.
