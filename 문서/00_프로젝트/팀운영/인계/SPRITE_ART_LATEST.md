@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / Chapter4 NPC v3 표적 보완 납품
+
+- [Codex 545f7909 검수](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7474026981), v1·v2 ZIP 실물 SHA 일치, v1 54/54 v2 동일·v3 48/54 보존·F2 관련 6개 변경. 스탠딩8/엘디온 초상화/어머니v2 보호. F2 승인 마스크 예약6144→0, 발점(400,696), 대화 후보(400,808), 접근8/8·경로 최소 반경105px. 기존 same_bank 띠 32px 남하(폭192 유지), 다른 보호구역/회전2 침범0. 환경 원본 수정0.
+- 어머니 v3 1254 RGB 후보. 공식 폴 GitHub 실물 열람, 바이너리 반입 HOLD. 라이브러리 변형 참고 비교판과 공식 대조 스크립트 포함. 스킬상인/북부 탑승 안내 전용 승인본 미확보·로컬 전수 미검증, 신규 제작0. 실제 상호작용·Unity 미검증.
+- ZIP LIMITLESS_Chapter4_NPC_Complete_v3_TARGETED_REVIEW_20261207.zip 31780488 bytes SHA256 3c73dbbb4b0338a727353a53e0d800dfe0d3eca4c811818bca2a322a27912b13. CRC72/72 Manifest70/70 SUMS71/71 PNG57 PASS. [보고](../../Chapter4_NPC_v3_Targeted_Review_20261207.md) bef9d25dbbd0cf4ec0f7994277912e4059ab42e5. 대화 첨부.
+- **PARTIAL_TARGETED_REVIEW / F2_OFFLINE_CLEARANCE_PASS / SOURCE_HOLD / PORTRAIT_USER_REVIEW_PENDING / UNITY_NOT_APPLIED**. 기존 환경7/7·지하 서비스0·Unity/main/Save 보호. 다음 Codex 로컬 승인 원화 두 항목 검색 및 공식 폴 대조, F2 표적 재검수.
+
+
 ## 2026-12-07 / Chapter4 NPC v2 배경형 초상화 통합 납품
 
 - 기존 ZIP SHA 일치, payload54/54 byte KEEP. 엘디온 마도 공방·폴 어머니 가정 배경 신규 RGB 2종 1254×1254 (각 생성 원본887×887 확대), 기존 스탠딩8 및 초상화 초안2 보호. 세부 디자인/공식 화풍·가족 유사성 최종 검수 필요. 비교판·생성 원본·추가 명세 포함.
