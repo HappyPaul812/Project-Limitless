@@ -104,6 +104,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/World_Chapter4_PaulHome.unity
     guid: 0da9261f918246f4680532f21e88ce32
+  - enabled: 1
+    path: Assets/_Project/Scenes/World_Chapter4_Workshop.unity
+    guid: 6b1c42f4f8ff4904fb9c106aa3eca8dc
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
