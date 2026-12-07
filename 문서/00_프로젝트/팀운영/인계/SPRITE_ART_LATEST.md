@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / Chapter4 잡템·전리품·제작재료 12종 일괄 납품
+
+- 최신 기획 3dbf5d8e 및 Codex b623ef93 댓글7480020795/대표 승인7480229939 확인. 전리품 일반6/엘리트1, 보스4, 기존 Ch3 털뭉치1 =12. 신규11/기존1 원본 byte KEEP. 128 RGBA12/12, 128/50/40/30px 비교판, Manifest/SHA256/PNG QA. ZIP LIMITLESS_Chapter4_Materials_COMPLETE_REVIEW_20261207.zip, SHA256 e4e3cb34b0f5085b2d18fdee45f79b5b3dff6284eb951afa08a9c127bf18b2d2, CRC22/22 SHA21/21. [상세 보고](../../Chapter4_Materials12_Review_20261207.md). 신규 runtime ID 미확정 후보; 실제 몬스터 최종 원화는 후속 비교. USER_ART_REVIEW_PENDING. 장착템44 보호, 소모품/스킬/main/Unity/Save 변경0. 다음 잡템 검수 후 소모품.
+
 ## 2026-12-07 / Chapter4 장착템 최종 표적 보완 — T4 2종 실제 원화 생성, 최종 ZIP 로컬 조립 대기
 
 - Codex 검수 4cf3bcb8 원격 미푸시, Issue #135 검수 댓글7477339390 직접 확인. 통합44 원화 무결성 통과/미술 PARTIAL. T4 지적·마음 공식 T0 알파 전 픽셀 동일, 백금빛 재질·청백색 반사광 보완. 실제 RGBA128 PNG 2종 및 T0/T4 밝고 어두운 배경 비교판 docs/art-new 등록, 원격 재조회 blob 일치. [표적 보완 보고](../../Chapter4_Equipment44_FinalTargeted_Review_20261207.md), commit eb15e3cde8541a059cbbe936b3844bd4c2b9f669. 마음 T0 밝은 배경 및 T1 30px 가독성 검토 후 KEEP. 나머지42 수정 금지. 현 세션 기존 8차 ZIP CRC74/Manifest72/SHA256SUMS73/42 RGBA PASS. 로컬 조립 스크립트 구문/42 입력 검사/비교판 코드 스모크 테스트 완료, 실제 44 ZIP 조립 미실행. 최종 파일명 LIMITLESS_Chapter4_Equipment44_FINAL_TARGETED_REVIEW_20261207.zip; Codex 기존 44 통합 ZIP 및 고정 Git blob 활용. FINAL_ZIP_LOCAL_ASSEMBLY_REQUIRED / USER_ART_REVIEW_PENDING. main/Unity/Save/기획 변경0. 장착템 최종 판정 후 잡템.
