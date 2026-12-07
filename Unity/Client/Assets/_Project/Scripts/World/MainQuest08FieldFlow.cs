@@ -20,6 +20,7 @@ namespace ProjectLimitless.World
         public const string Field03Entry = "field03_main08_entry";
         public const string Investigation = "field03_main08_investigation_trace";
         public const string DeepZone = "field03_main08_deep_zone";
+        internal static readonly Vector2 LightPosition = new Vector2(.4f, -3.55f);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize() { SceneManager.sceneLoaded -= Install; SceneManager.sceneLoaded += Install; }
@@ -89,7 +90,6 @@ namespace ProjectLimitless.World
     public sealed class MainQuest08Location : MonoBehaviour
     {
         // 네 안전지대 NPC 사이의 열린 길입니다. 이 반경에는 물리 Collider를 추가하지 않습니다.
-        private static readonly Vector2 LightPosition = new Vector2(.4f, -3.55f);
         private const float InspectRadius = .55f;
         private const float FramesPerSecond = 8f;
         private const string LightResource = "StoryVFX/Main11_MysteriousLight_VFX8_1024x512";
@@ -97,6 +97,7 @@ namespace ProjectLimitless.World
         private SpriteRenderer lightRenderer;
         private Sprite[] frames;
         private QuestNavigationTarget navigation;
+        private GameObject investigationRing;
         private bool stagingDialogue;
         private float lightStart;
 
@@ -111,12 +112,43 @@ namespace ProjectLimitless.World
             System.Array.Sort(frames, (a, b) => string.CompareOrdinal(a.name, b.name));
             lightRenderer = new GameObject("Main08MysteriousLight", typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
             lightRenderer.transform.SetParent(transform, false);
-            lightRenderer.transform.position = LightPosition;
+            lightRenderer.transform.position = MainQuest08FieldFlow.LightPosition;
             lightRenderer.sortingOrder = 20;
             lightRenderer.enabled = false;
+            CreateInvestigationRing();
             navigation = QuestNavigationTarget.Attach(gameObject, id, "깊은 구역");
             QuestService.Changed += Refresh;
             Refresh();
+        }
+
+        private void CreateInvestigationRing()
+        {
+            // 빛과 같은 Transform 아래의 링으로 실제 입력 반경을 표시합니다.
+            investigationRing = new GameObject("Main08InvestigationRing");
+            investigationRing.transform.SetParent(lightRenderer.transform, false);
+
+            var material = new Material(Shader.Find("Sprites/Default"));
+            investigationRing.AddComponent<MainQuest09MarkerMaterial>().OwnedMaterial = material;
+            DrawRing("Outline", Color.black, .10f, 18, material);
+            DrawRing("White", Color.white, .045f, 19, material);
+        }
+
+        private void DrawRing(string name, Color color, float width, int order, Material material)
+        {
+            var line = new GameObject(name).AddComponent<LineRenderer>();
+            line.transform.SetParent(investigationRing.transform, false);
+            line.useWorldSpace = false;
+            line.loop = true;
+            line.positionCount = 32;
+            line.widthMultiplier = width;
+            line.startColor = line.endColor = color;
+            line.sharedMaterial = material;
+            line.sortingOrder = order;
+            for (int i = 0; i < line.positionCount; i++)
+            {
+                float angle = i * Mathf.PI * 2f / line.positionCount;
+                line.SetPosition(i, new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * InspectRadius);
+            }
         }
 
         private void OnDestroy()
@@ -166,14 +198,19 @@ namespace ProjectLimitless.World
         private void Refresh()
         {
             bool inspectReady = IsLightRevealed;
-            navigation.transform.position = inspectReady ? LightPosition : transform.position;
+            // 발견 전에는 기존 트리거를 가리키고, 조사 단계부터 빛을 기준으로 거리와 문구를 계산합니다.
+            navigation.transform.SetParent(inspectReady ? lightRenderer.transform : transform, false);
+            navigation.transform.localPosition = Vector3.zero;
+            navigation.enabled = IsCurrent;
             navigation.Configure(id, inspectReady ? "의문의 빛 · E/F/A 조사" : "깊은 구역");
+            if (!inspectReady) investigationRing.SetActive(false);
             if (inspectReady) ShowLight();
             else if (!stagingDialogue || !IsCurrent) lightRenderer.enabled = false;
         }
 
         private void Update()
         {
+            investigationRing.SetActive(IsLightRevealed && !WorldModalState.HidesWorldGuidance);
             if (lightRenderer.enabled)
             {
                 int frame = Mathf.FloorToInt((Time.unscaledTime - lightStart) * FramesPerSecond) % frames.Length;
@@ -191,7 +228,7 @@ namespace ProjectLimitless.World
         {
             if (!IsCurrent || !QuestService.Main08LightRevealed || player == null ||
                 WorldModalState.IsOpen || !DialoguePresenter.Instance.CanBeginInteractionThisFrame ||
-                Vector2.Distance(player.position, LightPosition) > InspectRadius) return false;
+                Vector2.Distance(player.position, lightRenderer.transform.position) > InspectRadius) return false;
             DialoguePresenter.Instance.BlockInteractionThisFrame();
             QuestService.NotifyLocationReached(id);
             if (GameSaveService.CurrentSlotIndex > 0) GameSaveService.SaveCurrentSession();

@@ -90,11 +90,14 @@ namespace ProjectLimitless.NPC
         }
 
         /// <summary>상호작용 버튼을 누른 순간의 대상 이름과 대사를 대화 UI에 표시합니다.</summary>
-        private void OnInteract(InputAction.CallbackContext _)
+        private void OnInteract(InputAction.CallbackContext context)
         {
             if (DialoguePresenter.Instance != null && DialoguePresenter.Instance.IsOpen)
             {
-                DialoguePresenter.Instance.AdvanceFromInput();
+                if (context.control?.device is Gamepad)
+                    DialoguePresenter.Instance.SubmitFromGamepad();
+                else
+                    DialoguePresenter.Instance.AdvanceFromInput();
                 return;
             }
             // 대화가 끝난 프레임의 남은 입력은 다음 NPC 대화를 열 수 없습니다.

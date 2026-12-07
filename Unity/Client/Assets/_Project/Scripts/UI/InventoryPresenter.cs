@@ -117,6 +117,7 @@ namespace ProjectLimitless.UI
                 ItemDefinition item = owned[i]; int index = i;
                 Button row = CreateButton(itemList, "Item_" + item.ItemId,
                     $"{item.DisplayName}  × {InventoryService.GetItemCount(item.ItemId)}", new Vector2(0f, -i * 72f), new Vector2(380f, 64f));
+                SharedBagBankStyle.ApplyButton(row, "BagRowScroll");
                 Image icon = CreateImage(row.transform, "Icon", item.Icon, item.IconTint, new Vector2(10f, -7f), new Vector2(50f, 50f));
                 icon.raycastTarget = false;
                 Text label = row.GetComponentInChildren<Text>(); label.alignment = TextAnchor.MiddleLeft;
@@ -231,6 +232,7 @@ namespace ProjectLimitless.UI
             Canvas canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 20;
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1280, 720);
             panel = CreatePanel(canvasObject.transform, "InventoryPanel", new Vector2(.12f, .08f), new Vector2(.88f, .92f));
+            SharedBagBankStyle.ApplyPanel(panel.GetComponent<Image>());
             CreateText(panel.transform, "Title", font, 32, TextAnchor.MiddleLeft, new Vector2(30f, -32f), new Vector2(350f, 52f)).text = "소지품";
             currencyIcon = CreateImage(panel.transform, "CurrencyIcon", null, Color.white, new Vector2(690f, -35f), new Vector2(42f, 42f));
             currencyLabel = CreateText(panel.transform, "Currency", font, 24, TextAnchor.MiddleLeft, new Vector2(742f, -32f), new Vector2(180f, 48f));
@@ -240,6 +242,8 @@ namespace ProjectLimitless.UI
             messageLabel = CreateText(panel.transform, "Message", font, 22, TextAnchor.MiddleCenter, new Vector2(430f, -385f), new Vector2(700f, 70f)); messageLabel.color = new Color(1f, .85f, .35f);
             useButton = CreateButton(panel.transform, "UseButton", "사용", new Vector2(630f, -495f), new Vector2(190f, 58f)); useButton.onClick.AddListener(UseSelected);
             closeButton = CreateButton(panel.transform, "CloseButton", "닫기", new Vector2(850f, -495f), new Vector2(190f, 58f)); closeButton.onClick.AddListener(Close);
+            SharedBagBankStyle.ApplyButton(useButton, "PrimaryButton");
+            SharedBagBankStyle.ApplyButton(closeButton, "PrimaryButton", "CloseButton_Normal");
             panel.SetActive(false);
         }
 

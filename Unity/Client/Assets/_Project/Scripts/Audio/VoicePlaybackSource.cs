@@ -11,6 +11,8 @@ namespace ProjectLimitless.Audio
     {
         private AudioSource source;
 
+        public bool IsPaused { get; private set; }
+
         public float ClipLength => source != null && source.clip != null ? source.clip.length : 0f;
         public AudioClip Clip => source != null ? source.clip : null;
         public bool IsPlaying => source != null && source.isPlaying;
@@ -44,16 +46,20 @@ namespace ProjectLimitless.Audio
         public void Pause()
         {
             // Pause는 재생 위치를 보존하므로 P로 다시 시작할 때 처음부터 읽지 않습니다.
-            if (source != null && source.isPlaying) source.Pause();
+            if (source == null || !source.isPlaying) return;
+            source.Pause();
+            IsPaused = true;
         }
 
         public void Resume()
         {
             if (source != null && source.clip != null) source.UnPause();
+            IsPaused = false;
         }
 
         public void Stop()
         {
+            IsPaused = false;
             // Stop은 문장 전환·인트로 종료용이며 이전 재생 위치와 Clip 참조를 함께 지웁니다.
             if (source == null) return;
             source.Stop();

@@ -20,10 +20,14 @@ namespace ProjectLimitless.UI
     /// </summary>
     public sealed class QuestLogPresenter : MonoBehaviour
     {
-        private static readonly Color PanelColor = new Color(0.055f, 0.065f, 0.09f, 0.98f);
-        private static readonly Color RowColor = new Color(0.13f, 0.17f, 0.24f, 1f);
-        private static readonly Color SelectedColor = new Color(0.34f, 0.27f, 0.12f, 1f);
-        private static readonly Color Gold = new Color(0.82f, 0.66f, 0.25f, 1f);
+        private const string Art = "QuestListV2/";
+        private readonly string[] tabSelection = new string[2];
+        private readonly Button[] tabs = new Button[2];
+        private int activeTab;
+        private ScrollRect detailScroll;
+        private Selectable detailFocus;
+        private Text sectionTitle;
+        private Image sectionBanner;
 
         public static QuestLogPresenter Instance { get; private set; }
 
@@ -83,13 +87,36 @@ namespace ProjectLimitless.UI
             navigateAction = new InputAction("NavigateQuestList", InputActionType.Value);
             InputActionSetupExtensions.CompositeSyntax keys = navigateAction.AddCompositeBinding("2DVector");
             keys.With("Up", "<Keyboard>/upArrow"); keys.With("Down", "<Keyboard>/downArrow");
+            keys.With("Left", "<Keyboard>/leftArrow"); keys.With("Right", "<Keyboard>/rightArrow");
             navigateAction.AddBinding("<Gamepad>/dpad");
             navigateAction.AddBinding("<Gamepad>/leftStick");
             navigateAction.performed += context =>
             {
                 if (!IsOpen) return;
-                float vertical = context.ReadValue<Vector2>().y;
-                if (Mathf.Abs(vertical) > 0.5f) MoveQuestSelection(vertical > 0f ? -1 : 1);
+                Vector2 move = context.ReadValue<Vector2>();
+                GameObject focused = EventSystem.current?.currentSelectedGameObject;
+                if (Mathf.Abs(move.x) > 0.5f && Mathf.Abs(move.x) >= Mathf.Abs(move.y)
+                    && (focused == tabs[0].gameObject || focused == tabs[1].gameObject))
+                    tabs[move.x > 0f ? 1 : 0].Select();
+                else if (Mathf.Abs(move.y) > 0.5f)
+                {
+                    int direction = move.y > 0f ? -1 : 1;
+                    if (focused == detailFocus.gameObject)
+                    {
+                        if (direction < 0 && detailScroll.verticalNormalizedPosition >= .999f)
+                            FocusSelectedOrTab();
+                        else detailScroll.verticalNormalizedPosition = Mathf.Clamp01(detailScroll.verticalNormalizedPosition - direction * .15f);
+                    }
+                    else if (focused == tabs[0].gameObject || focused == tabs[1].gameObject)
+                    {
+                        if (direction > 0) FocusSelectedOrTab();
+                    }
+                    else if (direction < 0 && questButtons.Count > 0 && focused == questButtons[0].gameObject)
+                        tabs[activeTab].Select();
+                    else if (direction > 0 && questButtons.Count > 0 && focused == questButtons[^1].gameObject)
+                        detailFocus.Select();
+                    else MoveQuestSelection(direction);
+                }
             };
 
             trackAction = new InputAction("TrackSelectedQuest", InputActionType.Button);
@@ -135,19 +162,19 @@ namespace ProjectLimitless.UI
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.tabKey.wasPressedThisFrame)
                 MoveFocus(keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed ? -1 : 1);
-            KeepSelectedRowVisible();
         }
 
         /// <summary>다른 월드 Modal이 없을 때만 열고 플레이어 이동과 월드 HUD를 잠급니다.</summary>
         public void Open()
         {
             if (!WorldModalState.TryAcquire(this)) return;
-            RefreshList();
             panel.SetActive(true);
+            RefreshList();
             panel.transform.parent.SetAsLastSibling();
             WorldExperienceHud.SetInteractionUiOpen(this, true);
             PlayerController.SetMovementLocked(this, true);
-            SelectDefaultQuest();
+            if (selectedQuest != null) questButtons[displayedQuests.IndexOf(selectedQuest)].Select();
+            else tabs[activeTab].Select();
         }
 
         public void Close()
@@ -170,64 +197,59 @@ namespace ProjectLimitless.UI
         private void RefreshWhileOpen()
         {
             if (!IsOpen) return;
-            string previousId = SelectedQuestId;
+            var current = EventSystem.current?.currentSelectedGameObject;
+            bool rowFocused = questButtons.Any(button => button.gameObject == current);
+            float listPosition = listScroll.verticalNormalizedPosition;
+            float detailPosition = detailScroll.verticalNormalizedPosition;
+            string previous = SelectedQuestId;
             RefreshList();
-            int previousIndex = displayedQuests.FindIndex(x => x.Definition.QuestId == previousId);
-            if (previousIndex >= 0) SelectQuest(previousIndex);
-            else SelectDefaultQuest();
+            if (rowFocused && selectedQuest != null) questButtons[displayedQuests.IndexOf(selectedQuest)].Select();
+            else if (rowFocused) tabs[activeTab].Select();
+            listScroll.verticalNormalizedPosition = listPosition;
+            if (previous == SelectedQuestId) detailScroll.verticalNormalizedPosition = detailPosition;
         }
 
-        /// <summary>실행 중인 수만큼 행을 다시 만들며 Main과 Side를 텍스트 Section으로 구분합니다.</summary>
+        private void ActivateTab(int index)
+        {
+            tabs[index].Select();
+            if (activeTab == index) return;
+            activeTab = index;
+            RefreshList();
+            if (selectedQuest != null)
+                ListButtonArt.Reveal(listScroll, (RectTransform)questButtons[displayedQuests.IndexOf(selectedQuest)].transform);
+        }
+
+        /// <summary>탭별 선택만 복원합니다. 전역 추적은 추적 명령에서만 변경됩니다.</summary>
         public void RefreshList()
         {
-            foreach (Transform child in listContent) Destroy(child.gameObject);
+            foreach (Transform child in listContent) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
             questButtons.Clear();
             displayedQuests.Clear();
             focusOrder.Clear();
-
-            QuestRuntimeState main = QuestService.ActiveMainQuest;
-            QuestRuntimeState[] sides = QuestService.ActiveSideQuests.OrderBy(x => x.Definition.DisplayName).ToArray();
-            if (main != null)
+            focusOrder.AddRange(tabs);
+            for (int i = 0; i < tabs.Length; i++) tabs[i].GetComponent<ListButtonArt>().Mark(i == activeTab);
+            sectionTitle.text = activeTab == 0 ? "[메인 퀘스트]" : "[서브 퀘스트]";
+            sectionBanner.sprite = ListButtonArt.Get(Art + (activeTab == 0 ? "Category_Main" : "Category_Side"));
+            if (activeTab == 0)
             {
-                CreateSection("[메인 퀘스트]");
-                CreateQuestRow(main);
+                if (QuestService.ActiveMainQuest != null) CreateQuestRow(QuestService.ActiveMainQuest);
             }
-            if (sides.Length > 0)
-            {
-                CreateSection("[서브 퀘스트]");
-                foreach (QuestRuntimeState side in sides) CreateQuestRow(side);
-            }
-
+            else
+                foreach (var side in QuestService.ActiveSideQuests.OrderBy(x => x.Definition.DisplayName)) CreateQuestRow(side);
+            focusOrder.Add(detailFocus);
             focusOrder.Add(closeButton);
-            focusOrder.Add(trackButton);
+            if (displayedQuests.Count > 0) focusOrder.Add(trackButton);
+            trackButton.interactable = displayedQuests.Count > 0;
             emptyText.gameObject.SetActive(displayedQuests.Count == 0);
+            selectedQuest = null;
             detailsText.text = displayedQuests.Count == 0 ? "진행 중인 퀘스트가 없습니다." : string.Empty;
             Canvas.ForceUpdateCanvases();
+            listScroll.StopMovement();
             listScroll.verticalNormalizedPosition = 1f;
-        }
-
-        private void SelectDefaultQuest()
-        {
-            if (displayedQuests.Count == 0)
-            {
-                EventSystem.current?.SetSelectedGameObject(closeButton.gameObject);
-                return;
-            }
-
-            SelectQuest(0);
-        }
-
-        private void CreateSection(string label)
-        {
-            GameObject section = new GameObject(label, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text), typeof(LayoutElement));
-            section.transform.SetParent(listContent, false);
-            Text text = section.GetComponent<Text>();
-            ConfigureText(text, 24, Gold, TextAnchor.MiddleLeft);
-            text.fontStyle = FontStyle.Bold;
-            text.text = label;
-            text.raycastTarget = false;
-            LayoutElement layout = section.GetComponent<LayoutElement>();
-            layout.minHeight = 42f; layout.preferredHeight = 42f;
+            detailScroll.StopMovement();
+            detailScroll.verticalNormalizedPosition = 1f;
+            int saved = displayedQuests.FindIndex(x => x.Definition.QuestId == tabSelection[activeTab]);
+            if (displayedQuests.Count > 0) SelectQuest(Mathf.Max(0, saved), false);
         }
 
         private void CreateQuestRow(QuestRuntimeState state)
@@ -237,14 +259,9 @@ namespace ProjectLimitless.UI
             GameObject rowObject = new GameObject("Quest_" + state.Definition.QuestId,
                 typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(LayoutElement));
             rowObject.transform.SetParent(listContent, false);
-            Image image = rowObject.GetComponent<Image>(); image.color = RowColor;
             Button button = rowObject.GetComponent<Button>();
-            button.targetGraphic = image;
-            ColorBlock colors = button.colors;
-            colors.highlightedColor = new Color(0.22f, 0.28f, 0.38f, 1f);
-            colors.selectedColor = SelectedColor;
-            colors.pressedColor = new Color(0.42f, 0.34f, 0.14f, 1f);
-            button.colors = colors;
+            button.targetGraphic = rowObject.GetComponent<Image>();
+            var art = ListButtonArt.Bind(button, Art + "Row");
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             LayoutElement layout = rowObject.GetComponent<LayoutElement>();
             layout.minHeight = 54f; layout.preferredHeight = 54f;
@@ -253,14 +270,13 @@ namespace ProjectLimitless.UI
             labelObject.transform.SetParent(rowObject.transform, false);
             Text label = labelObject.GetComponent<Text>();
             ConfigureText(label, 25, Color.white, TextAnchor.MiddleLeft);
-            label.text = (IsTracked(state) ? "◆ " : "  ") + state.Definition.DisplayName;
+            label.text = state.Definition.DisplayName;
             label.raycastTarget = false;
-            Stretch(label.rectTransform, 16f, 10f, -16f, -10f);
             button.onClick.AddListener(() => SelectQuest(index));
-            EventTrigger trigger = rowObject.AddComponent<EventTrigger>();
-            var entry = new EventTrigger.Entry { eventID = EventTriggerType.Select };
-            entry.callback.AddListener(_ => SelectQuest(index, false));
-            trigger.triggers.Add(entry);
+            art.Focused = () => { SelectQuest(index, false); ListButtonArt.Reveal(listScroll, (RectTransform)button.transform); };
+            AddIcon(rowObject.transform, "SelectionIcon", "Icon_Selected", 8, 19);
+            AddIcon(rowObject.transform, "TrackingIcon", "Icon_Tracked", 29, 19);
+            Stretch(label.rectTransform, 53f, 10f, -16f, -10f);
             questButtons.Add(button);
             focusOrder.Add(button);
         }
@@ -270,17 +286,25 @@ namespace ProjectLimitless.UI
         private void SelectQuest(int index, bool moveFocus)
         {
             if (index < 0 || index >= displayedQuests.Count) return;
+            bool changed = selectedQuest != displayedQuests[index];
             selectedQuest = displayedQuests[index];
+            tabSelection[activeTab] = SelectedQuestId;
             for (int i = 0; i < questButtons.Count; i++)
             {
-                questButtons[i].GetComponent<Image>().color = i == index ? SelectedColor : RowColor;
-                string tracked = IsTracked(displayedQuests[i]) ? "◆ " : "";
-                questButtons[i].GetComponentInChildren<Text>().text = (i == index ? "▶ " : "  ") + tracked
-                    + displayedQuests[i].Definition.DisplayName;
+                var row = questButtons[i];
+                row.GetComponent<ListButtonArt>().Mark(i == index);
+                row.transform.Find("SelectionIcon").gameObject.SetActive(i == index);
+                row.transform.Find("TrackingIcon").gameObject.SetActive(IsTracked(displayedQuests[i]));
+                row.GetComponentInChildren<Text>().text = displayedQuests[i].Definition.DisplayName;
             }
             detailsText.text = BuildDetails(selectedQuest);
-            if (moveFocus) EventSystem.current?.SetSelectedGameObject(questButtons[index].gameObject);
-            KeepSelectedRowVisible();
+            if (changed)
+            {
+                Canvas.ForceUpdateCanvases();
+                detailScroll.StopMovement();
+                detailScroll.verticalNormalizedPosition = 1f;
+            }
+            if (moveFocus) questButtons[index].Select();
         }
 
         private static string BuildDetails(QuestRuntimeState state)
@@ -339,20 +363,19 @@ namespace ProjectLimitless.UI
             EventSystem.current?.SetSelectedGameObject(focusOrder[index].gameObject);
         }
 
+        private void FocusSelectedOrTab()
+        {
+            int index = displayedQuests.IndexOf(selectedQuest);
+            if (index >= 0) questButtons[index].Select();
+            else tabs[activeTab].Select();
+        }
+
         private void MoveQuestSelection(int direction)
         {
             if (questButtons.Count == 0) return;
             int index = questButtons.FindIndex(x => x.gameObject == EventSystem.current?.currentSelectedGameObject);
             if (index < 0) index = Mathf.Max(0, displayedQuests.IndexOf(selectedQuest));
             SelectQuest((index + direction + questButtons.Count) % questButtons.Count);
-        }
-
-        private void KeepSelectedRowVisible()
-        {
-            if (displayedQuests.Count <= 1 || EventSystem.current?.currentSelectedGameObject == null) return;
-            int index = questButtons.FindIndex(x => x.gameObject == EventSystem.current.currentSelectedGameObject);
-            if (index < 0) return;
-            listScroll.verticalNormalizedPosition = 1f - (float)index / (displayedQuests.Count - 1);
         }
 
         private void CreateUi()
@@ -364,25 +387,29 @@ namespace ProjectLimitless.UI
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1280f, 720f); scaler.matchWidthOrHeight = 0.5f;
 
-            panel = new GameObject("QuestLogPanel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Outline));
+            panel = new GameObject("QuestLogPanel", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             panel.transform.SetParent(canvasObject.transform, false);
             RectTransform panelRect = panel.GetComponent<RectTransform>();
             panelRect.anchorMin = new Vector2(0.08f, 0.08f); panelRect.anchorMax = new Vector2(0.92f, 0.92f);
             panelRect.offsetMin = Vector2.zero; panelRect.offsetMax = Vector2.zero;
-            panel.GetComponent<Image>().color = PanelColor;
-            Outline outline = panel.GetComponent<Outline>(); outline.effectColor = Gold; outline.effectDistance = new Vector2(2f, -2f);
-
+            ListButtonArt.Surface(panel.GetComponent<Image>(), Art + "Panel_Outer");
+            var plaque = ListButtonArt.Decorate(panel.transform, Art + "Title_Plaque");
+            plaque.type = Image.Type.Sliced;
+            SetRect(plaque.rectTransform, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(.5f, .5f),
+                new Vector2(0, -38), new Vector2(340, 58));
             Text title = CreateText(panel.transform, "Title", "퀘스트", 34, Color.white, TextAnchor.MiddleCenter);
-            SetRect(title.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -38f), new Vector2(-48f, 62f));
+            SetRect(title.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -38f), new Vector2(-48f, 54f));
 
             CreateList(panel.transform);
             CreateDetails(panel.transform);
             closeButton = CreateButton(panel.transform, "CloseButton", "닫기  [Q / Esc / 게임패드 B]", new Vector2(320f, 48f));
+            ListButtonArt.Bind(closeButton, Art + "Close");
             closeButton.navigation = new Navigation { mode = Navigation.Mode.None };
             closeButton.onClick.AddListener(Close);
             SetRect(closeButton.GetComponent<RectTransform>(), new Vector2(0.18f, 0f), new Vector2(0.18f, 0f),
                 new Vector2(0.5f, 0f), new Vector2(0f, 26f), new Vector2(320f, 48f));
             trackButton = CreateButton(panel.transform, "TrackButton", "추적  [T / 게임패드 Y]", new Vector2(300f, 48f));
+            ListButtonArt.Bind(trackButton, Art + "Track");
             trackButton.navigation = new Navigation { mode = Navigation.Mode.None };
             trackButton.onClick.AddListener(TrackSelectedQuest);
             SetRect(trackButton.GetComponent<RectTransform>(), new Vector2(0.82f, 0f), new Vector2(0.82f, 0f),
@@ -392,8 +419,7 @@ namespace ProjectLimitless.UI
 
         private void TrackSelectedQuest()
         {
-            if (selectedQuest == null || !QuestService.TryTrack(selectedQuest.Definition.QuestId)) return;
-            RefreshWhileOpen();
+            if (selectedQuest != null) QuestService.TryTrack(selectedQuest.Definition.QuestId);
         }
 
         private void CreateList(Transform parent)
@@ -403,10 +429,30 @@ namespace ProjectLimitless.UI
             RectTransform listRect = listPanel.GetComponent<RectTransform>();
             listRect.anchorMin = new Vector2(0f, 0f); listRect.anchorMax = new Vector2(0.36f, 1f);
             listRect.offsetMin = new Vector2(24f, 86f); listRect.offsetMax = new Vector2(-8f, -82f);
-            listPanel.GetComponent<Image>().color = new Color(0.075f, 0.09f, 0.13f, 1f);
+            ListButtonArt.Surface(listPanel.GetComponent<Image>(), Art + "Panel_List");
+            for (int i = 0; i < tabs.Length; i++)
+            {
+                int index = i;
+                var tab = tabs[i] = CreateButton(listPanel.transform, "Tab_" + i, i == 0 ? "메인" : "서브", Vector2.zero);
+                SetRect((RectTransform)tab.transform, new Vector2(i * .5f, 1), new Vector2((i + 1) * .5f, 1),
+                    new Vector2(.5f, 1), new Vector2(0, -8), new Vector2(-20, 44));
+                ListButtonArt.Bind(tab, Art + "Tab");
+                tab.navigation = new Navigation { mode = Navigation.Mode.None };
+                tab.onClick.AddListener(() => ActivateTab(index));
+                AddIcon(tab.transform, "Category", i == 0 ? "Category_Main" : "Category_Side", 18, 22);
+            }
+            sectionBanner = ListButtonArt.Decorate(listPanel.transform, Art + "Category_Main");
+            SetRect(sectionBanner.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1),
+                new Vector2(10, -56), new Vector2(148, 28));
+            sectionTitle = CreateText(listPanel.transform, "Section", "", 20, Color.white, TextAnchor.MiddleLeft);
+            SetRect(sectionTitle.rectTransform, new Vector2(0, 1), Vector2.one, new Vector2(.5f, 1),
+                new Vector2(0, -51), new Vector2(-32, 38));
+            var divider = ListButtonArt.Decorate(listPanel.transform, Art + "Divider");
+            SetRect(divider.rectTransform, new Vector2(0, 1), Vector2.one, new Vector2(.5f, 1),
+                new Vector2(0, -87), new Vector2(-28, 3));
 
             GameObject scrollObject = new GameObject("ScrollView", typeof(RectTransform), typeof(ScrollRect));
-            scrollObject.transform.SetParent(listPanel.transform, false); Stretch(scrollObject.GetComponent<RectTransform>(), 12f, 12f, -12f, -12f);
+            scrollObject.transform.SetParent(listPanel.transform, false); Stretch(scrollObject.GetComponent<RectTransform>(), 12f, 12f, -12f, -94f);
             GameObject viewport = new GameObject("Viewport", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Mask));
             viewport.transform.SetParent(scrollObject.transform, false); Stretch(viewport.GetComponent<RectTransform>(), 0f, 0f, 0f, 0f);
             viewport.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.01f); viewport.GetComponent<Mask>().showMaskGraphic = false;
@@ -421,6 +467,8 @@ namespace ProjectLimitless.UI
             listScroll = scrollObject.GetComponent<ScrollRect>();
             listScroll.viewport = viewport.GetComponent<RectTransform>(); listScroll.content = listContent; listScroll.horizontal = false; listScroll.vertical = true; listScroll.scrollSensitivity = 34f;
 
+            listScroll.movementType = ScrollRect.MovementType.Clamped;
+            ListButtonArt.AddScrollbar(listScroll, Art, 2);
             emptyText = CreateText(viewport.transform, "EmptyMessage", "진행 중인 퀘스트가 없습니다.", 24, Color.white, TextAnchor.MiddleCenter);
             Stretch(emptyText.rectTransform, 20f, 20f, -20f, -20f);
         }
@@ -431,11 +479,21 @@ namespace ProjectLimitless.UI
             detailPanel.transform.SetParent(parent, false);
             RectTransform rect = detailPanel.GetComponent<RectTransform>();
             rect.anchorMin = new Vector2(0.36f, 0f); rect.anchorMax = Vector2.one;
-            rect.offsetMin = new Vector2(8f, 24f); rect.offsetMax = new Vector2(-24f, -82f);
-            detailPanel.GetComponent<Image>().color = new Color(0.075f, 0.09f, 0.13f, 1f);
+            rect.offsetMin = new Vector2(8f, 86f); rect.offsetMax = new Vector2(-24f, -82f);
+            ListButtonArt.Surface(detailPanel.GetComponent<Image>(), Art + "Panel_Detail");
             detailsText = CreateText(detailPanel.transform, "DetailsText", string.Empty, 25, Color.white, TextAnchor.UpperLeft);
             detailsText.horizontalOverflow = HorizontalWrapMode.Wrap; detailsText.verticalOverflow = VerticalWrapMode.Overflow;
-            detailsText.lineSpacing = 1.15f; Stretch(detailsText.rectTransform, 28f, 24f, -28f, -24f);
+            detailsText.lineSpacing = 1.15f; Stretch(detailsText.rectTransform, 28f, 24f, -22f, -24f);
+            detailScroll = ListButtonArt.WrapText(detailsText, Art);
+            detailFocus = detailScroll.gameObject.AddComponent<Selectable>();
+            detailFocus.navigation = new Navigation { mode = Navigation.Mode.None };
+            var frame = ListButtonArt.Decorate(detailScroll.transform, Art + "Row_Focus");
+            Stretch(frame.rectTransform, -8, -8, 8, 8);
+            frame.transform.SetAsFirstSibling();
+            detailFocus.targetGraphic = frame;
+            ColorBlock colors = detailFocus.colors;
+            colors.normalColor = colors.highlightedColor = new Color(1, 1, 1, 0);
+            detailFocus.colors = colors;
         }
 
         private static Button CreateButton(Transform parent, string name, string label, Vector2 size)
@@ -443,10 +501,19 @@ namespace ProjectLimitless.UI
             GameObject buttonObject = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
             buttonObject.transform.SetParent(parent, false);
             if (size != Vector2.zero) buttonObject.GetComponent<RectTransform>().sizeDelta = size;
-            buttonObject.GetComponent<Image>().color = RowColor;
+            buttonObject.GetComponent<Image>().color = Color.white;
             Text text = CreateText(buttonObject.transform, "Label", label, 22, Color.white, TextAnchor.MiddleCenter);
             Stretch(text.rectTransform, 8f, 4f, -8f, -4f); text.raycastTarget = false;
             return buttonObject.GetComponent<Button>();
+        }
+
+        private static void AddIcon(Transform parent, string name, string sprite, float left, float size)
+        {
+            var icon = ListButtonArt.Decorate(parent, Art + sprite);
+            icon.name = name;
+            icon.preserveAspect = true;
+            SetRect(icon.rectTransform, new Vector2(0, .5f), new Vector2(0, .5f),
+                new Vector2(0, .5f), new Vector2(left, 0), new Vector2(size, size));
         }
 
         private static Text CreateText(Transform parent, string name, string value, int size, Color color, TextAnchor anchor)

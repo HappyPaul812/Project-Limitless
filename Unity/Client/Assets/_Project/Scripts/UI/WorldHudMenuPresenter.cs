@@ -32,7 +32,7 @@ namespace ProjectLimitless.UI
         private CanvasGroup group;
         private Button toggle, back, detailOrigin;
         private Image arrow;
-        private Text title, body, reason;
+        private Text title, body, reason, companionGuide;
         private Font font;
         private bool expanded;
         internal static bool IsInstalled => active != null;
@@ -107,6 +107,8 @@ namespace ProjectLimitless.UI
             body.alignment = TextAnchor.UpperLeft;
             back = MakeButton(detail, "Close", "MenuToggle", Center, new Vector2(134, 42), new Vector2(0, -149));
             MakeText(back.transform, "뒤로", 18, Center, new Vector2(110, 32), Vector2.zero);
+            companionGuide = MakeText(detail, "뒤로 버튼: 클릭 · Enter · 패드 A  |  메뉴 복귀: Esc · 패드 B",
+                12, Center, new Vector2(460, 16), new Vector2(0, -170));
             back.onClick.AddListener(() => deferred = Cancel);
             detail.gameObject.SetActive(false);
             SetExpanded(false);
@@ -255,6 +257,31 @@ namespace ProjectLimitless.UI
             dock.gameObject.SetActive(false);
             toggle.gameObject.SetActive(false);
             title.text = Labels[index];
+            // 동료·펫 상세는 텍스트 조회이며 선택 가능한 조작점은 뒤로 버튼입니다.
+            bool companionDetail = index == 4;
+            companionGuide.gameObject.SetActive(companionDetail);
+            Image background = detail.GetComponent<Image>();
+            if (companionDetail)
+                SharedBagBankStyle.ApplyPanel(background);
+            else
+            {
+                background.sprite = null;
+                background.type = Image.Type.Simple;
+                background.color = new Color(.045f, .073f, .12f);
+            }
+            if (companionDetail)
+                SharedBagBankStyle.ApplyButton(back, "PrimaryButton", "CloseButton_Normal");
+            else
+            {
+                var image = (Image)back.targetGraphic;
+                image.sprite = Load("MenuToggle_Normal");
+                image.type = Image.Type.Simple;
+                back.spriteState = new SpriteState
+                {
+                    highlightedSprite = Load("MenuToggle_Focus"), selectedSprite = Load("MenuToggle_Focus"),
+                    pressedSprite = Load("MenuToggle_Pressed"), disabledSprite = Load("MenuToggle_Disabled")
+                };
+            }
             body.text = text;
             detail.gameObject.SetActive(true);
             back.Select();
