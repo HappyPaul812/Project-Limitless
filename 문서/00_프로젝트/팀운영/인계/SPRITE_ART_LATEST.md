@@ -1,5 +1,12 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / Chapter4 NPC v2 배경형 초상화 통합 납품
+
+- 기존 ZIP SHA 일치, payload54/54 byte KEEP. 엘디온 마도 공방·폴 어머니 가정 배경 신규 RGB 2종 1254×1254 (각 생성 원본887×887 확대), 기존 스탠딩8 및 초상화 초안2 보호. 세부 디자인/공식 화풍·가족 유사성 최종 검수 필요. 비교판·생성 원본·추가 명세 포함.
+- ZIP LIMITLESS_Chapter4_NPC_Complete_v2_PortraitBackground_REVIEW_20261207.zip 21225103 bytes SHA256 ad7023c257f2ed9cb265873c886e3005e19831a96d5577afe9517c5f59954bea. CRC61/61 Manifest59/59 SUMS60/60 PNG51 PASS. [보고](../../Chapter4_NPC_PortraitBackground_v2_20261207.md) b798e9aa1263142a4819c2d2cfa0bfcaf4023808. 대화 첨부.
+- **PORTRAIT_BACKGROUND_CANDIDATE / USER_ART_REVIEW_PENDING / REUSE_BINARY_HOLD / UNITY_NOT_APPLIED**. 스킬상인 원본 및 재사용 실물, F2 접지 HOLD 유지. 환경7/7 보호, Unity/main/Save 변경0.
+
+
 ## 2026-12-07 / Chapter4 NPC 일괄 검수 후보(PARTIAL)
 
 - [9ad6e86a 기획](https://github.com/HappyPaul812/Project-Limitless/commit/9ad6e86a), Main30~39/서브6/승인 지도 및 기존 NPC 카탈로그 확인. 신규512 RGBA8종, 주요인물 초상화2는 동일 스탠딩 상반신 확대 후보(1254 정사각)이며 공식 고해상도/화풍/가족 닮음 HOLD. 원본 폴 초상화 GitHub 실물 열람. 기존 승인 원화 재사용 경로+blob 확보하였으나 바이너리 미반입, 원화 실물 합성 HOLD. 스킬상인 미확보/훈련 안내인 대체 미승인, 지하 서비스0/형 미확정 미제작.
