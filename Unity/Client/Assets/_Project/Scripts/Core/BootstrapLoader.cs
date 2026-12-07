@@ -23,6 +23,12 @@ namespace ProjectLimitless.Core
         private ScrollRect slotScroll;
         private GameObject titleCanvas;
         private Button deleteCancel;
+        private Button deleteConfirm;
+        private Button deletionOrigin;
+        private GameObject deleteOverlay;
+        private int deleteClosedFrame = -1;
+        private int refreshDeletedSlot;
+        private readonly List<CanvasGroup> deleteBackground = new List<CanvasGroup>();
         private InputAction titleAdvance;
         private InputAction slotCancel;
         private bool titleAdvancePending;
@@ -65,6 +71,13 @@ namespace ProjectLimitless.Core
 
         private void LateUpdate()
         {
+            if (deleteClosedFrame >= 0)
+            {
+                if (Time.frameCount == deleteClosedFrame) return;
+                RestoreDeleteBackground();
+                return;
+            }
+            if (deleteOverlay != null) UpdateDeleteFocus();
             if (AudioSettingsPresenter.BlocksSceneInput)
             {
                 titleAdvancePending = false;
@@ -90,6 +103,7 @@ namespace ProjectLimitless.Core
 
         private void OnDestroy()
         {
+            WorldModalState.Release(this);
             titleAdvance?.Dispose();
             slotCancel?.Dispose();
         }
@@ -401,40 +415,153 @@ namespace ProjectLimitless.Core
 
         private void ShowDeleteConfirmation(SaveSlotInfo info, Button origin)
         {
-            // 삭제 버튼 즉시 파일을 지우지 않고 한 번 더 캐릭터 정보를 보여 실수로 잃는 일을 막습니다.
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            GameObject overlay = new GameObject("DeleteConfirmation", typeof(Image)); overlay.transform.SetParent(startMenuCanvas.transform, false);
-            Image shade = overlay.GetComponent<Image>(); shade.color = new Color(0, 0, 0, .82f); Stretch(shade.rectTransform);
-            Image panel = MakeImage(overlay.transform, "Panel", new Color(.06f, .08f, .13f, 1)); SetRect(panel.rectTransform, Vector2.one * .5f, new Vector2(560, 300)); panel.raycastTarget = true;
-            MakeText(panel.transform, "Title", "이 캐릭터를 삭제하시겠습니까?", font, 24, new Vector2(.5f, .8f), new Vector2(500, 42)).fontStyle = FontStyle.Bold;
-            MakeText(panel.transform, "Character", $"{info.Data.PlayerName}\n{GetJobName(info.Data.JobId)} · Lv.{info.Data.Level}\n\n삭제한 저장 데이터는 복구할 수 없습니다.", font, 19, new Vector2(.5f, .53f), new Vector2(500, 125));
-            Button cancel = MakeButton(panel.transform, "Cancel", "취소", font, new Vector2(.32f, .17f), 170);
-            Button delete = MakeButton(panel.transform, "ConfirmDelete", "삭제", font, new Vector2(.68f, .17f), 170); delete.GetComponent<Image>().color = new Color(.55f, .12f, .15f, 1);
-            deleteCancel = cancel;
-            cancel.onClick.AddListener(() =>
+            if (deleteOverlay != null || deleteClosedFrame >= 0 || !WorldModalState.TryAcquire(this)) return;
+            deletionOrigin = origin;
+            slotCancelPending = false;
+            // 모달이 열린 동안 기존 목록의 탐색, 제출, 포인터 입력을 모두 잠급니다.
+            foreach (Transform child in startMenuCanvas.transform)
             {
-                deleteCancel = null;
-                Destroy(overlay);
-                EventSystem.current.SetSelectedGameObject(origin.gameObject);
-            });
-            delete.onClick.AddListener(() => DeleteSlot(info.SlotIndex, overlay));
-            EventSystem.current.SetSelectedGameObject(cancel.gameObject);
+                CanvasGroup group = child.gameObject.AddComponent<CanvasGroup>();
+                group.interactable = false;
+                group.blocksRaycasts = false;
+                deleteBackground.Add(group);
+            }
+
+            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            deleteOverlay = new GameObject("DeleteConfirmation", typeof(Image), typeof(Canvas), typeof(GraphicRaycaster));
+            deleteOverlay.transform.SetParent(startMenuCanvas.transform, false);
+            // 설정 진입 버튼은 별도 Canvas에 있으므로 암막을 그 위에서 입력받게 합니다.
+            Canvas modalCanvas = deleteOverlay.GetComponent<Canvas>();
+            modalCanvas.overrideSorting = true;
+            modalCanvas.sortingOrder = 1001;
+            Image shade = deleteOverlay.GetComponent<Image>();
+            shade.color = new Color(0, 0, 0, .82f);
+            Stretch(shade.rectTransform);
+
+            Transform panel = MakeConfirmationArt(deleteOverlay.transform, "Panel", "Panel_Danger",
+                Vector2.one * .5f, new Vector2(560, 300)).transform;
+            var title = MakeText(panel, "Title", "이 캐릭터를 삭제하시겠습니까?", font, 24,
+                new Vector2(.5f, .83f), new Vector2(500, 42));
+            title.fontStyle = FontStyle.Bold;
+            title.color = new Color(1f, .88f, .64f);
+            MakeConfirmationArt(panel, "TitleDivider", "TitleDivider", new Vector2(.5f, .747f), new Vector2(450, 14));
+            MakeText(panel, "Character", $"{info.Data.PlayerName}\n{GetJobName(info.Data.JobId)} · Lv.{info.Data.Level}", font, 19,
+                new Vector2(.5f, .623f), new Vector2(500, 62));
+            MakeConfirmationArt(panel, "WarningStrip", "WarningStrip", new Vector2(.5f, .437f), new Vector2(500, 36));
+            MakeText(panel, "Warning", "삭제한 저장 데이터는 복구할 수 없습니다.", font, 17,
+                new Vector2(.54f, .437f), new Vector2(422, 34));
+            MakeText(panel, "Guide", "Esc / 패드 B: 취소", font, 14, new Vector2(.5f, .32f), new Vector2(500, 18));
+
+            deleteCancel = MakeConfirmationButton(panel, "Cancel", "취소", "Cancel", new Vector2(.32f, .17f), font);
+            deleteConfirm = MakeConfirmationButton(panel, "ConfirmDelete", "삭제", "DangerConfirm", new Vector2(.68f, .17f), font);
+            // 자동 탐색은 암막 뒤의 버튼을 찾을 수 있으므로 모든 방향을 팝업의 두 버튼에만 연결합니다.
+            deleteCancel.navigation = ConfirmationNavigation(deleteConfirm);
+            deleteConfirm.navigation = ConfirmationNavigation(deleteCancel);
+            deleteCancel.onClick.AddListener(() => CloseDeleteConfirmation(false, info.SlotIndex));
+            deleteConfirm.onClick.AddListener(() => CloseDeleteConfirmation(true, info.SlotIndex));
+            EventSystem.current.SetSelectedGameObject(deleteCancel.gameObject);
+            RefreshDeleteFocusArt();
         }
 
-        private void DeleteSlot(int slotIndex, GameObject confirmation)
+        private void UpdateDeleteFocus()
         {
-            deleteCancel = null;
-            if (!GameSaveService.DeleteSlot(slotIndex, out string error))
-            {
-                Debug.LogError($"캐릭터 삭제 실패: {error}");
-                Destroy(confirmation);
-                return;
-            }
-            // 해당 JSON만 삭제한 뒤 전체 슬롯을 다시 조사하면 삭제된 행은 즉시 빈 슬롯으로 바뀌고 나머지는 유지됩니다.
-            slotButtons.Clear();
-            Destroy(startMenuCanvas);
-            CreateStartInterface(slotIndex);
+            EventSystem events = EventSystem.current;
+            if (events == null) return;
+            GameObject selected = events.currentSelectedGameObject;
+            if (selected != deleteCancel.gameObject && selected != deleteConfirm.gameObject)
+                events.SetSelectedGameObject(deleteCancel.gameObject);
+            if (Keyboard.current?.tabKey.wasPressedThisFrame == true)
+                events.SetSelectedGameObject(events.currentSelectedGameObject == deleteCancel.gameObject
+                    ? deleteConfirm.gameObject : deleteCancel.gameObject);
+            RefreshDeleteFocusArt();
         }
+
+        private void RefreshDeleteFocusArt()
+        {
+            GameObject selected = EventSystem.current.currentSelectedGameObject;
+            deleteCancel.transform.Find("FocusBrackets").gameObject.SetActive(deleteCancel.IsInteractable() && selected == deleteCancel.gameObject);
+            deleteConfirm.transform.Find("FocusBrackets").gameObject.SetActive(deleteConfirm.IsInteractable() && selected == deleteConfirm.gameObject);
+        }
+
+        private void CloseDeleteConfirmation(bool confirm, int slotIndex)
+        {
+            if (deleteOverlay == null || deleteClosedFrame >= 0 || (confirm && slotCancelPending)) return;
+            // 먼저 입력을 끊어 같은 프레임의 중복 Submit/Click이 슬롯에 두 번 전달되지 않게 합니다.
+            deleteClosedFrame = Time.frameCount;
+            slotCancelPending = false;
+            deleteOverlay.SetActive(false);
+            Destroy(deleteOverlay);
+            deleteOverlay = null;
+            deleteCancel = null;
+            deleteConfirm = null;
+            if (!confirm) return;
+            if (GameSaveService.DeleteSlot(slotIndex, out string error))
+                refreshDeletedSlot = slotIndex;
+            else
+                Debug.LogError($"캐릭터 삭제 실패: {error}");
+        }
+
+        private void RestoreDeleteBackground()
+        {
+            // 닫은 프레임이 끝난 뒤에만 목록 입력과 설정창의 모달 소유권을 되돌립니다.
+            foreach (CanvasGroup group in deleteBackground)
+            {
+                group.interactable = true;
+                group.blocksRaycasts = true;
+                Destroy(group);
+            }
+            deleteBackground.Clear();
+            WorldModalState.Release(this);
+            deleteClosedFrame = -1;
+            slotCancelPending = false;
+            if (refreshDeletedSlot > 0)
+            {
+                int slotIndex = refreshDeletedSlot;
+                refreshDeletedSlot = 0;
+                slotButtons.Clear();
+                startMenuCanvas.SetActive(false);
+                Destroy(startMenuCanvas);
+                CreateStartInterface(slotIndex);
+            }
+            else if (deletionOrigin != null)
+                EventSystem.current.SetSelectedGameObject(deletionOrigin.gameObject);
+            deletionOrigin = null;
+        }
+
+        private static Navigation ConfirmationNavigation(Button other) => new Navigation
+        {
+            mode = Navigation.Mode.Explicit,
+            selectOnLeft = other, selectOnRight = other, selectOnUp = other, selectOnDown = other
+        };
+
+        private static Button MakeConfirmationButton(Transform parent, string name, string label, string art, Vector2 anchor, Font font)
+        {
+            Image image = MakeConfirmationArt(parent, name, art + "_Normal", anchor, new Vector2(170, 50));
+            image.raycastTarget = true;
+            Button button = image.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.transition = Selectable.Transition.SpriteSwap;
+            button.spriteState = new SpriteState
+            {
+                highlightedSprite = LoadConfirmationArt(art + "_Hover"),
+                pressedSprite = LoadConfirmationArt(art + "_Pressed"),
+                selectedSprite = LoadConfirmationArt(art + "_Focus"),
+                disabledSprite = LoadConfirmationArt(art + "_Disabled")
+            };
+            MakeText(image.transform, "Label", $"[ {label} ]", font, 19, Vector2.one * .5f, new Vector2(160, 44)).fontStyle = FontStyle.Bold;
+            MakeConfirmationArt(image.transform, "FocusBrackets", "FocusBrackets", Vector2.one * .5f, new Vector2(178, 58));
+            return button;
+        }
+
+        private static Image MakeConfirmationArt(Transform parent, string name, string art, Vector2 anchor, Vector2 size)
+        {
+            Image image = MakeImage(parent, name, Color.white);
+            image.sprite = LoadConfirmationArt(art);
+            SetRect(image.rectTransform, anchor, size);
+            return image;
+        }
+
+        private static Sprite LoadConfirmationArt(string name) => Resources.Load<Sprite>("CommonConfirmationPopup/" + name);
 
         private void LinkVerticalNavigation()
         {
