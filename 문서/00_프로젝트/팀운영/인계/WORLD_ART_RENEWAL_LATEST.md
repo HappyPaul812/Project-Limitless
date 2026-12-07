@@ -1,3 +1,13 @@
+# 2026-12-08 / 잡화·스킬 상점 통합 UI 시안 납품
+
+- 대표 직접 지시, 기획 ac5c2cc4/제품 491df250/가방 정본 8cb1ec85 대조. [상세 보고 7bc22d2c](https://github.com/HappyPaul812/Project-Limitless/commit/7bc22d2c38ea49d30b19c72c7d405e5431d87291).
+- 현행 잡화 구매·판매·수량 및 스킬 캐릭터별 구매/재확정/6슬롯 강화 승계 계약 조사. 승인 가방 60~120, 확장권, 20개 다중 스택, 만석/분류/잡화 스크롤 신규 연결은 미구현 표기. 하렌 미영입 현행 및 미래 영입 표본 별도. 5직업 상품과 신규/강화 구분.
+- 승인 원본12종 실제 Git blob 일치 합성(SkillListV2 5/EquipmentUI 7, 공유 스크롤2 동일 blob). 나머지 패널/탭/초상화/아이콘 원본 전체 합성 HOLD. 16:9/16:10, 55 Review PNG, Before는 코드 재현(실제 GameView 아님), 7상태·스크롤 상하. 장비 상점 기존 원화 재제작0.
+- ZIP LIMITLESS_General_Skill_Shop_UI_CONCEPT_REVIEW_20261208.zip 4588782 bytes SHA256 8d22fc0b95117933f73fc4402794ae4ce7f8bae88052878900ea3112d562eba6. CRC73/Manifest71/SHA256SUMS72/PNG67 통과. 대화 납품, 원격 바이너리 업로드 아님.
+- CONCEPT_ONLY / OFFLINE_FILE_QA_PASS / FULL_ORIGINAL_COMPOSITE_HOLD / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 다음 Codex 원본 전체 합성/실제 화면 대조·표적 QA, 대표 시안 승인. 신규 게임용 부품0, Unity/main/제품/기획/Save/UserData/Discord/#85 HOLD 변경0.
+
+---
+
 # 2026-12-07 / 동료·파티·펫 관리 UI v2 표적 보완 납품
 
 - 대표 직접 표적 보완 지시, [Codex b623ef93 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7480020795) 근거. [v2 상세 보고 8542905d](https://github.com/HappyPaul812/Project-Limitless/commit/8542905d05b3f650aa8d5f87b005468f24721d85).
