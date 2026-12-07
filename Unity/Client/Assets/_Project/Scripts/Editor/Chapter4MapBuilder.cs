@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 namespace ProjectLimitless.EditorTools
 {
     /// <summary>승인 Sprite를 참조하여 Chapter4 전용 씬을 생성하고 출입구 여유를 검사합니다.</summary>
-    public static class Chapter4MapBuilder
+    public static partial class Chapter4MapBuilder
     {
         private const string Project = "Assets/_Project/";
         private const string Art = Project + "Art/Chapter4/";
@@ -27,8 +27,14 @@ namespace ProjectLimitless.EditorTools
         public static void Build()
         {
             string region = Environment.GetEnvironmentVariable("LIMITLESS_CHAPTER4_REGION");
-            if (!Application.isBatchMode || region != "F1")
+            if (!Application.isBatchMode || string.IsNullOrWhiteSpace(region))
                 throw new InvalidOperationException("Chapter4 생성은 지역을 지정한 배치 실행에서만 가능합니다.");
+
+            if (region != "F1")
+            {
+                BuildFromLayout(region);
+                return;
+            }
 
             string scenePath = Scenes + Prefix + region + ".unity";
             if (File.Exists(scenePath)) throw new IOException("기존 맵 보호: " + scenePath);
