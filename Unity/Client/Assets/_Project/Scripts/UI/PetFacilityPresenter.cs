@@ -240,6 +240,7 @@ namespace ProjectLimitless.UI
             panel = new GameObject("PetFacilityPanel", typeof(Image));
             panel.transform.SetParent(canvasObject.transform, false);
             panel.GetComponent<Image>().color = new Color(.035f, .055f, .09f, .98f);
+            SharedBagBankStyle.ApplyPanel(panel.GetComponent<Image>());
             RectTransform rect = (RectTransform)panel.transform;
             rect.anchorMin = new Vector2(.15f, .1f); rect.anchorMax = new Vector2(.85f, .9f);
             rect.offsetMin = rect.offsetMax = Vector2.zero;
@@ -267,7 +268,9 @@ namespace ProjectLimitless.UI
             SetTopLeft(portrait.rectTransform, new Vector2(510, -110), new Vector2(110, 110));
             details = AddText("Details", panel.transform, new Vector2(510, -235), new Vector2(350, 170), 21);
             actionButton = AddButton("Action", panel.transform, new Vector2(525, -430), new Vector2(150, 52), "선택", ApplySelection);
-            AddButton("Close", panel.transform, new Vector2(710, -430), new Vector2(140, 52), "닫기", Close);
+            Button close = AddButton("Close", panel.transform, new Vector2(710, -430), new Vector2(140, 52), "닫기", Close);
+            SharedBagBankStyle.ApplyButton(actionButton, "PrimaryButton");
+            SharedBagBankStyle.ApplyButton(close, "PrimaryButton", "CloseButton_Normal");
             message = AddText("Message", panel.transform, new Vector2(25, -455), new Vector2(480, 58), 20);
             panel.SetActive(false);
         }
@@ -275,6 +278,7 @@ namespace ProjectLimitless.UI
         private Button AddRow(int index, string label, Action onClick)
         {
             Button row = AddButton("PetRow_" + index, rows, new Vector2(0, -index * 53), new Vector2(420, 48), label, onClick);
+            SharedBagBankStyle.ApplyButton(row, "BagRowScroll");
             row.gameObject.AddComponent<EventTrigger>().triggers = new List<EventTrigger.Entry>
             {
                 new EventTrigger.Entry { eventID = EventTriggerType.Select, callback = new EventTrigger.TriggerEvent() }

@@ -187,9 +187,11 @@ namespace ProjectLimitless.UI
         private void AddMember(string id)
         {
             Button select = MakeButton(content, id, "", () => { if (id == "player") ToggleRow(id); else ToggleCompanion(id); });
+            SharedBagBankStyle.ApplyButton(select, "BagRowScroll");
             select.gameObject.AddComponent<LayoutElement>().preferredHeight = 60;
             memberLabels[id] = select.GetComponentInChildren<Text>(); focus.Add(select);
-            Sprite portrait = DialoguePortraitCatalog.GetPortrait(id);
+            Sprite portrait = DialoguePortraitCatalog.GetPortrait(id)
+                ?? (id == "companion_haren" ? DialoguePortraitCatalog.GetPortrait("story_haren") : null);
             if (portrait != null)
             {
                 var imageObject = new GameObject("Portrait", typeof(RectTransform), typeof(Image));
@@ -198,6 +200,7 @@ namespace ProjectLimitless.UI
                 Rect(image.rectTransform,0,0,.12f,1); Rect(memberLabels[id].rectTransform,.13f,0,.99f,1);
             }
             Button row = MakeButton(content, id + "_Row", "↔ 전열 / 후열 변경", () => ToggleRow(id));
+            SharedBagBankStyle.ApplyButton(row, "PrimaryButton");
             row.gameObject.AddComponent<LayoutElement>().preferredHeight = 40; focus.Add(row);
         }
 
@@ -213,6 +216,7 @@ namespace ProjectLimitless.UI
             scaler.referenceResolution = new Vector2(1280,720); scaler.matchWidthOrHeight = .5f;
             panel = new GameObject("PartyPanel", typeof(RectTransform), typeof(Image)); panel.transform.SetParent(canvasObject.transform, false);
             panel.GetComponent<Image>().color = new Color(.055f,.065f,.09f,.98f);
+            SharedBagBankStyle.ApplyPanel(panel.GetComponent<Image>());
             Rect(panel.GetComponent<RectTransform>(), .07f,.07f,.93f,.93f);
             Text title = MakeText(panel.transform, "파티 편성", 32); Rect(title.rectTransform,.03f,.87f,.97f,.98f);
             summary = MakeText(panel.transform, "", 24); Rect(summary.rectTransform,.03f,.38f,.36f,.85f);
@@ -231,6 +235,8 @@ namespace ProjectLimitless.UI
             scroll.viewport = viewport.GetComponent<RectTransform>(); scroll.content = content; scroll.horizontal = false; scroll.scrollSensitivity = 28;
             confirm = MakeButton(panel.transform,"Confirm","편성 확정",Confirm); Rect(confirm.GetComponent<RectTransform>(),.53f,.025f,.74f,.11f);
             cancel = MakeButton(panel.transform,"Cancel","취소",Cancel); Rect(cancel.GetComponent<RectTransform>(),.76f,.025f,.97f,.11f);
+            SharedBagBankStyle.ApplyButton(confirm, "PrimaryButton");
+            SharedBagBankStyle.ApplyButton(cancel, "PrimaryButton", "CloseButton_Normal");
             panel.SetActive(false);
         }
 
