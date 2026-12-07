@@ -1,5 +1,13 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-07 / Chapter4 NPC 일괄 검수 후보(PARTIAL)
+
+- [9ad6e86a 기획](https://github.com/HappyPaul812/Project-Limitless/commit/9ad6e86a), Main30~39/서브6/승인 지도 및 기존 NPC 카탈로그 확인. 신규512 RGBA8종, 주요인물 초상화2는 동일 스탠딩 상반신 확대 후보(1254 정사각)이며 공식 고해상도/화풍/가족 닮음 HOLD. 원본 폴 초상화 GitHub 실물 열람. 기존 승인 원화 재사용 경로+blob 확보하였으나 바이너리 미반입, 원화 실물 합성 HOLD. 스킬상인 미확보/훈련 안내인 대체 미승인, 지하 서비스0/형 미확정 미제작.
+- 128PPU 환경 표본, 기존 체격1.14WU/PPU358.75 후보, 96×64px 점유 모델 후보19(신규8/재사용 참조11). 원래 접근72/72 연결, 보호64·회전25 신규 침범0. F2 예약 기존 비보행 어깨6144px 접지 확인 별도. 실제 Unity 미검증.
+- ZIP LIMITLESS_Chapter4_NPC_Complete_REVIEW_20261207.zip 11972169 bytes SHA256 37c32851c858505d56666f6d4df39129837a319ddf710930044ae55684a76341, CRC56/56 Manifest54/54 SHA55/55 PNG47. [보고](../../Chapter4_NPC_Complete_Review_20261207.md) d040df1a21cc20665e578aefd38257f7745a6e73.
+- **PARTIAL_REVIEW_CANDIDATE / PORTRAIT_STYLE_HOLD / REUSE_BINARY_HOLD / UNITY_NOT_APPLIED**. 환경7/7 및 기존 원화 보호. 초상화/재사용 실물/스킬상인 보완 전 NPC 최종 완료 금지. 몬스터/보스/펫/Unity/main/Save 변경0.
+
+
 ## 2026-12-07 / B2 중앙 동력실 환경 일괄 납품
 
 - [B2 d7d62857](https://github.com/HappyPaul812/Project-Limitless/commit/d7d62857), [B1 최종 PASS 5288b1fe](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7472038004) 및 대표 승인 확인. 신규 RGBA13/기존16 byte KEEP. 발전 정상/폭주, 계기판, 보조 회로/안내, 제어판2, A/B/S 표식, 보스문, 평탄 전투장 인레이. Ch1~3 전수 조사 미완료.
