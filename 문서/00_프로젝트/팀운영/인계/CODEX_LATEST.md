@@ -1,3 +1,7 @@
+## 2026-12-07 · Chapter4 환경 진행
+
+F1·F2·루미테라 환경 제작 완료. 루미테라 v3 최종 환경 승인, 내부 Manifest 자체 해시 정정 이력 유지, Unity 맵 적용 및 NPC·실내맵·몬스터 제작 별도 보류. 다음 메인 신규 아트는 F3 마도 산업지대 환경. 직전 기술 검수 5ee7afe6. [승인본과 인계](../../Chapter4_Environment_Lumiterra_V3_Approval_20261207.md).
+
 ## 2026-12-07 · 루미테라 환경 v3 및 스킬 목록 UI 검수
 
 루미테라 v3 경관·배치 PASS, Manifest 자체 해시 정정 대기. 스킬 목록 RGBA 49종 및 현행 Unity 기본 조작 확인, 후보 실제 통합·장문·스크롤 검증과 최종 미술 승인 대기. 기준 ad3ccdf5. [검수 및 증거](../../Lumiterra_V3_SkillList_Review_20261207.md).
