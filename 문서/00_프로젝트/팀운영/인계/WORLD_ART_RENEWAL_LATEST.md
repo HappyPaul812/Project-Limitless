@@ -1,3 +1,13 @@
+# 2026-12-08 / 전투 UI 통합 리뉴얼 시안 납품
+
+- 대표 발주 및 기획4515b801, 고정 제품491df250 대조. [상세 보고 c9a1e36f](https://github.com/HappyPaul812/Project-Limitless/commit/c9a1e36f713ddb3bc06c321b364d911afe718555). 로컬37f6c5fc 직접 조회 불가.
+- HP/상태/조건부 MP 상세, 적6/아군3, 턴 순서, 행동 명령·6스킬·소모품·유효 대상/전후열, 투사 기세·사수별 습격, 승리/패배/보상 기존 계약 보호. 패배1.2초 자동 복귀, Main28 화로, 보스 도망 제한, 입력 잠금, 별도 펫 턴·HP·슬롯 없음. 동종 펫 소유자 요약은 읽기 전용 표시 제안.
+- 기존 Git 원본70개 실물 바이트 일치. 43 Review PNG(18상태×2, 재현2, 전후2, 개요2, 조작1). 1280×720/800. 코드 기반 기존 화면 재현, 합성 표본값. 주인공·미엘·보스 및 일부 아이콘은 원본 미반입으로 연결 자리/문자, 전체 합성 HOLD. 원화 재제작0.
+- 대화 납품 LIMITLESS_Battle_UI_CONCEPT_REVIEW_20261208.zip 31024811 bytes SHA256 4fd9329f7160a21a61615cfdcb692ec60ee7173ea90f50b2647d121e06a58538. CRC119/Manifest117/SHA256SUMS118/PNG113 검증 통과. 원격 바이너리 업로드 아님.
+- CONCEPT_ONLY / OFFLINE_FILE_QA_PASS / ORIGINAL_ART_COMPOSITE_PARTIAL / USER_CONCEPT_REVIEW_PENDING / NOT_UNITY_APPLIED. 다음 Codex 원본 합성 및 정적/실기 별도 검수, 대표 시안 승인 후 독립 부품 제작. Unity/main/제품/기획/Save/UserData 변경0.
+
+---
+
 # 2026-12-08 / 잡화·스킬 상점 UI 최종 표적 보완
 
 - [Codex a6257f39](https://github.com/HappyPaul812/Project-Limitless/commit/a6257f39068b0a722093b1b80f3856d3762db26e) 기준 유일 미결 클릭 안내 복원. [상세 보고 8413c3fa](https://github.com/HappyPaul812/Project-Limitless/commit/8413c3fa708e593a5a586edc48c051578931f456). 기존 키/패드/휠, 잡화 신규 스크롤 표기 유지. 491df250 코드 onClick 등 대조, 로컬 37f6c5fc 원격 확인 불가.
