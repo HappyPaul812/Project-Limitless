@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-08 / Chapter4 승인 스킬30 아이콘 납품 및 신규 VFX 검수 후보
+
+- 기획57ef57f4/Codex cdfb1087 직접 확인. 잘못된 5개 시안 폐기. 기세는 투사 자원, 화염 베기 미채택. 강화25/신규5 정본 30종, 기존 승인 15 PNG byte KEEP Git blob 일치, Ch3 전용 원화 미발견10+Ch4 신규5 제작. 30/30 128 RGBA, 실제 128/50/40/30 비교판. 신규5 VFX 96px/12f/20FPS/96PPU 후보 및 관통32px/8f/20FPS/32PPU 후보. 기존 VFX 참조/30종 계획, 런타임 및 규격 최종 승인 미검증. [보고](../../Chapter4_Skills30_Review_20261208.md). ZIP LIMITLESS_Chapter4_Skills30_COMPLETE_REVIEW_20261208.zip, SHA256 1d4cfaa25128806b169524b468e18bd60136fa4f99618c42520fa2b09bfc1dd5 CRC56 SHA55 PNG48. 미술/Codex 검수 대기. 제품/main/Unity/Save 변경0.
+
 ## 2026-12-08 / Chapter4 소모품 12종 목록 확정, 8종 실물 PARTIAL 검수
 
 - 마감491df250/기획ac5c2cc4 확인. 신규4(소다 기존 ID 교체, 전류 안정제, 절연 캡슐, 가방 확장권), 기존4 원본 byte KEEP, 기존4 GitHub 원본 경로/Git blob 확인 및 로컬 반입 대기. [상세 보고](../../Chapter4_Consumables12_Review_20261208.md). 검수 ZIP PARTIAL SHA256 e3b4b99b638d2b84ce8db113784338059b600d64ca7e7cd7f7a6f1fde869981a, CRC18/18 SHA17/17. Tools/assemble.py로 최종12종 ZIP 로컬 조립 및 비교판 생성, 실패 HOLD. 중대형 회복·부활 상세 미승인 제외, 기존 가격·효과·장착템44·잡템12·Unity/main/Save 보호. 스킬 미착수.
