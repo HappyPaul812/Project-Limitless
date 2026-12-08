@@ -1,3 +1,12 @@
+# 2026-12-08 / 도움말 UI v2 최종 표적 보완 납품
+
+- 대표 발주 및 ea3dafd5/ee9ef36a/9848ec17, Codex af4186ba [검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7511366028) 기준. [상세 납품 55f44f7a](https://github.com/HappyPaul812/Project-Limitless/commit/55f44f7a34f390d6c68c1e951145568b97cff246).
+- 원본 v1 실제 ZIP SHA 일치, Art56 및 문장 견본5 바이트 KEEP, 기존 8분류·제작목적 본문 보호. 상단 제목 복원, 루미테라 은행 입출고/은행 확장과 가방 확장 준비중 분리, about 하단 및 타이틀 우상단 등급정보 예약(특정 등급/마크 생성0). 기존 12개 대상 화면 변경 영역 외 픽셀 보존, 두 화면비 비교10. 실제 타이틀 원본 동봉, 16:10 fit 정적 시안.
+- LIMITLESS_Help_UI_v2_TARGETED_CONCEPT_REVIEW_20261208.zip 64900553 bytes SHA256 c5788802a0d88a8c4b18dfddd272d3df3cbd901836ba46f5e0e2e5fe8fa7f993. CRC139/Manifest137/SHA256SUMS138/PNG126 PASS. 대화 납품, 원격 바이너리 업로드 아님.
+- TARGETED_CONCEPT_OFFLINE_QA_PASS / CODEX_FULL_SYMBOL_COMPOSITE_LOCAL_ONLY / USER_CONCEPT_REVIEW_PENDING / NOT_UNITY_APPLIED. Codex 로컬 공식 문장 재합성본 미반입·덮어쓰기 금지. 실제 은행 거래/저장/입력·타이틀 앵커·출시 표시 규정 검증 별도. 다음 Codex 최종 표적 검수 및 대표 시안 승인. Unity/main/제품 변경0.
+
+---
+
 # 2026-12-08 도움말 통합 UI 시안 납품
 
 - 상세 기록: [Help_UI_Concept_20261208.md](../../Help_UI_Concept_20261208.md), commit 811bd38a.
