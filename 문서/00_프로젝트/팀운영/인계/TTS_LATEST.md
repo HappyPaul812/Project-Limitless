@@ -1,5 +1,12 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-08 Chapter4 본 제작 로컬 승인 및 사전 검사 PASS
+
+- 사용자 실제 로그: 기획 승인 8200f1badd20b4c7dd4e66b59f9ac1f6348ea83a 입력 및 APPROVE_CH4_EXACT_234, `[DIALOGUE APPROVAL RECORDED] Local attestation; API POST 0.` 이후 check-full `[FULL GATES] Local approvals present and match.` 확인. 고정 후보의 HOLD89 표시 유지하되 전체 대사 승인 레코드와 파일럿 승인 레코드 통과. Chapter3 72/72 SHA 일치, 기존162 경로 격리, Chapter4 4/234 로컬 검증, 기존 포함238 KEEP.
+- 사용자 로그 PT 2026-12-07 shared attempts 4/40, pending230, PROJECT_1~4 각각9 로컬 잔여, LOCAL MAX36/230. 실제 제공자 무료 잔량/과금 차단/외부 사용은 별도 사용자 확인 필요. 36개 성공 시 Chapter4 40/234, 잔여194 예상. 아직 이번 배치 신규 생성 및 청취 승인0. check/승인 API POST0.
+- run → 실제 확인한 그룹별 잔량 → RUN_CH4_BATCH. 분할 재개/기존 성공본 skip/429 즉시 STOP/자동 재시도 및 오류 후 키 전환 금지. PT 날짜 변화 시 기존 승인 조건 재확인. Runtime ID 미확정, 기존162/590 중복 감사 미완, STAGING ONLY. Unity/main 변경0.
+
+
 ## 2026-12-08 Chapter4 234행 최종 대사 승인 확인 — 잔여230 본 제작 허용(조건부)
 
 - 대표 최신 지시 및 [기획 승인 커밋 8200f1ba](https://github.com/HappyPaul812/Project-Limitless/commit/8200f1badd20b4c7dd4e66b59f9ac1f6348ea83a)의 PLANNING_LATEST 직접 확인. 기획이 고정 manifest 234행 전부(기존 DESIGN_APPROVED145, Main30~33 85 및 Main39-B 4 HOLD_FINAL_DIALOGUE=89)를 원문·발화문·순서·Stage ID·화자·Voice 변경 없이 USER_FINAL_DIALOGUE_APPROVED로 최종 승인. 기존 HOLD89 해제 근거 확보. 대사 승인과 실제 음성 청취 승인은 구분.
