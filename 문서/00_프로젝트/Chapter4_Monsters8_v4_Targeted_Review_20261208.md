@@ -1,0 +1,9 @@
+# Chapter4 몬스터8종 v4 표적 보완 — 2026-12-08
+**PARTIAL / ARCHIVE_PROVENANCE_PASS / BOSS_GEOMETRY_PASS / GAME_ART_HOLD / UNITY_NOT_APPLIED**
+
+- 기획 [476fc729](https://github.com/HappyPaul812/Project-Limitless/commit/476fc72963f2c81ef642eccc1c4a23becad4cc69) 및 Codex a3c125f3 [Issue #135 검수 원문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7509603194) 직접 확인. SHA 원격 422(로컬 미푸시).
+- v3 ZIP 실물 SHA256 f64aaf93038a68fabf5bd5c4ac03b406f6eb64e6295f82b307f32c1370ee799c, CRC 통과. 기본 프레임159 및 전리품8, Reference 원본 전체 바이트 유지. Source 8장 v3 바이트 유지, v1 대비는 Codex 픽셀 KEEP 판정으로 정정.
+- Spider: 10/29 재분류 보관 ZIP 실제 SHA256 4cb287994e069bd2f99b0fcff7517500fd504ce6b9ba13d16b0258f3bca68234, 최초 제작 ZIP 실제 SHA256 779da207c79be9193e5d23f88901b6b9f863b4ebbc53b30e82eb1c7392a12439. 서로 다른 ZIP 실물 확보, 각각의 Spider v3 PNG 및 v3 Reference SHA256 d7ad4062eea84d6520e672b46630a26cfa92f54e55d587d1da936ac33bc50fc4 바이트 일치. [재분류 기록](https://github.com/HappyPaul812/Project-Limitless/blob/docs/art-renewal/문서/00_프로젝트/Renewal_20261029_OrganicForestSpider_Ch12_MechanicSpiderCh4_Reclassification.md)은 CH4_MECHANIC_ARCHIVE_ONLY 명시, 공식 미술 승인 없음. 별도 승인 요청. 기존 팔레트 파생에서 국소 다리/머리 워프 및 발광 보정 후보 20 PNG(Idle/South/Charge/Web_Cast/Electric_Web_Cast 각4) + GIF5, 복부 문양 유지. 실제 관절 보행·거미줄 발사·방향·접촉 미완. 기존 v1 뇌철거미는 변경하지 않음.
+- 마도기신: 기존 Idle 원본 4포즈의 알파/실루엣 그대로 국소 과부하 발광4/핵 발광4 보정. 높이 276/278/270/269px 동일, 8 PNG 및 GIF2 10FPS. v3 직립형 후보 교체. 실제 핵 판금 개방 및 전용 관절 동작은 HOLD. 기본 프레임 보존.
+- 전 몬스터 개별 PASS/HOLD 표, 실제 128/64/40px 비교판, 변경 원장, 두 ZIP 출처/멤버 해시, 알파/높이 및 후보 QA 포함. 북/동/서 이동, 공격별 독립 모션, 실제 접지/게임 배율, 펫 습격 질주/접촉/퇴장 미검증. 펫 별도 원화0. 기존 Spider 전투 우향 10FPS/256PPU/0.7 기록 참고, 현행 필드 방향 코드 직접 확인 불가.
+- ZIP LIMITLESS_Chapter4_Monsters8_v4_TARGETED_REVIEW_20261208.zip 72,750,384 bytes SHA256 4023c6514eaf21c4843f6284d97f90916a1821b5a87d1a79b784ad2ca49783e6, CRC284/284, Manifest282/282, SHA256SUMS283/283. 대화 납품; GitHub 바이너리 등록하지 않음. 전체 게임용 PASS 아님. 기존 제품/Unity/main/Save 변경0.
