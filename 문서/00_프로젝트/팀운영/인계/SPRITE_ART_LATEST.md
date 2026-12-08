@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-08 / Chapter4 스킬30 최종 표적 보완
+
+- Codex a6257f39: 관통8프레임 좌우 최소2px alpha0, +X 유지. 도발III 강제 불가 보스 기믹·광역 예외 복원. 스킬30/VFX5 원본 바이트 동일35/35. [상세 보고](../../Chapter4_Skills30_FinalTargeted_20261208.md). ZIP LIMITLESS_Chapter4_Skills30_FINAL_TARGETED_REVIEW_20261208.zip SHA256 8ef7b264e7d13974c511465a6c61f4a44d85cfdf4f1c65e17c9c613bfea1b345 CRC68 SHA67. 실제 엔진 미검증, 제품/main/Unity/Save 변경0. 최종 검수 대기.
+
 ## 2026-12-08 / Chapter4 승인 스킬30 아이콘 납품 및 신규 VFX 검수 후보
 
 - 기획57ef57f4/Codex cdfb1087 직접 확인. 잘못된 5개 시안 폐기. 기세는 투사 자원, 화염 베기 미채택. 강화25/신규5 정본 30종, 기존 승인 15 PNG byte KEEP Git blob 일치, Ch3 전용 원화 미발견10+Ch4 신규5 제작. 30/30 128 RGBA, 실제 128/50/40/30 비교판. 신규5 VFX 96px/12f/20FPS/96PPU 후보 및 관통32px/8f/20FPS/32PPU 후보. 기존 VFX 참조/30종 계획, 런타임 및 규격 최종 승인 미검증. [보고](../../Chapter4_Skills30_Review_20261208.md). ZIP LIMITLESS_Chapter4_Skills30_COMPLETE_REVIEW_20261208.zip, SHA256 1d4cfaa25128806b169524b468e18bd60136fa4f99618c42520fa2b09bfc1dd5 CRC56 SHA55 PNG48. 미술/Codex 검수 대기. 제품/main/Unity/Save 변경0.
