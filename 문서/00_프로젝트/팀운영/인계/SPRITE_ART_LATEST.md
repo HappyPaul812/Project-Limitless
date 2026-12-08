@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-08 / Chapter4 기갑토끼 v2 표적 검수 — PARTIAL
+
+- 기획204b13d2/Codex35c55704 Issue #135 댓글7511944471 확인. 기존 기본19 및 공격 후보16, 이전 바이너리/전리품8 보존, 다른7 교체0. 신규 후보46 PNG, GIF9(북·동·서 각6 독립 원화 포함). 기존 뒷발 타격 유지, 방향전환 연결은 참조 시안, 앞발 타격 대안 별도. 그림자 잔상/체형·색감/비대칭 장갑/접지/실제 게임 배율/공격 이벤트 HOLD. [상세 보고](../../Chapter4_ArmoredRabbit_v2_Targeted_Review_20261208.md) c7d00e96. ZIP SHA256 325cf9a7be57ad4084c57cc92a50e7d4bd82003eff9d8312326cdaed8076a663 CRC156 Manifest154 SHA155. Unity/main/Save 변경0.
+
 ## 2026-12-08 / Chapter4 기갑토끼 개별 모션 — PARTIAL
 
 - 기획9848ec17/Codex af4186ba Issue #135 댓글7511366028 확인. 기존 원화1/기본19/GIF6/전리품8 byte KEEP, 나머지7 변경0. 신규 생성 개별 자세16(발차기/충전/전격도약/습격 각4), 동서 재사용8, GIF6 10FPS. 북향0, 발차기 회전 연결/관절 비례 및 색감/독립 보행/접지/실제 게임 배율 HOLD. [상세 보고](../../Chapter4_ArmoredRabbit_Final_Review_20261208.md) 0483ce77. ZIP SHA256 fd4e5cf84c528d92db8931594b27ff98f83b305e41a05f655b55e8acd8b2e774 CRC76 Manifest74 SHA75. Unity/main/Save 변경0. 전체 완성 아님.
