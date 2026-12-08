@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Side2
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: side_ch4_canal_keeper
+  displayName: "물이 흐르지 않는 수로"
+  description: "물이 흐르지 않는 수로"
+  questType: 1
+  objectives:
+  - objectiveId: ch4_canal_a
+    description: "서안 설비 첫 번째 조사"
+    objectiveType: 3
+    targetId: ch4_canal_a
+    requiredCount: 1
+  - objectiveId: ch4_canal_b
+    description: "서안 설비 두 번째 조사"
+    objectiveType: 3
+    targetId: ch4_canal_b
+    requiredCount: 1
+  - objectiveId: ch4_canal_c
+    description: "서안 설비 세 번째 조사"
+    objectiveType: 3
+    targetId: ch4_canal_c
+    requiredCount: 1
+  reward:
+    Experience: 300
+    Currency: 70
+    Items: []
+  prerequisiteQuestIds: []
+  nextMainQuestId:
+  startNpcId: ch4_canal_keeper
+  turnInNpcId: ch4_canal_keeper
+  acceptanceDialogue: "수로에 마력을 공급하는 설비가 제대로 작동하지 않습니다. 어디가 고장 났는지 알아야 수리할 텐데…… 세 곳만 확인해 주시겠어요?"
+  insufficientDialogue: "설비 세 곳의 상태를 모두 알아야 수리를 시작할 수 있습니다."
+  completionDialogue: "여기서 문제가 생겼군요! 나머지는 제가 수리하겠습니다. 정말 큰 도움이 됐습니다."

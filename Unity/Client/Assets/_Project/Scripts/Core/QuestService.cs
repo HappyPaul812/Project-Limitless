@@ -296,11 +296,11 @@ namespace ProjectLimitless.Core
             return completed.Contains(questId);
         }
 
-        private static void Complete(QuestRuntimeState state)
+        private static bool Complete(QuestRuntimeState state, bool publish = true)
         {
             // 보상을 먼저 원자적으로 지급해야 인벤토리 부족 시 완료 기록만 남는 손실을 피할 수 있습니다.
             int previousLevel = GameSessionData.Level;
-            if (!state.Definition.Reward.TryApply()) return;
+            if (!state.Definition.Reward.TryApply()) return false;
             if (GameSessionData.Level > previousLevel)
             {
                 CharacterGrowthStats growth = CharacterGrowthCalculator.Calculate(GameSessionData.SelectedJobId, GameSessionData.Level);
@@ -320,8 +320,62 @@ namespace ProjectLimitless.Core
             if (state.Definition.QuestId == "main_15_burning_traces")
                 CompanionRosterService.UnlockSerin();
             if (trackedQuestId == state.Definition.QuestId) trackedQuestId = string.Empty;
-            if (GameSaveService.CurrentSlotIndex > 0) GameSaveService.SaveCurrentSession();
-            Changed?.Invoke();
+            if (publish)
+            {
+                if (GameSaveService.CurrentSlotIndex > 0) GameSaveService.SaveCurrentSession();
+                Changed?.Invoke();
+            }
+            return true;
+        }
+
+        /// <summary>Chapter4의 의뢰 수락·조사·보고를 한 슬롯 저장으로 확정합니다. 기록에 실패하면 목표와 보상을 함께 복구합니다.</summary>
+        public static bool TryCommitChapter4Action(string questId, QuestObjectiveType type, string targetId)
+        {
+            if (string.IsNullOrEmpty(questId) || (!questId.StartsWith("side_ch4_", StringComparison.Ordinal)
+                    && !questId.EndsWith("_chapter4", StringComparison.Ordinal))
+                || !QuestCatalog.TryGet(questId, out var definition)
+                || (definition.QuestType == QuestType.Main && type != QuestObjectiveType.GenericSignal)
+                || delivering || GameSaveService.CurrentSlotIndex <= 0) return false;
+
+            var before = ExportSaveData();
+            var state = GetState(questId);
+            bool report = false;
+            if (state == QuestState.Available && definition.QuestType == QuestType.Side && type == QuestObjectiveType.TalkToNpc && targetId == definition.StartNpcId)
+            {
+                active.Add(questId, new QuestRuntimeState(definition));
+                if (string.IsNullOrEmpty(trackedQuestId)) trackedQuestId = questId;
+            }
+            else if (state == QuestState.Active)
+            {
+                var progress = active[questId];
+                report = progress.CurrentObjective == null && type == QuestObjectiveType.TalkToNpc
+                    && targetId == definition.TurnInNpcId;
+                if (!report && !progress.Notify(type, targetId)) return false;
+            }
+            else return false;
+
+            int currency = EconomyService.GetCurrency();
+            int level = GameSessionData.Level;
+            int experience = GameSessionData.CurrentExperience;
+            var resources = report ? PartyResourceService.ExportSaveData() : null;
+            delivering = true;
+            try
+            {
+                if ((!report || Complete(active[questId], publish: false)) && GameSaveService.SaveCurrentSession())
+                {
+                    Changed?.Invoke();
+                    return true;
+                }
+                if (report)
+                {
+                    EconomyService.Import(currency);
+                    GameSessionData.ConfigureProgress(level, experience);
+                    PartyResourceService.ImportSaveData(resources);
+                }
+                ImportSaveData(before);
+                return false;
+            }
+            finally { delivering = false; }
         }
 
         public static QuestProgressSaveData ExportSaveData()

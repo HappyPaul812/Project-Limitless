@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Main35
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: main_35_chapter4
+  displayName: "사랑이라는 이름의 울타리"
+  description: "사랑이라는 이름의 울타리"
+  questType: 0
+  objectives:
+  - objectiveId: ch4_mother_conflict
+    description: "어머니와 대화"
+    objectiveType: 0
+    targetId: ch4_mother_conflict
+    requiredCount: 1
+  - objectiveId: ch4_haren_garden
+    description: "북서 정원에서 하렌과 상담"
+    objectiveType: 0
+    targetId: ch4_haren_garden
+    requiredCount: 1
+  - objectiveId: ch4_mother_reconcile
+    description: "어머니와 다시 대화"
+    objectiveType: 0
+    targetId: ch4_mother_reconcile
+    requiredCount: 1
+  - objectiveId: ch4_miel_tea
+    description: "남동 찻자리에서 미엘과 대화"
+    objectiveType: 0
+    targetId: ch4_miel_tea
+    requiredCount: 1
+  reward:
+    Experience: 550
+    Currency: 60
+    Items: []
+  prerequisiteQuestIds:
+  - main_34_chapter4
+  nextMainQuestId:
+  startNpcId:
+  turnInNpcId:
+  acceptanceDialogue:
+  insufficientDialogue:
+  completionDialogue:

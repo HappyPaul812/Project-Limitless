@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Main33
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: main_33_chapter4
+  displayName: "오래된 문양"
+  description: "오래된 문양"
+  questType: 0
+  objectives:
+  - objectiveId: ch4_hearth_tablet
+    description: "화로와 석판 조사"
+    objectiveType: 3
+    targetId: ch4_hearth_tablet
+    requiredCount: 1
+  - objectiveId: ch4_tablet_vibration
+    description: "마력 진동 조사"
+    objectiveType: 3
+    targetId: ch4_tablet_vibration
+    requiredCount: 1
+  - objectiveId: ch4_visor_repaired
+    description: "바이저 수리 확인"
+    objectiveType: 0
+    targetId: ch4_visor_repaired
+    requiredCount: 1
+  - objectiveId: ch4_lamp_circuit
+    description: "등불 회로 연결"
+    objectiveType: 4
+    targetId: ch4_lamp_circuit
+    requiredCount: 1
+  - objectiveId: ch4_headphone_consent
+    description: "헤드폰 관련 대화 확인"
+    objectiveType: 0
+    targetId: ch4_headphone_consent
+    requiredCount: 1
+  - objectiveId: ch4_industrial_request
+    description: "산업지대 의뢰 받기"
+    objectiveType: 0
+    targetId: ch4_industrial_request
+    requiredCount: 1
+  reward:
+    Experience: 650
+    Currency: 80
+    Items: []
+  prerequisiteQuestIds:
+  - main_32_chapter4
+  nextMainQuestId:
+  startNpcId:
+  turnInNpcId:
+  acceptanceDialogue:
+  insufficientDialogue:
+  completionDialogue:

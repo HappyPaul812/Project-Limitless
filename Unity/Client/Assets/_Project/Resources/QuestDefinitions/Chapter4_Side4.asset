@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Side4
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: side_ch4_maintenance_lead
+  displayName: "돌아오지 않는 정비병"
+  description: "돌아오지 않는 정비병"
+  questType: 1
+  objectives:
+  - objectiveId: ch4_isolated_worker
+    description: "고립 정비병 찾기"
+    objectiveType: 0
+    targetId: ch4_isolated_worker
+    requiredCount: 1
+  - objectiveId: ch4_watcher_soldier
+    description: "마력감시기와 태엽전투병 격파"
+    objectiveType: 2
+    targetId: ch4_watcher_soldier
+    requiredCount: 1
+  reward:
+    Experience: 350
+    Currency: 80
+    Items: []
+  prerequisiteQuestIds:
+  - main_35_chapter4
+  nextMainQuestId:
+  startNpcId: ch4_maintenance_lead
+  turnInNpcId: ch4_maintenance_lead
+  acceptanceDialogue: "설비를 점검하러 간 정비병 한 명이 아직 돌아오지 않았습니다. 무사한지 확인해 주십시오."
+  insufficientDialogue:
+  completionDialogue: "무사히 돌아왔군! 정말 감사합니다. 설비야 다시 고치면 되지만, 사람은 그럴 수 없으니까요."
