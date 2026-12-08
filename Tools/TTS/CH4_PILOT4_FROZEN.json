@@ -1,0 +1,51 @@
+{
+  "schema": "LIMITLESS_CH4_PILOT4_V1",
+  "candidate_blob": "01b5924949619fc2b66eab17baf3984969615290",
+  "model": "gemini-3.8-flash-tts",
+  "rows": [
+    {
+      "candidate_id": "main34_eldion_002",
+      "stage_id": "ch4stage_main34_eldion_002",
+      "chapter": "Main34",
+      "speaker_id": "candidate_eldion",
+      "voice": "Sadaltager",
+      "spoken_text": "그래. 수리하는 사람들만 아주 바빠졌어.",
+      "dialogue_status": "DESIGN_APPROVED",
+      "pilot": true,
+      "runtime_id": null
+    },
+    {
+      "candidate_id": "main35_paul_mother_003",
+      "stage_id": "ch4stage_main35_paul_mother_003",
+      "chapter": "Main35",
+      "speaker_id": "candidate_paul_mother",
+      "voice": "Gacrux",
+      "spoken_text": "그리고 밥 먹고 바로 눕지 말고, 찬물도 너무 많이 마시지 말고. 돈은 좀 아껴 쓰고 다니는 거니?",
+      "dialogue_status": "DESIGN_APPROVED",
+      "pilot": true,
+      "runtime_id": null
+    },
+    {
+      "candidate_id": "main35_paul_mother_006",
+      "stage_id": "ch4stage_main35_paul_mother_006",
+      "chapter": "Main35",
+      "speaker_id": "candidate_paul_mother",
+      "voice": "Gacrux",
+      "spoken_text": "……엄마는 네가 다치지 않았으면 좋겠다.",
+      "dialogue_status": "DESIGN_APPROVED",
+      "pilot": true,
+      "runtime_id": null
+    },
+    {
+      "candidate_id": "main36_eldion_005",
+      "stage_id": "ch4stage_main36_eldion_005",
+      "chapter": "Main36",
+      "speaker_id": "candidate_eldion",
+      "voice": "Sadaltager",
+      "spoken_text": "다만 조심하거라. 그곳의 경비 기계들까지 오작동하고 있다면 상당히 위험할 거야.",
+      "dialogue_status": "DESIGN_APPROVED",
+      "pilot": true,
+      "runtime_id": null
+    }
+  ]
+}
