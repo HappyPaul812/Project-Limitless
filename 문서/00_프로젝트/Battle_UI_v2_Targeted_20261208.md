@@ -1,0 +1,9 @@
+# 2026-12-08 전투 UI v2 표적 보완
+
+대표 발주. Codex 83ee5630은 원격 미푸시로 커밋 직접 조회 실패. 동일 보고 전문 [Issue #135](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7506763696) 확인. [기획 정정 0233859f](https://github.com/HappyPaul812/Project-Limitless/commit/0233859f), docs/planning의 Chapter4_펫3종_마도기신_전기상태_상세기획_20261202.md 승인 문구 대조.
+
+- 사수 주인공/세린 각각 늑대 장착, 같은 종 2개 인스턴스 전장에 동시 표시 및 소유자 이름. 원본 Wolf_sheet.png 3072×384의 frame 0/4(512×384, 검수용 크롭·비율 유지 축소), 기존 공식 원화 재사용. 카드에는 소유 매핑만 표시, 독립 HP/MP·턴·파티/스킬 슬롯·타깃·충돌·AI 신규 추가 금지. 기존 습격 연출/소유자별 처리 보호. Run 포즈의 정적 표시 제안이며 실제 상시 표시/모션은 미구현·미검증.
+- Chapter4 Main38 신규 동력 차단(승인/미구현) 6상태×2: 불가능(예고 없음), 가능(과부하 예고·실제 행동 가능 아군), 완료(다음 단락 방출 취소 예정), 방출 불발 이후 핵 노출 2회, 노출 1회, 적 행동 중 불가. 예고 대상/단계/제어판 상태 문자 및 기호, 5번째 명령 위치 제안, 행동1·MP/소모품 비용 없음·예고당1회, 노출 다음 유효 직접 공격 2회 +25%, DoT/0 제외, 종료 및 중복 소비 방지. HP2200/1100 페이즈 기준 유지, 수치는 검수용 표본. 도망 제한·Main28 화로 별도 보호. 마도기신·Chapter4 전장 배경 미확보: 중립색 연결 자리, 실제 아트 제작0. 실제 입력/기믹/데이터 변경 없음.
+- v1 ZIP 4fd9329f7160a21a61615cfdcb692ec60ee7173ea90f50b2647d121e06a58538 직접 검증. Protected_v1/ 119개 바이트 일치, 기존 Git 원본70 blob SHA1/SHA256 재계산 일치, 43 Review 및 Main28 화로 원본 유지. 신규 표적 시안/비교22 PNG와 투명 오버레이2. 16:9/16:10 기존 dual 대상 마스크 외 픽셀 동일 및 원본 불변 테스트 PASS. Codex 공식 원화 재합성판 Official_Art_Battle_16x9/16x10 로컬 실물 미확보, 절대 덮어쓰기 금지. 최신 로컬 dual 레이아웃/원화 충돌 육안 확인 후 선택적으로 별도 파일에 오버레이 적용하는 도구 포함(이전 v1으로만 실행 검증). 실제 최신 조립판 유지 독립 검증 HOLD.
+- 대화 납품 LIMITLESS_Battle_UI_v2_TARGETED_CONCEPT_REVIEW_20261208.zip 34813890 bytes SHA256 42284cf4dd5d98ccef745a3d3ee2a1892fcaeffd4f78d64ffab950a70e5ff20a. CRC149/Manifest147/SHA256SUMS148/PNG137 검증 통과. 원격 바이너리 업로드 아님.
+- TARGETED_CONCEPT_QA_PASS / CODEX_OFFICIAL_COMPOSITE_LOCAL_ONLY / USER_CONCEPT_REVIEW_PENDING / NOT_UNITY_APPLIED. 기존 PASS 전체 재제작0, Unity/main/제품/기획/Save/UserData/Discord/#85 HOLD 변경0. 다음 Codex 최신 공식 원화 재합성 유지 및 펫/기믹 표적 정적 검수, 대표 승인 이후 독립 부품 및 실제 연결 별도.
