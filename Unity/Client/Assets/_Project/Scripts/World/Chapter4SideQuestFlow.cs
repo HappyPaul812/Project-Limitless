@@ -42,6 +42,7 @@ namespace ProjectLimitless.World
                 if (root.name == "연결 예정 위치") { markers = root.transform; break; }
             if (markers == null) return;
             RegisterEncounterAnchors(scene.name, markers);
+            BindAdditionalSideSites(scene.name, markers);
             if (scene.name == "World_Chapter4_Workshop")
                 Add(markers, "trainer", "main_33_chapter4", "ch4_lamp_circuit", QuestObjectiveType.GenericSignal);
             if (scene.name == "World_Chapter4_F3")
@@ -94,6 +95,35 @@ namespace ProjectLimitless.World
             }
         }
 
+        private static void BindAdditionalSideSites(string scene, Transform markers)
+        {
+            switch (scene)
+            {
+                case "World_Chapter4_F1":
+                    Add(markers, "서브 · 관리인 수락 및 보고", "side_ch4_lamp_keeper", "ch4_lamp_keeper", QuestObjectiveType.TalkToNpc);
+                    Add(markers, "서브 · 가로등 조사 A", "side_ch4_lamp_keeper", "ch4_side_lamp_a", QuestObjectiveType.Interact);
+                    Add(markers, "서브 · 가로등 조사 B", "side_ch4_lamp_keeper", "ch4_side_lamp_b", QuestObjectiveType.Interact);
+                    break;
+                case "World_Chapter4_F3":
+                    Add(markers, "공방 견습공", "side_ch4_apprentice", "ch4_apprentice", QuestObjectiveType.TalkToNpc);
+                    Add(markers, "sub_chest", "side_ch4_apprentice", "ch4_fixed_parts_chest", QuestObjectiveType.Interact);
+                    Add(markers, "정비 책임자", "side_ch4_maintenance_lead", "ch4_maintenance_lead", QuestObjectiveType.TalkToNpc);
+                    break;
+                case "World_Chapter4_B1":
+                    Add(markers, "worker", "side_ch4_maintenance_lead", "ch4_isolated_worker", QuestObjectiveType.TalkToNpc);
+                    break;
+                case "World_Chapter4_Lumiterra":
+                    Add(markers, "도시 주민", "side_ch4_city_resident", "ch4_city_resident", QuestObjectiveType.TalkToNpc);
+                    Add(markers, "분수", "side_ch4_city_resident", "ch4_city_fountain", QuestObjectiveType.Interact);
+                    // 승인 배치에서 공방에 가장 가까운 가로등의 남쪽 통행 지점을 사용합니다.
+                    var lamp = new GameObject("공방 외곽 가로등 조사");
+                    lamp.transform.SetParent(markers, false);
+                    lamp.transform.position = new Vector2(5.375f, 5.25f);
+                    Add(markers, lamp.name, "side_ch4_city_resident", "ch4_city_workshop_lamp", QuestObjectiveType.Interact);
+                    break;
+            }
+        }
+
         private static void Add(Transform markers, string markerName, string questId, string target, QuestObjectiveType type)
         {
             var marker = markers.Find(markerName);
@@ -123,7 +153,9 @@ namespace ProjectLimitless.World
             }
             if (!QuestCatalog.TryGet(nearest.QuestId, out var quest)) return false;
             var state = QuestService.GetState(nearest.QuestId);
-            if (nearest.Type == QuestObjectiveType.TalkToNpc)
+            if (state == QuestState.Locked) return false;
+            if (nearest.Type == QuestObjectiveType.TalkToNpc &&
+                (nearest.Target == quest.StartNpcId || nearest.Target == quest.TurnInNpcId))
             {
                 Talk(nearest, quest, state);
                 return true;
@@ -135,7 +167,6 @@ namespace ProjectLimitless.World
             }
             if (nearest.Type == QuestObjectiveType.GenericSignal)
             {
-                var objective = QuestService.GetTrackedQuest();
                 bool isCurrent = false;
                 foreach (var active in QuestService.ActiveSideQuests)
                     if (active.Definition.QuestId == Auxiliary && active.CurrentObjective?.TargetId == CircuitTarget)
@@ -145,7 +176,7 @@ namespace ProjectLimitless.World
                 return true;
             }
             bool saved = QuestService.TryCommitChapter4Action(nearest.QuestId, nearest.Type, nearest.Target);
-            DialoguePresenter.Instance.Show(quest.DisplayName, saved ? "설비 상태를 기록했습니다." : "현재 조사 목표를 확인하세요.");
+            DialoguePresenter.Instance.Show(quest.DisplayName, saved ? "목표를 기록했습니다." : "현재 조사 목표를 확인하세요.");
             return true;
         }
 
@@ -213,7 +244,15 @@ namespace ProjectLimitless.World
         private static void Talk(Site site, QuestDefinition quest, QuestState state)
         {
             var dialogue = DialoguePresenter.Instance;
-            string speaker = site.QuestId == Canal ? "수로 관리인" : "현장 안내 장치";
+            string speaker = site.QuestId switch
+            {
+                Canal => "수로 관리인",
+                Auxiliary => "현장 안내 장치",
+                "side_ch4_lamp_keeper" => "가로등 관리인",
+                "side_ch4_apprentice" => "공방 견습공",
+                "side_ch4_maintenance_lead" => "정비 책임자",
+                _ => "도시 주민"
+            };
             if (state == QuestState.Available)
             {
                 dialogue.ShowConfirmation(speaker, quest.AcceptanceDialogue, "수락", "나중에", () =>
@@ -236,7 +275,8 @@ namespace ProjectLimitless.World
                     ready = true;
             bool completed = ready && QuestService.TryCommitChapter4Action(site.QuestId, site.Type, site.Target);
             dialogue.Show(speaker, completed ? quest.CompletionDialogue :
-                ready ? "완료를 저장하지 못했습니다. 다시 시도해 주세요." : quest.InsufficientDialogue);
+                ready ? "완료를 저장하지 못했습니다. 다시 시도해 주세요." :
+                string.IsNullOrWhiteSpace(quest.InsufficientDialogue) ? "현재 의뢰 목표를 확인하세요." : quest.InsufficientDialogue);
         }
 
         // 메인 A/B나 보스 제어판에 손대지 않고 보조 회로의 성공만 독립 목표에 기록합니다.

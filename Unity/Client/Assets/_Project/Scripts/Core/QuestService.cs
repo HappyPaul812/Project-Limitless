@@ -181,7 +181,21 @@ namespace ProjectLimitless.Core
 
         public static void NotifyNpcTalked(string npcId) => Notify(QuestObjectiveType.TalkToNpc, npcId);
         public static void NotifyLocationReached(string locationId) => Notify(QuestObjectiveType.ReachLocation, locationId);
-        public static void NotifyEncounterWon(string encounterId) => Notify(QuestObjectiveType.DefeatEncounter, encounterId);
+        public static void NotifyEncounterWon(string encounterId)
+        {
+            if (encounterId == null || !encounterId.StartsWith("ch4_", StringComparison.Ordinal))
+            {
+                Notify(QuestObjectiveType.DefeatEncounter, encounterId);
+                return;
+            }
+
+            // 새 지정 조우는 승리 콜백이 현재 목표와 일치할 때만 저장합니다.
+            // 이미 지나간 목표의 콜백은 재진입·중복 전투 결과를 진행에 반영하지 않습니다.
+            foreach (var state in active.Values.ToArray())
+                if (state.CurrentObjective?.TargetId == encounterId &&
+                    state.CurrentObjective.ObjectiveType == QuestObjectiveType.DefeatEncounter)
+                    TryCommitChapter4Action(state.Definition.QuestId, QuestObjectiveType.DefeatEncounter, encounterId);
+        }
         public static void NotifyInteraction(string interactionId) => Notify(QuestObjectiveType.Interact, interactionId);
         public static void NotifySignal(string signalId) => Notify(QuestObjectiveType.GenericSignal, signalId);
 
@@ -334,7 +348,7 @@ namespace ProjectLimitless.Core
             if (string.IsNullOrEmpty(questId) || (!questId.StartsWith("side_ch4_", StringComparison.Ordinal)
                     && !questId.EndsWith("_chapter4", StringComparison.Ordinal))
                 || !QuestCatalog.TryGet(questId, out var definition)
-                || (definition.QuestType == QuestType.Main && type != QuestObjectiveType.GenericSignal)
+                || (definition.QuestType == QuestType.Main && type != QuestObjectiveType.GenericSignal && type != QuestObjectiveType.DefeatEncounter)
                 || delivering || GameSaveService.CurrentSlotIndex <= 0) return false;
 
             var before = ExportSaveData();
