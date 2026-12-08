@@ -1,5 +1,14 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-08 Chapter4 파일럿4 전량 제작·사용자 청취 승인 — 신규 캐스팅 확정
+
+- 사용자 사전 검사 로그: Chapter3 72/72 SHA matched, 기존162 경로 격리, 공유 ledger list4/dict4 totals matched, PT 2026-12-07 attempts 0/40, 로컬 그룹별 잔여10. 최초 승인문구를 무료 잔량 입력란에 넣어 SAFE STOP, 해당 시도 POST 없음.
+- 이후 사용자 종료 로그 `[DONE] 4/4 selected STAGING ONLY; 0 pending. Listen to new WAVs. No Unity.` 및 직접 청취 승인 "다 들어봤어. 좋아 4/40개네". 엘디온 Sadaltager 2/2, 폴 어머니 Gacrux 2/2 USER_LISTEN_APPROVED. 두 신규 Voice 캐스팅 유지, 동일 Stage ID/원문/Voice/경로 재사용, 신규4 재합성/덮어쓰기 금지. Chapter4 4/234, 잔여230, 기존234+신규4=238 KEEP.
+- 사용자 보고 사용량4/40, 예상 로컬 잔여36(추가 사용 없음 전제). 실제 완료 후 원장 및 제공자 프로젝트별 무료 잔량 독립 검증 없음. 추가 API 호출 금지 조건 유지.
+- 로컬 `python .\Chapter4_STAGING_ONLY.py approve-pilot` 및 `APPROVE_CH4_PILOT4` 실행 안내. 실제 4개 WAV/sidecar SHA 승인 기록 생성 여부 및 값은 사용자 결과 제출 전 미확인. 파일럿 청취 승인과 로컬 승인 레코드 생성은 구분.
+- Main30~33 및 Main39-B 총89행 최종 대사 검토 HOLD 유지(정본 84b65f1f 기준). 전체234 본 제작은 정확한 대사 최종 승인 및 파일럿 해시 승인 레코드 확인 전 금지. Runtime ID 미확정, STAGING ONLY, Unity 적용 금지. 기존162/590 중복 감사 미완. 이번 기록 작업 API0, Unity/main 변경0.
+
+
 ## 2026-12-08 Chapter4 주요 인물 7명 후보234 / 파일럿4 제작 준비
 
 - 최신 기획 인계 `84b65f1fea26e35a3ea5ebf91dbf1df68f74b4d9` 및 Main30~39 상세대본 5개 직접 대조. 234 발화 후보: 폴84 Achird/미엘27 Sulafat/세린27 Erinome/태온16 Algieba/하렌23 Alnilam/엘디온39 Sadaltager/폴 어머니18 Gacrux. Main별 13/16/20/36/12/38/28/22/13/36. 순수 침묵3, 일반 NPC/플레이어/시스템 및 서브 무음 제외, 미소 등 지문 비발화. 동일 화자+본문 후보 내 중복0, 이전 Chapter3 72행과의 정확 일치 중복0, 기존162/기타590 중복 감사 미완.
