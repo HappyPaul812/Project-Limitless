@@ -1,5 +1,13 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-08 Chapter4 234행 최종 대사 승인 확인 — 잔여230 본 제작 허용(조건부)
+
+- 대표 최신 지시 및 [기획 승인 커밋 8200f1ba](https://github.com/HappyPaul812/Project-Limitless/commit/8200f1badd20b4c7dd4e66b59f9ac1f6348ea83a)의 PLANNING_LATEST 직접 확인. 기획이 고정 manifest 234행 전부(기존 DESIGN_APPROVED145, Main30~33 85 및 Main39-B 4 HOLD_FINAL_DIALOGUE=89)를 원문·발화문·순서·Stage ID·화자·Voice 변경 없이 USER_FINAL_DIALOGUE_APPROVED로 최종 승인. 기존 HOLD89 해제 근거 확보. 대사 승인과 실제 음성 청취 승인은 구분.
+- 기존 고정 JSON Tools/TTS/CHAPTER4_CANDIDATE234_20261208.json의 Git blob 01b5924949619fc2b66eab17baf3984969615290 및 234행 직접 확인. 바이트/상태 필드/Voice/모델 변경0. 승인 상태는 별도 본 인계 및 로컬 승인 레코드에 기록한다. 파일럿4 청취 및 SHA-bound 승인 보고 유지, 재합성/덮어쓰기 금지. 현재 Chapter4 제작·청취4/234, 잔여230, 기존234+4=238 KEEP. 기존162/기타590 중복 감사 미완, Runtime ID 미확정.
+- 사용자 PC에 고정 JSON 원본(Download raw file, 줄바꿈/인코딩 변환 금지)을 F:\Downloads\Voice에 저장. 이전 납품 Chapter4_STAGING_ONLY.py 원본 그대로 사용. 실제 ZIP 내부 소스/README 재확인: `approve-dialogue` → 승인 SHA 8200f1badd20b4c7dd4e66b59f9ac1f6348ea83a → `APPROVE_CH4_EXACT_234` → `check-full`에서 FULL GATES 일치 → `run` → 실제 확인된 4프로젝트 무료 잔여 정수 → `RUN_CH4_BATCH`. 고정 manifest HOLD 라벨은 변경하지 않으며 승인 레코드가 본 제작 게이트의 근거. check/approve-dialogue POST0. 현재 로컬 전체 승인 레코드 생성 및 check-full 실행은 사용자 결과 미제출.
+- 직전 사용자 보고4/40 사용 기준 예상 로컬 잔여36회(동일 PT 날짜, 추가 사용 없음 가정), 실제 공유 원장/제공자 무료 잔량/과금차단 재확인 필요. 실제 확인된 무료 잔량과 그룹/일일 로컬 상한 내 분할 재개, 성공본 SHA 확인 후 skip. 429/오류/불명 응답 즉시 STOP, 자동 재시도/오류 후 키전환 금지. 승인 파일럿4 및 기존234 보존. Unity 적용은 사용자 청취 승인과 실제 Runtime ID 매핑 후 별도. 본 기록에서 API0, 신규 WAV0, Unity/main 변경0.
+
+
 ## 2026-12-08 Chapter4 파일럿4 로컬 SHA 승인 기록 생성 확인
 
 - 사용자 실제 종료 로그 `[PILOT APPROVED] 4/4 SHA-bound approval recorded; no API POST.` 확인. 직전 사용자 전량 청취 승인에 이어 로컬 제작기의 파일럿4 SHA-bound 승인 기록 생성 성공으로 기록. 엘디온 Sadaltager 2개, 폴 어머니 Gacrux 2개 KEEP/NO_RESYNTHESIS/NO_OVERWRITE. 개별 해시값 및 승인 레코드 실물은 미제출로 독립 검증하지 않음.
