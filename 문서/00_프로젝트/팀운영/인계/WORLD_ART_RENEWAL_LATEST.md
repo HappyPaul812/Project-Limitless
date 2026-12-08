@@ -1,3 +1,14 @@
+# 2026-12-08 / 전투 UI v2 표적 보완
+
+- [Codex 83ee5630 검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7506763696) 직접 확인(로컬 미푸시 커밋 원격 조회 불가). [상세 납품 73b51042](https://github.com/HappyPaul812/Project-Limitless/commit/73b510423ad01f18bb34e302fdd564cea8af2376). 기획 정정0233859f 및 승인 상세 정본 확인.
+- 사수 주인공/세린 동일 늑대 각각 장착, 공식 Wolf_sheet frame0/4 전장 동시 표시 및 소유자 명시. 정적 읽기 전용 표시 제안, 독립 HP/MP/턴/파티/스킬 슬롯/타깃/AI 없음. 신규 원화0.
+- Chapter4 마도기신 동력 차단 승인 신규/미구현 6상태×2 화면비. 예고 중 행동 가능 아군 행동1, 자원비용0, 예고당1, 방출 취소 완료와 방출 불발 후 노출 직접2회 +25% 구분, 잔여1 및 적 행동 중 불가. Main28 화로/기존 도망 제한 보호. 신규 보스·전장 원화 미확보 연결 자리.
+- v1 ZIP 119개 전부 바이트 보호, 기존 원본70 Git blob 및 SHA 일치. 43 기존 Review 유지, 22 신규 Review +2 alpha overlay. 이전 v1 dual 양 화면비 마스크 외 픽셀 동일 시험. Codex 최신 로컬 공식 원화 재합성판 미반입, 절대 덮어쓰기 금지. 레이아웃 육안 검수 후 별도 출력 오버레이 도구, 최신 로컬 실물 검증 HOLD.
+- 대화 ZIP LIMITLESS_Battle_UI_v2_TARGETED_CONCEPT_REVIEW_20261208.zip 34813890 bytes SHA256 42284cf4dd5d98ccef745a3d3ee2a1892fcaeffd4f78d64ffab950a70e5ff20a, CRC149/Manifest147/SHA256SUMS148/PNG137 PASS. 원격 바이너리 업로드 아님.
+- TARGETED_CONCEPT_QA_PASS / CODEX_OFFICIAL_COMPOSITE_LOCAL_ONLY / USER_CONCEPT_REVIEW_PENDING / NOT_UNITY_APPLIED. 기존 전체 재제작0, Unity/main/제품/기획/Save/UserData 변경0. 다음 Codex 표적 검수, 대표 승인 및 제품 부품 제작 별도.
+
+---
+
 # 2026-12-08 / 전투 UI 통합 리뉴얼 시안 납품
 
 - 대표 발주 및 기획4515b801, 고정 제품491df250 대조. [상세 보고 c9a1e36f](https://github.com/HappyPaul812/Project-Limitless/commit/c9a1e36f713ddb3bc06c321b364d911afe718555). 로컬37f6c5fc 직접 조회 불가.
