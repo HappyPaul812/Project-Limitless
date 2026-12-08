@@ -1,5 +1,13 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-08 Chapter4 일시 제한 후순위 재검토 v2 납품 — 명확한 단기 제한만, 실제 적용 대기
+
+- 대표 제공 실제 공용 엔진 Renewal_Auto_TTS_Failover_v2.py SHA256 1afab6af73ade778a6a458794afcf7589b1ebb87e814b69d66220cabb529f75a, 앞선 실제 진단과 일치. 333~384행 request는 ATTEMPT 선기록, 성공 WAV/sidecar, FAIL 상태 저장, 옵션으로 429 프로젝트 당일 QUARANTINE, 그 외 HOLD. 253~257행 당일 격리, 387~396행 최소 시도 그룹 선택. 기존 Chapter4 어댑터는 auto_failover_on_429=False, 실패 시 전량 중단. 기존 엔진 파일 자체 및 v1 원본 변경0.
+- v2 별도 ZIP LIMITLESS_Chapter4_TTS_Transient_Defer_v2_20261208.zip SHA256 c2d7baea827be68ec79b2a7896080975484ca001477f29934537836225ec5471, 21387 bytes. Chapter4_STAGING_ONLY_v2.py SHA256 8dbb609193d87eee21ca18cf7298092b202975634f3f63eb2f974374bda8e3ce, CH4_Transient_Request.py SHA256 e9ebf2f01ef444c009946502a0214c1904f04343cab0014c98806b90927c5aa2. 이전 고정 manifest/Voice/model/파일럿 승인/전체 대사 승인/기존 공용 엔진 정확 해시 재사용. 기존234 및 Chapter4 69개 보존, 165 미제작, 기존 신규65 청취 여부 미보고. 새 파일만 Voice에 추가. Python/ZIP 대화 납품.
+- 제공자 허용 범위 내에서만 선택 기능. 기본 엄격 모드 Enter; 동일 작업에 대한 독립 프로젝트 할당량 사용이 제공자에게 허용된 경우에만 AUTHORIZED_INDEPENDENT_CAPACITY. 429의 구조화된 QuotaFailure에서 명시적 분/초 단위 per-project quota만 일시 보류(불명/일일/과금/계정/인증/기타 오류 HOLD). Retry-After/RetryInfo 및 최소60초, 600초 초과 HOLD. 최초 작업별 프로젝트 고정, 다른 프로젝트에 이미 배정된 정상 작업만 진행; 실패한 대사를 다른 프로젝트로 이동하지 않음. 마지막에 원래 프로젝트의 제한 해제/실제 잔여 무료 및 무과금 확인 후 RETRY_CH4_SAME_PROJECT 및 정수 잔량, 같은 그룹에서 최대1회 재검토. 실패 포함 POST 40/그룹10 이하, 실제 확인 잔량 이내; 40개 성공 보장 아님. 미해결 일시 보류 시 same-day v2 재개 금지. 기존 v1 사용 중지 안내. 구 엔진이 저장한 과거 429는 세부 범위 불명, 현 잠금 유지.
+- 기존 회귀 테스트30/30, 실제 업로드 엔진과 모의 HTTP 응답 및 추가 분류/스케줄/상한 테스트17/17, compile/ZIP CRC PASS. 실제 HTTP/API 호출0, Windows 실환경 및 실제 provider permission/quota 미검증. 다음 PT 날짜 실제 무료 확인 후 기존 사고 복구기 Chapter4_QuotaHold_Recovery_20261208_v2.py check/archive, 새 v2 check-full/run. 현재 복구 미실시, 실제 신규 WAV0, Unity/main 변경0. 기존162/590 감사 및 Runtime ID 미확정 유지. Google API 약관 2(d) 제한 우회 금지 준수(https://developers.google.com/terms).
+
+
 ## 2026-12-08 대표 운영 방식 정정 — 일시 오류 프로젝트 후순위 재검토 요구 / 구현 미적용
 
 - 대표 지시: 과거 40회 정상 제작 사례가 있으므로 일괄 32회 축소 보류, 기존 로컬 그룹10/일40 상한 유지. 제작 중 오류 프로젝트를 일시 보류하고 나머지 정상 독립 프로젝트의 실제 확인 무료 잔량 내 진행, 마지막에 일시 보류 프로젝트의 제한 해제/잔량을 확인하여 재시도 가능한 경우 재검토하는 방식 요구. 영구적인 일일 quota 감소로 단정하지 않음.
