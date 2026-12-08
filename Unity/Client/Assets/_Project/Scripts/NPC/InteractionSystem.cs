@@ -104,6 +104,7 @@ namespace ProjectLimitless.NPC
             if (DialoguePresenter.Instance != null && !DialoguePresenter.Instance.CanBeginInteractionThisFrame) return;
             if (WorldModalState.IsOpen) return;
             if (Chapter4SideQuestFlow.TryInteract(transform)) return;
+            if (SharedBankPresenter.TryOpenAtLumiterra(transform)) return;
             // 현재 빛 조사 반경에서만 Main08이 입력을 받습니다. NPC 대화는 기존 반경을 사용합니다.
             if (QuestService.ActiveMainQuest?.CurrentObjective?.TargetId == MainQuest08FieldFlow.DeepZone &&
                 FindAnyObjectByType<MainQuest08Location>()?.TryInspect(transform) == true) return;

@@ -98,6 +98,12 @@ namespace ProjectLimitless.NPC
                 return;
             }
 
+            if (role == VillageNpcRoleType.Bank)
+            {
+                SharedBankPresenter.Open();
+                return;
+            }
+
             if (role != VillageNpcRoleType.Healer)
             {
                 DialoguePresenter.Instance?.Show(npcId, npc.DisplayName, npc.Dialogue);

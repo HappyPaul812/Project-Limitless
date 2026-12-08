@@ -105,6 +105,7 @@ namespace ProjectLimitless.Core
             BeastCompanionService.Reset();
             EconomyService.Reset();
             InventoryService.Reset();
+            SharedBankService.Reset();
             QuestService.Reset();
             WorldModalState.Reset();
             SelectedPlayerVisual = PlayerVisualType.Male;

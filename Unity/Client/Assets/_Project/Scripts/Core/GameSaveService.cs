@@ -35,6 +35,7 @@ namespace ProjectLimitless.Core
         public int Currency;
         // ItemDefinition Asset 자체가 아니라 읽기 쉬운 ItemId/Count 배열만 JSON에 기록합니다.
         public InventoryEntry[] Inventory;
+        public SharedBankSaveData SharedBank;
         // Version 1의 기존 저장에는 이 필드가 없으며, null은 아직 퀘스트를 시작하지 않은 상태로 복원합니다.
         public QuestProgressSaveData QuestProgress;
         // 기존 Version 1 Save에서 null이면 Main 05 이전의 미해금 상태로 안전하게 복원합니다.
@@ -177,6 +178,7 @@ namespace ProjectLimitless.Core
                 PartyResources = PartyResourceService.ExportSaveData()
                 ,Currency = balance ?? EconomyService.GetCurrency()
                 ,Inventory = InventoryService.ExportSaveData()
+                ,SharedBank = SharedBankService.ExportSaveData()
                 ,QuestProgress = QuestService.ExportSaveData()
                 ,CompanionRoster = CompanionRosterService.ExportSaveData()
                 ,BeastCompanions = BeastCompanionService.ExportSaveData()
@@ -269,6 +271,7 @@ namespace ProjectLimitless.Core
             PartyResourceService.ImportSaveData(data.PartyResources);
             EconomyService.Import(data.Currency);
             InventoryService.ImportSaveData(data.Inventory);
+            SharedBankService.ImportSaveData(data.SharedBank);
             QuestService.ImportSaveData(data.QuestProgress);
             CompanionRosterService.ImportSaveData(data.CompanionRoster);
             BeastCompanionService.ImportSaveData(data.BeastCompanions);
@@ -387,6 +390,7 @@ namespace ProjectLimitless.Core
                 }
             }
             if (data.Currency < 0) { error = "화폐는 음수일 수 없습니다."; return false; }
+            if (!SharedBankService.IsValid(data.SharedBank)) { error = "은행 저장값이 올바르지 않습니다."; return false; }
             if (data.Inventory != null)
             {
                 var itemIds = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
