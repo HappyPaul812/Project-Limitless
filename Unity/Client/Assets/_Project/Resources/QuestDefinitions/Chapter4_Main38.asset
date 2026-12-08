@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Main38
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: main_38_chapter4
+  displayName: "마도기신"
+  description: "마도기신"
+  questType: 0
+  objectives:
+  - objectiveId: ch4_arcane_deity
+    description: "마도기신 격파"
+    objectiveType: 2
+    targetId: ch4_arcane_deity
+    requiredCount: 1
+  - objectiveId: ch4_boss_victory
+    description: "승리 후 일행과 대화"
+    objectiveType: 0
+    targetId: ch4_boss_victory
+    requiredCount: 1
+  reward:
+    Experience: 600
+    Currency: 110
+    Items: []
+  prerequisiteQuestIds:
+  - main_37_chapter4
+  nextMainQuestId:
+  startNpcId:
+  turnInNpcId:
+  acceptanceDialogue:
+  insufficientDialogue:
+  completionDialogue:

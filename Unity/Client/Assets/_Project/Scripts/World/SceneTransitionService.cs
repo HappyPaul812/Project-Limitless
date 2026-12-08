@@ -12,6 +12,8 @@ namespace ProjectLimitless.World
     {
         // 비동기 Scene 로드가 진행 중인지 나타내며, Trigger가 여러 번 겹쳐도 전환 요청이 중복되지 않게 합니다.
         private static bool isLoading;
+        // 출발 씬의 주기 저장이 로드 중에 예전 좌표를 다시 기록하지 못하도록 공유합니다.
+        internal static bool IsLoading => isLoading;
         private static string requestedSceneId = string.Empty;
         private static string requestedSpawnPointId = string.Empty;
 

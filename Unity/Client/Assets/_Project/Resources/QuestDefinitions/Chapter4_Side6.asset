@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Side6
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: side_ch4_city_resident
+  displayName: "다시 밝혀진 도시"
+  description: "다시 밝혀진 도시"
+  questType: 1
+  objectives:
+  - objectiveId: ch4_city_fountain
+    description: "중앙 분수 확인"
+    objectiveType: 3
+    targetId: ch4_city_fountain
+    requiredCount: 1
+  - objectiveId: ch4_city_workshop_lamp
+    description: "공방 외곽 가로등 확인"
+    objectiveType: 3
+    targetId: ch4_city_workshop_lamp
+    requiredCount: 1
+  reward:
+    Experience: 250
+    Currency: 70
+    Items: []
+  prerequisiteQuestIds:
+  - main_38_chapter4
+  nextMainQuestId:
+  startNpcId: ch4_city_resident
+  turnInNpcId: ch4_city_resident
+  acceptanceDialogue: "마도기신이 멈췄다는 소식을 들었어요. 도시의 시설들도 하나둘 정상으로 돌아오고 있습니다. 두 곳만 더 확인해 주시겠어요?"
+  insufficientDialogue: "아직 확인하지 못한 시설이 있네요."
+  completionDialogue: "다시 예전처럼 밝은 도시가 되었네요. 여러분 덕분이에요. 루미테라는 여러분을 잊지 않을 겁니다."

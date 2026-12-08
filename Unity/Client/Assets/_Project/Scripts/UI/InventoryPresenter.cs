@@ -21,6 +21,12 @@ namespace ProjectLimitless.UI
         private readonly List<Selectable> focusOrder = new List<Selectable>();
         private GameObject panel;
         private Transform itemList;
+        private ScrollRect itemScroll;
+        private GameObject lastFocusedItem;
+        private ItemCategory? itemCategory;
+        private ItemDefinition[] visibleItems = System.Array.Empty<ItemDefinition>();
+        private readonly List<Button> categoryButtons = new List<Button>();
+        private readonly ItemCategory[] categories = { ItemCategory.Consumable, ItemCategory.Equipment, ItemCategory.Material };
         private Transform targetList;
         private Text detailsLabel;
         private Text messageLabel;
@@ -68,6 +74,7 @@ namespace ProjectLimitless.UI
         private void Update()
         {
             if (!IsOpen) return;
+            KeepFocusedItemVisible();
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.tabKey.wasPressedThisFrame)
                 MoveFocus(keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed ? -1 : 1);
@@ -108,13 +115,23 @@ namespace ProjectLimitless.UI
 
         private void BuildItemRows()
         {
-            foreach (Transform child in itemList) Destroy(child.gameObject);
-            itemButtons.Clear(); focusOrder.Clear();
-            ItemDefinition[] owned = ItemCatalog.All.Where(x => InventoryService.GetItemCount(x.ItemId) > 0)
-                .OrderBy(x => x.DisplayName).ToArray();
-            for (int i = 0; i < owned.Length; i++)
+            foreach (Transform child in itemList)
             {
-                ItemDefinition item = owned[i]; int index = i;
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
+            itemButtons.Clear(); focusOrder.Clear();
+            focusOrder.AddRange(categoryButtons);
+            // 조회 필터만 바꾸므로 기존 Save의 아이템과 수량은 그대로 유지합니다.
+            visibleItems = ItemCatalog.All.Where(x => InventoryService.GetItemCount(x.ItemId) > 0 &&
+                    (!itemCategory.HasValue || x.Category == itemCategory.Value))
+                .OrderBy(x => x.DisplayName).ThenBy(x => x.ItemId).ToArray();
+            var content = (RectTransform)itemList;
+            content.sizeDelta = new Vector2(380, Mathf.Max(400f, visibleItems.Length * 72));
+            content.anchoredPosition = Vector2.zero;
+            for (int i = 0; i < visibleItems.Length; i++)
+            {
+                ItemDefinition item = visibleItems[i]; int index = i;
                 Button row = CreateButton(itemList, "Item_" + item.ItemId,
                     $"{item.DisplayName}  × {InventoryService.GetItemCount(item.ItemId)}", new Vector2(0f, -i * 72f), new Vector2(380f, 64f));
                 SharedBagBankStyle.ApplyButton(row, "BagRowScroll");
@@ -148,7 +165,7 @@ namespace ProjectLimitless.UI
                     : member.MaxHp;
                 PartyResourceService.ResolveForBattle(member.Id, maxHp, maxMp);
                 Button row = CreateButton(targetList, "Target_" + member.Id, FormatTarget(member),
-                    new Vector2(0f, -targetButtons.Count * 82f), new Vector2(400f, 74f));
+                    new Vector2(0f, -targetButtons.Count * 82f), new Vector2(320f, 74f));
                 row.GetComponentInChildren<Text>().alignment = TextAnchor.MiddleLeft;
                 BattleParticipantSetup captured = member;
                 row.onClick.AddListener(() => SelectTarget(captured));
@@ -167,9 +184,8 @@ namespace ProjectLimitless.UI
 
         private void SelectItem(int index)
         {
-            ItemDefinition[] owned = ItemCatalog.All.Where(x => InventoryService.GetItemCount(x.ItemId) > 0).OrderBy(x => x.DisplayName).ToArray();
-            if (index < 0 || index >= owned.Length) return;
-            selectedItem = owned[index]; messageLabel.text = string.Empty; Refresh();
+            if (index < 0 || index >= visibleItems.Length) return;
+            selectedItem = visibleItems[index]; messageLabel.text = string.Empty; Refresh();
             itemButtons[index].Select();
         }
 
@@ -197,7 +213,7 @@ namespace ProjectLimitless.UI
 
         private void RefreshEmptyState()
         {
-            selectedItem = null; detailsLabel.text = "보유한 아이템이 없습니다."; useButton.interactable = false;
+            selectedItem = null; detailsLabel.text = itemCategory.HasValue ? "이 분류에 보유한 아이템이 없습니다." : "보유한 아이템이 없습니다."; useButton.interactable = false;
         }
 
         private static string ResultMessage(ItemUseOutcome result, ItemDefinition item)
@@ -224,6 +240,61 @@ namespace ProjectLimitless.UI
             }
         }
 
+        private void SelectCategory(int index)
+        {
+            // 같은 탭을 다시 누르면 퀘스트 물품도 포함하는 기존 전체 조회로 돌아갑니다.
+            itemCategory = itemCategory == categories[index] ? null : categories[index];
+            for (int i = 0; i < categoryButtons.Count; i++)
+                SharedBagBankStyle.ApplyButton(categoryButtons[i], "CategoryTab",
+                    itemCategory == categories[i] ? "CategoryTab_Selected" : "CategoryTab_Normal");
+            BuildItemRows();
+            BuildTargetRows();
+            selectedItem = visibleItems.FirstOrDefault();
+            messageLabel.text = string.Empty;
+            Refresh();
+            categoryButtons[index].Select();
+        }
+
+        private void KeepFocusedItemVisible()
+        {
+            GameObject selected = EventSystem.current?.currentSelectedGameObject;
+            int index = itemButtons.FindIndex(button => button && button.gameObject == selected);
+            if (index < 0 || selected == lastFocusedItem) return;
+            lastFocusedItem = selected;
+            var content = (RectTransform)itemList;
+            float top = index * 72f;
+            float offset = content.anchoredPosition.y;
+            float height = itemScroll.viewport.rect.height;
+            if (top < offset) offset = top;
+            if (top + 64f > offset + height) offset = top + 64f - height;
+            content.anchoredPosition = new Vector2(0f, offset);
+        }
+
+        private void CreateItemBrowser(Transform parent)
+        {
+            string[] names = { "소모품", "장비", "잡템" };
+            for (int i = 0; i < names.Length; i++)
+            {
+                int index = i;
+                Button tab = CreateButton(parent, "Category_" + categories[i], names[i],
+                    new Vector2(30 + i * 129, -93), new Vector2(122, 42));
+                SharedBagBankStyle.ApplyButton(tab, "CategoryTab");
+                tab.onClick.AddListener(() => SelectCategory(index));
+                categoryButtons.Add(tab);
+            }
+            var viewport = (RectTransform)CreateContainer(parent, "ItemViewport", new Vector2(30, -143), new Vector2(397, 400));
+            var hitArea = viewport.gameObject.AddComponent<Image>();
+            hitArea.color = Color.clear;
+            viewport.gameObject.AddComponent<RectMask2D>();
+            itemList = CreateContainer(viewport, "ItemList", Vector2.zero, new Vector2(380, 400));
+            itemScroll = viewport.gameObject.AddComponent<ScrollRect>();
+            itemScroll.viewport = viewport;
+            itemScroll.content = (RectTransform)itemList;
+            itemScroll.horizontal = false;
+            itemScroll.movementType = ScrollRect.MovementType.Clamped;
+            itemScroll.scrollSensitivity = 34f;
+        }
+
         private void CreateUi()
         {
             EnsureEventSystem(); Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -231,14 +302,14 @@ namespace ProjectLimitless.UI
             canvasObject.transform.SetParent(transform, false);
             Canvas canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 20;
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1280, 720);
-            panel = CreatePanel(canvasObject.transform, "InventoryPanel", new Vector2(.12f, .08f), new Vector2(.88f, .92f));
+            panel = CreatePanel(canvasObject.transform, "InventoryPanel", new Vector2(.075f, .08f), new Vector2(.925f, .92f));
             SharedBagBankStyle.ApplyPanel(panel.GetComponent<Image>());
             CreateText(panel.transform, "Title", font, 32, TextAnchor.MiddleLeft, new Vector2(30f, -32f), new Vector2(350f, 52f)).text = "소지품";
             currencyIcon = CreateImage(panel.transform, "CurrencyIcon", null, Color.white, new Vector2(690f, -35f), new Vector2(42f, 42f));
             currencyLabel = CreateText(panel.transform, "Currency", font, 24, TextAnchor.MiddleLeft, new Vector2(742f, -32f), new Vector2(180f, 48f));
-            itemList = CreateContainer(panel.transform, "ItemList", new Vector2(30f, -100f), new Vector2(380f, 390f));
+            CreateItemBrowser(panel.transform);
             detailsLabel = CreateText(panel.transform, "Details", font, 22, TextAnchor.UpperLeft, new Vector2(435f, -105f), new Vector2(280f, 250f));
-            targetList = CreateContainer(panel.transform, "TargetList", new Vector2(730f, -105f), new Vector2(400f, 260f));
+            targetList = CreateContainer(panel.transform, "TargetList", new Vector2(730f, -105f), new Vector2(320f, 260f));
             messageLabel = CreateText(panel.transform, "Message", font, 22, TextAnchor.MiddleCenter, new Vector2(430f, -385f), new Vector2(700f, 70f)); messageLabel.color = new Color(1f, .85f, .35f);
             useButton = CreateButton(panel.transform, "UseButton", "사용", new Vector2(630f, -495f), new Vector2(190f, 58f)); useButton.onClick.AddListener(UseSelected);
             closeButton = CreateButton(panel.transform, "CloseButton", "닫기", new Vector2(850f, -495f), new Vector2(190f, 58f)); closeButton.onClick.AddListener(Close);
@@ -247,15 +318,15 @@ namespace ProjectLimitless.UI
             panel.SetActive(false);
         }
 
-        private static void EnsureEventSystem()
+        internal static void EnsureEventSystem()
         { if (EventSystem.current == null) new GameObject("EventSystem", typeof(EventSystem)).AddComponent<InputSystemUIInputModule>().AssignDefaultActions(); }
-        private static Transform CreateContainer(Transform parent, string name, Vector2 position, Vector2 size)
+        internal static Transform CreateContainer(Transform parent, string name, Vector2 position, Vector2 size)
         { GameObject obj = new GameObject(name, typeof(RectTransform)); obj.transform.SetParent(parent, false); RectTransform r = (RectTransform)obj.transform; SetTopLeft(r, position, size); return obj.transform; }
-        private static GameObject CreatePanel(Transform parent, string name, Vector2 min, Vector2 max)
+        internal static GameObject CreatePanel(Transform parent, string name, Vector2 min, Vector2 max)
         { GameObject obj = new GameObject(name, typeof(Image)); obj.transform.SetParent(parent, false); obj.GetComponent<Image>().color = new Color(.035f, .055f, .09f, .98f); RectTransform r = obj.GetComponent<RectTransform>(); r.anchorMin = min; r.anchorMax = max; r.offsetMin = r.offsetMax = Vector2.zero; return obj; }
-        private static Text CreateText(Transform parent, string name, Font font, int size, TextAnchor alignment, Vector2 position, Vector2 dimensions)
+        internal static Text CreateText(Transform parent, string name, Font font, int size, TextAnchor alignment, Vector2 position, Vector2 dimensions)
         { GameObject obj = new GameObject(name, typeof(Text)); obj.transform.SetParent(parent, false); Text t = obj.GetComponent<Text>(); t.font = font; t.fontSize = size; t.color = Color.white; t.alignment = alignment; t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow; SetTopLeft(t.rectTransform, position, dimensions); return t; }
-        private static Button CreateButton(Transform parent, string name, string text, Vector2 position, Vector2 dimensions)
+        internal static Button CreateButton(Transform parent, string name, string text, Vector2 position, Vector2 dimensions)
         { GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); obj.GetComponent<Image>().color = new Color(.15f, .23f, .34f); Outline o = obj.GetComponent<Outline>(); o.effectColor = new Color(.85f, .68f, .28f, .8f); o.effectDistance = new Vector2(2f, -2f); SetTopLeft(obj.GetComponent<RectTransform>(), position, dimensions); Text label = CreateText(obj.transform, "Label", Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"), 21, TextAnchor.MiddleCenter, Vector2.zero, dimensions); label.text = text; label.rectTransform.anchorMin = Vector2.zero; label.rectTransform.anchorMax = Vector2.one; label.rectTransform.pivot = new Vector2(.5f, .5f); label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero; return obj.GetComponent<Button>(); }
         private static Image CreateImage(Transform parent, string name, Sprite sprite, Color color, Vector2 position, Vector2 dimensions)
         { GameObject obj = new GameObject(name, typeof(Image)); obj.transform.SetParent(parent, false); Image image = obj.GetComponent<Image>(); image.sprite = sprite; image.color = color; image.preserveAspect = true; SetTopLeft(image.rectTransform, position, dimensions); return image; }

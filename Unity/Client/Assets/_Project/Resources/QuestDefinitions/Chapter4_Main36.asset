@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Main36
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: main_36_chapter4
+  displayName: "지하에서 울리는 맥동"
+  description: "지하에서 울리는 맥동"
+  questType: 0
+  objectives:
+  - objectiveId: ch4_eldion_underground
+    description: "엘디온의 지하 조사 지시 확인"
+    objectiveType: 0
+    targetId: ch4_eldion_underground
+    requiredCount: 1
+  - objectiveId: ch4_maintenance_shelter
+    description: "지상 정비 쉼터 경유"
+    objectiveType: 1
+    targetId: ch4_maintenance_shelter
+    requiredCount: 1
+  - objectiveId: ch4_mana_watcher
+    description: "마력감시기 격파"
+    objectiveType: 2
+    targetId: ch4_mana_watcher
+    requiredCount: 1
+  - objectiveId: ch4_clockwork_soldier
+    description: "태엽전투병 격파"
+    objectiveType: 2
+    targetId: ch4_clockwork_soldier
+    requiredCount: 1
+  - objectiveId: ch4_mana_measurement
+    description: "마력 측정 장치 조사"
+    objectiveType: 3
+    targetId: ch4_mana_measurement
+    requiredCount: 1
+  - objectiveId: ch4_underground_party
+    description: "세린과 미엘의 대화 확인"
+    objectiveType: 0
+    targetId: ch4_underground_party
+    requiredCount: 1
+  reward:
+    Experience: 850
+    Currency: 90
+    Items: []
+  prerequisiteQuestIds:
+  - main_35_chapter4
+  nextMainQuestId:
+  startNpcId:
+  turnInNpcId:
+  acceptanceDialogue:
+  insufficientDialogue:
+  completionDialogue:

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Side1
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: side_ch4_lamp_keeper
+  displayName: "꺼져 버린 가로등"
+  description: "꺼져 버린 가로등"
+  questType: 1
+  objectives:
+  - objectiveId: ch4_side_lamp_a
+    description: "서브 가로등 첫 번째 조사"
+    objectiveType: 3
+    targetId: ch4_side_lamp_a
+    requiredCount: 1
+  - objectiveId: ch4_side_lamp_b
+    description: "서브 가로등 두 번째 조사"
+    objectiveType: 3
+    targetId: ch4_side_lamp_b
+    requiredCount: 1
+  - objectiveId: ch4_rabbit_lynx
+    description: "기갑토끼와 전류살쾡이 격파"
+    objectiveType: 2
+    targetId: ch4_rabbit_lynx
+    requiredCount: 1
+  reward:
+    Experience: 250
+    Currency: 60
+    Items: []
+  prerequisiteQuestIds: []
+  nextMainQuestId:
+  startNpcId: ch4_lamp_keeper
+  turnInNpcId: ch4_lamp_keeper
+  acceptanceDialogue: "요즘 가로등이 자꾸 꺼집니다. 밤에 이 길을 이용하는 주민들이 불편해하고 있어요. 가로등 두 곳을 살펴봐 주시겠습니까?"
+  insufficientDialogue: "아직 확인하지 못한 곳이 있군요. 조심해서 다녀오세요."
+  completionDialogue: "덕분에 고장 난 곳을 찾아냈습니다. 이제 주민들도 밤길을 안심하고 다닐 수 있겠군요. 감사합니다."

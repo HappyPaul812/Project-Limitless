@@ -1,0 +1,7 @@
+# Chapter4 소모품 12종 검수 납품 — 2026-12-08
+**PARTIAL_8_OF_12 / LOCAL_ASSEMBLY_REQUIRED / USER_ART_REVIEW_PENDING / UNITY_NOT_APPLIED**
+- 마감 main 491df2505936d325fd2a5bff2ceba8361e804c0b 및 기획 인계 ac5c2cc4e8fdc2e2debcdd84c310bb2239cd77f0 직접 확인. 기존 전투 소모품 정본/Chapter4 전기해제약 초안의 명칭 확정/12월2일 경제 승인/공용 가방은행 확장 명세 대조. 중대형 HP MP 및 부활의 세부 미승인으로 제외, 은행은 즉시 서비스로 티켓 없음.
+- 12종 목록: 회복약 HP30 20/10T, 마력 회복약 MP12 30/15T, 해독제 독·맹독 40/20T, 화상 연고 40/20T, 냉각약 과열 40/20T, 침묵 해제 물약 40/20T, 해빙 연고 동상 40/20T, 따끈 어묵탕 한기 20/10T, 찌릿찌릿 소다 감전만 구매20T, 전류 안정제 교란만 40T, 절연 캡슐 단락만 60T, 가방 확장권 +10칸 순차30/40/50/60/70/80T. 소다 기존 item_shock_insulation_potion ID 유지, 최신 구매가 우선, 전기3종 최신 매입가 미확정. 나머지 신규3 ID는 아트 후보.
+- 신규 원화 4종 실제 128 RGBA 생성 및 투명 검사. 기존 HP/MP/해빙/어묵탕 원본4 byte KEEP, 고정 main Git blob SHA 직접 대조. 기존 해독제/화상/침묵은 Battle_Item_Icons_128x128_Sheet.png blob 3a978f8e49e68b52c41fab0ff9d570cc6eda72dc, GUID 40887135a3b85b24caa0f9312e9ab435, rect x128/256/512 y0 128x128. 기존 소다 전신 원화는 x384 같은 아틀라스. 냉각약 Item_Cooling_Remedy.png blob 4a16c77b0637d4b611e8cad56faca5a2bd1be135. GitHub 원본 열람 완료, 바이너리 반입 실패로 4종 실물 및 소다 이전 그림 비교는 로컬 조립 대기.
+- ZIP LIMITLESS_Chapter4_Consumables_PARTIAL_REVIEW_20261208.zip SHA256 e3b4b99b638d2b84ce8db113784338059b600d64ca7e7cd7f7a6f1fde869981a; CRC18/18 SHA256SUMS17/17, 128 RGBA8/8. 전체 목록, 신규/재사용 구분, 실제8 원화 비교판 128/50/40/30, Manifest/SHA, read-only Tools/assemble.py 동봉. 로컬 조립 실제 미실행, 원본 SHA 대조 및 정확 crop/전체 비교판 작성 후 최종 지정 ZIP 생성. 미완성을 COMPLETE로 보고하지 않음.
+- 장착템44/잡템12/스킬/제품/Unity/main/Save 변경0. 신규4 대표 미술 승인 대기.

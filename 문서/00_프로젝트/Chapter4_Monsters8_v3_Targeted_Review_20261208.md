@@ -1,0 +1,9 @@
+# Chapter4 몬스터8종 v3 표적 보완 — 2026-12-08
+**PARTIAL / FRAME_ISOLATION_IMPROVED / GAME_ART_HOLD / UNITY_NOT_APPLIED**
+
+- Codex c2071d5e는 원격 미푸시. [Issue #135 동일 검수 보고](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7508231436) 직접 확인. 기획 8200f1badd20b4c7dd4e66b59f9ac1f6348ea83a의 몬스터8종 및 펫3종·마도기신 정본 대조.
+- v1 원본 시트8장 byte KEEP. v2 강제 RGB 키잉/균등 격자 대신 원본 alpha>=210의 연결영역, 실제 행 경계, 거리 기반 알파 마스크 적용. 동력파괴자 반투명 회색 바탕의 알파 바닥 제거. 원본에 이미 소실된 부분은 복원했다고 주장하지 않음. 추출159 PNG 512 RGBA, 토끼 원본 19포즈(이동4/Idle4/Attack4/Hit3/Defeat4), 기타20. 159 모두 캔버스 경계 비접촉. 동일 종 고정 배율·하단 기준 y448, PPU256 및 Unity bottom-origin Pivot(0.5,0.125) 후보. 남향 이동/전투 우향. 실제 4방향 보행·지지발 접지/속도·Unity 배율 미검증.
+- 40 기본 GIF 모두 실제 100ms/프레임(10FPS), 3 펫 경로 GIF 평균12FPS(80/80/90ms×4). 기존 몬스터 PNG 참조만, 별도 펫 원화0. 128/64/40px 및 전리품8종 기존 PNG 실물 비교판, 몬스터별 확대판 포함. 표시 배율 및 습격 달리기 관절/접촉은 후보.
+- [10/29 리뉴얼 보관 기록](https://github.com/HappyPaul812/Project-Limitless/blob/docs/art-renewal/문서/00_프로젝트/Renewal_20261029_OrganicForestSpider_Ch12_MechanicSpiderCh4_Reclassification.md)에서 실제 Library ZIP 확보. ZIP SHA256 4cb287994e069bd2f99b0fcff7517500fd504ce6b9ba13d16b0258f3bca68234 일치. Spider_v3_512_RGBA_UNCHANGED_CH4_FUTURE.png 원본 SHA256 d7ad4062eea84d6520e672b46630a26cfa92f54e55d587d1da936ac33bc50fc4 일치. archive-only 원본 byte KEEP 및 주황색 고채도 영역만 청색 조정한 정지 파생 후보(알파 동일), v1 뇌철거미와 실제 비교. v1은 별도 디자인이며 원본 파생 모션 아님. Spider 전 모션 파생 HOLD.
+- 마도기신 과부하4/마력핵 노출4 새 별도 작화 후보 및 GIF2. 원본과 체형 비례 차이가 남아 DESIGN_HOLD. HP1100 이하 P2 및 동력 차단 뒤 방출 불발/노출2회 기획은 보존. 기존 공격/예고 모션의 정확한 승인 패턴과 실제 후보 대응표 포함. 토끼 발차기, 태엽전투병 주먹, 그 외 독립 예고/공격 분기 미완. 기존 v1 참격·창 공격을 정본 승인으로 표기하지 않음.
+- LIMITLESS_Chapter4_Monsters8_v3_TARGETED_REVIEW_20261208.zip, 55,567,344 bytes, SHA256 f64aaf93038a68fabf5bd5c4ac03b406f6eb64e6295f82b307f32c1370ee799c, CRC249/249 SHA248/248(자체 목록 제외, README 포함). 159 기본 PNG+8 보스 후보, GIF45, 원본/Manifest/QA/정본 패턴 비교. 대화 ZIP 납품, 원격 바이너리 업로드 없음. 기존 승인 스킬·아이템·환경·NPC, 제품/Unity/main/Save 변경0. 전체 게임용 품질 PASS 아님.

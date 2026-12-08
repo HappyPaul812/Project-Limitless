@@ -1,3 +1,22 @@
+> **2026-12-08 마감:** [제품 범위·보류·담당별 재개 순서](../../EOD_Approved_Integration_20261208.md). 자산 통합 286939e5, 기갑토끼/잔여 UI PARTIAL 및 #85 HOLD 유지. 실제 원격·로컬·복구 SHA는 Issue #135와 통합 PR 완료 댓글 참조.
+
+> **2026-12-08 잔여 UI·기갑토끼 v3 표적 검수:** [검수 기록](../../Remaining_UI_Rabbit_v3_QA_20261208.md). 두 납품 PARTIAL. 잔여 UI 공식 원본 34종 재합성, 인트로/마차/현장 표식/목표 HUD 가독성 문제만 보완. 기갑토끼 기존 19장·뒷발 4포즈 KEEP, 알파 정리와 F1 후보 배율 두 화면비·격리 루프 및 양방향 습격 감사 PASS. SHA 자체 참조·Manifest 실제 수량, 서향 장갑 연속성·뒷발 회전·제품 전투 이벤트 및 펫 앵커 미결. 기존 승인 도움말67·제품·Save/UserData·Discord·#85 HOLD 보호. 본편 적용·병합·Push 없음.
+
+## 2026-12-08 Chapter4 콘텐츠 구현 및 재개 체크포인트
+
+- Main30~39·서브 6종 데이터, 확정 보상 8,200 EXP / 1,250T, 서브 6종 현장 연결 및 지정전투 대기, 메인 회로 세 곳을 등록했습니다. 제품 265e6dfb / 37f6c5fc.
+- 공용 은행 거래·100~200칸·20개 스택과 가방 3분류, 장비 44종·잡템 12종 카탈로그를 적용했습니다. 제품 86568794 / fb6efe68.
+- Unity 6000.6.5f1 격리 배치에서 추가 서브 4종의 선행·승리 저장 복원·단회 보상을 확인했습니다. 기존 PASS는 반복하지 않았습니다.
+- 메인 플레이 경로·실제 전투와 장착/제작, 공용 가방 용량·확장권·스택 이관은 후속입니다. 8씬 및 개인 데이터 보존. LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+- [상세 인계](../../Chapter4_Content_Handoff_20261208.md)
+
+## 2026-12-08 Chapter4 승인 맵 일괄 구현
+
+- 브랜치 codex/chapter4-maps-20261208. 기준 제품 491df250과 기획 인계 ac5c2cc4. 신규 8씬 및 시작 마을 동쪽 양방향 연결, F3 지상 쉼터와 B1/B2 서비스 거점 0. 마지막 제품 수정 7945b7e8, 검증 코드 f8382203.
+- 지역 생성, 1.5 WU 통행·2.5 WU 도착 여유, 전이·도착 저장 16회, F2·B1·B2 휠체어 물리 이동, B2 실제 이어하기, 16:9 뷰포트, Play Mode 월드 화면을 확인했습니다.
+- 맵에 예정 위치를 남겼습니다. Main30~39 게이트와 NPC 상호작용·전투·조사·회로·상점/정비 서비스는 후속입니다. 개인 Save/UserData·Discord·#85 HOLD 보호. LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+- [지역별 구현과 증거](../../Chapter4_Map_Implementation_20261208.md)
+
 ## 2026-12-07 · 장착템 44종과 동료·파티·펫 시안 검수
 
 ## 2026-12-07 일일 마감
@@ -1682,3 +1701,7 @@ LIMITLESS Unity 구현·검증 담당. AGENTS/팀운영 START_HERE·COMMON_RULES
 - 원본 적용은 바울 대표 별도 승인 전 보류. 정식 ID·밸런스/보상·한기/대응수단·통합 범위 결정이 남습니다.
 
 - 원본 Editor 최종 확인: Play 종료·Scene dirty=false 상태에서 Issue94 스크립트3개/프로필2개만 포커스 없이 ImportAsset한 뒤 컴파일 완료. Unity6000.6.5f1, DungeonFloorCollision 타입 로드=true, compiling=false, C# Console 오류0, external_changes_dirty=false. 원본 Play/Scene/선택/포커스 제어0. 이제 새 Play에서 사용자 수용 확인이 가능합니다.
+
+### 2026-12-08 스킬·상점 최종 표적 검수
+
+[검수 및 재개 조건](../../Chapter4_Skill_Shop_Targeted_QA_20261208.md). 제품 `04662e6c` LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 상점 공식 재합성본의 실제 안내 픽셀을 기준으로 델타를 갱신하고 런타임 미결만 확인합니다.

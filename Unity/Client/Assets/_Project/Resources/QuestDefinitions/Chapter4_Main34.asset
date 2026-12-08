@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Main34
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: main_34_chapter4
+  displayName: "어긋난 톱니바퀴"
+  description: "어긋난 톱니바퀴"
+  questType: 0
+  objectives:
+  - objectiveId: ch4_stabilizer_supplied
+    description: "전류 안정제 보급 확인"
+    objectiveType: 4
+    targetId: ch4_stabilizer_supplied
+    requiredCount: 1
+  - objectiveId: ch4_fusion_guard
+    description: "융합수호체 격파"
+    objectiveType: 2
+    targetId: ch4_fusion_guard
+    requiredCount: 1
+  - objectiveId: ch4_spider_fusion
+    description: "뇌철거미와 융합수호체 격파"
+    objectiveType: 2
+    targetId: ch4_spider_fusion
+    requiredCount: 1
+  - objectiveId: ch4_injured_worker
+    description: "부상 작업자 지원"
+    objectiveType: 0
+    targetId: ch4_injured_worker
+    requiredCount: 1
+  - objectiveId: ch4_industrial_circuit
+    description: "고장 설비 분리 및 안전 통로 연결"
+    objectiveType: 4
+    targetId: ch4_industrial_circuit
+    requiredCount: 1
+  - objectiveId: ch4_industrial_return
+    description: "루미테라로 귀환"
+    objectiveType: 1
+    targetId: ch4_industrial_return
+    requiredCount: 1
+  reward:
+    Experience: 750
+    Currency: 90
+    Items: []
+  prerequisiteQuestIds:
+  - main_33_chapter4
+  nextMainQuestId:
+  startNpcId:
+  turnInNpcId:
+  acceptanceDialogue:
+  insufficientDialogue:
+  completionDialogue:

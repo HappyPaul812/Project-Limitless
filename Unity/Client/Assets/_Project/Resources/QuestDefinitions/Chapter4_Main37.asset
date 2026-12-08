@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Main37
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: main_37_chapter4
+  displayName: "잠들지 않는 기계"
+  description: "잠들지 않는 기계"
+  questType: 0
+  objectives:
+  - objectiveId: ch4_supply_gauge
+    description: "중앙 공급 계기판 조사"
+    objectiveType: 3
+    targetId: ch4_supply_gauge
+    requiredCount: 1
+  - objectiveId: ch4_power_destroyer
+    description: "동력파괴자 격파"
+    objectiveType: 2
+    targetId: ch4_power_destroyer
+    requiredCount: 1
+  - objectiveId: ch4_control_circuit
+    description: "차단 제어판 회로 A/B 연결"
+    objectiveType: 4
+    targetId: ch4_control_circuit
+    requiredCount: 1
+  - objectiveId: ch4_boss_revealed
+    description: "마도기신의 정체 확인"
+    objectiveType: 0
+    targetId: ch4_boss_revealed
+    requiredCount: 1
+  - objectiveId: ch4_capsule_supplied
+    description: "절연 캡슐 보급 확인"
+    objectiveType: 4
+    targetId: ch4_capsule_supplied
+    requiredCount: 1
+  - objectiveId: ch4_boss_ready
+    description: "보스 진입 준비 확인"
+    objectiveType: 3
+    targetId: ch4_boss_ready
+    requiredCount: 1
+  reward:
+    Experience: 950
+    Currency: 100
+    Items: []
+  prerequisiteQuestIds:
+  - main_36_chapter4
+  nextMainQuestId:
+  startNpcId:
+  turnInNpcId:
+  acceptanceDialogue:
+  insufficientDialogue:
+  completionDialogue:

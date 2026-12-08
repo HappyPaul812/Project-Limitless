@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Side5
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: side_ch4_aux_guide
+  displayName: "마지막 안전장치"
+  description: "마지막 안전장치"
+  questType: 1
+  objectives:
+  - objectiveId: ch4_aux_circuit
+    description: "보조 안전 회로 연결"
+    objectiveType: 4
+    targetId: ch4_aux_circuit
+    requiredCount: 1
+  reward:
+    Experience: 300
+    Currency: 90
+    Items: []
+  prerequisiteQuestIds: []
+  nextMainQuestId:
+  startNpcId: ch4_aux_guide
+  turnInNpcId: ch4_aux_guide
+  acceptanceDialogue: "보조 안전 회로에 이상이 발생했습니다. 마력 공급 경로를 확인하십시오."
+  insufficientDialogue: "안전 회로가 연결되지 않았습니다."
+  completionDialogue: "마력 공급 정상. 보조 안전장치가 복구되었습니다."

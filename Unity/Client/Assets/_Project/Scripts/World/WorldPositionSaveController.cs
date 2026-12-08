@@ -91,7 +91,9 @@ namespace ProjectLimitless.World
 
         private void SaveNow()
         {
-            if (recoveredDungeonPosition) return;
+            // 비동기 전환을 시작하면 목적지 Spawn이 안전한 좌표를 다시 저장합니다.
+            // 그 전에 출발 씬이 예전 좌표를 적으면 목적지가 그 값을 이어하기로 읽어 Spawn을 건너뜁니다.
+            if (recoveredDungeonPosition || SceneTransitionService.IsLoading) return;
             if (worldBounds == null || !gameObject.scene.IsValid()) return;
             Vector2 position = transform.position;
             if (!IsFinite(position) || !worldBounds.Bounds.Contains(new Vector3(position.x, position.y, worldBounds.Bounds.center.z))) return;

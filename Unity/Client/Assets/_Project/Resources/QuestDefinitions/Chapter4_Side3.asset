@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5c82de195ab08742b4c2ed83c2494f1, type: 3}
+  m_Name: Chapter4_Side3
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.QuestDefinition
+  questId: side_ch4_apprentice
+  displayName: "견습공의 첫 작품"
+  description: "견습공의 첫 작품"
+  questType: 1
+  objectives:
+  - objectiveId: ch4_side_spider_fusion
+    description: "서브 조우의 뇌철거미와 융합수호체 격파"
+    objectiveType: 2
+    targetId: ch4_side_spider_fusion
+    requiredCount: 1
+  - objectiveId: ch4_fixed_parts_chest
+    description: "부품 상자 회수"
+    objectiveType: 3
+    targetId: ch4_fixed_parts_chest
+    requiredCount: 1
+  reward:
+    Experience: 350
+    Currency: 80
+    Items: []
+  prerequisiteQuestIds: []
+  nextMainQuestId:
+  startNpcId: ch4_apprentice
+  turnInNpcId: ch4_apprentice
+  acceptanceDialogue: "제가 처음으로 직접 만든 마법 장치가 있어요. 그런데 기계들이 폭주하는 바람에 부품 상자를 두고 도망쳤습니다. 되찾아 주실 수 있을까요?"
+  insufficientDialogue: "부품 상자만 찾으면 다시 완성할 수 있을 텐데……."
+  completionDialogue: "제 부품들이 무사하네요! 감사합니다. 언젠가 저도 엘디온 님처럼 훌륭한 마법공학자가 될 거예요!"
