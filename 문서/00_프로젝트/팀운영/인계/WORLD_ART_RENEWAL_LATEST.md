@@ -1,3 +1,12 @@
+# 2026-12-08 / 도움말 UI 게임용 독립 부품 검수 납품
+
+- 대표 v2 승인 및 Codex 35c55704 [검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7511944471) 기준. [상세 납품 c23a3a13](https://github.com/HappyPaul812/Project-Limitless/commit/c23a3a1316aa82b3ab7aceb1ff02c16111709906).
+- 승인 v2 ZIP 실물 SHA 일치 및 동봉, 기존 원본56 byte/Git blob/SHA256 KEEP, 신규 무문자 RGBA8+스크롤 손잡이 상태 파생3, 총67. 16:9·16:10 각22 조립판 및 승인 납품본과 비교44/44 픽셀 일치. 제목·본문·8분류·은행/준비중 안내·등급 예약 보호. 공식 문장5 고정 경로/blob 확인, 전체 PNG 미반입. Codex Help_Rebound_v2 덮어쓰기 금지, 원본 추출/별도 조립 도구 제공, 48px 견본 제품 사용 금지.
+- LIMITLESS_Help_UI_COMPLETE_REVIEW_20261208.zip 145295126 bytes SHA256 222aa8a5cc345498d465c886afd83d6e3638253b431343158be3f143d21c3c04. CRC182/Manifest180/SHA256SUMS181/PNG163 PASS. Review46, 비교44. 대화 납품, 원격 바이너리 업로드 아님.
+- UI_PARTS_OFFLINE_QA_PASS / OFFICIAL_FULL_SYMBOL_LOCAL_REBIND_PENDING / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 실제 조작·거래·출시 표시 검증 별도. 다음 Codex 최종 부품 및 공식 재합성 검수 후 대표 미술 승인. Unity/main/제품 변경0.
+
+---
+
 # 2026-12-08 / 도움말 UI v2 최종 표적 보완 납품
 
 - 대표 발주 및 ea3dafd5/ee9ef36a/9848ec17, Codex af4186ba [검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7511366028) 기준. [상세 납품 55f44f7a](https://github.com/HappyPaul812/Project-Limitless/commit/55f44f7a34f390d6c68c1e951145568b97cff246).
