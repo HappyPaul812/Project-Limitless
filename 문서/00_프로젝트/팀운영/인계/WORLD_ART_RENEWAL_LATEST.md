@@ -1,3 +1,13 @@
+# 2026-12-08 도움말 통합 UI 시안 납품
+
+- 상세 기록: [Help_UI_Concept_20261208.md](../../Help_UI_Concept_20261208.md), commit 811bd38a.
+- 기획 21a2c9c1 기준 8개 분류 + 제작 목적 별도 선택 열람. 기존 오른쪽 Help 진입점 유지, 통합 화면 신규 설계. 16:9·16:10, 장문 스크롤 및 조작 상태 비교 포함 50장.
+- 기존 원본 56종 Git blob 일치, 공식 길 문장 5종은 축소 견본이며 전체 원본 연결 재검수 대기. 장비/은행/제작/확장 준비 중 표시.
+- LIMITLESS_Help_UI_CONCEPT_REVIEW_20261208.zip / SHA256 eb246655be9b2624327a87740d4f525972fe2e1872c65bb21fd4179c92b7318d. CRC 121, Manifest 119, SHA256 120 검증 PASS.
+- CONCEPT_ONLY / FULL_RES_SYMBOL_REBIND_PENDING / USER_CONCEPT_REVIEW_PENDING / NOT_UNITY_APPLIED. 실제 입력 미검증. 기존 원본과 Unity/main 무변경.
+
+---
+
 # 2026-12-08 / 전투 UI 게임용 독립 부품 납품
 
 - 대표 승인 v2 및 [Codex c2071d5e 검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7508231436) 기준. [상세 납품 07d8f243](https://github.com/HappyPaul812/Project-Limitless/commit/07d8f2431b0773ee51febcc475ec3066d1e67507).
