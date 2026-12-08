@@ -1,0 +1,439 @@
+{
+  "schema": "CH4_KEEP72_V1",
+  "source_41": "MAIN27_29_STAGE31_FROZEN.json blob 2013337606d924efbcd298f4df7f3e7f780e3f57",
+  "source_31": "491df250:Evidence/Chapter3_Integration_20261130/approved-voice.tsv",
+  "rows": [
+    {
+      "stage_id": "ch3stage_main24_serin_001",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "6bf00d66d0b230cb339d0a68079272a9fc2f1510f254a0cff365751b53f14464",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_miel_001",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "1097dabc14a3958f51b97e2b7e72eef3751782725b018a9ef1e70806ef1ca7dd",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_serin_002",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "20d863e8a6888ef25bc793c3aeba608b6f7d5dcc20053905f10191582ed3eeca",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_paul_001",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "b004762334254582f2a773e1fb1a8a54557e230b2c5333e84106dd1d70037a71",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_serin_003",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "468de099c712bce509325da740f7105f59e5bf91d67999501c8a7b2f8026dca5",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_haren_001",
+      "speaker_id": "story_haren",
+      "measured_sha256": "6dcb313bf20fcaa632785c2b881bd579433adf3bbb8f769548499342f3bf0dde",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_taeon_001",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "c770f38af11d76bc7223ff8e1809f3ece766eb25ea5bb9ed764b6299c1371751",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_haren_002",
+      "speaker_id": "story_haren",
+      "measured_sha256": "4ee62fb6e5c6d129d72b59e13c67fbaaf7bfbd268609a943aa1e36cf08348e04",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_miel_002",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "4d9f1b5347784cdd4d213723d8de5529933a06160cf412513ea423e30b373648",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main24_paul_002",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "c989e45a5139a50560eb0dd2b471d3b45eb13fba685a0cbaee5eae65276de1ec",
+      "chapter": "Main24"
+    },
+    {
+      "stage_id": "ch3stage_main25_serin_001",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "4c23155cfec976cd7d3259c649161aedf71fa02cea80bc87f245d69bea7fbc12",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_paul_001",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "372aec106750c311b207949973780453986fdc3cc8610812831c5e71b03f583d",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_paul_002",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "38edfc50c9ea63ed37187382639fc833ff8204c40ebf1804e94d0f93266497b4",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_taeon_001",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "a54acbce38c9ff66b67918ba8eaa4697faaab975c2ebf7a3b721d818bfa10fb2",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_haren_001",
+      "speaker_id": "story_haren",
+      "measured_sha256": "63a68cd199164d2f551bebe66e4411fdbbd1a6a8ff923f368b080239be9e237b",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_serin_002",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "6b3f73baa7bb7aaf8fa3254971e2968615b40fe4f9a77306bc45527736f92939",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_taeon_002",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "11c69c74235027df6ef9cb2d52d51a79da9a27f9082307aab90296157c5b8829",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_miel_001",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "dd66600832134a40f94cf4f02197f57e286d8c16192ea78993896b9e50cbb009",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main25_paul_003",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "f5d5f13f4c18e920fd5c0ec8fcc134f37322ffaa0c3916ff40609708067b0bde",
+      "chapter": "Main25"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_001",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "bc23b811b2d389f1f78ab090b2d65f95920a5b5957a58bb77978e75266abf34f",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_001",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "5d859d66adfd3287eb6ff9f939e6ebd80729eb259216969137929666d885ac7a",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_paul_001",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "c1b49209248c00752fe08205c9e7e96176e9cc211b991a5382eb85edda8ae3a0",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_002",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "e622a53bc6c6dc36ef0662c5f7651c8e49013edfa5507f3b58cc4da6f5ff509f",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_haren_001",
+      "speaker_id": "story_haren",
+      "measured_sha256": "c2bc99e82c448d88f282beb735ef6348c225f2a6c8d8afbcb663b797c4714d47",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_taeon_001",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "140772b88fbde8e9e762c979da3298c06fa0328727b4ea4ea4e8c3234a6fbefe",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_haren_002",
+      "speaker_id": "story_haren",
+      "measured_sha256": "f8997adaf731975bf3e0e69a8807db0d9e53a61979b813fbb35a0738f91642fb",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_taeon_002",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "8ffc708bfd80d7df07272a7178ef197d1d4abcbcc3a0daca98f1f405f1180d4d",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_002",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "4a130caa4e02ca9c207f20803c677e0fb585a4c84cb4d00b39de1d403842bab3",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_paul_002",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "a450b4a3246b3ee6ab8de05966840b421709cd78f3d668004c1d9ea5fc75ac7f",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_003",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "efdd873138228cf74dfa335e73cefe1195765468b8d4de14a2dfa897abd1731e",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_haren_003",
+      "speaker_id": "story_haren",
+      "measured_sha256": "30235ff50525ebcb8138a29dc93f285082ca06cb08a2df8427ea9d3536c32645",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_003",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "8a6fc0651d97393bc02e4bd83d085947b996cca647d0b36a6d01842b7c19ca3f",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_004",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "09d5d5cc76120a2971003fdd7c4fbb0d952b6b0cc7cfd934e526dd0ae3a75b65",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_004",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "40a9ebaffc6e1942951169c1e5c8724fabe0c3673945518dcabeaf29b9351a3c",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_005",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "8aa89d83de14e318ac03b30b9f2ef8e9d667f3488d2ffe8c68ad3b0b5c5cf1a0",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_005",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "00c2a640d51838691e7828e87b7c8eeb93e4a728a8dd7fd0afc841512956ebed",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_006",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "98a05b47f4cca3916bfc1ffa1118b09eb76e90c3102975051cd0c46638a1db77",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_serin_006",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "4e6a86b62bf61c59abf897a3f0ed35ba0beeae1f5c6d2316866b85dca3f09cdb",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_miel_007",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "65042377cf0220338d196a4715142c19098fa7fefe3edb7498ba64131d420538",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_taeon_003",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "d6de094f26cef527ba2322f8cf0db465cd7ada122db4340526c4aaf7abcdf175",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main26_haren_004",
+      "speaker_id": "story_haren",
+      "measured_sha256": "efb7ea233a31de70facc818e3e8b0589915d00b238bb1f7f331c9c88a7f46365",
+      "chapter": "Main26"
+    },
+    {
+      "stage_id": "ch3stage_main27_paul_001",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "9b8d567a667a0f3cb7e49d4ef9feb4866c732ead031a3b2cb1ad1be9a612f3ee",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_serin_001",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "f6a702dca419391ac877b7f5707989705ad2eca62368c0f547fce7ce9c662371",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_taeon_001",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "036e4f6ff4e3026d4d4a8f27763535ee7355d2cb8e1a16b82fbcf46c076aae40",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_haren_001",
+      "speaker_id": "story_haren",
+      "measured_sha256": "92d9e72a0a181f03e6ea15a25859b643748d0f0742301123e41c442e406883e0",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_taeon_002",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "ed42ac8733f2a85a2e5143dc628061bd8bd5c8042e798ac5ddbea000cf59d103",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_haren_002",
+      "speaker_id": "story_haren",
+      "measured_sha256": "6461bd56e413187214ebda84a3e652d3a62ae6e40c1f501dc99abaf3c407dace",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_taeon_003",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "ae3a5762efafa4a4ff300f3113b54a7e92074e9e31fd6e1124b0c2c220a2836f",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_haren_003",
+      "speaker_id": "story_haren",
+      "measured_sha256": "ae84a11dd72cbd5f08a65a9cb55652ac441e98ac3ef2c38d336e59d49d3ff574",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_miel_001",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "030edb41b4f9561a01c27e7bfb3c9bc569ff5433ba1921b97114a41cd2e21bd9",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_paul_002",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "d91482fc3f291bafe178394c4acaaba759be4e1ca5e528d86ea35407ce311eb8",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_miel_002",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "8b9fc54aa2444eb165e776ecb24055880dcdfcd5833ccc6afa89f4bc1d4239b2",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_paul_003",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "117daa2cfb019a109f788eab1eafb3286f36f6c9b253d73cba518e7256ace7e7",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_miel_003",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "8ab8ce22491a804a67510e2e0961f4a5750beaf00f2c00ff515c55ef03b7b586",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main27_paul_004",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "e4895326498a42b7c74ce49b1463257d72fe81539606b097ce03cc5db42a9d32",
+      "chapter": "Main27"
+    },
+    {
+      "stage_id": "ch3stage_main28_serin_001",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "4f2b9f829e4c91ae0952b1b764fa727e6bcfcd545ea5d70eae3d2b6a71b892ef",
+      "chapter": "Main28"
+    },
+    {
+      "stage_id": "ch3stage_main28_paul_001",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "e40d82cf159c5a59d36640185e2323a29f3103dbfcb866b19cfa3bf38f67f0c3",
+      "chapter": "Main28"
+    },
+    {
+      "stage_id": "ch3stage_main28_miel_001",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "dc3615649d58ab7a1f7ebc6257d4f21edcb91bf5ec4cbf6e88a703827c8f8e47",
+      "chapter": "Main28"
+    },
+    {
+      "stage_id": "ch3stage_main28_haren_001",
+      "speaker_id": "story_haren",
+      "measured_sha256": "d6f65f4439245be38858f97b87e0ca3f89904678f1a1ef311ee7967db4ed025c",
+      "chapter": "Main28"
+    },
+    {
+      "stage_id": "ch3stage_main28_taeon_001",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "297d9a298d653878c9ceefe77e6c1a309e916bd94c518223f496e9f281c78846",
+      "chapter": "Main28"
+    },
+    {
+      "stage_id": "ch3stage_main28_serin_002",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "a637bdc460e8948ea22280b6648f2cf36d7cde3e8f3d8603a3717995539e5301",
+      "chapter": "Main28"
+    },
+    {
+      "stage_id": "ch3stage_main28_paul_002",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "631e773f61a0560dc1f28a835817ae2e7f3a1b5b72c30addde22e46d4389be3f",
+      "chapter": "Main28"
+    },
+    {
+      "stage_id": "ch3stage_main28_miel_002",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "67feb61258933f40f25d3254f64c4adaf4f5ef149b001139920b0f9d1822b8ed",
+      "chapter": "Main28"
+    },
+    {
+      "stage_id": "ch3stage_main29_paul_001",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "7b95e8c0ba2e57a0935c85532688bbe5bdd957a295f9588b6fab268d1f4d5808",
+      "chapter": "Main29"
+    },
+    {
+      "stage_id": "ch3stage_main29_serin_001",
+      "speaker_id": "companion_serin",
+      "measured_sha256": "97566c82033a0bc130f0ee7c2f5af745d69e23c22b1adba4a75d48caa7c3d56b",
+      "chapter": "Main29"
+    },
+    {
+      "stage_id": "ch3stage_main29_miel_001",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "798965216165b040125b983ec390cfe4cd9c7330a0832eafef8babd4b5bf1411",
+      "chapter": "Main29"
+    },
+    {
+      "stage_id": "ch3stage_main29_paul_002",
+      "speaker_id": "companion_paul",
+      "measured_sha256": "ffff9929be6bc383597fed3440a9b81c474a76693b93bbde03d88acede8e034f",
+      "chapter": "Main29"
+    },
+    {
+      "stage_id": "ch3stage_main29_miel_002",
+      "speaker_id": "companion_miel",
+      "measured_sha256": "857141e8ed454cf7567951ef46eb377e377c7dd0cc48a215292329fec055a8fc",
+      "chapter": "Main29"
+    },
+    {
+      "stage_id": "ch3stage_main29_taeon_001",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "8bc34c29a91b312f6cf2794ca9748f8788db99e1ff63e6e4ceaad6646aecb7bc",
+      "chapter": "Main29"
+    },
+    {
+      "stage_id": "ch3stage_main29_haren_001",
+      "speaker_id": "story_haren",
+      "measured_sha256": "957a871be588b83f65bc87f375e53e25ad594c10017708f1512596e6c63a6e4e",
+      "chapter": "Main29"
+    },
+    {
+      "stage_id": "ch3stage_main29_taeon_002",
+      "speaker_id": "companion_taeon",
+      "measured_sha256": "c26a3f41766dda9ee1167ddb84461f8e77642ff508da3036e7a7d48dfe6813ab",
+      "chapter": "Main29"
+    },
+    {
+      "stage_id": "ch3stage_main29_haren_002",
+      "speaker_id": "story_haren",
+      "measured_sha256": "7257d217530516aa2d9b15b430b42a913caf8e7de4e0ae19bd8479463a96fbbe",
+      "chapter": "Main29"
+    }
+  ]
+}
