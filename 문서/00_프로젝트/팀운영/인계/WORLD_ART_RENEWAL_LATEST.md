@@ -1,3 +1,13 @@
+# 2026-12-08 / 잡화·스킬 상점 게임용 UI 독립 부품 납품
+
+- 대표 승인 시안 및 [Codex cdfb1087](https://github.com/HappyPaul812/Project-Limitless/commit/cdfb108778e7d4d2218c0b5da09207772a532c59), 제품491df250. [상세 납품 보고 29c81c98](https://github.com/HappyPaul812/Project-Limitless/commit/29c81c98b695983575ac8a39ba9aceca499944d8).
+- 승인 원본 71종 고정 Git blob 바이트 일치, 독립 청색 포커스 합성 파생4, 총 RGBA75종. 시안 원본12 보존, 기존 장비 상점 재제작0. 58 정적 Review PNG(두 화면비 48, 비교8, 상태2). 신규 정렬 버튼 외형은 비활성·미구현. 가방·확장권·만석·스택 및 분류/스크롤 계약 별도, 6슬롯/강화 승계·실제 상품/동료 구매 및 저장 보호. 하렌 미래 영입만 별도, 직업/상품/가격 미지정.
+- 공식 원화26 실제 바이트 검증(스킬15 및 아이템·화폐·하렌 등11), 기존 Codex 로컬 전체 합성 ZIP 미확보. 폴/미엘/태온/세린 원본 및 냉각약 총5 미반입. 검수 미리보기 및 연결 자리 제품 사용 금지. 고정 git show 재합성 도구 포함, 로컬 실행 미검증.
+- ZIP LIMITLESS_General_Skill_Shop_UI_COMPLETE_REVIEW_20261208.zip 14175099 bytes SHA256 e5cfe253f362452ae959606c3c41e37ffb04d251dca7b1fbe3deb4948c5a9240. CRC178/Manifest176/SHA256SUMS177/PNG164/UI RGBA75 통과. 대화 납품, 원격 바이너리 업로드 아님.
+- UI_PARTS_FILE_QA_PASS / ORIGINAL_ART_COMPOSITE_PARTIAL / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 다음 Codex 원본5 재합성 및 실제 화면/입력/거래 후속 검수. Unity/main/제품/기획/Save/UserData/Discord/#85 HOLD 변경0.
+
+---
+
 # 2026-12-08 / 잡화·스킬 상점 통합 UI 시안 납품
 
 - 대표 직접 지시, 기획 ac5c2cc4/제품 491df250/가방 정본 8cb1ec85 대조. [상세 보고 7bc22d2c](https://github.com/HappyPaul812/Project-Limitless/commit/7bc22d2c38ea49d30b19c72c7d405e5431d87291).
