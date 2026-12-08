@@ -1,5 +1,12 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-08 Chapter4 두 번째 quota 계열 중단 — 69/234 확보, 다음 PT 복구 대기
+
+- 사용자 읽기 전용 진단: PT 2026-12-08 원장 600행 SHA df340e8d9acc4079f5ae3dba3b2ab44b0f91c6bfa6309cbbb7325e90d2c8e439. event599 ATTEMPT ch4stage_main33_eldion_009 PROJECT_2, event600 status 429/quota(숫자 HTTP 코드 없음). 프로젝트별 attempts 9/9/8/8 총34, SUCCESS 9/8/8/8 총33. 당일 추가 호출 금지, 로컬 잔여6은 제공자 무료 잔여 보장 아님. 40회 미달 두 차례 발생, 실제 quota 원인/정확한 provider 한도 미확정. 다음 PT 재개 시 실제 확인된 무료 잔량 범위 내 보수적으로 각 프로젝트 최대8회 및 전체32회 권고, 보장 아님.
+- 파일럿4+신규65(직전32+이번33)=69/234 확보, pending165. Main30 13/13, Main31 16/16, Main32 20/20, Main33 16/36, Main34 1, Main35 2, Main36 1(후자 파일럿). partial0, PCM/sidecar 존재만 검증, 신규65 청취 및 전체 메타데이터 검증 미보고. 기존 승인238과 신규65 보호, 중복 합성 금지. Runtime ID 미확정 및 기존162/590 감사 미완, Unity 금지.
+- 이번 사고 전용 복구기 Chapter4_QuotaHold_Recovery_20261208_v2.py SHA256 912ab54d9ac441fee90021c943918528f6fa29f1dc8caf7b444ddd80df134e9a 대화 납품. 이전 실제 납품 복구기 소스 기반, 세 잠금 SHA(세션 d2221ae1abd6a1df6b8a9deaf3743cbb645217424039e448c56a7bc1b88959a7, RUNNING dc4f3902519ee804ab3ae9335f79ae1c3bed44574250bd1f03655b989fd115b5, HOLD 2755569a477954e066ccc2d666ebad2c635033470906140d9e22963e233deb3e), PID22652, 원장/실패 분류/후보 blob/69 PCM·sidecar 검사. 당일 보관 차단, 다음 PT 2026-12-09(한국 12/09 17시 이후) 및 PID 부재, 다른 TTS 종료 확인, archive 명시 승인 후 잠금 보관. 모의 fixture에서 당일/활성 PID 차단, 다음 날짜 보관, 138개 출력/sidecar 해시 및 원장 보존 PASS. 실제 Windows 동작 및 실제 엔진 내부 상태 미검증. check-full 통과 전 추가 합성 금지. 이번 기록 API0/Unity/main 변경0.
+
+
 ## 2026-12-08 Chapter4 다음 PT 날짜 복구 후 본 제작 재개 사전 검사 PASS
 
 - 사용자 복구 check 로그 PT 2026-12-08, 실패 PT 2026-12-07, 이전 PID 부재 READY. 이후 사용자 check-full 로그로 제작 재개 게이트 통과 확인. 잠금 보관 경로 및 개별 보관 해시는 미제출, 실제 보관본 독립 확인 없음.
