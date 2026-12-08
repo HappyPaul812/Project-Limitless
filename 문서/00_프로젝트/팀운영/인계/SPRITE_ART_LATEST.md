@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-08 / Chapter4 몬스터8 v4 표적 보완 — PARTIAL
+
+- Codex a3c125f3 Issue #135 댓글7509603194 및 기획476fc729 확인. 재분류 ZIP4cb28799와 최초 제작 ZIP779da207 별개 실물 확인, Spider v3 PNG d7ad4062 동일. 보관 후보 공식 미술 승인 없음, 별도 승인 요청. 원본 파생 국소 워프 20 PNG/GIF5 후보, 마도기신 기존 Idle 동일 알파·체형의 과부하/핵 발광8 PNG/GIF2, 실제 핵 개방/공격별 모션·4방향·접지·게임 배율·펫 습격 HOLD. 기본159·전리품8 byte KEEP. ZIP SHA256 4023c6514eaf21c4843f6284d97f90916a1821b5a87d1a79b784ad2ca49783e6 CRC284 Manifest282 SHA283. [상세 보고](../../Chapter4_Monsters8_v4_Targeted_Review_20261208.md) e1ed6d65. GAME_ART_HOLD / Unity/main/Save 변경0.
+
 ## 2026-12-08 / Chapter4 몬스터8 v3 표적 보완 — PARTIAL
 
 - Codex c2071d5e Issue #135 댓글7508231436 직접 확인. v1 시트8 KEEP, 실제 연결 영역/원본 알파 마스크로 159장 512RGBA 정리, 40 GIF 실제10FPS. 토끼19포즈, 나머지20. Spider v3 보관 원본 ZIP 및 PNG 공식 SHA 일치 확보, 정지 색상 파생 후보 별도, 기존 v1 거미와 디자인 불일치로 파생 모션 HOLD. 마도기신 과부하/핵노출 신규 후보8프레임, 체형 차이 DESIGN_HOLD. 실제 전리품8·펫 동일원화/경로 GIF3·128/64/40 비교. [상세 보고](../../Chapter4_Monsters8_v3_Targeted_Review_20261208.md). ZIP LIMITLESS_Chapter4_Monsters8_v3_TARGETED_REVIEW_20261208.zip SHA256 f64aaf93038a68fabf5bd5c4ac03b406f6eb64e6295f82b307f32c1370ee799c CRC249 SHA248. 공격/예고 독립 모션·4방향 이동·접지/실제 배율 미완. GAME_ART_HOLD. Unity/main/Save/기존 승인 자산 변경0.
