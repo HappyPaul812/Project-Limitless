@@ -1,0 +1,9 @@
+# 2026-12-08 잡화·스킬 상점 게임용 UI 독립 부품 일괄 납품
+
+대표 직접 발주 및 승인 시안. [Codex cdfb1087](https://github.com/HappyPaul812/Project-Limitless/commit/cdfb108778e7d4d2218c0b5da09207772a532c59) / [기준 제품 491df250](https://github.com/HappyPaul812/Project-Limitless/commit/491df2505936d325fd2a5bff2ceba8361e804c0b) / 기존 시안 7bc22d2c 및 인계 3189b9a4. 기존 검수는 로컬 원본 합성 QA PARTIAL. 해당 로컬 ZIP 자체는 이번 작업 환경 미확보.
+
+- 기존 승인 가방·은행, 장비 통합, 스킬 목록 ZIP 실물 확보 및 이전 SHA256 일치. 승인 시안 ZIP도 SHA256 8d22fc0b95117933f73fc4402794ae4ce7f8bae88052878900ea3112d562eba6 일치, 원본 동봉. 독립 UI RGBA 75종(승인 원본 71종 고정 Git blob 바이트 일치 + 승인 원본 합성 파생 4종). 승인 시안 원본 12종 모두 바이트 보호. 신규 그림 제작0. 캐릭터/슬롯의 청색 포커스/선택+포커스 4종은 기존 정상/선택과 승인 청색 오버레이를 9-slice 합성. 원본 수정0. 65종 직접 조립·상태판 사용, 10종 조합/보조 원본. 기존 장비 상점 재제작0.
+- 정적 Review58 PNG(16:9/16:10 화면48, 승인 시안/기존 코드 재현 비교8, 조작 상태2). 패널1040×650 및 기존 배치 보호, 정렬 요청에 따라 빈 공간에 비활성 정렬 버튼 외형 추가(기능/방식 미정). 7상태 선택/포커스, 순간 동작5상태, 수량/스크롤/구매·판매/잔액/보유/가방60~120 및 확장권/만석 표본, 신규/강화/구매확정/완료/잠금 및 6슬롯·미영입/향후 하렌 선택 표본. 데이터·가격·현행 거래 및 저장·승계 규칙 변경0. 하렌 영입 전 숨김, 실제 직업·상품·가격 미지정. 가방·정렬·스택·확장·만석·잡화 스크롤 신규 연결 미구현 표시. 실제 화면·물리 입력·스크롤·거래·저장·리사이즈 미실행.
+- 고정 제품 공식 원화26개 실제 바이트 검증(기존 스킬 아이콘15, 나머지11 포함 하렌·탈렌트). 기존 Codex 로컬 전체 합성본이 없어 폴/미엘/태온/세린 4종 미리보기 및 냉각약 연결 자리로 남음. 제품 미리보기 사용 금지. 확장권은 이전 후보 원화. 공식 원화 5종 ART_PENDING.tsv 및 고정 git show/해시 검증 후 별도 디렉터리에서 재렌더하는 도구 포함(로컬 실제 실행 미검증). ART_PLACEMENTS386(원본266/미리보기118/미확보2), UI_PLACEMENTS1714. 실제 원본 5종 재합성은 Codex 후속. 기존 승인 원화 유지.
+- 대화 납품 LIMITLESS_General_Skill_Shop_UI_COMPLETE_REVIEW_20261208.zip 14175099 bytes SHA256 e5cfe253f362452ae959606c3c41e37ffb04d251dca7b1fbe3deb4948c5a9240. CRC178/178, Manifest176/176, SHA256SUMS177/177, PNG164/164 및 UI RGBA75/75 alpha PASS. 원격 바이너리 업로드 아님.
+- UI_PARTS_FILE_QA_PASS / ORIGINAL_ART_COMPOSITE_PARTIAL / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. Unity/main/제품/기획/Save/UserData/Discord/#85 HOLD 변경0. 다음 Codex 기존 로컬 원본 대조 및 재합성·미술 검수.
