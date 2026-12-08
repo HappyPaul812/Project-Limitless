@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38e4cc860fdfae438565bb4db3b8eb0, type: 3}
+  m_Name: equip_path_intellectual_t0
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Core.ItemDefinition
+  itemId: equip_path_intellectual_t0
+  displayName: "지적의 길 문장"
+  description: "지적 · 패턴 대상 적 피해 -10%/아군 직접치유 +10%"
+  category: 1
+  maxStack: 1
+  buyPrice: 0
+  sellPrice: 0
+  icon: {fileID: 21300000, guid: d25cf8bf3b724ee69d5d1bd67f88254b, type: 3}
+  iconTint: {r: 1, g: 1, b: 1, a: 1}
+  useType: 0
+  effectType: 0
+  targetType: 0
+  effectAmount: 0
+  effectPreview: "지적 · 패턴 대상 적 피해 -10%/아군 직접치유 +10%"
