@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-08 / Chapter4 기갑토끼 개별 모션 — PARTIAL
+
+- 기획9848ec17/Codex af4186ba Issue #135 댓글7511366028 확인. 기존 원화1/기본19/GIF6/전리품8 byte KEEP, 나머지7 변경0. 신규 생성 개별 자세16(발차기/충전/전격도약/습격 각4), 동서 재사용8, GIF6 10FPS. 북향0, 발차기 회전 연결/관절 비례 및 색감/독립 보행/접지/실제 게임 배율 HOLD. [상세 보고](../../Chapter4_ArmoredRabbit_Final_Review_20261208.md) 0483ce77. ZIP SHA256 fd4e5cf84c528d92db8931594b27ff98f83b305e41a05f655b55e8acd8b2e774 CRC76 Manifest74 SHA75. Unity/main/Save 변경0. 전체 완성 아님.
+
 ## 2026-12-08 / Chapter4 몬스터8 v4 표적 보완 — PARTIAL
 
 - Codex a3c125f3 Issue #135 댓글7509603194 및 기획476fc729 확인. 재분류 ZIP4cb28799와 최초 제작 ZIP779da207 별개 실물 확인, Spider v3 PNG d7ad4062 동일. 보관 후보 공식 미술 승인 없음, 별도 승인 요청. 원본 파생 국소 워프 20 PNG/GIF5 후보, 마도기신 기존 Idle 동일 알파·체형의 과부하/핵 발광8 PNG/GIF2, 실제 핵 개방/공격별 모션·4방향·접지·게임 배율·펫 습격 HOLD. 기본159·전리품8 byte KEEP. ZIP SHA256 4023c6514eaf21c4843f6284d97f90916a1821b5a87d1a79b784ad2ca49783e6 CRC284 Manifest282 SHA283. [상세 보고](../../Chapter4_Monsters8_v4_Targeted_Review_20261208.md) e1ed6d65. GAME_ART_HOLD / Unity/main/Save 변경0.
