@@ -35,7 +35,7 @@ namespace ProjectLimitless.Battle
             Chapter3SkillOffer New(string id, string name, BattleSkillEffectType type, int cooldown, int price,
                 string target, string effect, int damage = 0, int mp = 0, float heal = 0) =>
                 new Chapter3SkillOffer(new BattleSkillDefinition(id, name, effect, true, type, cooldown, 0, heal,
-                    damage, targetDescription: target, effectDescription: effect, mpCost: mp), price);
+                    damage, iconId: BattleUiIconCatalog.ApprovedSkillPrefix + id, targetDescription: target, effectDescription: effect, mpCost: mp), price);
 
             return job.JobId switch
             {

@@ -396,6 +396,21 @@ namespace ProjectLimitless.UI
             closeButton.onClick.AddListener(Close); focus.Add(closeButton);
             var controls = Label(panel.transform, "Controls", "Tab / Shift+Tab · 방향키 / 패드 이동 · Enter / A 선택", new Vector2(24, -619), new Vector2(990, 25), 17);
             controls.raycastTarget = false;
+            var shopControls = Label(panel.transform, "ShopControls",
+                "마우스 클릭 실행 · Tab / Shift+Tab · 방향 / 패드 · Enter / A · 휠 · Esc / B",
+                new Vector2(24, -619), new Vector2(990, 25), 17);
+            var shopGuide = ListButtonArt.Decorate(shopControls.transform, "Chapter4Shop/GuideStrip");
+            // 안내 배경을 글자 뒤에 배치하고 입력 영역은 그대로 유지합니다.
+            shopGuide.transform.SetParent(panel.transform, false);
+            var guideRect = shopGuide.rectTransform;
+            guideRect.anchorMin = shopControls.rectTransform.anchorMin;
+            guideRect.anchorMax = shopControls.rectTransform.anchorMax;
+            guideRect.pivot = shopControls.rectTransform.pivot;
+            guideRect.anchoredPosition = shopControls.rectTransform.anchoredPosition;
+            guideRect.sizeDelta = shopControls.rectTransform.sizeDelta;
+            shopGuide.transform.SetSiblingIndex(shopControls.transform.GetSiblingIndex());
+            shopGuide.name = "ShopGuide";
+            shopControls.raycastTarget = false;
             panel.SetActive(false);
         }
         // 상점과 장착 화면이 프레임을 공유하므로 상점에서는 기존 색·입력·상세 영역으로 복귀합니다.
@@ -407,6 +422,8 @@ namespace ProjectLimitless.UI
             if (manage) focus.Insert(focus.IndexOf(equipButton), detailFocus);
             foreach (var art in managementDecorations) art.gameObject.SetActive(manage);
             panel.transform.Find("Controls").gameObject.SetActive(manage);
+            panel.transform.Find("ShopGuide").gameObject.SetActive(shopping);
+            panel.transform.Find("ShopControls").gameObject.SetActive(shopping);
             detailScroll.gameObject.SetActive(manage);
             shopDetail.gameObject.SetActive(shopping);
             detail = manage ? managementDetail : shopDetail;

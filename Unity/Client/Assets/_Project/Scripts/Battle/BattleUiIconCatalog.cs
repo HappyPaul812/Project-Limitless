@@ -104,6 +104,8 @@ namespace ProjectLimitless.Battle
             { Poison, "BattleStatusIcons/Status_Poison_v2_128_RGBA" }
         };
 
+        internal const string ApprovedSkillPrefix = "BattleItemIcons/Chapter4Approved/";
+
         private static readonly Dictionary<string, Sprite> Cache = new Dictionary<string, Sprite>();
 
         /// <summary>스킬 버튼은 상세·상태와 같은 로더를 사용하며, Play 전환 뒤 무효화된 캐시만 복구합니다.</summary>
@@ -128,8 +130,13 @@ namespace ProjectLimitless.Battle
                     if (itemIcons[index].name == "Battle_Item_Icon") return itemIcons[index];
                 return null;
             }
-            if (string.IsNullOrEmpty(iconId) || !ResourcePaths.TryGetValue(iconId, out string resourcePath))
-                return null;
+            if (string.IsNullOrEmpty(iconId)) return null;
+            // 승인된 아이콘 계열은 기존 스킬의 효과와 ID에 영향을 주지 않습니다.
+            if (!ResourcePaths.TryGetValue(iconId, out string resourcePath))
+            {
+                if (!iconId.StartsWith(ApprovedSkillPrefix, System.StringComparison.Ordinal)) return null;
+                resourcePath = iconId;
+            }
             if (Cache.TryGetValue(iconId, out Sprite cached)) return cached;
 
             Sprite sprite = Resources.Load<Sprite>(resourcePath);

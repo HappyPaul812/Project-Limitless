@@ -358,6 +358,18 @@ namespace ProjectLimitless.UI
             buyButton = CreateButton(panel.transform, "BuyButton", "구매", new Vector2(220f, -520f), new Vector2(180f, 58f)); buyButton.onClick.AddListener(Buy);
             sellButton = CreateButton(panel.transform, "SellButton", "판매", new Vector2(220f, -520f), new Vector2(180f, 58f)); sellButton.onClick.AddListener(Sell);
             closeButton = CreateButton(panel.transform, "CloseButton", "닫기", new Vector2(620f, -520f), new Vector2(180f, 58f)); closeButton.onClick.AddListener(Close);
+            Image guideStrip = ListButtonArt.Decorate(panel.transform, "Chapter4Shop/GuideStrip");
+            RectTransform strip = guideStrip.rectTransform;
+            strip.anchorMin = new Vector2(0f, 1f);
+            strip.anchorMax = new Vector2(1f, 1f);
+            strip.pivot = new Vector2(.5f, 1f);
+            strip.sizeDelta = new Vector2(-60f, 32f);
+            strip.anchoredPosition = new Vector2(0f, -28f);
+            Text guide = CreateText(strip, "Controls", font, 16, TextAnchor.MiddleCenter, Vector2.zero, Vector2.zero);
+            guide.rectTransform.anchorMax = Vector2.one;
+            guide.rectTransform.offsetMin = guide.rectTransform.offsetMax = Vector2.zero;
+            guide.text = "마우스 클릭 실행 · Tab / Shift+Tab · 방향 / 패드 · Enter / A · Esc / B";
+            guide.raycastTarget = false;
             panel.SetActive(false);
         }
 
