@@ -1,5 +1,12 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-08 Chapter4 본 제작 32개 저장 후 안전 중단 — 원인 확인 HOLD
+
+- 사용자 종료 로그 RuntimeError / LOCK PRESERVED 및 읽기 전용 진단 확인. 파일럿4+신규32 WAV PCM/sidecar 존재 확인(전체 메타데이터 및 신규 청취 미검증), Main30 13/13, Main31 16/16, Main32 본 제작3/20. 전체36/234 확보, 청취 승인4, 청취대기32, 미제작198. 기존234 및 승인 파일럿4 보존. 신규32 재합성 금지.
+- PT 2026-12-07 원장 532행 SHA f9df714ac9055f4bd672bdfe9eaeafcac7f1d856c6b464f6868a12eee1e50829. event531 ATTEMPT ch4stage_main32_paul_002 PROJECT_1 slot1 UTC 2026-12-08 06:08:34.010963, event532 후속 분류 불명, SUCCESS 없음, WAV/sidecar 없음. 추정 시도37/40(파일럿4+성공32+실패1), 실제 원장 재집계 필요. HTTP 상태/실패 원인 미확정, 429 단정 금지. CH4_STAGE_BATCH_RUNNING.lock, 공유 RUNNING.lock, HOLD.json 유지. 자동 재시도/키 전환/잠금 삭제 금지. 원인 특정 및 실제 프로세스 종료 확인 전 추가 API 요청 금지.
+- 후속 읽기 전용 진단 Chapter4_ReadOnly_Diagnose_Failure.py 제공, event531~532 및 HOLD/RUNNING에서 허용된 오류 코드·분류만 표시, PT 그룹별 ATTEMPT/SUCCESS 재집계. 원문/키/응답 본문 미출력, API0/파일 수정0/잠금 해제0. 실제 엔진 소스는 사용자 PC에 있으며 미열람; 진단 결과에 따라 후속 조치. Unity/main 변경0.
+
+
 ## 2026-12-08 Chapter4 본 제작 로컬 승인 및 사전 검사 PASS
 
 - 사용자 실제 로그: 기획 승인 8200f1badd20b4c7dd4e66b59f9ac1f6348ea83a 입력 및 APPROVE_CH4_EXACT_234, `[DIALOGUE APPROVAL RECORDED] Local attestation; API POST 0.` 이후 check-full `[FULL GATES] Local approvals present and match.` 확인. 고정 후보의 HOLD89 표시 유지하되 전체 대사 승인 레코드와 파일럿 승인 레코드 통과. Chapter3 72/72 SHA 일치, 기존162 경로 격리, Chapter4 4/234 로컬 검증, 기존 포함238 KEEP.
