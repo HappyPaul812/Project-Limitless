@@ -1,3 +1,13 @@
+# 2026-12-08 / 잡화·스킬 상점 UI 최종 표적 보완
+
+- [Codex a6257f39](https://github.com/HappyPaul812/Project-Limitless/commit/a6257f39068b0a722093b1b80f3856d3762db26e) 기준 유일 미결 클릭 안내 복원. [상세 보고 8413c3fa](https://github.com/HappyPaul812/Project-Limitless/commit/8413c3fa708e593a5a586edc48c051578931f456). 기존 키/패드/휠, 잡화 신규 스크롤 표기 유지. 491df250 코드 onClick 등 대조, 로컬 37f6c5fc 원격 확인 불가.
+- 이전 납품본으로 54개 화면/비교판의 안내 영역 밖 픽셀 완전 일치 및 UI71+파생4/공식26 바이트 유지 테스트. 하렌 미래 영입/상태판 보호. 16:9/16:10 비교4/확대4는 이전 납품본 기준.
+- Codex 공식5 재합성 ZIP SHA256 5bf3572ad8273828a00a9940c44eb2bfeaea2ba84d0e7a0134e1eba3ab69d02e 자체 미반입. 델타 도구는 해당 정확한 SHA 및 공식5 Git blob/공식26/UI75/기존 픽셀 검증 후 별도 결과 ZIP에 안내만 수정, 실제 비교4/Manifest/SHA/PIXEL_QA 생성. 불일치 중단. 실제 로컬 적용 HOLD.
+- 대화 납품 LIMITLESS_General_Skill_Shop_UI_FINAL_TARGETED_REVIEW_20261208.zip 816586 bytes SHA256 26b3d20eab8de8e50a412faa6664acde24a60397ad55b7e0be93d6adb8cda404 CRC93/Manifest91/SHA256SUMS92/PNG87 통과. 표적 델타, 완성 재합성본 아님. 원격 바이너리 업로드 아님.
+- TARGETED_DELTA_QA_PASS / CODEX_RECOMPOSED_APPLY_PENDING / NOT_UNITY_APPLIED. 다음 Codex 로컬 재합성본 적용 및 최종 검수. 신규 원화/Unity/main/제품/기획/Save/UserData/Discord/#85 HOLD 변경0.
+
+---
+
 # 2026-12-08 / 잡화·스킬 상점 게임용 UI 독립 부품 납품
 
 - 대표 승인 시안 및 [Codex cdfb1087](https://github.com/HappyPaul812/Project-Limitless/commit/cdfb108778e7d4d2218c0b5da09207772a532c59), 제품491df250. [상세 납품 보고 29c81c98](https://github.com/HappyPaul812/Project-Limitless/commit/29c81c98b695983575ac8a39ba9aceca499944d8).
