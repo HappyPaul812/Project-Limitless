@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-08 / Chapter4 몬스터8 v3 표적 보완 — PARTIAL
+
+- Codex c2071d5e Issue #135 댓글7508231436 직접 확인. v1 시트8 KEEP, 실제 연결 영역/원본 알파 마스크로 159장 512RGBA 정리, 40 GIF 실제10FPS. 토끼19포즈, 나머지20. Spider v3 보관 원본 ZIP 및 PNG 공식 SHA 일치 확보, 정지 색상 파생 후보 별도, 기존 v1 거미와 디자인 불일치로 파생 모션 HOLD. 마도기신 과부하/핵노출 신규 후보8프레임, 체형 차이 DESIGN_HOLD. 실제 전리품8·펫 동일원화/경로 GIF3·128/64/40 비교. [상세 보고](../../Chapter4_Monsters8_v3_Targeted_Review_20261208.md). ZIP LIMITLESS_Chapter4_Monsters8_v3_TARGETED_REVIEW_20261208.zip SHA256 f64aaf93038a68fabf5bd5c4ac03b406f6eb64e6295f82b307f32c1370ee799c CRC249 SHA248. 공격/예고 독립 모션·4방향 이동·접지/실제 배율 미완. GAME_ART_HOLD. Unity/main/Save/기존 승인 자산 변경0.
+
 ## 2026-12-08 / Chapter4 스킬30 최종 표적 보완
 
 - Codex a6257f39: 관통8프레임 좌우 최소2px alpha0, +X 유지. 도발III 강제 불가 보스 기믹·광역 예외 복원. 스킬30/VFX5 원본 바이트 동일35/35. [상세 보고](../../Chapter4_Skills30_FinalTargeted_20261208.md). ZIP LIMITLESS_Chapter4_Skills30_FINAL_TARGETED_REVIEW_20261208.zip SHA256 8ef7b264e7d13974c511465a6c61f4a44d85cfdf4f1c65e17c9c613bfea1b345 CRC68 SHA67. 실제 엔진 미검증, 제품/main/Unity/Save 변경0. 최종 검수 대기.
