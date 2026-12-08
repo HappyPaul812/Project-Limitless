@@ -1,3 +1,14 @@
+# 2026-12-08 / 전투 UI 게임용 독립 부품 납품
+
+- 대표 승인 v2 및 [Codex c2071d5e 검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7508231436) 기준. [상세 납품 07d8f243](https://github.com/HappyPaul812/Project-Limitless/commit/07d8f2431b0773ee51febcc475ec3066d1e67507).
+- 기존 승인70 바이트 그대로 Git blob/SHA256 대조, 추가 공식4(냉기3/설빙의 폭군 Idle4), 신규 투명 RGBA18/파생2 = 총94 아트. 승인 v2 ZIP 전체 그대로 동봉. 24상태×2 화면비 독립 조립48, 비교48, 부품/조작2, 배치2167 경계 PASS. 기존 원화 재제작0.
+- 기존 전투 및 Main28 화로/보상/패배 자동복귀 계약 보호. 동일 늑대2 및 사수별 소유자, 독립 HP·턴·파티 슬롯 추가0. Chapter4 동력 차단 승인 신규/미구현 6상태.
+- Codex 최신 로컬 공식 합성판 미반입/덮어쓰기 금지, 미엘/주인공/마도기신/Chapter4 배경/아이템 명령 atlas/Main28 IceBackdrop 및 KeyPose는 연결 미결. 공식 원화 전체 합성 PARTIAL, 정적 조립과 런타임 검증 구분.
+- 납품 LIMITLESS_Battle_UI_COMPLETE_REVIEW_20261208.zip 100602574 bytes SHA256 78e8bf3d6e2ef31d384031ee46247451defb520d223476e99b8e789d85d8f3cc. CRC204/Manifest202/SHA256SUMS203/PNG192 PASS. 원격 바이너리 업로드 아님.
+- OFFLINE_PARTS_QA_PASS / ORIGINAL_ART_COMPOSITE_PARTIAL / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. Unity/main/제품/Save/UserData 변경0. 다음 Codex 표적 검수 및 대표 미술 승인.
+
+---
+
 # 2026-12-08 / 전투 UI v2 표적 보완
 
 - [Codex 83ee5630 검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7506763696) 직접 확인(로컬 미푸시 커밋 원격 조회 불가). [상세 납품 73b51042](https://github.com/HappyPaul812/Project-Limitless/commit/73b510423ad01f18bb34e302fdd564cea8af2376). 기획 정정0233859f 및 승인 상세 정본 확인.
