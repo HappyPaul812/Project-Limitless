@@ -1,5 +1,11 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-08 Chapter4 할당량 계열 중단 원인 확인 / 다음 PT 날짜 복구 준비
+
+- 사용자 2차 읽기 전용 진단: event531 ATTEMPT 및 event532 status 429/quota 분류(숫자 HTTP 코드 미확보). PT 2026-12-07 실제 공유 원장 시도 P1=10/P2~4=9씩, 총37/40, 성공 각9 총36. 실패 대사 ch4stage_main32_paul_002 PROJECT_1. 파일럿4+신규32=36 WAV 확보, 신규32 청취 및 전수 메타데이터 검증 대기, 잔여198. 기존 성공본 재합성 금지. 남은 로컬3회는 사용하지 않고 이번 배치 종료; 실제 제공자 무료 잔량 미확인. 자동 retry/failover 금지.
+- 이번 사고 한정 복구기 Chapter4_QuotaHold_Recovery.py SHA256 6bbfcd77615a3ee02e28bdd4c8feb924313a2884d427dbfaec0a451d3a9716ba 대화 납품. 기존 제작기 소스에서 lock 및 재개 조건 확인, 실제 엔진 내부 소스 미열람. py_compile 및 모의 PCM/원장/변경 차단 검사 PASS, Windows 실환경 PID/보관 동작 미검증. 기존 원장 f9df714ac9055f4bd672bdfe9eaeafcac7f1d856c6b464f6868a12eee1e50829, 공유 HOLD/RUNNING SHA, CH4 session PID39140 및 상태, 원본 후보 blob, 36 PCM/sidecar 쌍 검증. 다음 PT 날짜(12/08 17:00 KST 이후) 및 기존 PID 부재, 모든 다른 TTS 종료 사용자 확인, 실제 무료 잔량/과금 차단 확인 후 check → archive + ARCHIVE_CH4_QUOTA_HOLD. 잠금3개 원본/복사본/해시 별도 보관, journal/WAV 수정0, API0; 변경 발견 시 STOP. 복구 완료 후 원래 제작기 check-full에서 전체 SHA/sidecar/승인/원장 검사 통과해야만 새 날짜 별도 run 허용. 복구 실행 및 실제 합성 재개는 미실시. Unity/main 변경0.
+
+
 ## 2026-12-08 Chapter4 본 제작 32개 저장 후 안전 중단 — 원인 확인 HOLD
 
 - 사용자 종료 로그 RuntimeError / LOCK PRESERVED 및 읽기 전용 진단 확인. 파일럿4+신규32 WAV PCM/sidecar 존재 확인(전체 메타데이터 및 신규 청취 미검증), Main30 13/13, Main31 16/16, Main32 본 제작3/20. 전체36/234 확보, 청취 승인4, 청취대기32, 미제작198. 기존234 및 승인 파일럿4 보존. 신규32 재합성 금지.
