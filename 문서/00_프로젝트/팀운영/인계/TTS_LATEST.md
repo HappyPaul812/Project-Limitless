@@ -1,5 +1,11 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-08 Chapter4 파일럿4 로컬 SHA 승인 기록 생성 확인
+
+- 사용자 실제 종료 로그 `[PILOT APPROVED] 4/4 SHA-bound approval recorded; no API POST.` 확인. 직전 사용자 전량 청취 승인에 이어 로컬 제작기의 파일럿4 SHA-bound 승인 기록 생성 성공으로 기록. 엘디온 Sadaltager 2개, 폴 어머니 Gacrux 2개 KEEP/NO_RESYNTHESIS/NO_OVERWRITE. 개별 해시값 및 승인 레코드 실물은 미제출로 독립 검증하지 않음.
+- Chapter4 4/234 승인, 잔여230, 기존234+4=238 보호. 승인 기록 생성 추가 API0. 실제 무료 잔량 별도 확인. Main30~33 85행 및 Main39-B 4행 최종 대사 승인 HOLD는 84b65f1f 기준 유지; 최신 기획 최종 승인 근거 대조 전 본 제작 금지. Runtime ID 미확정, Unity 적용 금지.
+
+
 ## 2026-12-08 Chapter4 파일럿4 전량 제작·사용자 청취 승인 — 신규 캐스팅 확정
 
 - 사용자 사전 검사 로그: Chapter3 72/72 SHA matched, 기존162 경로 격리, 공유 ledger list4/dict4 totals matched, PT 2026-12-07 attempts 0/40, 로컬 그룹별 잔여10. 최초 승인문구를 무료 잔량 입력란에 넣어 SAFE STOP, 해당 시도 POST 없음.
