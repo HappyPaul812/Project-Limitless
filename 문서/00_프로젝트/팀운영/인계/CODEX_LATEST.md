@@ -1697,3 +1697,7 @@ LIMITLESS Unity 구현·검증 담당. AGENTS/팀운영 START_HERE·COMMON_RULES
 - 원본 적용은 바울 대표 별도 승인 전 보류. 정식 ID·밸런스/보상·한기/대응수단·통합 범위 결정이 남습니다.
 
 - 원본 Editor 최종 확인: Play 종료·Scene dirty=false 상태에서 Issue94 스크립트3개/프로필2개만 포커스 없이 ImportAsset한 뒤 컴파일 완료. Unity6000.6.5f1, DungeonFloorCollision 타입 로드=true, compiling=false, C# Console 오류0, external_changes_dirty=false. 원본 Play/Scene/선택/포커스 제어0. 이제 새 Play에서 사용자 수용 확인이 가능합니다.
+
+### 2026-12-08 스킬·상점 최종 표적 검수
+
+[검수 및 재개 조건](../../Chapter4_Skill_Shop_Targeted_QA_20261208.md). 제품 `04662e6c` LOCAL_COMMITTED / REMOTE_NOT_PUSHED. 상점 공식 재합성본의 실제 안내 픽셀을 기준으로 델타를 갱신하고 런타임 미결만 확인합니다.

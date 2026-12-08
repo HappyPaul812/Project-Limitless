@@ -3087,3 +3087,7 @@ Unity Play Mode에서 월드 안쪽으로 이동 후 5초 자동 저장과 Stop/
 - Issue #85 마지막 기능 커밋: `61dce08b271bd2e801205a711a8af7d54400c84f`. 실제 댓글6601090552 보고 완료. 원본 적용·Push·병합 없음.
 
 - 원본 Editor 최종 확인: Play 종료·Scene dirty=false 상태에서 Issue94 스크립트3개/프로필2개만 포커스 없이 ImportAsset한 뒤 컴파일 완료. Unity6000.6.5f1, DungeonFloorCollision 타입 로드=true, compiling=false, C# Console 오류0, external_changes_dirty=false. 원본 Play/Scene/선택/포커스 제어0. 이제 새 Play에서 사용자 수용 확인이 가능합니다.
+
+### 2026-12-08 스킬·상점 최종 표적 검수
+
+제품 `04662e6c`에 승인 아이콘과 기존 두 상점 클릭 안내를 연결했습니다. Unity 6000.6.5f1 배치 검증 PASS. 스킬 ZIP PASS, 상점 최종 적용 PARTIAL입니다. 상점 공식 재합성본과 델타의 안내 픽셀 해시 54곳이 달라 적용을 보류했습니다. 전투 VFX 실재생, 도발 III 실전 및 상점 실입력·해상도 확인이 남았습니다. [표적 검수 기록](Chapter4_Skill_Shop_Targeted_QA_20261208.md).
