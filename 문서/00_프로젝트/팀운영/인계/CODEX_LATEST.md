@@ -1,5 +1,13 @@
 > **2026-12-09 전류살쾡이·Chapter1~3 서비스 NPC 검수:** [상세 인계](./CurrentWildcat_Chapter1_3_ServiceNPC_QA_20261209.md). 모두 PARTIAL. 살쾡이 v4 공통 28 바이트 보호, 15 GIF 및 Unity 두 주기 PASS, 북·남 동일/동·서 방향명 반대, 돌진 포즈 발톱과 동일. NPC 기존 4 바이트 보호·신규 제작 3 원화 기술 PASS, 후보 7 정적 접근 대조, 이전 마을 Main33 제작 미연결/기존 서비스를 보호. 대표 승인 전 본편 적용 없음.
 
+## 2026-12-09 전류살쾡이 v2·세 마을 서비스 NPC
+
+- 구현 `e0f01674726917bbb78aa1b07b83ede921aaab72` (`codex/service-npc-apply-20261209`, LOCAL_COMMITTED / REMOTE_NOT_PUSHED).
+- 전류살쾡이 v2 미술 PARTIAL, Unity 격리 재생 PASS, 본편 HOLD. 승인 서비스 NPC 원화 PASS, 제품 검증 PARTIAL.
+- 세 마을 실제 조작·시점·재접속은 Unity Bee 단계 이후 Play 감사에서 확인해야 합니다.
+- [상세 인계](./Service_NPC_Apply_Wildcat_v2_20261209.md)
+
+
 > **2026-12-09 잔여 UI 완성 부품·기갑토끼 v5 최종 검수:** [검수 상세·실물 증거](./Remaining_UI_Complete_Rabbit_v5_Final_QA_20261209.md). 두 납품 PARTIAL. UI 7 RGBA 부품 규격 PASS, 공식34+포커스3·보호15 대조, 공식 재조립 24장 일치·6장 마름모 영역만 변경. NPC·공용 분기 여백 및 제품 입력 미결. 기갑토끼 67 보호, 서향 잔상·장갑·전환 PARTIAL, 중복 전격 호 제거 및 격리 3회 반복 재생 PASS. 제품 연결 별도. 통합 구현 e2df1198·main·승인 제품·Save/UserData·Discord·#85 HOLD 보호.
 
 > **2026-12-09 잔여 UI v2·기갑토끼 v4 최종 표적 검수:** [상세 인계 및 증거](./Remaining_UI_v2_Rabbit_v4_Final_QA_20261209.md). 두 납품 PARTIAL. UI 공식 34종 재합성 및 두 화면비 레이아웃 표적 확인, 실제 화면·입력 미검증. 기갑토끼 보호 51개 유지 및 패키지 무결성 통과. 서향 지면 흔적과 뒷발 회전·전격 노출 미결. 기존 승인 제품·Save/UserData·Discord·#85 HOLD 보호. 대표 승인 대기.
