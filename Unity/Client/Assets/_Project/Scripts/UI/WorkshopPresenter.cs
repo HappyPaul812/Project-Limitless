@@ -34,7 +34,7 @@ namespace ProjectLimitless.UI
             return Open();
         }
 
-        public static bool Open()
+        public static bool Open(string title = "엘디온 공방")
         {
             if (SceneManager.GetActiveScene().name == "Battle") return false;
             var presenter = new GameObject("WorkshopPresenter", typeof(RectTransform)).AddComponent<WorkshopPresenter>();
@@ -44,7 +44,7 @@ namespace ProjectLimitless.UI
                 return false;
             }
             PlayerController.SetMovementLocked(presenter, true);
-            presenter.Build();
+            presenter.Build(title);
             return true;
         }
 
@@ -85,7 +85,7 @@ namespace ProjectLimitless.UI
             return button;
         }
 
-        private void Build()
+        private void Build(string title)
         {
             InventoryPresenter.EnsureEventSystem();
             gameObject.AddComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -102,7 +102,7 @@ namespace ProjectLimitless.UI
             frame = InventoryPresenter.CreatePanel(fixedFrame, "Workshop", new Vector2(120f/1280f, 35f/720f),
                 new Vector2(1160f/1280f, 685f/720f)).transform;
             ListButtonArt.Surface(frame.GetComponent<Image>(), Shared + "Panel_Outer");
-            Label(frame, "엘디온 공방", 33, new Vector2(28, -20), new Vector2(350, 56));
+            Label(frame, title, 33, new Vector2(28, -20), new Vector2(350, 56));
             Label(frame, "클릭 · 방향키/패드 · Enter/A · Esc/B", 17, new Vector2(562, -34), new Vector2(440, 30));
             var close = Button(frame, "닫기", Shared + "Close", new Vector2(714, -562), new Vector2(298, 54));
             close.onClick.AddListener(Close);

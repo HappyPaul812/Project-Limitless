@@ -29,6 +29,10 @@ namespace ProjectLimitless.UI
         private Text detailsLabel;
         private Text messageLabel;
         private Transform itemList;
+        private ScrollRect equipmentScroll;
+        private GameObject lastShownEquipmentItem;
+        private RectMask2D equipmentMask;
+        private bool IsEquipmentShop => shop != null && shop.ShopId.StartsWith("shop_equipment_", System.StringComparison.Ordinal);
         private Button buyButton;
         private Button sellButton;
         private Button closeButton;
@@ -78,6 +82,7 @@ namespace ProjectLimitless.UI
             if (!IsOpen) return;
             if (owner == null || !owner.gameObject.activeInHierarchy) { Close(); return; }
 
+            KeepFocusedEquipmentVisible();
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.tabKey.wasPressedThisFrame)
                 MoveFocus(keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed ? -1 : 1);
@@ -130,7 +135,12 @@ namespace ProjectLimitless.UI
 
         private void BuildItemRows()
         {
-            foreach (Transform child in itemList) Destroy(child.gameObject);
+            foreach (Transform child in itemList)
+            {
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
+            lastShownEquipmentItem = null;
             itemButtons.Clear();
             displayedItems.Clear();
             focusOrder.Clear();
@@ -144,9 +154,17 @@ namespace ProjectLimitless.UI
             {
                 foreach (InventoryEntry entry in InventoryService.ExportSaveData())
                     if (entry != null && entry.Count > 0 && ItemCatalog.TryGet(entry.ItemId, out ItemDefinition item)
-                        && ShopService.IsSellable(item)) displayedItems.Add(item);
+                        && ShopService.IsSellable(item)
+                        && (!IsEquipmentShop || item.Category == ItemCategory.Equipment)) displayedItems.Add(item);
             }
 
+            equipmentScroll.enabled = IsEquipmentShop;
+            equipmentMask.enabled = IsEquipmentShop;
+            var itemRect = (RectTransform)itemList;
+            itemRect.sizeDelta = new Vector2(430f, Mathf.Max(352f, displayedItems.Count * 92f));
+            itemRect.anchoredPosition = Vector2.zero;
+            messageLabel.rectTransform.anchoredPosition = new Vector2(30f, IsEquipmentShop ? -470f : -380f);
+            messageLabel.rectTransform.sizeDelta = new Vector2(430f, IsEquipmentShop ? 48f : 90f);
             for (int i = 0; i < displayedItems.Count; i++)
             {
                 ItemDefinition item = displayedItems[i];
@@ -188,6 +206,7 @@ namespace ProjectLimitless.UI
             Refresh();
             SetLimitMessageIfUnavailable();
             if (index < itemButtons.Count) itemButtons[index].Select();
+            KeepFocusedEquipmentVisible();
         }
 
         private void Refresh()
@@ -335,6 +354,23 @@ namespace ProjectLimitless.UI
             }
         }
 
+        private void KeepFocusedEquipmentVisible()
+        {
+            if (!IsEquipmentShop || equipmentScroll == null) return;
+            var selected = EventSystem.current?.currentSelectedGameObject;
+            int index = itemButtons.FindIndex(button => button != null && button.gameObject == selected);
+            if (index < 0 || selected == lastShownEquipmentItem) return;
+            lastShownEquipmentItem = selected;
+            // 키보드·패드 포커스가 화면 밖으로 이동해도 해당 품목을 바로 확인할 수 있게 합니다.
+            float top = index * 92f;
+            RectTransform content = (RectTransform)itemList;
+            float y = content.anchoredPosition.y;
+            float viewport = equipmentScroll.viewport.rect.height;
+            if (top < y) y = top;
+            if (top + 82f > y + viewport) y = top + 82f - viewport;
+            content.anchoredPosition = new Vector2(0f, Mathf.Max(0f, y));
+        }
+
         private void RefreshExpansionTicket()
         {
             bool generalStore = shop != null && shop.ShopId.StartsWith("shop_general_", System.StringComparison.Ordinal);
@@ -366,8 +402,16 @@ namespace ProjectLimitless.UI
             titleLabel = CreateText(panel.transform, "Title", font, 32, TextAnchor.MiddleLeft, new Vector2(30f, -72f), new Vector2(430f, 58f));
             currencyIcon = CreateImage(panel.transform, "CurrencyIcon", null, Color.white, new Vector2(585f, -62f), new Vector2(42f, 42f));
             currencyLabel = CreateText(panel.transform, "Currency", font, 25, TextAnchor.MiddleLeft, new Vector2(638f, -68f), new Vector2(220f, 52f));
-            itemList = new GameObject("ItemList", typeof(RectTransform)).transform; itemList.SetParent(panel.transform, false);
-            RectTransform listRect = (RectTransform)itemList; listRect.anchorMin = new Vector2(0f, 1f); listRect.anchorMax = new Vector2(0f, 1f); listRect.pivot = new Vector2(0f, 1f); listRect.anchoredPosition = new Vector2(30f, -115f); listRect.sizeDelta = new Vector2(430f, 330f);
+            var holder = InventoryPresenter.CreateContainer(panel.transform, "ItemListViewport", new Vector2(30f, -115f), new Vector2(430f, 352f));
+            holder.gameObject.AddComponent<Image>().color = Color.clear;
+            equipmentMask = holder.gameObject.AddComponent<RectMask2D>();
+            equipmentScroll = holder.gameObject.AddComponent<ScrollRect>();
+            equipmentScroll.viewport = (RectTransform)holder;
+            equipmentScroll.horizontal = false;
+            equipmentScroll.movementType = ScrollRect.MovementType.Clamped;
+            equipmentScroll.scrollSensitivity = 48f;
+            itemList = InventoryPresenter.CreateContainer(holder, "ItemList", Vector2.zero, new Vector2(430f, 352f));
+            equipmentScroll.content = (RectTransform)itemList;
             detailsLabel = CreateText(panel.transform, "Details", font, 21, TextAnchor.UpperLeft, new Vector2(490f, -125f), new Vector2(370f, 285f));
             buyModeButton = CreateButton(panel.transform, "BuyModeButton", "[구매]", new Vector2(490f, -390f), new Vector2(170f, 48f)); buyModeButton.onClick.AddListener(() => SelectTradeMode(true));
             sellModeButton = CreateButton(panel.transform, "SellModeButton", "판매", new Vector2(680f, -390f), new Vector2(170f, 48f)); sellModeButton.onClick.AddListener(() => SelectTradeMode(false));

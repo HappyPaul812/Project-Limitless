@@ -73,7 +73,7 @@ namespace ProjectLimitless.Core
         private static int UnitsPerSlot(ItemDefinition item) => item.Category == ItemCategory.Equipment ? 1 : 20;
         private static bool UsesCapacity(ItemDefinition item) =>
             item.Category == ItemCategory.Consumable || item.Category == ItemCategory.Material ||
-            (item.Category == ItemCategory.Equipment && !item.ItemId.EndsWith("_t0", StringComparison.Ordinal));
+            (item.Category == ItemCategory.Equipment && (!item.ItemId.EndsWith("_t0", StringComparison.Ordinal) || EquipmentService.IsBasicTradeItem(item.ItemId)));
 
         private static long Slots(string itemId, int count) =>
             ItemCatalog.TryGet(itemId, out var item) && UsesCapacity(item)
