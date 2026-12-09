@@ -90,6 +90,7 @@ namespace ProjectLimitless.Battle
                 ProjectLimitless.Core.BeastCompanionService.GetEquippedId(target.Id) == "snow_stoat" &&
                 spentSnowStoatChillResistance.Add(target))
                 return false;
+            if (ResistWithEquipment(target)) return false;
             states[target]=2;ColdStatusChanged?.Invoke(target,kind,ColdStatusChange.Applied,2);return true;
         }
 

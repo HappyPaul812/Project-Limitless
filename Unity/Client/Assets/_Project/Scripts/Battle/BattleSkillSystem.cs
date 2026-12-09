@@ -586,8 +586,19 @@ namespace ProjectLimitless.Battle
         /// </summary>
         public void ApplyOrRefreshShock(Combatant target)
         {
-            if (target != null && target.IsAlive) shockedTargets.Add(target);
+            if (target != null && target.IsAlive && !ResistWithEquipment(target)) shockedTargets.Add(target);
         }
+
+        // 유효한 일반 상태 시도에만 기존 펫 면역 뒤 저항핵 판정을 한 번 적용합니다.
+        internal bool ResistWithEquipment(Combatant target)
+        {
+            if (target.Side != BattleSide.Allies || EquipmentService.Core(target.Id) != "equip_core_resistance"
+                || UnityEngine.Random.value >= .2f) return false;
+            EquipmentResistanceOccurred?.Invoke(target);
+            return true;
+        }
+
+        public event Action<Combatant> EquipmentResistanceOccurred;
 
         public bool HasShock(Combatant target) => target != null && target.IsAlive && shockedTargets.Contains(target);
 
@@ -601,7 +612,7 @@ namespace ProjectLimitless.Battle
             if (target.Side == BattleSide.Allies && BeastCompanionService.IsSharpshooter(target.Id)
                 && BeastCompanionService.GetEquippedId(target.Id) == "monster_shade_bat"
                 && spentSilenceGuards.Add(target)) return;
-            silencedTargets.Add(target);
+            if (!ResistWithEquipment(target)) silencedTargets.Add(target);
         }
 
         public bool HasSilence(Combatant target) => target != null && target.IsAlive && silencedTargets.Contains(target);
@@ -868,6 +879,7 @@ namespace ProjectLimitless.Battle
             if (target.Side == BattleSide.Allies && BeastCompanionService.IsSharpshooter(target.Id)
                 && BeastCompanionService.GetEquippedId(target.Id) == "ember_beetle"
                 && spentBurnGuards.Add(target)) return;
+            if (ResistWithEquipment(target)) return;
             burns[target] = new BurnState
             {
                 RemainingTicks = ticks,
@@ -917,6 +929,7 @@ namespace ProjectLimitless.Battle
             if (target.Side == BattleSide.Allies && BeastCompanionService.IsSharpshooter(target.Id)
                 && BeastCompanionService.GetEquippedId(target.Id) == "venom_snake"
                 && spentPoisonGuards.Add(target)) return false;
+            if (ResistWithEquipment(target)) return false;
             if (existing != null && existing.Definition.Strength == definition.Strength)
                 definition = existing.Definition;
             // Combatant 참조별 저장이므로 같은 몬스터 Asset을 공유해도 독 상태가 서로 섞이지 않습니다.

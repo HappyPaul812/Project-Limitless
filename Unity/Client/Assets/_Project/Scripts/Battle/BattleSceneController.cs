@@ -153,6 +153,7 @@ namespace ProjectLimitless.Battle
             if (Main28Encounter) InitializeMain28();
             owlChillProductionEnabled = IsOwlChillEncounter;
             statusEffects.GuardianInterceptionOccurred += OnGuardianInterceptionOccurred;
+            statusEffects.EquipmentResistanceOccurred += OnEquipmentResistance;
             turnOrder = new TurnOrderQueue();
             turnOrder.InitializeBattle(AllCombatants);
             turnOrder.Build(AllCombatants);
@@ -172,6 +173,7 @@ namespace ProjectLimitless.Battle
             ResetOwlFirstChillPattern();
             dungeonMonsters.Clear();
             statusEffects.GuardianInterceptionOccurred -= OnGuardianInterceptionOccurred;
+            statusEffects.EquipmentResistanceOccurred -= OnEquipmentResistance;
             if (pathTraits != null) pathTraits.FeedbackOccurred -= OnPathFeedbackOccurred;
         }
 
@@ -2433,6 +2435,11 @@ namespace ProjectLimitless.Battle
         }
 
         /// <summary>공통 직접 피해 경계가 알려 준 실제 이전에만 짧은 금색 연결 연출을 재생합니다.</summary>
+        private void OnEquipmentResistance(Combatant target)
+        {
+            OnPathFeedbackOccurred($"{target.DisplayName}의 저항핵이 해로운 상태를 막았습니다.");
+        }
+
         private void OnGuardianInterceptionOccurred(GuardianInterceptionResult result)
         {
             if (battleEnded || actionPresenter == null ||
