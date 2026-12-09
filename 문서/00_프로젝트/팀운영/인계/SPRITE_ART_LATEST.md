@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-09 / 전류살쾡이 v2 표적 검수 — PARTIAL
+
+- Codex a4654bee 확인. 몬스터8 v4 공통28/기본20/기존 보호75 byte KEEP. 동서 이름 교환, 북향 후면10 PNG 및 독립 돌진8 PNG, 신규 GIF3 재디코딩 4/6/8. 기존 전기발톱·충전·피격·쓰러짐·펫·남향 보호. 후면 좌우 발 교대, 기존 외형 및 돌진 눈/장갑/꼬리/배경 경계/회복 HOLD. ZIP SHA256 2b30cd82bc1300bed4abdb440caef019fc145606d03da0978895b721e20adb51 CRC190 Manifest188 SHA189. [상세](../../Chapter4_CurrentWildcat_v2_Targeted_Review_20261209.md) 142cb8f2. Unity/main/Save 변경0.
+
 ## 2026-12-08 / Chapter4 기갑토끼 v2 표적 검수 — PARTIAL
 
 - 기획204b13d2/Codex35c55704 Issue #135 댓글7511944471 확인. 기존 기본19 및 공격 후보16, 이전 바이너리/전리품8 보존, 다른7 교체0. 신규 후보46 PNG, GIF9(북·동·서 각6 독립 원화 포함). 기존 뒷발 타격 유지, 방향전환 연결은 참조 시안, 앞발 타격 대안 별도. 그림자 잔상/체형·색감/비대칭 장갑/접지/실제 게임 배율/공격 이벤트 HOLD. [상세 보고](../../Chapter4_ArmoredRabbit_v2_Targeted_Review_20261208.md) c7d00e96. ZIP SHA256 325cf9a7be57ad4084c57cc92a50e7d4bd82003eff9d8312326cdaed8076a663 CRC156 Manifest154 SHA155. Unity/main/Save 변경0.
