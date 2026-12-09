@@ -146,11 +146,11 @@ namespace ProjectLimitless.World
                 if (!encounter.Marker || encounter.Marker.gameObject.scene != player.gameObject.scene ||
                     ((Vector2)(encounter.Marker.position - player.position)).sqrMagnitude > Radius * Radius ||
                     DialoguePresenter.Instance == null) continue;
-                foreach (var quest in QuestService.ActiveQuests)
+                foreach (var activeQuest in QuestService.ActiveQuests)
                 {
-                    if (quest.CurrentObjective?.ObjectiveType != QuestObjectiveType.DefeatEncounter ||
-                        quest.CurrentObjective.TargetId != encounter.Id) continue;
-                    DialoguePresenter.Instance.Show(quest.Definition.DisplayName, "지정 전투를 아직 시작할 수 없습니다.");
+                    if (activeQuest.CurrentObjective?.ObjectiveType != QuestObjectiveType.DefeatEncounter ||
+                        activeQuest.CurrentObjective.TargetId != encounter.Id) continue;
+                    DialoguePresenter.Instance.Show(activeQuest.Definition.DisplayName, "지정 전투를 아직 시작할 수 없습니다.");
                     return true;
                 }
             }
