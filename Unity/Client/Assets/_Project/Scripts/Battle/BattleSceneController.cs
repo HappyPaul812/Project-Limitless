@@ -415,6 +415,7 @@ namespace ProjectLimitless.Battle
                 int attack = ally ? EquipmentService.Attack(participant.Id, participant.Attack) : participant.Attack;
                 int participantMaxHp = BeastCompanionService.GetEffectiveMaxHp(baseHp, beastId);
                 int participantAgility = BeastCompanionService.GetEffectiveAgility(participant.Agility, beastId);
+                if (ally && EquipmentService.Core(participant.Id) == "equip_core_haste") participantAgility += 2;
                 // 기존 후보 정의의 ID/수치는 유지하고 승인된 실전 Owl 표시 이름만 정리합니다.
                 string participantName = Main24FrostOwlCandidate.IsEncounter && Main24FrostOwlCandidate.IsDefinition(participant.MonsterDefinition)
                     ? "서리올빼미" : participant.DisplayName;

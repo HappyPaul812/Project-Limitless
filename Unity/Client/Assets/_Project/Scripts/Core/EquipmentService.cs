@@ -127,6 +127,24 @@ namespace ProjectLimitless.Core
             return name == null ? null : $"equip_path_{name}_t{(PathUpgrade(id) == 0 ? 0 : 4)}";
         }
 
+        internal static bool CanUseItem(string owner, string itemId)
+        {
+            var state = Resolve(owner);
+            if (state == null || !ItemCatalog.TryGet(itemId, out var item) || item.Category != ItemCategory.Equipment)
+                return false;
+            return itemId.StartsWith(WeaponPrefix(Job(owner)), StringComparison.Ordinal) ||
+                itemId.StartsWith("equip_armor_", StringComparison.Ordinal) ||
+                itemId.StartsWith("equip_core_", StringComparison.Ordinal);
+        }
+
+        internal static bool SetPathUpgrade(string owner, int stage)
+        {
+            var state = Resolve(owner);
+            if (state == null || PathItem(owner) == null || stage < 0 || stage > 1) return false;
+            state.PathUpgrade = stage;
+            return true;
+        }
+
         private static bool CanEdit => !committing && GameSaveService.CurrentSlotIndex > 0 &&
             SceneManager.GetActiveScene().name != "Battle";
 
