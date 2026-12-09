@@ -214,7 +214,10 @@ namespace ProjectLimitless.Core
                     continue;
                 }
                 if (!state.Notify(type, targetId)) continue;
-                if (state.CurrentObjective == null && string.IsNullOrEmpty(state.Definition.TurnInNpcId)) Complete(state);
+                if (state.CurrentObjective == null && string.IsNullOrEmpty(state.Definition.TurnInNpcId))
+                {
+                    if (!Complete(state) && GameSaveService.CurrentSlotIndex > 0) GameSaveService.SaveCurrentSession();
+                }
                 else Changed?.Invoke();
             }
         }
@@ -250,6 +253,11 @@ namespace ProjectLimitless.Core
             var requirements = DeliveryRequirements(state.Definition);
             // 재료를 소비한 뒤 확보된 칸까지 포함해 보상 전체를 검사하고, 부족하면 가방을 복구합니다.
             InventoryEntry[] before = InventoryService.ExportSaveData();
+            var questBefore = ExportSaveData();
+            var resourcesBefore = PartyResourceService.ExportSaveData();
+            int levelBefore = GameSessionData.Level;
+            int experienceBefore = GameSessionData.CurrentExperience;
+            int currencyBefore = EconomyService.GetCurrency();
             delivering = true;
             try
             {
@@ -269,7 +277,15 @@ namespace ProjectLimitless.Core
                     PartyResourceService.HealFully(PartyResourceService.PlayerCharacterId, hp,
                         CharacterGrowthCalculator.CalculateMaxMp(GameSessionData.SelectedJobId, growth));
                 }
-                if (GameSaveService.CurrentSlotIndex > 0) GameSaveService.SaveCurrentSession();
+                if (GameSaveService.CurrentSlotIndex > 0 && !GameSaveService.SaveCurrentSession())
+                {
+                    EconomyService.Import(currencyBefore);
+                    GameSessionData.ConfigureProgress(levelBefore, experienceBefore);
+                    PartyResourceService.ImportSaveData(resourcesBefore);
+                    InventoryService.ImportSaveData(before);
+                    ImportSaveData(questBefore);
+                    return false;
+                }
             }
             finally { delivering = false; }
             Changed?.Invoke();
@@ -299,8 +315,52 @@ namespace ProjectLimitless.Core
             return completed.Contains(questId);
         }
 
+        private static bool IsAutomaticRewardPending(QuestRuntimeState state) =>
+            !state.Definition.IsItemDelivery && state.CurrentObjective == null &&
+            string.IsNullOrEmpty(state.Definition.TurnInNpcId);
+
+        public static bool HasPendingAutomaticRewards => active.Values.Any(IsAutomaticRewardPending);
+
+        public static bool TryClaimPendingAutomaticRewards()
+        {
+            bool claimed = false;
+            foreach (var quest in active.Values.Where(IsAutomaticRewardPending).ToArray())
+                claimed |= Complete(quest);
+            return claimed;
+        }
+
         private static bool Complete(QuestRuntimeState state, bool publish = true)
         {
+            if (publish && GameSaveService.CurrentSlotIndex > 0)
+            {
+                if (delivering) return false;
+                var quest = ExportSaveData();
+                var inventory = InventoryService.ExportSaveData();
+                var companions = CompanionRosterService.ExportSaveData();
+                var resources = PartyResourceService.ExportSaveData();
+                int currency = EconomyService.GetCurrency();
+                int level = GameSessionData.Level;
+                int experience = GameSessionData.CurrentExperience;
+                delivering = true;
+                try
+                {
+                    if (!Complete(state, publish: false)) return false;
+                    if (GameSaveService.SaveCurrentSession())
+                    {
+                        Changed?.Invoke();
+                        return true;
+                    }
+                    EconomyService.Import(currency);
+                    InventoryService.ImportSaveData(inventory);
+                    CompanionRosterService.ImportSaveData(companions);
+                    PartyResourceService.ImportSaveData(resources);
+                    GameSessionData.ConfigureProgress(level, experience);
+                    ImportSaveData(quest);
+                    return false;
+                }
+                finally { delivering = false; }
+            }
+
             // 보상을 먼저 원자적으로 지급해야 인벤토리 부족 시 완료 기록만 남는 손실을 피할 수 있습니다.
             int previousLevel = GameSessionData.Level;
             if (!state.Definition.Reward.TryApply()) return false;

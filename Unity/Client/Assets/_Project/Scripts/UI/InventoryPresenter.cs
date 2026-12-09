@@ -245,7 +245,7 @@ namespace ProjectLimitless.UI
             long remaining = InventoryService.Capacity - InventoryService.UsedSlots;
             capacityLabel.text = $"가방 {InventoryService.UsedSlots}/{InventoryService.Capacity}";
             useExpansion.interactable = InventoryService.HasExpansionTicket;
-            claimLoot.interactable = InventoryService.HasPendingLoot;
+            claimLoot.interactable = InventoryService.HasPendingLoot || QuestService.HasPendingAutomaticRewards;
             if (remaining > 5) warnedLowSpace = false;
             if (remaining <= 5 && !warnedLowSpace)
             {
@@ -264,6 +264,7 @@ namespace ProjectLimitless.UI
         private void ClaimLoot()
         {
             bool received = InventoryService.TryClaimPendingLoot();
+            received |= QuestService.TryClaimPendingAutomaticRewards();
             if (received)
             {
                 BuildItemRows();
@@ -273,7 +274,7 @@ namespace ProjectLimitless.UI
             }
             RefreshBagActions();
             if (!claimLoot.interactable) closeButton.Select();
-            messageLabel.text = received ? "받을 수 있는 전리품을 수령했습니다." : "수령할 공간을 확보하거나 저장 슬롯을 확인하세요.";
+            messageLabel.text = received ? "받을 수 있는 보상을 수령했습니다." : "수령할 공간을 확보하거나 저장 슬롯을 확인하세요.";
         }
 
         private void RefreshEmptyState()
@@ -422,7 +423,7 @@ namespace ProjectLimitless.UI
             closeButton = CreateButton(panel.transform, "CloseButton", "닫기", new Vector2(850f, -495f), new Vector2(190f, 58f)); closeButton.onClick.AddListener(Close);
             useExpansion = CreateButton(panel.transform, "UseBagExpansion", "확장권 사용", new Vector2(420f, -495f), new Vector2(190f, 58f));
             useExpansion.onClick.AddListener(UseExpansion);
-            claimLoot = CreateButton(panel.transform, "ClaimPendingLoot", "전리품 수령", new Vector2(420f, -438f), new Vector2(190f, 54f));
+            claimLoot = CreateButton(panel.transform, "ClaimPendingLoot", "미수령 보상", new Vector2(420f, -438f), new Vector2(190f, 54f));
             claimLoot.onClick.AddListener(ClaimLoot);
             SharedBagBankStyle.ApplyButton(useExpansion, "PrimaryButton");
             SharedBagBankStyle.ApplyButton(claimLoot, "PrimaryButton");
