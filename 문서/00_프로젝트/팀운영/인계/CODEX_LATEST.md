@@ -1,5 +1,10 @@
 > **2026-12-09 전류살쾡이·Chapter1~3 서비스 NPC 검수:** [상세 인계](./CurrentWildcat_Chapter1_3_ServiceNPC_QA_20261209.md). 모두 PARTIAL. 살쾡이 v4 공통 28 바이트 보호, 15 GIF 및 Unity 두 주기 PASS, 북·남 동일/동·서 방향명 반대, 돌진 포즈 발톱과 동일. NPC 기존 4 바이트 보호·신규 제작 3 원화 기술 PASS, 후보 7 정적 접근 대조, 이전 마을 Main33 제작 미연결/기존 서비스를 보호. 대표 승인 전 본편 적용 없음.
 
+## 2026-12-09 뇌철거미 최종 표적 검수
+
+- 미술 PARTIAL, 격리 재생 PASS, 제품 연결 HOLD. [검수 상세](./ThunderSpider_Final_Targeted_QA_20261209.md) · `d6788227f5e484187444b21ffd2a06b0f04f7c6c`.
+
+
 ## 2026-12-09 전류살쾡이 v2·세 마을 서비스 NPC
 
 - 구현 `e0f01674726917bbb78aa1b07b83ede921aaab72` (`codex/service-npc-apply-20261209`, LOCAL_COMMITTED / REMOTE_NOT_PUSHED).
