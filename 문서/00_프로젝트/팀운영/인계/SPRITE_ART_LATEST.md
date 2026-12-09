@@ -1,10 +1,250 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-09 / Chapter4 뇌철거미 개별 모션 — PARTIAL
+
+- 기획3959044c/Codex af4186ba 확인. 보관 ZIP2 및 Spider v3 d7ad4062 SHA 일치, 보관 문양형/Chapter4 청색 원형 핵 별개 디자인 유지, 보관 계열 미술 승인 HOLD. 기존 기본20/보관파생20/전리품8 포함68 byte KEEP. 신규 방향12, 북향 대기4·국소 교대 발 보행6 후보, 전하응집6/전기거미줄5 원본 변형+VFX, 일반거미줄/피격/쓰러짐 기존 재사용, 펫 원본 재사용 및 경로 후보. 관절 보행/외형 정합/공격 연결/펫 독립 습격 HOLD. 후보63 PNG/14 GIF+경로1. ZIP SHA256 893bda6340d11f625586e3e0788f17029aabc7e9b4e408895ba1ff907f0a5768 CRC169 Manifest167 SHA168. [상세](../../Chapter4_ThunderSpider_Final_Review_20261209.md) 2a38b33c. Unity/main/Save 변경0.
+
+## 2026-12-09 / 전류살쾡이 v2 표적 검수 — PARTIAL
+
+- Codex a4654bee 확인. 몬스터8 v4 공통28/기본20/기존 보호75 byte KEEP. 동서 이름 교환, 북향 후면10 PNG 및 독립 돌진8 PNG, 신규 GIF3 재디코딩 4/6/8. 기존 전기발톱·충전·피격·쓰러짐·펫·남향 보호. 후면 좌우 발 교대, 기존 외형 및 돌진 눈/장갑/꼬리/배경 경계/회복 HOLD. ZIP SHA256 2b30cd82bc1300bed4abdb440caef019fc145606d03da0978895b721e20adb51 CRC190 Manifest188 SHA189. [상세](../../Chapter4_CurrentWildcat_v2_Targeted_Review_20261209.md) 142cb8f2. Unity/main/Save 변경0.
+
+## 2026-12-08 / Chapter4 기갑토끼 v2 표적 검수 — PARTIAL
+
+- 기획204b13d2/Codex35c55704 Issue #135 댓글7511944471 확인. 기존 기본19 및 공격 후보16, 이전 바이너리/전리품8 보존, 다른7 교체0. 신규 후보46 PNG, GIF9(북·동·서 각6 독립 원화 포함). 기존 뒷발 타격 유지, 방향전환 연결은 참조 시안, 앞발 타격 대안 별도. 그림자 잔상/체형·색감/비대칭 장갑/접지/실제 게임 배율/공격 이벤트 HOLD. [상세 보고](../../Chapter4_ArmoredRabbit_v2_Targeted_Review_20261208.md) c7d00e96. ZIP SHA256 325cf9a7be57ad4084c57cc92a50e7d4bd82003eff9d8312326cdaed8076a663 CRC156 Manifest154 SHA155. Unity/main/Save 변경0.
+
+## 2026-12-08 / Chapter4 기갑토끼 개별 모션 — PARTIAL
+
+- 기획9848ec17/Codex af4186ba Issue #135 댓글7511366028 확인. 기존 원화1/기본19/GIF6/전리품8 byte KEEP, 나머지7 변경0. 신규 생성 개별 자세16(발차기/충전/전격도약/습격 각4), 동서 재사용8, GIF6 10FPS. 북향0, 발차기 회전 연결/관절 비례 및 색감/독립 보행/접지/실제 게임 배율 HOLD. [상세 보고](../../Chapter4_ArmoredRabbit_Final_Review_20261208.md) 0483ce77. ZIP SHA256 fd4e5cf84c528d92db8931594b27ff98f83b305e41a05f655b55e8acd8b2e774 CRC76 Manifest74 SHA75. Unity/main/Save 변경0. 전체 완성 아님.
+
+## 2026-12-08 / Chapter4 몬스터8 v4 표적 보완 — PARTIAL
+
+- Codex a3c125f3 Issue #135 댓글7509603194 및 기획476fc729 확인. 재분류 ZIP4cb28799와 최초 제작 ZIP779da207 별개 실물 확인, Spider v3 PNG d7ad4062 동일. 보관 후보 공식 미술 승인 없음, 별도 승인 요청. 원본 파생 국소 워프 20 PNG/GIF5 후보, 마도기신 기존 Idle 동일 알파·체형의 과부하/핵 발광8 PNG/GIF2, 실제 핵 개방/공격별 모션·4방향·접지·게임 배율·펫 습격 HOLD. 기본159·전리품8 byte KEEP. ZIP SHA256 4023c6514eaf21c4843f6284d97f90916a1821b5a87d1a79b784ad2ca49783e6 CRC284 Manifest282 SHA283. [상세 보고](../../Chapter4_Monsters8_v4_Targeted_Review_20261208.md) e1ed6d65. GAME_ART_HOLD / Unity/main/Save 변경0.
+
+## 2026-12-08 / Chapter4 몬스터8 v3 표적 보완 — PARTIAL
+
+- Codex c2071d5e Issue #135 댓글7508231436 직접 확인. v1 시트8 KEEP, 실제 연결 영역/원본 알파 마스크로 159장 512RGBA 정리, 40 GIF 실제10FPS. 토끼19포즈, 나머지20. Spider v3 보관 원본 ZIP 및 PNG 공식 SHA 일치 확보, 정지 색상 파생 후보 별도, 기존 v1 거미와 디자인 불일치로 파생 모션 HOLD. 마도기신 과부하/핵노출 신규 후보8프레임, 체형 차이 DESIGN_HOLD. 실제 전리품8·펫 동일원화/경로 GIF3·128/64/40 비교. [상세 보고](../../Chapter4_Monsters8_v3_Targeted_Review_20261208.md). ZIP LIMITLESS_Chapter4_Monsters8_v3_TARGETED_REVIEW_20261208.zip SHA256 f64aaf93038a68fabf5bd5c4ac03b406f6eb64e6295f82b307f32c1370ee799c CRC249 SHA248. 공격/예고 독립 모션·4방향 이동·접지/실제 배율 미완. GAME_ART_HOLD. Unity/main/Save/기존 승인 자산 변경0.
+
+## 2026-12-08 / Chapter4 스킬30 최종 표적 보완
+
+- Codex a6257f39: 관통8프레임 좌우 최소2px alpha0, +X 유지. 도발III 강제 불가 보스 기믹·광역 예외 복원. 스킬30/VFX5 원본 바이트 동일35/35. [상세 보고](../../Chapter4_Skills30_FinalTargeted_20261208.md). ZIP LIMITLESS_Chapter4_Skills30_FINAL_TARGETED_REVIEW_20261208.zip SHA256 8ef7b264e7d13974c511465a6c61f4a44d85cfdf4f1c65e17c9c613bfea1b345 CRC68 SHA67. 실제 엔진 미검증, 제품/main/Unity/Save 변경0. 최종 검수 대기.
+
+## 2026-12-08 / Chapter4 승인 스킬30 아이콘 납품 및 신규 VFX 검수 후보
+
+- 기획57ef57f4/Codex cdfb1087 직접 확인. 잘못된 5개 시안 폐기. 기세는 투사 자원, 화염 베기 미채택. 강화25/신규5 정본 30종, 기존 승인 15 PNG byte KEEP Git blob 일치, Ch3 전용 원화 미발견10+Ch4 신규5 제작. 30/30 128 RGBA, 실제 128/50/40/30 비교판. 신규5 VFX 96px/12f/20FPS/96PPU 후보 및 관통32px/8f/20FPS/32PPU 후보. 기존 VFX 참조/30종 계획, 런타임 및 규격 최종 승인 미검증. [보고](../../Chapter4_Skills30_Review_20261208.md). ZIP LIMITLESS_Chapter4_Skills30_COMPLETE_REVIEW_20261208.zip, SHA256 1d4cfaa25128806b169524b468e18bd60136fa4f99618c42520fa2b09bfc1dd5 CRC56 SHA55 PNG48. 미술/Codex 검수 대기. 제품/main/Unity/Save 변경0.
+
+## 2026-12-08 / Chapter4 소모품 12종 목록 확정, 8종 실물 PARTIAL 검수
+
+- 마감491df250/기획ac5c2cc4 확인. 신규4(소다 기존 ID 교체, 전류 안정제, 절연 캡슐, 가방 확장권), 기존4 원본 byte KEEP, 기존4 GitHub 원본 경로/Git blob 확인 및 로컬 반입 대기. [상세 보고](../../Chapter4_Consumables12_Review_20261208.md). 검수 ZIP PARTIAL SHA256 e3b4b99b638d2b84ce8db113784338059b600d64ca7e7cd7f7a6f1fde869981a, CRC18/18 SHA17/17. Tools/assemble.py로 최종12종 ZIP 로컬 조립 및 비교판 생성, 실패 HOLD. 중대형 회복·부활 상세 미승인 제외, 기존 가격·효과·장착템44·잡템12·Unity/main/Save 보호. 스킬 미착수.
+
+## 2026-12-07 / Chapter4 잡템·전리품·제작재료 12종 일괄 납품
+
+- 최신 기획 3dbf5d8e 및 Codex b623ef93 댓글7480020795/대표 승인7480229939 확인. 전리품 일반6/엘리트1, 보스4, 기존 Ch3 털뭉치1 =12. 신규11/기존1 원본 byte KEEP. 128 RGBA12/12, 128/50/40/30px 비교판, Manifest/SHA256/PNG QA. ZIP LIMITLESS_Chapter4_Materials_COMPLETE_REVIEW_20261207.zip, SHA256 e4e3cb34b0f5085b2d18fdee45f79b5b3dff6284eb951afa08a9c127bf18b2d2, CRC22/22 SHA21/21. [상세 보고](../../Chapter4_Materials12_Review_20261207.md). 신규 runtime ID 미확정 후보; 실제 몬스터 최종 원화는 후속 비교. USER_ART_REVIEW_PENDING. 장착템44 보호, 소모품/스킬/main/Unity/Save 변경0. 다음 잡템 검수 후 소모품.
+
+## 2026-12-07 / Chapter4 장착템 최종 표적 보완 — T4 2종 실제 원화 생성, 최종 ZIP 로컬 조립 대기
+
+- Codex 검수 4cf3bcb8 원격 미푸시, Issue #135 검수 댓글7477339390 직접 확인. 통합44 원화 무결성 통과/미술 PARTIAL. T4 지적·마음 공식 T0 알파 전 픽셀 동일, 백금빛 재질·청백색 반사광 보완. 실제 RGBA128 PNG 2종 및 T0/T4 밝고 어두운 배경 비교판 docs/art-new 등록, 원격 재조회 blob 일치. [표적 보완 보고](../../Chapter4_Equipment44_FinalTargeted_Review_20261207.md), commit eb15e3cde8541a059cbbe936b3844bd4c2b9f669. 마음 T0 밝은 배경 및 T1 30px 가독성 검토 후 KEEP. 나머지42 수정 금지. 현 세션 기존 8차 ZIP CRC74/Manifest72/SHA256SUMS73/42 RGBA PASS. 로컬 조립 스크립트 구문/42 입력 검사/비교판 코드 스모크 테스트 완료, 실제 44 ZIP 조립 미실행. 최종 파일명 LIMITLESS_Chapter4_Equipment44_FINAL_TARGETED_REVIEW_20261207.zip; Codex 기존 44 통합 ZIP 및 고정 Git blob 활용. FINAL_ZIP_LOCAL_ASSEMBLY_REQUIRED / USER_ART_REVIEW_PENDING. main/Unity/Save/기획 변경0. 장착템 최종 판정 후 잡템.
+
+## 2026-12-07 / Chapter4 장착템 8차 — 공식 문장 2종 실제 후보 PNG 생성, 44종 분리 실물 확보
+
+- 7차 ZIP 실물 SHA256 8b4c1ee2fea1ef2a43e3f6fc5552d98f45a24ff8ffd639a1a85710ca11e08af9, CRC72/72·Manifest70/70 PASS, 기존 42종 128 RGBA byte KEEP. 고정 main efe94385 공식 원본 두 개의 실제 base64 디코드, Git blob SHA1 재계산 일치, PNG CRC 및 DEFLATE Adler 검사 PASS. 재작화0.
+- 실제 원본 픽셀로 128×128 RGBA 후보 2종 제작, PNG 왕복 검사 PASS. 지적 동행의 문장 원본 1306×1205 RGBA, premultiplied area 축소 후 최대 알파253인 픽셀2166개를255로 정규화; 후보 blob 5dcc4177e8c3452d08e04ebfed50569111cce0bd / SHA256 c146c144a1287d58e91b4ef5034bde9070cb16e39a741258ccb286ffe50a8bdf. 마음 이어진 심장석 원본1254×1254 RGB, 근흑 연결 성분7개 마스크 후보, 후보 blob f72af876201cb1c538e5edabb0051a9b6fca2d5a / SHA256 8d8a54081bbcd072fe508b307f39c7958b0fdef731c2e06e84e268cd926f955e. 각65737 bytes. 원본/후보 화면 열람; 심장석 마스크 밝은 배경 및 실크기 비교, T1 가독성 최종 대표 판정 대기.
+- 실제 후보 2 PNG는 docs/art-new 문서 디렉터리 Chapter4_Equipment44_Batch08_Candidates에만 등록, 제품 파일 변경0. 컨테이너 원격 반입 차단으로 ZIP 내부 42종 유지. 8차 ZIP LIMITLESS_Chapter4_Equipment44_BATCH08_42_PLUS_GITHUB_2_HANDOFF_20261207.zip 11388103 bytes SHA256 4334bacf27c092388761907f2eb3637e03b50a8237bd197599d8ac1c291812d4, CRC74/74 Manifest72/72 PASS. 신규 read-only assemble_batch08.py 구문검사 완료; 로컬 Git 원본/후보 blob SHA 대조·기존42 보존·44종 비교판/Manifest/SHA 재구성 기능, 실제 로컬 실행 미검증. 원본 PNG 및 후보 2종은 이 ZIP에 미포함.
+- 상태: 44/44 후보 실물 분리 확보 / ZIP_42_PLUS_GITHUB_2 / USER_ART_REVIEW_PENDING / UNITY_NOT_APPLIED / LOCAL_ASSEMBLY_NOT_VERIFIED. 다음 Codex가 docs/art-new fetch만 수행하고 고정 Git 객체로 통합 ZIP 생성 및 실제 44종 검수, T1·문장 미술 판정 후 잡템 순서. main/Unity/Save/기획 변경0. [상세 보고](../../Chapter4_Equipment44_Batch08_Review_20261207.md).
+
+
+## 2026-12-07 / Chapter4 장착템 7차 공식 문장 원본 조사 및 Codex 인계 (PARTIAL 42/44)
+
+- 6차 ZIP 실물 Library 반입, SHA256 699d47ef20957a12d686ee7a514faf3d51d8147b5f694bfd80e28b2db8057c68 일치, 기존 42 PNG 모두 byte KEEP 및 기존 Manifest 대조 PASS. GitHub 제품 efe94385의 공식 지적/마음 원화 2개 실제 이미지 열람 및 blob 41177d9a44df784718029dfa1b31bf51b046fa48 / 60cf9024c5cb769962fe72ec0ecabb9a7b3f38ef 일치. 지적 RGBA, 마음 RGB 검은 배경. 공식 경로는 6차 원본 참조 TSV와 일치. GitHub raw/container 반입 불가 지속, 실제 파생 PNG 0개.
+- 7차 신규 read-only 로컬 Git 검증 스크립트 complete_batch07_from_git.py: 고정 커밋에서 원본 읽기, blob 검증, 지적 알파 보존, 마음 중립 근흑 연결 성분 마스크 후보, 128 RGBA 및 비교판/Manifest/SHA 생성. 합성 RGB/RGBA 테스트 PASS, 실제 원본 처리 및 미술 검수 미실행. 마음 마스크 손상 여부 검수 필요. T1은 T0 대비 구분 개선, 30px 손잡이 가독성 약점 및 T2 유사성 미술 승인 대기. 기존 42개 변경0.
+- ZIP LIMITLESS_Chapter4_Equipment44_BATCH07_SOURCE_HANDOFF_42_PARTIAL_20261207.zip 11384308 bytes SHA256 8b4c1ee2fea1ef2a43e3f6fc5552d98f45a24ff8ffd639a1a85710ca11e08af9, CRC72/72 Manifest70/70 PASS. 대화 첨부. SOURCE_HANDOFF / PARTIAL / OFFICIAL_SOURCE_BINARY_HOLD / USER_ART_REVIEW_PENDING / UNITY_NOT_APPLIED. 다음 Codex 로컬에서 원본 실물 파생 및 검수, T1 대표 판정 후 44종 최종 승인. main/Unity/Save/기획 변경0.
+
+
+## 2026-12-07 / Chapter4 장착템 6차 통합 PARTIAL 42/44
+
+- 기획 037e2878/8b350356. NPC v4 미술 승인 승계. Library 4차 누적 ZIP38종 및 5차 마도핵4종 실물 확보·CRC PASS. 6차 마력 지팡이 T1만 표적 변경, 기존 37+4=41개 PNG byte KEEP, 기존 T1 Reference 보호. 42종 128×128 RGBA 기술 QA PASS, 전체 128/50/40/30 비교판 포함. T1 새 실루엣은 T0 구분 개선 후보이나 얇은 손잡이·T2 유사성은 미술 검토 필요.
+- 지적/마음 기본 문장 2개 공식 Git blob 41177d9a44df784718029dfa1b31bf51b046fa48 / 60cf9024c5cb769962fe72ec0ecabb9a7b3f38ef, GitHub base64 조회 및 SHA 확인. 원본 바이너리 container 반입 실패; 마음 원본 PNG header RGB, 기존 투명 파생 스크립트 바로 실행 금지. 공식 문장 재작화 금지, Codex 원본 반입 및 투명 처리 검증 필요.
+- ZIP LIMITLESS_Chapter4_Equipment44_BATCH06_42_PARTIAL_REVIEW_20261207.zip 11379111 bytes SHA256 699d47ef20957a12d686ee7a514faf3d51d8147b5f694bfd80e28b2db8057c68, CRC70/70 Manifest68/68 SHA69/69. 대화 첨부. PARTIAL / USER_ART_REVIEW_PENDING / OFFICIAL_SOURCE_BINARY_HOLD / UNITY_NOT_APPLIED. 기획 수치·기존 환경/NPC/main/Unity/Save 변경0. 다음 공식 문장 확보·실물 대조와 T1 판정 후 전체44 최종 검수. 잡템 등 후속 제작 별도.
+
+
+## 2026-12-07 / Chapter4 NPC v4 최종 검수 후보
+
+- Codex 1f661ea9 검수 댓글 및 어머니 v3 대표 승인 확인. 원격 전체 tree 9,698개 및 기존 조사 기록에서 전용 스킬 상인/북부 탑승 안내 원화 미발견. 로컬 미등록 자산 재확인 필요. 신규 512 RGBA 정지 2종 제작; 기존 대비 인물 비례가 다소 길고 가늘어 미술 승인 대기.
+- v1 실물 확보·54항목 대조 48 KEEP/6 F2 변경. v3 payload70 중67 KEEP/3 역할 메타데이터만 변경. F2 PASS·폴 어머니 v3/엘디온·기존 스탠딩8 및 환경7종 보호, 지하 서비스0. 북부 실제 배치/상호작용 미검증.
+- ZIP LIMITLESS_Chapter4_NPC_Complete_v4_FINAL_REVIEW_20261207.zip 34866328 bytes SHA256 ebbbce14225bb6717e8c2ed52060874b4a9bb33cfebf9c4486bc727e02a502e0. CRC80/80 Manifest78/78 SUMS79/79 PNG62/62 PASS. [보고](../../Chapter4_NPC_v4_Final_Review_20261207.md) 5bf3d874234945610776cbfc29128175a9b57285.
+- V4_FINAL_REVIEW_CANDIDATE / USER_ART_REVIEW_PENDING / LOCAL_SOURCE_CONFIRMATION_PENDING / UNITY_NOT_APPLIED. 다음 대표 미술 승인·Codex 원본 확인 후 장착템 일괄 제작. main/Unity/Save 변경0.
+
+
+## 2026-12-07 / Chapter4 NPC v3 표적 보완 납품
+
+- [Codex 545f7909 검수](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7474026981), v1·v2 ZIP 실물 SHA 일치, v1 54/54 v2 동일·v3 48/54 보존·F2 관련 6개 변경. 스탠딩8/엘디온 초상화/어머니v2 보호. F2 승인 마스크 예약6144→0, 발점(400,696), 대화 후보(400,808), 접근8/8·경로 최소 반경105px. 기존 same_bank 띠 32px 남하(폭192 유지), 다른 보호구역/회전2 침범0. 환경 원본 수정0.
+- 어머니 v3 1254 RGB 후보. 공식 폴 GitHub 실물 열람, 바이너리 반입 HOLD. 라이브러리 변형 참고 비교판과 공식 대조 스크립트 포함. 스킬상인/북부 탑승 안내 전용 승인본 미확보·로컬 전수 미검증, 신규 제작0. 실제 상호작용·Unity 미검증.
+- ZIP LIMITLESS_Chapter4_NPC_Complete_v3_TARGETED_REVIEW_20261207.zip 31780488 bytes SHA256 3c73dbbb4b0338a727353a53e0d800dfe0d3eca4c811818bca2a322a27912b13. CRC72/72 Manifest70/70 SUMS71/71 PNG57 PASS. [보고](../../Chapter4_NPC_v3_Targeted_Review_20261207.md) bef9d25dbbd0cf4ec0f7994277912e4059ab42e5. 대화 첨부.
+- **PARTIAL_TARGETED_REVIEW / F2_OFFLINE_CLEARANCE_PASS / SOURCE_HOLD / PORTRAIT_USER_REVIEW_PENDING / UNITY_NOT_APPLIED**. 기존 환경7/7·지하 서비스0·Unity/main/Save 보호. 다음 Codex 로컬 승인 원화 두 항목 검색 및 공식 폴 대조, F2 표적 재검수.
+
+
+## 2026-12-07 / Chapter4 NPC v2 배경형 초상화 통합 납품
+
+- 기존 ZIP SHA 일치, payload54/54 byte KEEP. 엘디온 마도 공방·폴 어머니 가정 배경 신규 RGB 2종 1254×1254 (각 생성 원본887×887 확대), 기존 스탠딩8 및 초상화 초안2 보호. 세부 디자인/공식 화풍·가족 유사성 최종 검수 필요. 비교판·생성 원본·추가 명세 포함.
+- ZIP LIMITLESS_Chapter4_NPC_Complete_v2_PortraitBackground_REVIEW_20261207.zip 21225103 bytes SHA256 ad7023c257f2ed9cb265873c886e3005e19831a96d5577afe9517c5f59954bea. CRC61/61 Manifest59/59 SUMS60/60 PNG51 PASS. [보고](../../Chapter4_NPC_PortraitBackground_v2_20261207.md) b798e9aa1263142a4819c2d2cfa0bfcaf4023808. 대화 첨부.
+- **PORTRAIT_BACKGROUND_CANDIDATE / USER_ART_REVIEW_PENDING / REUSE_BINARY_HOLD / UNITY_NOT_APPLIED**. 스킬상인 원본 및 재사용 실물, F2 접지 HOLD 유지. 환경7/7 보호, Unity/main/Save 변경0.
+
+
+## 2026-12-07 / Chapter4 NPC 일괄 검수 후보(PARTIAL)
+
+- [9ad6e86a 기획](https://github.com/HappyPaul812/Project-Limitless/commit/9ad6e86a), Main30~39/서브6/승인 지도 및 기존 NPC 카탈로그 확인. 신규512 RGBA8종, 주요인물 초상화2는 동일 스탠딩 상반신 확대 후보(1254 정사각)이며 공식 고해상도/화풍/가족 닮음 HOLD. 원본 폴 초상화 GitHub 실물 열람. 기존 승인 원화 재사용 경로+blob 확보하였으나 바이너리 미반입, 원화 실물 합성 HOLD. 스킬상인 미확보/훈련 안내인 대체 미승인, 지하 서비스0/형 미확정 미제작.
+- 128PPU 환경 표본, 기존 체격1.14WU/PPU358.75 후보, 96×64px 점유 모델 후보19(신규8/재사용 참조11). 원래 접근72/72 연결, 보호64·회전25 신규 침범0. F2 예약 기존 비보행 어깨6144px 접지 확인 별도. 실제 Unity 미검증.
+- ZIP LIMITLESS_Chapter4_NPC_Complete_REVIEW_20261207.zip 11972169 bytes SHA256 37c32851c858505d56666f6d4df39129837a319ddf710930044ae55684a76341, CRC56/56 Manifest54/54 SHA55/55 PNG47. [보고](../../Chapter4_NPC_Complete_Review_20261207.md) d040df1a21cc20665e578aefd38257f7745a6e73.
+- **PARTIAL_REVIEW_CANDIDATE / PORTRAIT_STYLE_HOLD / REUSE_BINARY_HOLD / UNITY_NOT_APPLIED**. 환경7/7 및 기존 원화 보호. 초상화/재사용 실물/스킬상인 보완 전 NPC 최종 완료 금지. 몬스터/보스/펫/Unity/main/Save 변경0.
+
+
+## 2026-12-07 / B2 중앙 동력실 환경 일괄 납품
+
+- [B2 d7d62857](https://github.com/HappyPaul812/Project-Limitless/commit/d7d62857), [B1 최종 PASS 5288b1fe](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7472038004) 및 대표 승인 확인. 신규 RGBA13/기존16 byte KEEP. 발전 정상/폭주, 계기판, 보조 회로/안내, 제어판2, A/B/S 표식, 보스문, 평탄 전투장 인레이. Ch1~3 전수 조사 미완료.
+- 128PPU 3072×3840 표본, 본선 최소512px, 보호10/10(384/192px)·320px 회전6/6 침범0, 접근11/11 연결, 최소 반경101px. 엘리트1/보스1 구역 분리, 서브 보조 회로 전투0. 잠금문 점 모델/직경192px 모델 모두 우회 차단 및 잠금 전 8개 접근점 연결. 독립 조립/마스크 차이0. 지하 서비스/함정/피해 바닥0. 실제 Collider/문턱/전투/회로/전이/저장/재도전 미검증.
+- ZIP LIMITLESS_Chapter4_B2_EnvironmentComplete_REVIEW_20261207.zip 684126 bytes SHA256 b3574ed94c1fe406069fbebc6a0848518457fd778a00b88144819523f3e7b24d, CRC53/53 Manifest51/51 SHA52/52 PNG46/46. [제작 보고](../../Chapter4_B2_EnvironmentComplete_Delivery_20261207.md) e9e96dd1f8c3eae5e161c4b94a5bc8c4675a6813.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_CLEARANCE_PASS / CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 기존 환경/Unity/main/Save 보호, NPC·몬스터·보스·전투 배경 제작0. 환경6/7 승인, B2 검수 후 환경 종료 및 NPC 카테고리 별도.
+
+
+## 2026-12-07 / B1 지하 마력 공급로 환경 일괄 납품
+
+- [B1 승인 2a0bdbe6](https://github.com/HappyPaul812/Project-Limitless/commit/2a0bdbe6), [F3 c0bd4a43 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7471552277) 확인. 신규 RGBA11/승인14 byte KEEP(표본·상태13/참조1). 신규 지하 바닥·벽·보강재·공급관·측정장치·B2 기둥, 기존 F3 정상/고장 설비·펌프/실내 벽등/공급함 등 재사용. Ch1~3 전수 조사 미완료.
+- 128PPU 3072×3072 표본, 북→남 양방향. 본선 최소512px, 보호9/9(384px 본선 및 192px 연속·측면·접근), 회전320px 5/5 침범0, 지름192px 접근9/9 연결. 정비병96×64px 예약 점유 후 동일 PASS(최소 반경128px). 메인2/서브1 지정전투·일반 스폰 제외 영역 중첩0. 지하 서비스/함정/신규 퍼즐0. 실제 하강·Collider/높이/전이/스폰/상호작용/저장 미검증.
+- ZIP LIMITLESS_Chapter4_B1_EnvironmentComplete_REVIEW_20261207.zip 414317 bytes SHA256 72b4e2089c75101de560ad439ed79a539d10041d64a4f4911518a48e80789b2f, CRC45/45 Manifest43/43 SUMS44/44 PNG38/38. [제작 보고](../../Chapter4_B1_EnvironmentComplete_Delivery_20261207.md) abc70fc959e7d9c3752ba1d7353ecc6428a9473e. 대화 첨부.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_CLEARANCE_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 기존 환경/Unity/main/Save 보호, NPC·몬스터 제작0. 다음 B1 검수 후 B2 중앙 동력실.
+
+
+## 2026-12-07 / F3 마도 산업지대 환경 일괄 납품
+
+- [F3 승인 23948052](https://github.com/HappyPaul812/Project-Limitless/commit/2394805209ddd7c5b8e8c9c0367a2cce7306cf06), [루미테라 실내 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7470472714) 확인. 신규12/기존29 byte KEEP(배치/상태39종). 기존 지면/도관/펌프/외벽 재사용, 신규 생산설비2상태·회로2상태·산업건물·지상쉼터·B1 진입부 등. 기존 Ch1~3 전수 조사 미완료.
+- 128PPU 4096×2304 표본, 본선384px/연속192px/보호11/11/회전320px 5/5 차단0, 지름192px 접근14/14 연결. NPC 예약96×64px 6곳 추가 장애물 후 동일 PASS, 최소 이격반경112px. 메인2/서브1 전투 후보와 안전 구역 분리. B1 직전 지상 쉼터, 지하 서비스0. 실제 Collider/높이/전이/회로/스폰/상호작용/저장 미검증.
+- ZIP LIMITLESS_Chapter4_F3_EnvironmentComplete_REVIEW_20261207.zip 1555635 bytes SHA256 ae44f1d3f757989c2342d47ab7264eb86e6f32902b3c7c534868f83db484fc66, CRC60/60 Manifest58/58 SUMS59/59 PNG53/53. [제작 보고](../../Chapter4_F3_EnvironmentComplete_Delivery_20261207.md) ff0a7d5160d92a8928addb4fe069673ffb1bd6c5. 대화 첨부.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_CLEARANCE_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 기존 환경/Unity/main/Save 보호, 범위 외 원화0. 다음 F3 검수 후 B1.
+
+
+## 2026-12-07 / 루미테라 실내 환경 일괄 납품
+
+- 외부 v3 대표 최종 미술 승인 승계, Main32 가족 재회/Main33 바이저 수리·석판 연구·회로 교육 반영. 신규 RGBA22종/승인7 byte KEEP/외관 참조2. 외부 v3 수정0, 기존 과거 원화 전수 조사 미완료.
+- 128PPU 폴 집1536×1280/공방1792×1408, 출입구256px, 연속192px, 320px 회전6/6, 지름192px 모델 접근21/21. NPC 예약96×64px 4개 추가 장애물 가정에도 연결·회전 PASS. 실제 Collider/문턱/실내외 씬 전이/상호작용/NPC 규격 미검증.
+- ZIP LIMITLESS_Chapter4_Lumiterra_InteriorComplete_REVIEW_20261207.zip 665746 bytes SHA256 59f9ef7dd70b6ffb76192f13407df440e61471ebad52618e45fde2720fdacb76, CRC51/51 Manifest49/49 SHA50/50 PNG44/44. [보고](../../Chapter4_Lumiterra_InteriorComplete_Delivery_20261207.md) 96d615badf0909bb726802e4a916781b7f9d8eda. 대화 첨부.
+- **INTERIOR_CANDIDATE / OFFLINE_CLEARANCE_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 외부 v3 기술 검수 별도, NPC/몬스터/Unity/main/Save 변경0. 실내 검수 후 F3.
+
+
+## 2026-12-07 / 루미테라 도시 환경 일괄 납품
+
+- [F2 dde41df9 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7468389104) 종료, [도시 승인 5c8a3c8d](https://github.com/HappyPaul812/Project-Limitless/commit/5c8a3c8d598290e66ee9b46e4e88048b598b9d2d) 및 자체검수안 반영. 기존25 byte KEEP(F2 24, Arbel 관목1), 신규 RGBA26, 총51 중 표본38. 통나무통 blob 검증 실패로 제외, Ch1~3 시설/포탈 등 전수 조사 미완료.
+- 128PPU 4352×2560 표본, 본선 최소/공통384px·192px 통행·보호27/27·320px 회전6/6 장애물0, 지름192px 모델 연결18/18, 분수/램프 상태 교체 합집합 침범0. 북서 정원·남동 찻자리 분리, 북측 집/북동 공방/남측 서비스/동측 포탈. 안전지역 전투/스폰0. 실제 전체 맵·문턱/실내/Collider/입력/추락/상호작용/전이 미검증.
+- ZIP LIMITLESS_Chapter4_Lumiterra_EnvironmentComplete_REVIEW_20261207.zip 1805634 bytes SHA256 affae2d3e03c0b34aef32aab77f58c5b364984136a8edfc8b305126ccf67454b, CRC72/72 Manifest70/70 SUMS71/71 PNG65/65. [제작 보고](../../Chapter4_Lumiterra_EnvironmentComplete_Delivery_20261207.md) e9df11a0a23413a036c70637d5e287bfe3a19aed. 대화 첨부.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_LAYOUT_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. F1/F2/Unity/main/Save 보호, 범위 외 원화0. 도시 검수 후 F3 환경.
+
+
+## 2026-12-07 / Chapter4 F2 마력 수로 환경 일괄 납품
+
+- [F1 d9ae94ea 최종 PASS](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7466763531) 제작 종료, [F2 승인](https://github.com/HappyPaul812/Project-Limitless/commit/f40eeaafcf6ccb47d7473b895080e20370024c13) 반영. F1 승인 PNG38 byte KEEP(표본20), 신규 독립 RGBA24(표본18): 수로12/물2/펌프3/공급3/교량2/도시외벽2. 기존 수로/교량 검색 결과 없음, Ch1~3 과거 원화 전수 조사 미완료.
+- 128PPU 3584×2048 표본, 본선·교량 최소384px, 전폭192px 통행·320px 회전2·관리인/메인/서브3 접근 각각192px 및 동일 강변192px 보조통로·NPC 예약96×64px 모두 마스크 장애물0. 교량 밖 메인 지정전 후보 별도, 교량 전투/스폰 금지 명세. 실제 Unity 맵 크기·Collider·높이·추락·NPC/스폰/상호작용/조명 미검증.
+- ZIP LIMITLESS_Chapter4_F2_EnvironmentComplete_REVIEW_20261207.zip 1524897 bytes SHA256 a0effe6c418f866f5c598f83ac4881a214771a3652db4b330a33dd3e6baddd3c, CRC78/78 Manifest76/76 SUMS77/77 PNG72/72 RGBA62/62. [제작 보고](../../Chapter4_F2_EnvironmentComplete_Delivery_20261207.md) 04d139101f83e4eed78cea33feb3df5f8fb21025. 대화 첨부 납품.
+- **ENVIRONMENT_CANDIDATE / OFFLINE_CLEARANCE_PASS / USER_CODEX_REVIEW_PENDING / UNITY_NOT_APPLIED**. 기존 F1/Save/main 보호, NPC·몬스터 등 범위 외 제작0. F2 검수 뒤 루미테라 환경.
+
+
+## 2026-12-07 / F1 환경 v2 배치 표적 보완
+
+- [Codex 03ccb628](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7466298659) 미술 승인 승계. 기존13+가로등2+지면25 원화40/40 byte KEEP. 내부 도로1행 추가 및 검수 표본 동측 확장, 기존 회전 (384,320) 유지. 동일 색상 기준 최소 지면332→460px/공통449px, 336px 본선·192px 전폭 통행·320px 회전·192px 회전 접근/3개 조사·관리 접근 띠에서 풀 및 소품 전체 alpha 침범0. 관리인 접지 후보96×64px, MAIN/MANAGER/SUB 별도192×192px. 기단 코너·도관 코너/분기 노드 원화 포함하되 표본 미배치.
+- ZIP LIMITLESS_Chapter4_F1_EnvironmentComplete_v2_TARGETED_REVIEW_20261207.zip 865713 bytes SHA256 1787ad2936d39112496231f064939e5a881914c2ec826d486ecee861ff874285, CRC55/55 Manifest53/53 SUMS54/54. [제작 보고](../../Chapter4_F1_EnvironmentComplete_v2_Layout_20261207.md) 95427a403fb1f69674f384770241ad5d520f8c0a. 대화 첨부.
+- **LAYOUT_TARGETED_OFFLINE_PASS / CODEX_RECHECK_PENDING / UNITY_NOT_APPLIED**. 실제 맵 확정/Collider/이동/NPC 크기·상호작용/스폰/Sorting/도관 소켓 미검증. NPC·몬스터 신규 원화0, Unity/main/Save/UserData 변경0. 다음 Codex 표적 검수.
+
+
+## 2026-12-04 / F1 마력 가로등 v2 무결성 수정
+
+- [Codex 86f1de8b](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7399603261) 단독 시각/북측 오프라인 표본 PASS 보호. 원본 ZIP SHA 일치, Manifest 자기 항목 제거/실제 payload7 재해시, SHA 목록8(Manifest 포함, SUMS 자체 제외). 변경 정확히 2 메타 파일; 나머지 payload7/7 및 PNG6/6 byte KEEP.
+- ZIP LIMITLESS_Chapter4_F1_MagicStreetLamps_v2_TARGETED_REVIEW_20261204.zip 277140 bytes SHA256 779f8abc4fa2ca29bf1af11dd4370dfcd6a13d01d32a20532f68cf8613cb2bf8, CRC9/9 Manifest7/7 SHA8/8 PNG6/6 PASS. [제작 보고](../../Chapter4_F1_MagicStreetLamps_v2_Integrity_20261204.md) b7a9c27a91180411a24900ea052e54690babe59b. 대화 첨부.
+- **INTEGRITY_REPACK_PASS / ART_BYTE_KEEP / CODEX_TARGETED_RECHECK_PENDING / UNITY_NOT_APPLIED**. 기존 배치판 포함 원본 유지. 실제 Collider/받침 피벗/이동/조명 미검증. 가로등 재제작/지면v4/전체 맵/main/Unity/Save 변경0.
+
+
+## 2026-12-04 / F1 지면 v4 전환 띠 표적 보완
+
+- [Codex 01c7c653](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7379251069) PASS4 보호. 실제 v3 SHA 일치, Soft N/C/S 3개만 수정. x44~84 중심 분산, 4px 점묘 격자 불일치0, 접합 평균 RGB 차 8.650, 나머지 타일22+참조2 byte KEEP. 128PPU·서→동·명목336px 유지. 회전 (384,320) 지름320 및 192px 띠 녹색0. 별도 엄격 외곽 검출 최소 열별 폭328→332px, 공통321 유지(명목336과 구분). 실제 Collider/Unity 미검증.
+- ZIP LIMITLESS_Chapter4_F1_GroundModules_v4_TARGETED_REVIEW_20261204.zip 240235 bytes SHA256 43825a99fec930f97ec8d97f57f61de8e3e3d8805f50b93593c64811a7c3ad36, CRC34/34 Manifest32/32 SHA33/33. [제작 보고](../../Chapter4_F1_GroundModules_v4_Targeted_20261204.md) 491856c64b57297211df0041de23d22dfad6780b. 실제 ZIP 대화 첨부.
+- **TARGETED_V4_CANDIDATE / USER_AND_CODEX_REVIEW_PENDING / STRICT_FRINGE_NOTE / UNITY_NOT_APPLIED**. 전체 재제작/Unity/main/Save 변경 없음. 다음 Codex 표적 재검수, 기존 PASS 반복 수정 금지.
+
+
+## 2026-12-03 / Chapter4 F1 지면 제작 2단계 v1
+
+- 대표 직접 발주. [7542c134 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7371424969) 확인. 실제 독립 128×128 RGBA18종, 128PPU 제안, Ch1 풀 원본 byte KEEP 재사용, 흙길 승인 Path_Left 파생, 석재 신규, 북남 경계·전환·포켓 구성. 192px 통행/320px 회전 지면 마스크 PASS(본선 최소336px). 기존 풀 반복·Ch2~3 동배율 비교/실제 Collider·역이동·Main31 미검증.
+- ZIP LIMITLESS_Chapter4_F1_GroundModules_v1_REVIEW_20261203.zip 151583 bytes SHA256 bbfdcda3217c253311e776d8f5f160155ad389375b283a7a2a07fd002c51f18b CRC26/26/SHA25/25. 실제 대화 ZIP 납품, GitHub 바이너리 없음. [제작 보고](../../Chapter4_F1_GroundModules_v1_Delivery_20261203.md) commit caffe5a6c8690e6107ba1be545d377357e63038d.
+- **GROUND_MODULE_CANDIDATE / OFFLINE_GEOMETRIC_QA_PASS / USER_ART_REVIEW_PENDING / CH2_CH3_STYLE_COMPARISON_PENDING / UNITY_NOT_APPLIED**. 나무/건축/몬스터 제작0, 기존 승인 원본/Save/main 보호. 다음: 사용자 검수 및 필요시 표적 수정.
+
+
+## 2026-12-03 / Chapter4 F1 빛의 가로수길 환경 파일럿 v1
+
+- [F1 승인](https://github.com/HappyPaul812/Project-Limitless/commit/57e9c81bef9eefad7dae8e96436c04f83393c46c) 및 [동선 보완](https://github.com/HappyPaul812/Project-Limitless/commit/9f4ba045aed30e74ec84e16a2da060f87c64b6ff) 확인. 땅/환경 우선. 서→동 초록 풀·흙길→석재, 정상/고장 마력 가로등 방향. 신규 컨셉1672×941 RGB 1장, 도식1600×1000 및 기존 비교판1600×1150, 소품 후보 목록. 관리인 안전 포켓·메인/서브 조사 분리. 기존 Ch1 풀 git blob 및 Ch3 F3 경계석 SHA 일치, Ch2 과거 비교판 참고. 실제 GameView/PPU/Collider/화풍 밀도 미검증. 가장자리 장식 석조물은 분위기 참고만.
+- ZIP LIMITLESS_Chapter4_F1_LightAvenue_EnvironmentPilot_v1_REVIEW_20261203.zip, 11358488 bytes, SHA256 ce5b983b7ac1fdd0d4f3920bb90ee8f3a264bce000b44ef9ae400103b8594e9e, CRC11/11/Manifest9/9/SUMS10/10. [제작 보고](../../Chapter4_F1_LightAvenue_EnvironmentPilot_v1_20261203.md) commit d6ab7f598854a1804998fd71004d3e3df8efa9c9.
+- **ENVIRONMENT_CONCEPT_CANDIDATE / USER_ART_REVIEW_PENDING / PRODUCTION_SCALE_NOT_VERIFIED / UNITY_NOT_APPLIED**. 기존 원화 보호. 파일럿 승인 후 다음 발주, 타일 양산/몬스터/Unity/main 변경0.
+
+## 2026-12-02 / Main21 Clearance v4 — 요청 납품일 20261203 / 작업 중지
+
+- 사용자 전달 v3 고정점175 PASS/West FAIL. 최신 v3 상세 충돌 로그 미확보. West 후방 좌석2만 국소 축소, 18363픽셀 변경/ROI 외0/alpha 동일. East·고정구·Keep9 보호. 자체 수동 추적 1WU 모델 v3 두 번째0/2→v4 2/2 연결, 역경로 성립, 최소 거리67/73px. 실제 Codex 모델/회전 애니메이션 미검증.
+- 램프 중심선 투영 East125/West127px, 실제 높이·수평거리·경사·문턱 HOLD. 1:12/무단차는 조건부 단면 설계 제안만. ZIP SHA256 4c681d199a71171786b9274ad0c89727888388c32ee7534a6d6c57a41bf7a507 CRC19/19/SUMS18/18. [보고](../../Main21_Wagon_Clearance_v4_TargetedReview_20261203.md) commit 8882014a3986e4342291e7cb2ac3b0a3ca068cf3.
+- **PARTIAL / OFFLINE_APPROXIMATE_MODEL_PASS / PHYSICAL_RAMP_HOLD / UNITY_NOT_APPLIED / STOP_AFTER_DELIVERY**. 추가 제작·Unity/main/Save 변경0.
+
+## 2026-12-02 / Main21 Clearance v3 — West 고정구 보정
+
+- [Codex v2 검수](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7346009599) East PASS / West FAIL. 249cb5d7 원격 조회422. East PNG SHA 동일, West 두 번째 고정구 횡방향 국소 수정, 네 코너 평균176.4975→175.0025px, 경계 중심 간격175.0px. ROI 외 변경0/전체 alpha 동일, 기존154/178px 평면 픽셀 유지.
+- ZIP SHA256 14a18d0eaf93369c26ebf4af36969801fa218018d6f9792f04818dcbc821afc6, CRC19/19/SUMS18/18. [제작 보고](../../Main21_Wagon_Clearance_v3_TargetedReview_20261202.md) commit e63047066019bb09d2d8b2aae8c7776a5dee573b. **PARTIAL / WEST_RECHECK_PENDING / RAMP_GEOMETRY_HOLD / UNITY_NOT_APPLIED**. 실제 실패 로그/측벽 좌표·램프 수직 단면 미확보, 최종 PASS 아님. 기존 East PASS·Keep·Save/main 보호.
+
+## 2026-12-02 / Main21 마차 국소 수정 v2
+
+- 실제 East/West PNG 통로·입구·고정구 편집. 평면 바닥154px/개구부178px, 실제 황색 고정점 중심 반올림 간격175px, 기존 앞뒤 위치 유지. 전체 alpha·ROI 외 픽셀 보존, 주행4방향 KEEP. a1720c34 원격 조회422, 실제 문턱 Z·경사·충돌 검증 HOLD.
+- ZIP SHA256 db6ddcc0c376e42a635549b30eae50f40be39dbeb118875c91e0581f2aa527a4 CRC22/22/SUMS21/21. [보고](../../Main21_Wagon_Clearance_v2_TargetedReview_20261202.md) commit d14078ad1607a917e9992e55cc4d344e2e6326cc. **LOCAL_ART_CANDIDATE / PLAN_PIXEL_EDIT_COMPLETE / PHYSICAL_GEOMETRY_HOLD / UNITY_NOT_APPLIED**. 미술 검토 필요, 기존 승인 원화/Save/main 보호.
+
+## 2026-12-02 / Main21 마차 후방 좌석 국소 수정 — 부분 납품
+
+- 전달 Codex c5e1621e(원격 조회422), 128px/WU·430px·기존 차체/말 크기 유지. East/West 전개 후보 후방 좌석 국소 보완, 명목 좌표 간격156/158px(전달 기준 대비 +58/+69px), 전체 alpha/ROI 외 픽셀 동일. 기존 주행4방향 및 원본 KEEP. 실제 연속 유효 통로 미검증.
+- 램프172px/하단 약200px, 고정점 -90/+85px(175px), 문턱/경사 계약 검수도 제출. 최신 실측 블록아웃·실제 개구부·고정점 원화 미확보, 램프/고정점 원화 변경0. 수납함/침구 간섭 가능성 HOLD.
+- ZIP LIMITLESS_Main21_Wagon_Clearance_Targeted_PARTIAL_REVIEW_20261202.zip SHA256 a5fdd28d9d0df114f483c1ef82dcbb00429385e7b213d967c734296474e8e85c, 17727232 bytes, CRC21/21/SUMS20/20. [보고](../../Main21_Wagon_Clearance_Targeted_PARTIAL_20261202.md) commit 511d0615af2b37e62c7ca190159e4746f6e071f1.
+- **PARTIAL_ART_CANDIDATE / USER_ART_REVIEW_PENDING / RAMP_AND_ANCHOR_HOLD / UNITY_NOT_APPLIED**. 기존 원화·Save 보호, 전체 재제작/확대/Unity/main 변경0. 실제 좌표 근거 확보 후 남은 국소 보완.
+
+## 2026-12-02 / Main21 마차 동서 주행 외형 국소 보완 후보
+
+- 전임 EastFix HOLD ZIP 실물 확보. 동서 방향 유지, North/South SHA 동일. North 천막·닫힌 램프 원본 부분을 동서에 국소 합성, 기존 cutaway 별도 보존. 생성 시안 미채택.
+- ZIP LIMITLESS_Main21_Wagon_TravelState_Targeted_REVIEW_20261202.zip 18517660 bytes/19 entries SHA256 e940095b8d5e97489df4b3d9aa97066c3821254f2339a54701149aefb5cdf8a1, CRC19/19/SUMS18/18. [보고](../../Main21_Wagon_TravelState_Targeted_Review_20261202.md) commit 290243775caa27a4d22995c9e328048bdd146835.
+- **OFFLINE_CANDIDATE / USER_ART_REVIEW_PENDING / LOCAL_PRODUCT_REFERENCE_HOLD / NO_CODEX_REQUEST / NO_UNITY_IMPORT**. 실제 게임 원화 최신 로컬 SHA, 램프 통행·배율 미검증. 기존 승하차 개념도 유지. 사용자 미술 승인 전 적용 금지. Unity/Scene/main/Save 변경0.
+
+## 2026-12-01 / Chapter3 서릿길 마을 은행·장비 상인 2종 v1
+
+- 대표 직접 발주 및 [최신 통합설계](https://github.com/HappyPaul812/Project-Limitless/blob/docs/planning/문서/12_시스템/아이템_개인가방_은행_우편_경매장_통합설계_20261201.md) 확인. 기존 OGA16/17 승인 원화와 OGA10 v2/OGA03 실물 확인, 북부 방한복·전신 외형 차별화를 위한 신규 후보 2종. 기존 지역 원화 KEEP, F4 은행·장비상 추가 금지.
+- 은행 512 RGBA SHA256 9a7594e68220f26f6496cc40c2b5b020a0ed199081eb604f471d34d8820ecefc, 장비 512 RGBA SHA256 7bb34eb50b93e557b16713933952883fe831f3d31150233f5a319b66a7152529. 소스 1254 RGBA2 보존, 기존 Orna 실제 PNG SHA 일치 비교, 512/128/40 밝고 어두운 판. OGA10 v1 비교 참조/승인 v2는 원격 실물 열람. 스킬상인 실물·최신 GameView 미확보, 작은 표시에서 두 수염 남성의 역할 구분/실제 배율·PPU·Pivot 검수 필요.
+- ZIP LIMITLESS_Chapter3_Frostway_ServiceNPC2_v1_REVIEW_20261201.zip 4875426 bytes/19 entries SHA256 eb515b124f2f00301d6a91cefb71bf1a0a2984bb42bdf09e8013c7d0f395a8de, CRC19/19/SUMS18/18. [납품 보고](../../Chapter3_Frostway_ServiceNPC2_ArtPilot_20261201.md) commit 87b54f338b5e4cfed8584d0214b30909127a05d7.
+- **OFFLINE_FILE_QA_PASS / NEW_NPC2_USER_ART_REVIEW_PENDING / UNITY_NOT_APPLIED**. 초상화·애니메이션·TTS·Unity·기능·main 변경0, 신규 Codex 호출0, 기존 승인 원화/Save 보호. 실제 배치 및 서비스 기능 별도 승인.
+
+
+## 2026-11-30 / Issue #130 — F4 임시 전진 거점 미술 범위
+
+- 대표 최신 지시: 바람막이·간이 서비스 지점·포탈 장치·소수 피난 주민. 정식 마을 규모 확장 금지. [바람막이 제품 적용](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7265688602) 제품88974527/보고fe9187d9, 기존 서쪽(-4,-3.65) 및 남향 개구부1.34WU/휠체어 통행 KEEP.
+- 기존 OGA03/06/07/11/13/19 및 #119 승인 포털 관리인 재사용 우선(역할/정체성/승인 실물 대조 필요). 기존 상자/보급 소품/포탈 기단 우선 조사. 재사용 불가능한 근거가 있을 때만 보급대256×192/소형 포탈 장치256×256 RGBA 각1종 후보, 128PPU/하단 중앙 제안. 신규 NPC·난로·VFX는 별도 승인 전 금지. 포탈 활성화/서비스 기능 별도 기획.
+- [범위·조건부 발주 보고](../../Issue130_F4_ForwardOutpost_ArtScope_20261130.md) commit 505459d66d03dc36a825a5a834518ce13305e05b. 기존 북진 통행로/바람막이 진입·후진 공간 보호. 실제 위치 미확정. **REUSE_AUDIT_PENDING / CONDITIONAL_NEW_ART_MAX2 / NO_NEW_PNG / NO_UNITY_CHANGE**. 기존 원화·Save/main 보호.
+
+
+## 2026-11-30 / Issue #123 — Chapter3 최종 지역 미술 마감 준비
+
+- [기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/123#issuecomment-7265660332), [Main27~29 격리 통합](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7264653474) 제품7991268e/음성6e543025/보고9df38561, 114+9PASS. 실제 최신 F5/Main29 GameView 미확보, 제품 배치 및 Flame8 재생 직접 미확인. 이전 Main28 화로/결빙 SHA 검증 기록 보존.
+- 원본 납품 ZIP 8개 실물 CRC81/81/SUMS73/73 및 기존 ZIP SHA 일치. F3/F4 재사용 5종, F5 Edge, 화로 v3, Flame8, 결빙 승인 KEEP. F3 v1 경계석 보관만, v2 사용. [정식 적용 준비·전체 ZIP/PNG SHA 및 후속 QA 목록](../../Issue123_Chapter3_FinalArtPrep_20261130.md) commit 810cc74a2f23fffa7159f53e540aa0e3cdc04e1a.
+- F5 남→북 주동선, 기존 지면 및 외곽 소품 유지, 4.5WU 목표 미실측. Edge 길 밖 단일 배치, 결빙 북쪽 외곽/후면, 화로 Flame8 파생 고정 베이스+불꽃 normal source-over/8FPS/1초 loop, v3 위 중복 합성 금지. Main29 동일 현장·기존 인물/대사/복귀 유지. 실제 화면·좌표·Import/Sorting/Collider/휠체어/HUD 및 루프 검수 후 필요한 항목만 신규 발주. P2 암반·온기 오버레이 HOLD.
+- 통합 보관 ZIP LIMITLESS_Issue123_Chapter3_FinalArtPrep_20261130.zip 16807685 bytes/10 entries SHA256 f633f6d92d6dcf3adc546218cc837e57998639e72329d91efcea2e81c77cbe32 CRC10/10/SUMS9/9. 원본 8 ZIP+보고+SUMS, 대화 다운로드, 자동 Import 금지.
+- **ART_REUSE_PREP_READY / ORIGINAL_ZIP_SHA_PASS / ACTUAL_F5_MAIN29_VISUAL_REVIEW_PENDING / FLAME8_RUNTIME_NOT_VERIFIED / NO_NEW_ART / UNITY_NOT_APPLIED_THIS_TASK**. 기존 보스·VFX·F4 별도 발주 및 #85/#131/#132/Save/UserData/Unity6000.6.5f1 보호. 신규 원화/Unity/Scene/코드/main 변경0, 제품 Push/Merge0.
+
+
+## 2026-11-30 / Issue #130 — F4 원정 쉼터 바람막이 v1 검수 후보
+
+- [기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7263949402), [실제 F4 검수](https://github.com/HappyPaul812/Project-Limitless/issues/130#issuecomment-7263664266) 확인. 전체 맵 실 PNG 직접 열람, 02 확대 PNG 미확보. 실제 1280×720 size5 카메라 72px/WU 기준 오프라인 도식(실 GameView 합성 아님).
+- 기존 생성 후보 중 넓은 입구 원화 선택, 비례 축소·알파 정리만. 384×256 RGBA, 128PPU/Pivot(0.5,0)/3×2WU, bbox [46,10,337,250), 외곽 alpha0, SHA256 6f31b976de12d1572daf642cf10f8499cb01b69aa0c4679d732553afeebfb640. 실제 위치/Collider/Sorting/휠체어 통행 미검증. 난로 기존 모닥불 후보, 주민 승인 외형 재사용 우선(실물 적합성 미확인), 신규 제작0.
+- ZIP LIMITLESS_Issue130_F4_Windbreak_v1_REVIEW_20261130.zip 2494437 bytes/7 entries SHA256 5f7b90534a61da6cf39a12878b2a17a16a8ff109fd077e96e972c90da37e3417, CRC7/7/SUMS6/6. [보고](../../Issue130_F4_Windbreak_v1_ArtDelivery_20261130.md) commit 6dca96329c5cbce470f5ee0fe883d103723d5ed6.
+- **OFFLINE_FILE_QA_PASS / USER_ART_REVIEW_PENDING / ACTUAL_PLACEMENT_NOT_VERIFIED / UNITY_NOT_APPLIED**. 기존 F4 지면/환경/정령/대사/표식/퀘스트 보호. Unity/전체 맵/main 변경0. 실제 검수 및 적용 별도.
+
+
 ## 2026-11-27 / 설빙의 폭군 전용 냉기 VFX5 v1 검수 후보
 
 - 대표 직접 발주, 발사/피격/한기/동상/동결괴사 5종. 기존 #30 보스 승인 5종 및 #88/#89 공용 상태 VFX3/아이콘3 KEEP, 교체 승인 아님.
 - 256×256 RGBA 40프레임, 1024×512 4×2 시트5, 8FPS 제안. 발사/피격/괴사 one-shot, 한기/동상 loop 미리보기 제안. 실제 PPU/Pivot/Sorting/트리거/수명 미확정. 원시 1774×887 소스 5종 보존, 분할/여백/알파/청회색 대비 조정. 셀 경계 및 밝은 설원 가독성/실제 캐릭터·휠체어/HUD 가림 별도 검수. 시트/셀40/40, APNG40/40, 외곽 alpha0, 비교판 실물, 배치 목업은 OFFLINE.
-- ZIP LIMITLESS_FrostTyrant_ColdVFX5_v1_REVIEW_20261127.zip 21870816 bytes/67 entries SHA256 35c653ef579d0a720606491b27548dcfce247ecb5f0cb9c9ef2305e46e094424, CRC67/67/SUMS66/66. [제작 보고](../../Chapter3_FrostTyrant_ColdVFX5_v1_Review_20261127.md) commit a190cf7a2ab13484432642c31c230be369ed86e8.
+- ZIP LIMITLESS_FrostTyrant_ColdVFX5_v1_REVIEW_20261127.zip 21870816 bytes/67 entries SHA256 35c653ef579d0a720606491b27548dcfce247ecb5f0cb9c9ef2305e46e094424, CRC67/67/SUMS66/66. [제작 보고](../../Chapter3_FrostTyrant_ColdVFX5_v1_Review_20261127.md) commit a190cf7a2ab13484432642c31c230be369ed86e8. 
 - **OFFLINE_FILE_QA_PASS / USER_ART_REVIEW_PENDING / TARGETED_CODEX_REVIEW_REQUESTED / RUNTIME_SPEC_PENDING / UNITY_NOT_APPLIED**. 기존 보스·화로·결빙·공용 냉기6종·전투 기능/수치·Unity6000.6.5f1/main 보호. 본편 적용 별도 승인.
 
 

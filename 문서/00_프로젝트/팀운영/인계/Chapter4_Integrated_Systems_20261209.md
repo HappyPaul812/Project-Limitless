@@ -25,3 +25,5 @@
 - **PARTIAL:** 실제 Unity 6000.6.5f1 배치가 Bee 스크립트 컴파일 단계에서 270초 제한을 넘겨, Play Mode 감사 완료 표식 및 실제 Save·입력·화면비 증거를 확보하지 못했습니다. 격리 감사 진입점은 `ProjectLimitless.EditorTools.Chapter4IntegratedSystemsAudit.Run`입니다. 로그는 작업 PC의 `Temp/IntegratedSystems20261209`에 있습니다. 다음 검증은 이 감사의 실제 저장과 두 화면비·세 입력 장치 시나리오입니다.
 
 원본 main, 8씬 및 프로젝트 설정, 승인 원본, 개인 Save/UserData, Discord, #85 HOLD 보호. 공방 승인 ZIP 원본 불변. 구현 커밋은 `codex/ch4-integrated-systems-20261209`에만 존재합니다. `LOCAL_COMMITTED / REMOTE_NOT_PUSHED`. GitHub 보고 브랜치에는 인계 문서만 기록했으며 제품 커밋은 전송하지 않았습니다.
+
+로컬 인계 및 감사 커밋 `5cf4becab3bb89677dc61169bf3560d7c2474f15`.
