@@ -41,8 +41,17 @@ namespace ProjectLimitless.Core
                 : 0;
 
         /// <summary>판매 목록과 실제 거래가 같은 규칙을 사용하도록 공용 판정을 제공합니다.</summary>
+        public static int SellPrice(ItemDefinition item)
+        {
+            if (item == null) return 0;
+            if (item.Category != ItemCategory.Equipment) return item.SellPrice;
+            if (EquipmentService.IsBasicTradeItem(item.ItemId)) return 1;
+            return item.ItemId.StartsWith("equip_core_", System.StringComparison.Ordinal) ||
+                item.ItemId.StartsWith("equip_path_", System.StringComparison.Ordinal) ? 0 : item.SellPrice;
+        }
+
         public static bool IsSellable(ItemDefinition item) => item != null
-            && item.SellPrice > 0
+            && SellPrice(item) > 0
             && item.Category != ItemCategory.Quest
             && item.Category != ItemCategory.KeyItem;
 
@@ -69,7 +78,7 @@ namespace ProjectLimitless.Core
             if (quantity <= 0 || !ItemCatalog.TryGet(itemId, out ItemDefinition item) || !IsSellable(item))
                 return ShopTransactionResult.InvalidItem;
             if (!InventoryService.HasItem(itemId, quantity)) return ShopTransactionResult.NoItem;
-            if (!TryCalculateTotal(item.SellPrice, quantity, out int total)
+            if (!TryCalculateTotal(SellPrice(item), quantity, out int total)
                 || EconomyService.GetCurrency() > int.MaxValue - total) return ShopTransactionResult.CurrencyOverflow;
 
             return Commit(() =>

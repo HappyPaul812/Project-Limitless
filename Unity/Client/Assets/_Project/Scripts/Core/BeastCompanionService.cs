@@ -114,7 +114,8 @@ namespace ProjectLimitless.Core
             int baseMaxHp = characterId == PartyResourceService.PlayerCharacterId
                 ? CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId,
                     CharacterGrowthCalculator.Calculate(GameSessionData.SelectedJobId, GameSessionData.Level))
-                : CompanionCatalog.Find(characterId).MaxHp;
+                : CompanionCatalog.Find(characterId).CreateParticipant(CompanionRosterService.GetSlot(characterId)).MaxHp;
+            baseMaxHp = EquipmentService.MaxHp(characterId, baseMaxHp);
             int oldMaxHp = GetEffectiveMaxHp(baseMaxHp, previous);
             int newMaxHp = GetEffectiveMaxHp(baseMaxHp, beastId);
             bool hadResources = PartyResourceService.TryGet(characterId, out PartyMemberResourceSnapshot before);

@@ -38,6 +38,7 @@ namespace ProjectLimitless.Core
         public int BagExpansionLevel;
         public bool BagExpansionTicket;
         public InventoryEntry[] PendingLoot;
+        public CharacterEquipmentSaveData[] Equipment;
         public SharedBankSaveData SharedBank;
         // Version 1의 기존 저장에는 이 필드가 없으며, null은 아직 퀘스트를 시작하지 않은 상태로 복원합니다.
         public QuestProgressSaveData QuestProgress;
@@ -184,6 +185,7 @@ namespace ProjectLimitless.Core
                 ,BagExpansionLevel = InventoryService.ExportExpansionLevel()
                 ,BagExpansionTicket = InventoryService.HasExpansionTicket
                 ,PendingLoot = InventoryService.ExportPendingLoot()
+                ,Equipment = EquipmentService.Export()
                 ,SharedBank = SharedBankService.ExportSaveData()
                 ,QuestProgress = QuestService.ExportSaveData()
                 ,CompanionRoster = CompanionRosterService.ExportSaveData()
@@ -282,6 +284,7 @@ namespace ProjectLimitless.Core
             SharedBankService.ImportSaveData(data.SharedBank);
             QuestService.ImportSaveData(data.QuestProgress);
             CompanionRosterService.ImportSaveData(data.CompanionRoster);
+            EquipmentService.Import(data.Equipment);
             BeastCompanionService.ImportSaveData(data.BeastCompanions);
             if (QuestService.GetState("main_05_return_of_three") == QuestState.Completed)
                 CompanionRosterService.UnlockIntroCompanions();
@@ -399,6 +402,8 @@ namespace ProjectLimitless.Core
             }
             if (data.Currency < 0) { error = "화폐는 음수일 수 없습니다."; return false; }
             if (!SharedBankService.IsValid(data.SharedBank)) { error = "은행 저장값이 올바르지 않습니다."; return false; }
+            if (!EquipmentService.IsValidSave(data.Equipment))
+            { error = "장착 저장값이 올바르지 않습니다."; return false; }
             if (data.PendingLoot != null)
                 foreach (var item in data.PendingLoot)
                     if (item == null || item.Count <= 0 || !ItemCatalog.TryGet(item.ItemId, out _))

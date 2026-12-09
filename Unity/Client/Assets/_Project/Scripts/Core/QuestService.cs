@@ -262,7 +262,8 @@ namespace ProjectLimitless.Core
                 if (GameSessionData.Level > previousLevel)
                 {
                     CharacterGrowthStats growth = CharacterGrowthCalculator.Calculate(GameSessionData.SelectedJobId, GameSessionData.Level);
-                    int hp = CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth);
+                    int hp = EquipmentService.MaxHp(PartyResourceService.PlayerCharacterId,
+                        CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth));
                     if (GameSessionData.SelectedJobId == "sharpshooter") hp = BeastCompanionService.GetEffectiveMaxHp(hp,
                         BeastCompanionService.GetEquippedId(PartyResourceService.PlayerCharacterId));
                     PartyResourceService.HealFully(PartyResourceService.PlayerCharacterId, hp,
@@ -306,7 +307,8 @@ namespace ProjectLimitless.Core
             if (GameSessionData.Level > previousLevel)
             {
                 CharacterGrowthStats growth = CharacterGrowthCalculator.Calculate(GameSessionData.SelectedJobId, GameSessionData.Level);
-                int maxHp = CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth);
+                int maxHp = EquipmentService.MaxHp(PartyResourceService.PlayerCharacterId,
+                    CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth));
                 if (GameSessionData.SelectedJobId == "sharpshooter")
                     maxHp = BeastCompanionService.GetEffectiveMaxHp(maxHp,
                         BeastCompanionService.GetEquippedId(PartyResourceService.PlayerCharacterId));

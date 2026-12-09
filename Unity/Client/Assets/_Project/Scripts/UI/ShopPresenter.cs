@@ -210,14 +210,14 @@ namespace ProjectLimitless.UI
             int count = InventoryService.GetItemCount(selectedItem.ItemId);
             string effect = string.IsNullOrWhiteSpace(selectedItem.EffectPreview) ? string.Empty : $"\n예정 효과: {selectedItem.EffectPreview}";
             ShopService.TryCalculateTotal(selectedItem.BuyPrice, tradeQuantity, out int totalBuy);
-            ShopService.TryCalculateTotal(selectedItem.SellPrice, tradeQuantity, out int totalSell);
+            ShopService.TryCalculateTotal(ShopService.SellPrice(selectedItem), tradeQuantity, out int totalSell);
             int maximumBuy = ShopService.GetMaximumBuyQuantity(shop, selectedItem.ItemId);
             int maximumSell = ShopService.GetMaximumSellQuantity(selectedItem.ItemId);
             bool canBuy = tradeQuantity <= maximumBuy;
             bool canSell = tradeQuantity <= maximumSell;
             detailsLabel.text = buying
                 ? $"{selectedItem.DisplayName}\n{selectedItem.Description}{effect}\n\n보유: {count}\n구매 단가: {CurrencyPresentation.FormatAmount(selectedItem.BuyPrice)}\n선택 수량: {tradeQuantity}\n총 구매가:\n{CurrencyPresentation.FormatAmount(totalBuy)} ({(canBuy ? "가능" : "불가")})"
-                : $"{selectedItem.DisplayName}\n{selectedItem.Description}\n\n보유: {count}\n판매 단가: {CurrencyPresentation.FormatAmount(selectedItem.SellPrice)}\n선택 수량: {tradeQuantity}\n총 판매가:\n{CurrencyPresentation.FormatAmount(totalSell)} ({(canSell ? "가능" : "불가")})";
+                : $"{selectedItem.DisplayName}\n{selectedItem.Description}\n\n보유: {count}\n판매 단가: {CurrencyPresentation.FormatAmount(ShopService.SellPrice(selectedItem))}\n선택 수량: {tradeQuantity}\n총 판매가:\n{CurrencyPresentation.FormatAmount(totalSell)} ({(canSell ? "가능" : "불가")})";
             quantityLabel.text = $"수량: {tradeQuantity}";
             decreaseButton.interactable = tradeQuantity > 1;
             increaseButton.interactable = tradeQuantity < GetCurrentMaximum();
