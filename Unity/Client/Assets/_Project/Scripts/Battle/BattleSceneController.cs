@@ -3218,7 +3218,7 @@ namespace ProjectLimitless.Battle
                 // 이름 문자열은 번역이나 개명으로 바뀔 수 있어 보상 판정 키로 사용하지 않습니다.
                 RewardBundle rolledReward = BattleVictoryReward.Calculate(
                     true, GameSessionData.Level, enemies.Members, participantSetups);
-                RewardApplicationResult application = rolledReward.ApplyBestEffort();
+                RewardApplicationResult application = rolledReward.ApplyBestEffort(keepUnclaimedLoot: true);
                 RewardBundle appliedReward = application.AppliedReward;
                 ExperienceGain gain = application.ExperienceGain;
                 if (gain.LeveledUp)
@@ -3250,6 +3250,7 @@ namespace ProjectLimitless.Battle
                         message += $"\n{itemName} ×{item.Count}";
                     }
                 }
+                if (InventoryService.HasPendingLoot) message += "\n미수령 전리품은 소지품에서 다시 받을 수 있습니다.";
                 if (gain.LeveledUp) message += $"\n레벨 상승! Lv.{gain.PreviousLevel} → Lv.{gain.Level}";
                 message += gain.Level >= CharacterGrowthCalculator.MaxLevel ? "\n최고 레벨" :
                     $"\nEXP {gain.CurrentExperience} / {ExperienceProgression.RequiredExp(gain.Level)}";

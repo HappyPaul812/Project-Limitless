@@ -33,6 +33,10 @@ namespace ProjectLimitless.UI
         private Text currencyLabel;
         private Image currencyIcon;
         private Button useButton;
+        private Button useExpansion;
+        private Button claimLoot;
+        private Text capacityLabel;
+        private bool warnedLowSpace;
         private Button closeButton;
         private ItemDefinition selectedItem;
         private BattleParticipantSetup selectedTarget;
@@ -94,6 +98,7 @@ namespace ProjectLimitless.UI
             WorldExperienceHud.SetInteractionUiOpen(this, true);
             PlayerController.SetMovementLocked(this, true);
             if (itemButtons.Count > 0) SelectItem(0); else RefreshEmptyState();
+            RefreshBagActions();
         }
 
         public void Close()
@@ -171,6 +176,7 @@ namespace ProjectLimitless.UI
                 row.onClick.AddListener(() => SelectTarget(captured));
                 targetButtons.Add(row); focusOrder.Add(row);
             }
+            focusOrder.Add(useExpansion); focusOrder.Add(claimLoot);
             focusOrder.Add(useButton); focusOrder.Add(closeButton);
             if (selectedTarget == null && GetActiveParty().Length > 0) selectedTarget = GetActiveParty()[0];
         }
@@ -209,6 +215,42 @@ namespace ProjectLimitless.UI
             ItemUseOutcome state = selectedTarget == null ? new ItemUseOutcome(ItemUseResult.InvalidTarget)
                 : ItemUseService.CanUse(selectedItem.ItemId, selectedTarget.Id);
             useButton.interactable = state.Succeeded;
+        }
+
+        private void RefreshBagActions()
+        {
+            long remaining = InventoryService.Capacity - InventoryService.UsedSlots;
+            capacityLabel.text = $"가방 {InventoryService.UsedSlots}/{InventoryService.Capacity}";
+            useExpansion.interactable = InventoryService.HasExpansionTicket;
+            claimLoot.interactable = InventoryService.HasPendingLoot;
+            if (remaining > 5) warnedLowSpace = false;
+            if (remaining <= 5 && !warnedLowSpace)
+            {
+                messageLabel.text = remaining <= 0 ? "가방이 가득 찼습니다." : $"가방에 {remaining}칸 남았습니다.";
+                warnedLowSpace = true;
+            }
+        }
+
+        private void UseExpansion()
+        {
+            bool expanded = InventoryService.TryUseExpansionTicket();
+            RefreshBagActions();
+            messageLabel.text = expanded ? "가방을 10칸 확장했습니다." : "확장권을 사용하지 못했습니다.";
+        }
+
+        private void ClaimLoot()
+        {
+            bool received = InventoryService.TryClaimPendingLoot();
+            if (received)
+            {
+                BuildItemRows();
+                BuildTargetRows();
+                selectedItem = visibleItems.FirstOrDefault();
+                Refresh();
+            }
+            RefreshBagActions();
+            if (!claimLoot.interactable) closeButton.Select();
+            messageLabel.text = received ? "받을 수 있는 전리품을 수령했습니다." : "수령할 공간을 확보하거나 저장 슬롯을 확인하세요.";
         }
 
         private void RefreshEmptyState()
@@ -305,6 +347,8 @@ namespace ProjectLimitless.UI
             panel = CreatePanel(canvasObject.transform, "InventoryPanel", new Vector2(.075f, .08f), new Vector2(.925f, .92f));
             SharedBagBankStyle.ApplyPanel(panel.GetComponent<Image>());
             CreateText(panel.transform, "Title", font, 32, TextAnchor.MiddleLeft, new Vector2(30f, -32f), new Vector2(350f, 52f)).text = "소지품";
+            capacityLabel = CreateText(panel.transform, "BagCapacity", font, 24, TextAnchor.MiddleLeft,
+                new Vector2(390f, -32f), new Vector2(290f, 48f));
             currencyIcon = CreateImage(panel.transform, "CurrencyIcon", null, Color.white, new Vector2(690f, -35f), new Vector2(42f, 42f));
             currencyLabel = CreateText(panel.transform, "Currency", font, 24, TextAnchor.MiddleLeft, new Vector2(742f, -32f), new Vector2(180f, 48f));
             CreateItemBrowser(panel.transform);
@@ -313,6 +357,12 @@ namespace ProjectLimitless.UI
             messageLabel = CreateText(panel.transform, "Message", font, 22, TextAnchor.MiddleCenter, new Vector2(430f, -385f), new Vector2(700f, 70f)); messageLabel.color = new Color(1f, .85f, .35f);
             useButton = CreateButton(panel.transform, "UseButton", "사용", new Vector2(630f, -495f), new Vector2(190f, 58f)); useButton.onClick.AddListener(UseSelected);
             closeButton = CreateButton(panel.transform, "CloseButton", "닫기", new Vector2(850f, -495f), new Vector2(190f, 58f)); closeButton.onClick.AddListener(Close);
+            useExpansion = CreateButton(panel.transform, "UseBagExpansion", "확장권 사용", new Vector2(420f, -495f), new Vector2(190f, 58f));
+            useExpansion.onClick.AddListener(UseExpansion);
+            claimLoot = CreateButton(panel.transform, "ClaimPendingLoot", "전리품 수령", new Vector2(420f, -438f), new Vector2(190f, 54f));
+            claimLoot.onClick.AddListener(ClaimLoot);
+            SharedBagBankStyle.ApplyButton(useExpansion, "PrimaryButton");
+            SharedBagBankStyle.ApplyButton(claimLoot, "PrimaryButton");
             SharedBagBankStyle.ApplyButton(useButton, "PrimaryButton");
             SharedBagBankStyle.ApplyButton(closeButton, "PrimaryButton", "CloseButton_Normal");
             panel.SetActive(false);

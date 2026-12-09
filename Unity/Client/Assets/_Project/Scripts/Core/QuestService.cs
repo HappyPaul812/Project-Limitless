@@ -248,19 +248,7 @@ namespace ProjectLimitless.Core
             if (reward == null || reward.Experience < 0 || reward.Currency < 0
                 || EconomyService.GetCurrency() > int.MaxValue - reward.Currency) return false;
             var requirements = DeliveryRequirements(state.Definition);
-            // TryApply는 동일 보상ID를 각각 검사합니다. 서브 납품은 먼저 합산하여 부분 지급 가능성도 차단합니다.
-            var rewardCounts = new Dictionary<string, long>(StringComparer.Ordinal);
-            foreach (var item in reward.Items ?? Array.Empty<ItemReward>())
-            {
-                if (item == null || item.Count <= 0 || !ItemCatalog.TryGet(item.ItemId, out _)) return false;
-                rewardCounts.TryGetValue(item.ItemId, out long count); rewardCounts[item.ItemId] = count + item.Count;
-            }
-            foreach (var pair in rewardCounts)
-            {
-                ItemCatalog.TryGet(pair.Key, out ItemDefinition item);
-                requirements.TryGetValue(pair.Key, out int removed);
-                if ((long)InventoryService.GetItemCount(pair.Key) - removed + pair.Value > item.MaxStack) return false;
-            }
+            // 재료를 소비한 뒤 확보된 칸까지 포함해 보상 전체를 검사하고, 부족하면 가방을 복구합니다.
             InventoryEntry[] before = InventoryService.ExportSaveData();
             delivering = true;
             try

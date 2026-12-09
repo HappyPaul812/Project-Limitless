@@ -35,6 +35,9 @@ namespace ProjectLimitless.Core
         public int Currency;
         // ItemDefinition Asset 자체가 아니라 읽기 쉬운 ItemId/Count 배열만 JSON에 기록합니다.
         public InventoryEntry[] Inventory;
+        public int BagExpansionLevel;
+        public bool BagExpansionTicket;
+        public InventoryEntry[] PendingLoot;
         public SharedBankSaveData SharedBank;
         // Version 1의 기존 저장에는 이 필드가 없으며, null은 아직 퀘스트를 시작하지 않은 상태로 복원합니다.
         public QuestProgressSaveData QuestProgress;
@@ -178,6 +181,9 @@ namespace ProjectLimitless.Core
                 PartyResources = PartyResourceService.ExportSaveData()
                 ,Currency = balance ?? EconomyService.GetCurrency()
                 ,Inventory = InventoryService.ExportSaveData()
+                ,BagExpansionLevel = InventoryService.ExportExpansionLevel()
+                ,BagExpansionTicket = InventoryService.HasExpansionTicket
+                ,PendingLoot = InventoryService.ExportPendingLoot()
                 ,SharedBank = SharedBankService.ExportSaveData()
                 ,QuestProgress = QuestService.ExportSaveData()
                 ,CompanionRoster = CompanionRosterService.ExportSaveData()
@@ -270,6 +276,8 @@ namespace ProjectLimitless.Core
             GameSessionData.ConfigureProgress(data.Level, data.CurrentExperience);
             PartyResourceService.ImportSaveData(data.PartyResources);
             EconomyService.Import(data.Currency);
+            InventoryService.ImportExpansion(data.BagExpansionLevel, data.BagExpansionTicket);
+            InventoryService.ImportPendingLoot(data.PendingLoot);
             InventoryService.ImportSaveData(data.Inventory);
             SharedBankService.ImportSaveData(data.SharedBank);
             QuestService.ImportSaveData(data.QuestProgress);
@@ -391,13 +399,18 @@ namespace ProjectLimitless.Core
             }
             if (data.Currency < 0) { error = "화폐는 음수일 수 없습니다."; return false; }
             if (!SharedBankService.IsValid(data.SharedBank)) { error = "은행 저장값이 올바르지 않습니다."; return false; }
+            if (data.PendingLoot != null)
+                foreach (var item in data.PendingLoot)
+                    if (item == null || item.Count <= 0 || !ItemCatalog.TryGet(item.ItemId, out _))
+                    { error = "미수령 전리품 저장값이 올바르지 않습니다."; return false; }
+            if (!InventoryService.IsValidExpansion(data.BagExpansionLevel, data.BagExpansionTicket))
+            { error = "가방 확장 저장값이 올바르지 않습니다."; return false; }
             if (data.Inventory != null)
             {
                 var itemIds = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
                 foreach (InventoryEntry entry in data.Inventory)
                     if (entry == null || string.IsNullOrWhiteSpace(entry.ItemId) || entry.Count <= 0
-                        || !itemIds.Add(entry.ItemId) || !ItemCatalog.TryGet(entry.ItemId, out ItemDefinition item)
-                        || entry.Count > item.MaxStack)
+                        || !itemIds.Add(entry.ItemId) || !ItemCatalog.TryGet(entry.ItemId, out _))
                     { error = "인벤토리 저장값이 올바르지 않습니다."; return false; }
             }
             if (data.CompanionRoster != null)
