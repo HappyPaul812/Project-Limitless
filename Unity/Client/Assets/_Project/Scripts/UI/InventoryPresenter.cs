@@ -33,6 +33,14 @@ namespace ProjectLimitless.UI
         private Text currencyLabel;
         private Image currencyIcon;
         private Button useButton;
+        private Button useExpansion;
+        private Button claimLoot;
+        private Text capacityLabel;
+        private Button nextEquipmentOwner;
+        private Text equipmentOwnerLabel;
+        private readonly List<Button> equipmentSlotButtons = new();
+        private string equipmentOwner = PartyResourceService.PlayerCharacterId;
+        private bool warnedLowSpace;
         private Button closeButton;
         private ItemDefinition selectedItem;
         private BattleParticipantSetup selectedTarget;
@@ -94,6 +102,7 @@ namespace ProjectLimitless.UI
             WorldExperienceHud.SetInteractionUiOpen(this, true);
             PlayerController.SetMovementLocked(this, true);
             if (itemButtons.Count > 0) SelectItem(0); else RefreshEmptyState();
+            RefreshBagActions();
         }
 
         public void Close()
@@ -160,9 +169,9 @@ namespace ProjectLimitless.UI
             {
                 CharacterGrowthStats growth = CharacterGrowthCalculator.Calculate(member.JobId, member.Id == PartyResourceService.PlayerCharacterId ? GameSessionData.Level : 1);
                 int maxMp = CharacterGrowthCalculator.CalculateMaxMp(member.JobId, growth);
-                int maxHp = member.JobId == "sharpshooter"
-                    ? BeastCompanionService.GetEffectiveMaxHp(member.MaxHp, BeastCompanionService.GetEquippedId(member.Id))
-                    : member.MaxHp;
+                int maxHp = EquipmentService.MaxHp(member.Id, member.MaxHp);
+                if (member.JobId == "sharpshooter")
+                    maxHp = BeastCompanionService.GetEffectiveMaxHp(maxHp, BeastCompanionService.GetEquippedId(member.Id));
                 PartyResourceService.ResolveForBattle(member.Id, maxHp, maxMp);
                 Button row = CreateButton(targetList, "Target_" + member.Id, FormatTarget(member),
                     new Vector2(0f, -targetButtons.Count * 82f), new Vector2(320f, 74f));
@@ -171,6 +180,9 @@ namespace ProjectLimitless.UI
                 row.onClick.AddListener(() => SelectTarget(captured));
                 targetButtons.Add(row); focusOrder.Add(row);
             }
+            focusOrder.Add(nextEquipmentOwner);
+            focusOrder.AddRange(equipmentSlotButtons);
+            focusOrder.Add(useExpansion); focusOrder.Add(claimLoot);
             focusOrder.Add(useButton); focusOrder.Add(closeButton);
             if (selectedTarget == null && GetActiveParty().Length > 0) selectedTarget = GetActiveParty()[0];
         }
@@ -194,6 +206,13 @@ namespace ProjectLimitless.UI
 
         private void UseSelected()
         {
+            if (itemCategory == ItemCategory.Equipment)
+            {
+                bool equipped = selectedItem != null && EquipmentService.TryEquip(equipmentOwner, selectedItem.ItemId);
+                RefreshEquipmentRows();
+                messageLabel.text = equipped ? "선택한 캐릭터에 장착했습니다." : "직업·해금·가방 공간을 확인하세요.";
+                return;
+            }
             if (selectedItem == null || selectedTarget == null) return;
             ItemUseOutcome result = ItemUseService.TryUse(selectedItem.ItemId, selectedTarget.Id);
             messageLabel.text = ResultMessage(result, selectedItem);
@@ -204,6 +223,16 @@ namespace ProjectLimitless.UI
 
         private void Refresh()
         {
+            UpdateEquipmentPane();
+            if (itemCategory == ItemCategory.Equipment)
+            {
+                detailsLabel.text = selectedItem == null ? "가방에 장착할 장비가 없습니다."
+                    : $"{selectedItem.DisplayName}\n{selectedItem.EffectPreview}";
+                useButton.GetComponentInChildren<Text>().text = "장착";
+                useButton.interactable = selectedItem != null;
+                return;
+            }
+            useButton.GetComponentInChildren<Text>().text = "사용";
             if (selectedItem == null) { RefreshEmptyState(); return; }
             detailsLabel.text = $"{selectedItem.DisplayName}\n{selectedItem.Description}\n\n효과: {selectedItem.EffectPreview}\n보유: {InventoryService.GetItemCount(selectedItem.ItemId)}";
             ItemUseOutcome state = selectedTarget == null ? new ItemUseOutcome(ItemUseResult.InvalidTarget)
@@ -211,8 +240,46 @@ namespace ProjectLimitless.UI
             useButton.interactable = state.Succeeded;
         }
 
+        private void RefreshBagActions()
+        {
+            long remaining = InventoryService.Capacity - InventoryService.UsedSlots;
+            capacityLabel.text = $"가방 {InventoryService.UsedSlots}/{InventoryService.Capacity}";
+            useExpansion.interactable = InventoryService.HasExpansionTicket;
+            claimLoot.interactable = InventoryService.HasPendingLoot || QuestService.HasPendingAutomaticRewards;
+            if (remaining > 5) warnedLowSpace = false;
+            if (remaining <= 5 && !warnedLowSpace)
+            {
+                messageLabel.text = remaining <= 0 ? "가방이 가득 찼습니다." : $"가방에 {remaining}칸 남았습니다.";
+                warnedLowSpace = true;
+            }
+        }
+
+        private void UseExpansion()
+        {
+            bool expanded = InventoryService.TryUseExpansionTicket();
+            RefreshBagActions();
+            messageLabel.text = expanded ? "가방을 10칸 확장했습니다." : "확장권을 사용하지 못했습니다.";
+        }
+
+        private void ClaimLoot()
+        {
+            bool received = InventoryService.TryClaimPendingLoot();
+            received |= QuestService.TryClaimPendingAutomaticRewards();
+            if (received)
+            {
+                BuildItemRows();
+                BuildTargetRows();
+                selectedItem = visibleItems.FirstOrDefault();
+                Refresh();
+            }
+            RefreshBagActions();
+            if (!claimLoot.interactable) closeButton.Select();
+            messageLabel.text = received ? "받을 수 있는 보상을 수령했습니다." : "수령할 공간을 확보하거나 저장 슬롯을 확인하세요.";
+        }
+
         private void RefreshEmptyState()
         {
+            UpdateEquipmentPane();
             selectedItem = null; detailsLabel.text = itemCategory.HasValue ? "이 분류에 보유한 아이템이 없습니다." : "보유한 아이템이 없습니다."; useButton.interactable = false;
         }
 
@@ -236,7 +303,7 @@ namespace ProjectLimitless.UI
             for (int step = 1; step <= focusOrder.Count; step++)
             {
                 int next = (current + direction * step + focusOrder.Count) % focusOrder.Count;
-                if (focusOrder[next] != null && focusOrder[next].IsInteractable()) { focusOrder[next].Select(); return; }
+                if (focusOrder[next] != null && focusOrder[next].gameObject.activeInHierarchy && focusOrder[next].IsInteractable()) { focusOrder[next].Select(); return; }
             }
         }
 
@@ -295,6 +362,45 @@ namespace ProjectLimitless.UI
             itemScroll.scrollSensitivity = 34f;
         }
 
+        private void RefreshEquipmentRows()
+        {
+            string previous = selectedItem?.ItemId;
+            BuildItemRows();
+            BuildTargetRows();
+            selectedItem = visibleItems.FirstOrDefault(item => item.ItemId == previous) ?? visibleItems.FirstOrDefault();
+            Refresh();
+        }
+
+        private void CycleEquipmentOwner()
+        {
+            string[] members = EquipmentService.GetOwners();
+            int next = (System.Array.IndexOf(members, equipmentOwner) + 1) % members.Length;
+            equipmentOwner = members[next];
+            Refresh();
+        }
+
+        private void UpdateEquipmentPane()
+        {
+            bool equipment = itemCategory == ItemCategory.Equipment;
+            targetList.gameObject.SetActive(!equipment);
+            nextEquipmentOwner.gameObject.SetActive(equipment);
+            equipmentOwnerLabel.gameObject.SetActive(equipment);
+            foreach (Button button in equipmentSlotButtons) button.gameObject.SetActive(equipment);
+            if (!equipment) return;
+            var state = EquipmentService.GetLoadout(equipmentOwner);
+            equipmentOwnerLabel.text = equipmentOwner == PartyResourceService.PlayerCharacterId
+                ? GameSessionData.PlayerName : CompanionCatalog.Find(equipmentOwner)?.DisplayName;
+            string[] labels = { "무기", "방호구", "마도핵", "길 매개체" };
+            string[] ids = { state?.Weapon, state?.Armor, state?.Core, EquipmentService.PathItem(equipmentOwner) };
+            for (int i = 0; i < equipmentSlotButtons.Count; i++)
+            {
+                bool filled = ItemCatalog.TryGet(ids[i], out var item);
+                equipmentSlotButtons[i].GetComponentInChildren<Text>().text =
+                    $"{labels[i]} · {(filled ? item.DisplayName : "빈 슬롯")}";
+                equipmentSlotButtons[i].interactable = filled && i < 3;
+            }
+        }
+
         private void CreateUi()
         {
             EnsureEventSystem(); Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -305,6 +411,8 @@ namespace ProjectLimitless.UI
             panel = CreatePanel(canvasObject.transform, "InventoryPanel", new Vector2(.075f, .08f), new Vector2(.925f, .92f));
             SharedBagBankStyle.ApplyPanel(panel.GetComponent<Image>());
             CreateText(panel.transform, "Title", font, 32, TextAnchor.MiddleLeft, new Vector2(30f, -32f), new Vector2(350f, 52f)).text = "소지품";
+            capacityLabel = CreateText(panel.transform, "BagCapacity", font, 24, TextAnchor.MiddleLeft,
+                new Vector2(390f, -32f), new Vector2(290f, 48f));
             currencyIcon = CreateImage(panel.transform, "CurrencyIcon", null, Color.white, new Vector2(690f, -35f), new Vector2(42f, 42f));
             currencyLabel = CreateText(panel.transform, "Currency", font, 24, TextAnchor.MiddleLeft, new Vector2(742f, -32f), new Vector2(180f, 48f));
             CreateItemBrowser(panel.transform);
@@ -313,6 +421,34 @@ namespace ProjectLimitless.UI
             messageLabel = CreateText(panel.transform, "Message", font, 22, TextAnchor.MiddleCenter, new Vector2(430f, -385f), new Vector2(700f, 70f)); messageLabel.color = new Color(1f, .85f, .35f);
             useButton = CreateButton(panel.transform, "UseButton", "사용", new Vector2(630f, -495f), new Vector2(190f, 58f)); useButton.onClick.AddListener(UseSelected);
             closeButton = CreateButton(panel.transform, "CloseButton", "닫기", new Vector2(850f, -495f), new Vector2(190f, 58f)); closeButton.onClick.AddListener(Close);
+            useExpansion = CreateButton(panel.transform, "UseBagExpansion", "확장권 사용", new Vector2(420f, -495f), new Vector2(190f, 58f));
+            useExpansion.onClick.AddListener(UseExpansion);
+            claimLoot = CreateButton(panel.transform, "ClaimPendingLoot", "미수령 보상", new Vector2(420f, -438f), new Vector2(190f, 54f));
+            claimLoot.onClick.AddListener(ClaimLoot);
+            SharedBagBankStyle.ApplyButton(useExpansion, "PrimaryButton");
+            SharedBagBankStyle.ApplyButton(claimLoot, "PrimaryButton");
+            equipmentOwnerLabel = CreateText(panel.transform, "EquipmentOwner", font, 21, TextAnchor.MiddleLeft,
+                new Vector2(730f, -97f), new Vector2(320f, 36f));
+            for (int i = 0; i < 4; i++)
+            {
+                int slot = i;
+                Button button = CreateButton(panel.transform, $"EquipmentSlot{i}", string.Empty,
+                    new Vector2(730f, -138f - i * 59f), new Vector2(320f, 52f));
+                SharedBagBankStyle.ApplyButton(button, "PrimaryButton");
+                button.onClick.AddListener(() =>
+                {
+                    bool removed = EquipmentService.TryUnequip(equipmentOwner, slot);
+                    RefreshEquipmentRows();
+                    messageLabel.text = removed ? "장비를 공용 가방으로 옮겼습니다." : "가방에 장비를 넣을 공간이 필요합니다.";
+                    nextEquipmentOwner.Select();
+                });
+                equipmentSlotButtons.Add(button);
+            }
+            nextEquipmentOwner = CreateButton(panel.transform, "NextEquipmentOwner", "캐릭터 변경",
+                new Vector2(730f, -388f), new Vector2(320f, 50f));
+            SharedBagBankStyle.ApplyButton(nextEquipmentOwner, "PrimaryButton");
+            nextEquipmentOwner.onClick.AddListener(CycleEquipmentOwner);
+            UpdateEquipmentPane();
             SharedBagBankStyle.ApplyButton(useButton, "PrimaryButton");
             SharedBagBankStyle.ApplyButton(closeButton, "PrimaryButton", "CloseButton_Normal");
             panel.SetActive(false);

@@ -98,6 +98,21 @@ namespace ProjectLimitless.Core
             return (int)Math.Max(1L, Math.Min(newMaxHp, rounded));
         }
 
+        // 장비 교체 증감은 현재 HP를 회복시키지 않습니다. 감소한 상한만 적용하며 전투불능도 유지합니다.
+        internal static void ClampEquipmentMaxHp(string characterId, int newMaxHp)
+        {
+            if (!States.TryGetValue(characterId, out var state)) return;
+            state.MaxHp = newMaxHp;
+            state.CurrentHp = Math.Min(state.CurrentHp, newMaxHp);
+        }
+
+        internal static void RestoreEquipmentHp(PartyMemberResourceSnapshot before)
+        {
+            if (!States.TryGetValue(before.CharacterId, out var state)) return;
+            state.MaxHp = before.MaxHp;
+            state.CurrentHp = before.CurrentHp;
+        }
+
         public static void RescaleMaxHp(string characterId, int oldMaxHp, int newMaxHp)
         {
             if (!States.TryGetValue(characterId, out RuntimeState state)) return;

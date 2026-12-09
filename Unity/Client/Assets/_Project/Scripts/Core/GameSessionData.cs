@@ -102,6 +102,7 @@ namespace ProjectLimitless.Core
             ProjectLimitless.Battle.SkillLoadoutService.Reset();
             PartyResourceService.Reset();
             CompanionRosterService.Reset();
+            EquipmentService.Import(null);
             BeastCompanionService.Reset();
             EconomyService.Reset();
             InventoryService.Reset();

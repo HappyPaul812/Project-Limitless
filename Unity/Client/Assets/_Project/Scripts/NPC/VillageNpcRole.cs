@@ -20,6 +20,7 @@ namespace ProjectLimitless.NPC
         VillageRepresentative,
         PetAdoption,
         PetManagement,
+        Crafting,
     }
 
     /// <summary>
@@ -104,6 +105,17 @@ namespace ProjectLimitless.NPC
                 return;
             }
 
+            if (role == VillageNpcRoleType.EquipmentShop &&
+                VillageServiceNpcInstaller.TryGetEquipmentCatalog(npc.gameObject.scene.name, out string resourcePath))
+            {
+                ShopPresenter.OpenCatalog(resourcePath, npc.transform);
+                return;
+            }
+            if (role == VillageNpcRoleType.Crafting)
+            {
+                if (WorkshopRecipes.IsUnlocked) WorkshopPresenter.Open(npc.DisplayName);
+                return;
+            }
             if (role != VillageNpcRoleType.Healer)
             {
                 DialoguePresenter.Instance?.Show(npcId, npc.DisplayName, npc.Dialogue);

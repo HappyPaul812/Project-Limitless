@@ -97,23 +97,25 @@ namespace ProjectLimitless.Battle
             bool consumeEcho = false;
             if (sourceState != null)
             {
-                if (sourceState.PathId == EmotionalScarPathId && sourceState.ResilienceActionsRemaining > 0) modified = Increase(modified, 10);
-                else if (sourceState.PathId == HearingPathId && sourceState.Echoes.Contains(target)) { modified = Increase(modified, 10); consumeEcho = true; }
-                else if (sourceState.PathId == VisionPathId && ReferenceEquals(target, GetFocusTarget(source))) modified = Increase(modified, sourceState.FocusStacks * 3);
-                else if (sourceState.PathId == MobilityPathId && source.Slot.Row == FormationRow.Rear) modified = Increase(modified, 5);
+                if (sourceState.PathId == EmotionalScarPathId && sourceState.ResilienceActionsRemaining > 0) modified = Increase(modified, PathPercent(sourceState, 10, 15));
+                else if (sourceState.PathId == HearingPathId && sourceState.Echoes.Contains(target)) { modified = Increase(modified, PathPercent(sourceState, 10, 15)); consumeEcho = true; }
+                else if (sourceState.PathId == VisionPathId && ReferenceEquals(target, GetFocusTarget(source))) modified = Increase(modified, sourceState.FocusStacks * PathPercent(sourceState, 3, 4));
+                else if (sourceState.PathId == MobilityPathId && source.Slot.Row == FormationRow.Rear) modified = Increase(modified, PathPercent(sourceState, 5, 8));
             }
             // 길의 공격 보정을 마친 직접 피해에만 Wolf를 적용합니다. DoT는 이 경로를 거치지 않습니다.
             if (source.Side == BattleSide.Allies && BeastCompanionService.IsSharpshooter(source.Id)
                 && BeastCompanionService.GetEquippedId(source.Id) == "wolf")
                 modified = Increase(modified, 5);
+            if (source.Side == BattleSide.Allies && EquipmentService.Core(source.Id) == "equip_core_lightning")
+                modified = Increase(modified, 5);
             TraitState targetState = Find(target);
-            if (targetState?.PathId == MobilityPathId && target.Slot.Row == FormationRow.Front) modified = Reduce(modified, 5);
+            if (targetState?.PathId == MobilityPathId && target.Slot.Row == FormationRow.Front) modified = Reduce(modified, PathPercent(targetState, 5, 8));
 
             List<TraitState> consumedPatterns = states.Values.Where(state => state.PathId == IntellectualPathId &&
                 state.PatternEnemyByAlly.TryGetValue(target, out Combatant enemy) && ReferenceEquals(enemy, source)).ToList();
             if (consumedPatterns.Count > 0)
             {
-                modified = Reduce(modified, 10);
+                modified = Reduce(modified, consumedPatterns.Max(state => PathPercent(state, 10, 15)));
                 foreach (TraitState state in consumedPatterns) state.PatternEnemyByAlly.Remove(target);
                 FeedbackOccurred?.Invoke($"{target.DisplayName}이(가) 익힌 {source.DisplayName}의 패턴으로 피해를 줄였습니다.");
             }
@@ -158,11 +160,16 @@ namespace ProjectLimitless.Battle
             // 치유는 공격 대상 선택과 별도 흐름입니다. 패턴은 같은 아군에게 남아 있는 적·아군 쌍을
             // 읽기만 하며, 치유했다고 다음 직접 공격을 막을 기회가 사라지지 않습니다.
             TraitState state = Find(source);
-            if (state == null || target == null) return rawHealing;
-            if (state.PathId == EmotionalScarPathId && state.ResilienceActionsRemaining > 0) return Increase(rawHealing, 10);
-            if (state.PathId == MobilityPathId && source.Slot.Row == FormationRow.Rear) return Increase(rawHealing, 5);
-            if (state.PathId == IntellectualPathId && GetPatternEnemy(source, target) != null) return Increase(rawHealing, 10);
-            return rawHealing;
+            if (target == null) return rawHealing;
+            int healing = rawHealing;
+            if (state?.PathId == EmotionalScarPathId && state.ResilienceActionsRemaining > 0)
+                healing = Increase(healing, PathPercent(state, 10, 15));
+            else if (state?.PathId == MobilityPathId && source.Slot.Row == FormationRow.Rear)
+                healing = Increase(healing, PathPercent(state, 5, 8));
+            else if (state?.PathId == IntellectualPathId && GetPatternEnemy(source, target) != null)
+                healing = Increase(healing, PathPercent(state, 10, 15));
+            return target.Side == BattleSide.Allies && EquipmentService.Core(target.Id) == "equip_core_life"
+                ? Increase(healing, 10) : healing;
         }
 
         /// <summary>화상·독에는 길 배율을 적용하지 않고 회복탄력의 실제 HP 경계 통과만 관찰합니다.</summary>
@@ -175,6 +182,10 @@ namespace ProjectLimitless.Battle
                 ObserveThresholdCrossing(state, target, beforeHp);
             return result;
         }
+
+        // 매개체는 기존 길의 발동 조건이나 중첩을 바꾸지 않고 승인된 효과 수치만 올립니다.
+        private static int PathPercent(TraitState state, int normal, int upgraded) =>
+            state.Owner.Side == BattleSide.Allies && EquipmentService.PathUpgrade(state.Owner.Id) > 0 ? upgraded : normal;
 
         private TraitState Find(Combatant owner) => owner != null && states.TryGetValue(owner, out TraitState state) ? state : null;
         private void ObserveThresholdCrossing(TraitState state, Combatant target, int beforeHp)

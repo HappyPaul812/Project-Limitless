@@ -45,6 +45,13 @@ namespace ProjectLimitless.NPC
                 ["arbel-pet-management"] = "VillageNpcSprites/Eldiran/Arbel_PetManagement",
                 ["arbel-resident-west"] = "VillageNpcSprites/Eldiran/OGA11_Resident02_Original_Approved",
                 ["arbel-portal-keeper"] = "VillageNpcSprites/Eldiran/Arbel_PortalKeeper",
+                ["starter-village-crafting"] = "VillageNpcSprites/ApprovedVillageServices/starter-village-crafting",
+                ["arbel-bank"] = "VillageNpcSprites/ApprovedVillageServices/arbel-bank",
+                ["arbel-equipment-shop"] = "VillageNpcSprites/ApprovedVillageServices/arbel-equipment-shop",
+                ["arbel-crafting"] = "VillageNpcSprites/ApprovedVillageServices/arbel-crafting",
+                ["frostway-bank"] = "VillageNpcSprites/ApprovedVillageServices/frostway-bank",
+                ["frostway-equipment-shop"] = "VillageNpcSprites/ApprovedVillageServices/frostway-equipment-shop",
+                ["frostway-crafting"] = "VillageNpcSprites/ApprovedVillageServices/frostway-crafting",
             };
 
         public static bool Apply(

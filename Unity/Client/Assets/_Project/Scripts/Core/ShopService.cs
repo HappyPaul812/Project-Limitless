@@ -1,6 +1,6 @@
 namespace ProjectLimitless.Core
 {
-    public enum ShopTransactionResult { Success, InvalidItem, InsufficientCurrency, InventoryFull, NoItem, CurrencyOverflow }
+    public enum ShopTransactionResult { Success, InvalidItem, InsufficientCurrency, InventoryFull, NoItem, CurrencyOverflow, SaveFailed }
 
     /// <summary>
     /// 구매·판매 규칙을 UI 밖에 둔 공용 거래 서비스입니다. 먼저 모든 조건을 검사해야
@@ -8,6 +8,26 @@ namespace ProjectLimitless.Core
     /// </summary>
     public static class ShopService
     {
+        private static bool trading;
+
+        // 슬롯 쓰기가 완료될 때까지 비용과 아이템을 함께 묶습니다.
+        private static ShopTransactionResult Commit(System.Func<ShopTransactionResult> exchange)
+        {
+            if (trading) return ShopTransactionResult.SaveFailed;
+            var inventory = InventoryService.ExportSaveData();
+            int balance = EconomyService.GetCurrency();
+            trading = true;
+            try
+            {
+                var result = exchange();
+                if (result == ShopTransactionResult.Success &&
+                    (GameSaveService.CurrentSlotIndex <= 0 || GameSaveService.SaveCurrentSession())) return result;
+                EconomyService.Import(balance);
+                InventoryService.ImportSaveData(inventory);
+                return result == ShopTransactionResult.Success ? ShopTransactionResult.SaveFailed : result;
+            }
+            finally { trading = false; }
+        }
         public static int GetMaximumBuyQuantity(ShopDefinition shop, string itemId)
         {
             if (!IsSoldBy(shop, itemId) || !ItemCatalog.TryGet(itemId, out ItemDefinition item)) return 0;
@@ -21,8 +41,17 @@ namespace ProjectLimitless.Core
                 : 0;
 
         /// <summary>판매 목록과 실제 거래가 같은 규칙을 사용하도록 공용 판정을 제공합니다.</summary>
+        public static int SellPrice(ItemDefinition item)
+        {
+            if (item == null) return 0;
+            if (item.Category != ItemCategory.Equipment) return item.SellPrice;
+            if (EquipmentService.IsBasicTradeItem(item.ItemId)) return 1;
+            return item.ItemId.StartsWith("equip_core_", System.StringComparison.Ordinal) ||
+                item.ItemId.StartsWith("equip_path_", System.StringComparison.Ordinal) ? 0 : item.SellPrice;
+        }
+
         public static bool IsSellable(ItemDefinition item) => item != null
-            && item.SellPrice > 0
+            && SellPrice(item) > 0
             && item.Category != ItemCategory.Quest
             && item.Category != ItemCategory.KeyItem;
 
@@ -36,10 +65,12 @@ namespace ProjectLimitless.Core
             if (!InventoryService.CanAddItem(itemId, quantity)) return ShopTransactionResult.InventoryFull;
 
             // 수량별 거래를 공용 서비스에서 처리해야 모든 Shop UI가 같은 원자성 규칙을 공유합니다.
-            if (!EconomyService.TrySpendCurrency(total)) return ShopTransactionResult.InsufficientCurrency;
-            if (InventoryService.TryAddItem(itemId, quantity)) return ShopTransactionResult.Success;
-            EconomyService.AddCurrency(total);
-            return ShopTransactionResult.InventoryFull;
+            return Commit(() =>
+            {
+                if (!EconomyService.TrySpendCurrency(total)) return ShopTransactionResult.InsufficientCurrency;
+                return InventoryService.TryAddItem(itemId, quantity)
+                    ? ShopTransactionResult.Success : ShopTransactionResult.InventoryFull;
+            });
         }
 
         public static ShopTransactionResult TrySell(string itemId, int quantity)
@@ -47,13 +78,15 @@ namespace ProjectLimitless.Core
             if (quantity <= 0 || !ItemCatalog.TryGet(itemId, out ItemDefinition item) || !IsSellable(item))
                 return ShopTransactionResult.InvalidItem;
             if (!InventoryService.HasItem(itemId, quantity)) return ShopTransactionResult.NoItem;
-            if (!TryCalculateTotal(item.SellPrice, quantity, out int total)
+            if (!TryCalculateTotal(SellPrice(item), quantity, out int total)
                 || EconomyService.GetCurrency() > int.MaxValue - total) return ShopTransactionResult.CurrencyOverflow;
 
-            if (!InventoryService.TryRemoveItem(itemId, quantity)) return ShopTransactionResult.NoItem;
-            if (EconomyService.AddCurrency(total)) return ShopTransactionResult.Success;
-            InventoryService.TryAddItem(itemId, quantity);
-            return ShopTransactionResult.CurrencyOverflow;
+            return Commit(() =>
+            {
+                if (!InventoryService.TryRemoveItem(itemId, quantity)) return ShopTransactionResult.NoItem;
+                return EconomyService.AddCurrency(total)
+                    ? ShopTransactionResult.Success : ShopTransactionResult.CurrencyOverflow;
+            });
         }
 
         public static bool TryCalculateTotal(int unitPrice, int quantity, out int total)

@@ -24,7 +24,7 @@ namespace ProjectLimitless.Core
 
         public static bool IsEligible(ItemDefinition item) => item != null &&
             (item.Category == ItemCategory.Consumable || item.Category == ItemCategory.Material ||
-             (item.Category == ItemCategory.Equipment && !item.ItemId.EndsWith("_t0", StringComparison.Ordinal)));
+             (item.Category == ItemCategory.Equipment && (!item.ItemId.EndsWith("_t0", StringComparison.Ordinal) || EquipmentService.IsBasicTradeItem(item.ItemId))));
 
         private static int Limit(ItemDefinition item) => item.Category == ItemCategory.Equipment ? 1 : 20;
 

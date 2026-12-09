@@ -153,6 +153,7 @@ namespace ProjectLimitless.Battle
             if (Main28Encounter) InitializeMain28();
             owlChillProductionEnabled = IsOwlChillEncounter;
             statusEffects.GuardianInterceptionOccurred += OnGuardianInterceptionOccurred;
+            statusEffects.EquipmentResistanceOccurred += OnEquipmentResistance;
             turnOrder = new TurnOrderQueue();
             turnOrder.InitializeBattle(AllCombatants);
             turnOrder.Build(AllCombatants);
@@ -172,6 +173,7 @@ namespace ProjectLimitless.Battle
             ResetOwlFirstChillPattern();
             dungeonMonsters.Clear();
             statusEffects.GuardianInterceptionOccurred -= OnGuardianInterceptionOccurred;
+            statusEffects.EquipmentResistanceOccurred -= OnEquipmentResistance;
             if (pathTraits != null) pathTraits.FeedbackOccurred -= OnPathFeedbackOccurred;
         }
 
@@ -410,13 +412,17 @@ namespace ProjectLimitless.Battle
                 int maxMp = CharacterGrowthCalculator.CalculateMaxMp(participant.JobId, participantGrowth);
                 bool sharpshooterBeast = participant.Side == BattleSide.Allies && participant.JobId == "sharpshooter";
                 string beastId = sharpshooterBeast ? BeastCompanionService.GetEquippedId(participant.Id) : string.Empty;
-                int participantMaxHp = BeastCompanionService.GetEffectiveMaxHp(participant.MaxHp, beastId);
+                bool ally = participant.Side == BattleSide.Allies;
+                int baseHp = ally ? EquipmentService.MaxHp(participant.Id, participant.MaxHp) : participant.MaxHp;
+                int attack = ally ? EquipmentService.Attack(participant.Id, participant.Attack) : participant.Attack;
+                int participantMaxHp = BeastCompanionService.GetEffectiveMaxHp(baseHp, beastId);
                 int participantAgility = BeastCompanionService.GetEffectiveAgility(participant.Agility, beastId);
+                if (ally && EquipmentService.Core(participant.Id) == "equip_core_haste") participantAgility += 2;
                 // 기존 후보 정의의 ID/수치는 유지하고 승인된 실전 Owl 표시 이름만 정리합니다.
                 string participantName = Main24FrostOwlCandidate.IsEncounter && Main24FrostOwlCandidate.IsDefinition(participant.MonsterDefinition)
                     ? "서리올빼미" : participant.DisplayName;
                 Combatant combatant = new Combatant(participant.Id, participantName, participant.Side,
-                    participant.Slot, participantMaxHp, participant.Attack, participantAgility,
+                    participant.Slot, participantMaxHp, attack, participantAgility,
                     participant.ActionPriority, participant.BasicRange, participant.IsPlayerControlled, participant.IsBoss,
                     CharacterGrowthCalculator.CalculateDefense(participant.JobId, participantGrowth),
                     CharacterGrowthCalculator.CalculateHealingPower(participant.JobId, participantGrowth),
@@ -2429,6 +2435,11 @@ namespace ProjectLimitless.Battle
         }
 
         /// <summary>공통 직접 피해 경계가 알려 준 실제 이전에만 짧은 금색 연결 연출을 재생합니다.</summary>
+        private void OnEquipmentResistance(Combatant target)
+        {
+            OnPathFeedbackOccurred($"{target.DisplayName}의 저항핵이 해로운 상태를 막았습니다.");
+        }
+
         private void OnGuardianInterceptionOccurred(GuardianInterceptionResult result)
         {
             if (battleEnded || actionPresenter == null ||
@@ -3218,7 +3229,7 @@ namespace ProjectLimitless.Battle
                 // 이름 문자열은 번역이나 개명으로 바뀔 수 있어 보상 판정 키로 사용하지 않습니다.
                 RewardBundle rolledReward = BattleVictoryReward.Calculate(
                     true, GameSessionData.Level, enemies.Members, participantSetups);
-                RewardApplicationResult application = rolledReward.ApplyBestEffort();
+                RewardApplicationResult application = rolledReward.ApplyBestEffort(keepUnclaimedLoot: true);
                 RewardBundle appliedReward = application.AppliedReward;
                 ExperienceGain gain = application.ExperienceGain;
                 if (gain.LeveledUp)
@@ -3226,7 +3237,8 @@ namespace ProjectLimitless.Battle
                     // 먼저 최종 Level을 확정한 뒤 새 능력치에서 MaxHP/MaxMP를 다시 계산하고, 실제로 성장한
                     // 플레이어 한 명만 그 새 최대치까지 회복합니다. 여러 레벨이 올라도 최종값으로 한 번 처리합니다.
                     CharacterGrowthStats newGrowth = CharacterGrowthCalculator.Calculate(GameSessionData.SelectedJobId, gain.Level);
-                    int leveledMaxHp = CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, newGrowth);
+                    int leveledMaxHp = EquipmentService.MaxHp(PartyResourceService.PlayerCharacterId,
+                        CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, newGrowth));
                     if (GameSessionData.SelectedJobId == "sharpshooter")
                         leveledMaxHp = BeastCompanionService.GetEffectiveMaxHp(leveledMaxHp,
                             BeastCompanionService.GetEquippedId(PartyResourceService.PlayerCharacterId));
@@ -3250,6 +3262,7 @@ namespace ProjectLimitless.Battle
                         message += $"\n{itemName} ×{item.Count}";
                     }
                 }
+                if (InventoryService.HasPendingLoot) message += "\n미수령 전리품은 소지품에서 다시 받을 수 있습니다.";
                 if (gain.LeveledUp) message += $"\n레벨 상승! Lv.{gain.PreviousLevel} → Lv.{gain.Level}";
                 message += gain.Level >= CharacterGrowthCalculator.MaxLevel ? "\n최고 레벨" :
                     $"\nEXP {gain.CurrentExperience} / {ExperienceProgression.RequiredExp(gain.Level)}";

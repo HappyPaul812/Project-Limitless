@@ -1,3 +1,595 @@
+# 2026-12-09 / 플레이어 전투 모션 1차 10종 제작 초안 — ART HOLD
+
+- 대표 후속 지시로 10종 제작 확대. 공식 PNG 10종 GitHub 실제 시각 확인 및 Git blob/SHA256 10/10. [초안 납품 및 HOLD 보고](../../Player_CombatMotion_PHASE1_10_Draft_20261209.md), commit a492fbe12871d29219be83f9cdd0a85727753a58.
+- 신규 생성 통합판에서 독립 128 RGBA 후보130(픽셀 해시 고유130), GIF40 프레임수 정상, 512 시트10, 정적 128/40px 검토판. ZIP188개/10785499 bytes/SHA256 6658487744b70f616541407111c7e103d070a07e78883f668deb5cf6fbccc2c0, CRC/SHA 검증 PASS. 파일 LIMITLESS_Player_CombatMotion_PHASE1_10_DRAFT_REVIEW_20261209.zip, 대화 납품용.
+- DRAFT_ART_HOLD_NOT_UNITY_APPLIED: 원본 PNG 미동봉, 원화 충실도·투명 경계·저해상도 확대·사수 Skill 인접포즈 분리 2쌍 미결. 정식 원본 비교판/실게임 검증 미완. 파일럿 미술 승인 전 40종 확대 금지. 기존50/800·동료·Unity/main 변경0.
+
+---
+
+# 2026-12-09 / 플레이어 전투 모션 PILOT5 공식 원본 조사 — 제작 HOLD
+
+- 기획 [104a5edd](https://github.com/HappyPaul812/Project-Limitless/commit/104a5edd21fa151a3e275f8675b8d29d31a0eebb) 확인. 길 매개체 강화 외형 취소. 지정 5종 실제 원본 PNG 시각 확인 및 Git blob/SHA256/IHDR 512×512 RGBA 확인 5/5. [원본 감사 및 모션 후보](../../Player_CombatMotion_Pilot5_SourceAudit_20261209.md), commit 9fd39025a066da6bd2255807428a06b3bf1b1932.
+- SOURCE_VISUAL_CHECK_5_OF_5 / NEW_MOTION_ART_HOLD / NOT_UNITY_APPLIED. 세션 신규 포즈 이미지 생성 기능 없음 및 컨테이너 GitHub 원본 파일 다운로드 DNS 실패. 신규 프레임 0/65, GIF 0/20, 검수 ZIP 미제작. 이동 시트 단순 변형으로 신규 전투 모션을 가장하지 않음.
+- 다음: 해당 원본 바이트 확보/해시 대조 후 좌향 Attack4/Skill4/Hit2/KO3 독립 제작 및 검수. 파일명 LIMITLESS_Player_CombatMotion_PILOT5_REVIEW_20261209.zip. 파일럿 승인 전 잔여45종 금지. 기존50시트/800 Sprite·월드·동료·Unity/main 보호. 이번 기록 외 제품 변경0.
+
+---
+
+# 2026-12-08 / 도움말 UI 게임용 독립 부품 검수 납품
+
+- 대표 v2 승인 및 Codex 35c55704 [검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7511944471) 기준. [상세 납품 c23a3a13](https://github.com/HappyPaul812/Project-Limitless/commit/c23a3a1316aa82b3ab7aceb1ff02c16111709906).
+- 승인 v2 ZIP 실물 SHA 일치 및 동봉, 기존 원본56 byte/Git blob/SHA256 KEEP, 신규 무문자 RGBA8+스크롤 손잡이 상태 파생3, 총67. 16:9·16:10 각22 조립판 및 승인 납품본과 비교44/44 픽셀 일치. 제목·본문·8분류·은행/준비중 안내·등급 예약 보호. 공식 문장5 고정 경로/blob 확인, 전체 PNG 미반입. Codex Help_Rebound_v2 덮어쓰기 금지, 원본 추출/별도 조립 도구 제공, 48px 견본 제품 사용 금지.
+- LIMITLESS_Help_UI_COMPLETE_REVIEW_20261208.zip 145295126 bytes SHA256 222aa8a5cc345498d465c886afd83d6e3638253b431343158be3f143d21c3c04. CRC182/Manifest180/SHA256SUMS181/PNG163 PASS. Review46, 비교44. 대화 납품, 원격 바이너리 업로드 아님.
+- UI_PARTS_OFFLINE_QA_PASS / OFFICIAL_FULL_SYMBOL_LOCAL_REBIND_PENDING / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 실제 조작·거래·출시 표시 검증 별도. 다음 Codex 최종 부품 및 공식 재합성 검수 후 대표 미술 승인. Unity/main/제품 변경0.
+
+---
+
+# 2026-12-08 / 도움말 UI v2 최종 표적 보완 납품
+
+- 대표 발주 및 ea3dafd5/ee9ef36a/9848ec17, Codex af4186ba [검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7511366028) 기준. [상세 납품 55f44f7a](https://github.com/HappyPaul812/Project-Limitless/commit/55f44f7a34f390d6c68c1e951145568b97cff246).
+- 원본 v1 실제 ZIP SHA 일치, Art56 및 문장 견본5 바이트 KEEP, 기존 8분류·제작목적 본문 보호. 상단 제목 복원, 루미테라 은행 입출고/은행 확장과 가방 확장 준비중 분리, about 하단 및 타이틀 우상단 등급정보 예약(특정 등급/마크 생성0). 기존 12개 대상 화면 변경 영역 외 픽셀 보존, 두 화면비 비교10. 실제 타이틀 원본 동봉, 16:10 fit 정적 시안.
+- LIMITLESS_Help_UI_v2_TARGETED_CONCEPT_REVIEW_20261208.zip 64900553 bytes SHA256 c5788802a0d88a8c4b18dfddd272d3df3cbd901836ba46f5e0e2e5fe8fa7f993. CRC139/Manifest137/SHA256SUMS138/PNG126 PASS. 대화 납품, 원격 바이너리 업로드 아님.
+- TARGETED_CONCEPT_OFFLINE_QA_PASS / CODEX_FULL_SYMBOL_COMPOSITE_LOCAL_ONLY / USER_CONCEPT_REVIEW_PENDING / NOT_UNITY_APPLIED. Codex 로컬 공식 문장 재합성본 미반입·덮어쓰기 금지. 실제 은행 거래/저장/입력·타이틀 앵커·출시 표시 규정 검증 별도. 다음 Codex 최종 표적 검수 및 대표 시안 승인. Unity/main/제품 변경0.
+
+---
+
+# 2026-12-08 도움말 통합 UI 시안 납품
+
+- 상세 기록: [Help_UI_Concept_20261208.md](../../Help_UI_Concept_20261208.md), commit 811bd38a.
+- 기획 21a2c9c1 기준 8개 분류 + 제작 목적 별도 선택 열람. 기존 오른쪽 Help 진입점 유지, 통합 화면 신규 설계. 16:9·16:10, 장문 스크롤 및 조작 상태 비교 포함 50장.
+- 기존 원본 56종 Git blob 일치, 공식 길 문장 5종은 축소 견본이며 전체 원본 연결 재검수 대기. 장비/은행/제작/확장 준비 중 표시.
+- LIMITLESS_Help_UI_CONCEPT_REVIEW_20261208.zip / SHA256 eb246655be9b2624327a87740d4f525972fe2e1872c65bb21fd4179c92b7318d. CRC 121, Manifest 119, SHA256 120 검증 PASS.
+- CONCEPT_ONLY / FULL_RES_SYMBOL_REBIND_PENDING / USER_CONCEPT_REVIEW_PENDING / NOT_UNITY_APPLIED. 실제 입력 미검증. 기존 원본과 Unity/main 무변경.
+
+---
+
+# 2026-12-08 / 전투 UI 게임용 독립 부품 납품
+
+- 대표 승인 v2 및 [Codex c2071d5e 검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7508231436) 기준. [상세 납품 07d8f243](https://github.com/HappyPaul812/Project-Limitless/commit/07d8f2431b0773ee51febcc475ec3066d1e67507).
+- 기존 승인70 바이트 그대로 Git blob/SHA256 대조, 추가 공식4(냉기3/설빙의 폭군 Idle4), 신규 투명 RGBA18/파생2 = 총94 아트. 승인 v2 ZIP 전체 그대로 동봉. 24상태×2 화면비 독립 조립48, 비교48, 부품/조작2, 배치2167 경계 PASS. 기존 원화 재제작0.
+- 기존 전투 및 Main28 화로/보상/패배 자동복귀 계약 보호. 동일 늑대2 및 사수별 소유자, 독립 HP·턴·파티 슬롯 추가0. Chapter4 동력 차단 승인 신규/미구현 6상태.
+- Codex 최신 로컬 공식 합성판 미반입/덮어쓰기 금지, 미엘/주인공/마도기신/Chapter4 배경/아이템 명령 atlas/Main28 IceBackdrop 및 KeyPose는 연결 미결. 공식 원화 전체 합성 PARTIAL, 정적 조립과 런타임 검증 구분.
+- 납품 LIMITLESS_Battle_UI_COMPLETE_REVIEW_20261208.zip 100602574 bytes SHA256 78e8bf3d6e2ef31d384031ee46247451defb520d223476e99b8e789d85d8f3cc. CRC204/Manifest202/SHA256SUMS203/PNG192 PASS. 원격 바이너리 업로드 아님.
+- OFFLINE_PARTS_QA_PASS / ORIGINAL_ART_COMPOSITE_PARTIAL / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. Unity/main/제품/Save/UserData 변경0. 다음 Codex 표적 검수 및 대표 미술 승인.
+
+---
+
+# 2026-12-08 / 전투 UI v2 표적 보완
+
+- [Codex 83ee5630 검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7506763696) 직접 확인(로컬 미푸시 커밋 원격 조회 불가). [상세 납품 73b51042](https://github.com/HappyPaul812/Project-Limitless/commit/73b510423ad01f18bb34e302fdd564cea8af2376). 기획 정정0233859f 및 승인 상세 정본 확인.
+- 사수 주인공/세린 동일 늑대 각각 장착, 공식 Wolf_sheet frame0/4 전장 동시 표시 및 소유자 명시. 정적 읽기 전용 표시 제안, 독립 HP/MP/턴/파티/스킬 슬롯/타깃/AI 없음. 신규 원화0.
+- Chapter4 마도기신 동력 차단 승인 신규/미구현 6상태×2 화면비. 예고 중 행동 가능 아군 행동1, 자원비용0, 예고당1, 방출 취소 완료와 방출 불발 후 노출 직접2회 +25% 구분, 잔여1 및 적 행동 중 불가. Main28 화로/기존 도망 제한 보호. 신규 보스·전장 원화 미확보 연결 자리.
+- v1 ZIP 119개 전부 바이트 보호, 기존 원본70 Git blob 및 SHA 일치. 43 기존 Review 유지, 22 신규 Review +2 alpha overlay. 이전 v1 dual 양 화면비 마스크 외 픽셀 동일 시험. Codex 최신 로컬 공식 원화 재합성판 미반입, 절대 덮어쓰기 금지. 레이아웃 육안 검수 후 별도 출력 오버레이 도구, 최신 로컬 실물 검증 HOLD.
+- 대화 ZIP LIMITLESS_Battle_UI_v2_TARGETED_CONCEPT_REVIEW_20261208.zip 34813890 bytes SHA256 42284cf4dd5d98ccef745a3d3ee2a1892fcaeffd4f78d64ffab950a70e5ff20a, CRC149/Manifest147/SHA256SUMS148/PNG137 PASS. 원격 바이너리 업로드 아님.
+- TARGETED_CONCEPT_QA_PASS / CODEX_OFFICIAL_COMPOSITE_LOCAL_ONLY / USER_CONCEPT_REVIEW_PENDING / NOT_UNITY_APPLIED. 기존 전체 재제작0, Unity/main/제품/기획/Save/UserData 변경0. 다음 Codex 표적 검수, 대표 승인 및 제품 부품 제작 별도.
+
+---
+
+# 2026-12-08 / 전투 UI 통합 리뉴얼 시안 납품
+
+- 대표 발주 및 기획4515b801, 고정 제품491df250 대조. [상세 보고 c9a1e36f](https://github.com/HappyPaul812/Project-Limitless/commit/c9a1e36f713ddb3bc06c321b364d911afe718555). 로컬37f6c5fc 직접 조회 불가.
+- HP/상태/조건부 MP 상세, 적6/아군3, 턴 순서, 행동 명령·6스킬·소모품·유효 대상/전후열, 투사 기세·사수별 습격, 승리/패배/보상 기존 계약 보호. 패배1.2초 자동 복귀, Main28 화로, 보스 도망 제한, 입력 잠금, 별도 펫 턴·HP·슬롯 없음. 동종 펫 소유자 요약은 읽기 전용 표시 제안.
+- 기존 Git 원본70개 실물 바이트 일치. 43 Review PNG(18상태×2, 재현2, 전후2, 개요2, 조작1). 1280×720/800. 코드 기반 기존 화면 재현, 합성 표본값. 주인공·미엘·보스 및 일부 아이콘은 원본 미반입으로 연결 자리/문자, 전체 합성 HOLD. 원화 재제작0.
+- 대화 납품 LIMITLESS_Battle_UI_CONCEPT_REVIEW_20261208.zip 31024811 bytes SHA256 4fd9329f7160a21a61615cfdcb692ec60ee7173ea90f50b2647d121e06a58538. CRC119/Manifest117/SHA256SUMS118/PNG113 검증 통과. 원격 바이너리 업로드 아님.
+- CONCEPT_ONLY / OFFLINE_FILE_QA_PASS / ORIGINAL_ART_COMPOSITE_PARTIAL / USER_CONCEPT_REVIEW_PENDING / NOT_UNITY_APPLIED. 다음 Codex 원본 합성 및 정적/실기 별도 검수, 대표 시안 승인 후 독립 부품 제작. Unity/main/제품/기획/Save/UserData 변경0.
+
+---
+
+# 2026-12-08 / 잡화·스킬 상점 UI 최종 표적 보완
+
+- [Codex a6257f39](https://github.com/HappyPaul812/Project-Limitless/commit/a6257f39068b0a722093b1b80f3856d3762db26e) 기준 유일 미결 클릭 안내 복원. [상세 보고 8413c3fa](https://github.com/HappyPaul812/Project-Limitless/commit/8413c3fa708e593a5a586edc48c051578931f456). 기존 키/패드/휠, 잡화 신규 스크롤 표기 유지. 491df250 코드 onClick 등 대조, 로컬 37f6c5fc 원격 확인 불가.
+- 이전 납품본으로 54개 화면/비교판의 안내 영역 밖 픽셀 완전 일치 및 UI71+파생4/공식26 바이트 유지 테스트. 하렌 미래 영입/상태판 보호. 16:9/16:10 비교4/확대4는 이전 납품본 기준.
+- Codex 공식5 재합성 ZIP SHA256 5bf3572ad8273828a00a9940c44eb2bfeaea2ba84d0e7a0134e1eba3ab69d02e 자체 미반입. 델타 도구는 해당 정확한 SHA 및 공식5 Git blob/공식26/UI75/기존 픽셀 검증 후 별도 결과 ZIP에 안내만 수정, 실제 비교4/Manifest/SHA/PIXEL_QA 생성. 불일치 중단. 실제 로컬 적용 HOLD.
+- 대화 납품 LIMITLESS_General_Skill_Shop_UI_FINAL_TARGETED_REVIEW_20261208.zip 816586 bytes SHA256 26b3d20eab8de8e50a412faa6664acde24a60397ad55b7e0be93d6adb8cda404 CRC93/Manifest91/SHA256SUMS92/PNG87 통과. 표적 델타, 완성 재합성본 아님. 원격 바이너리 업로드 아님.
+- TARGETED_DELTA_QA_PASS / CODEX_RECOMPOSED_APPLY_PENDING / NOT_UNITY_APPLIED. 다음 Codex 로컬 재합성본 적용 및 최종 검수. 신규 원화/Unity/main/제품/기획/Save/UserData/Discord/#85 HOLD 변경0.
+
+---
+
+# 2026-12-08 / 잡화·스킬 상점 게임용 UI 독립 부품 납품
+
+- 대표 승인 시안 및 [Codex cdfb1087](https://github.com/HappyPaul812/Project-Limitless/commit/cdfb108778e7d4d2218c0b5da09207772a532c59), 제품491df250. [상세 납품 보고 29c81c98](https://github.com/HappyPaul812/Project-Limitless/commit/29c81c98b695983575ac8a39ba9aceca499944d8).
+- 승인 원본 71종 고정 Git blob 바이트 일치, 독립 청색 포커스 합성 파생4, 총 RGBA75종. 시안 원본12 보존, 기존 장비 상점 재제작0. 58 정적 Review PNG(두 화면비 48, 비교8, 상태2). 신규 정렬 버튼 외형은 비활성·미구현. 가방·확장권·만석·스택 및 분류/스크롤 계약 별도, 6슬롯/강화 승계·실제 상품/동료 구매 및 저장 보호. 하렌 미래 영입만 별도, 직업/상품/가격 미지정.
+- 공식 원화26 실제 바이트 검증(스킬15 및 아이템·화폐·하렌 등11), 기존 Codex 로컬 전체 합성 ZIP 미확보. 폴/미엘/태온/세린 원본 및 냉각약 총5 미반입. 검수 미리보기 및 연결 자리 제품 사용 금지. 고정 git show 재합성 도구 포함, 로컬 실행 미검증.
+- ZIP LIMITLESS_General_Skill_Shop_UI_COMPLETE_REVIEW_20261208.zip 14175099 bytes SHA256 e5cfe253f362452ae959606c3c41e37ffb04d251dca7b1fbe3deb4948c5a9240. CRC178/Manifest176/SHA256SUMS177/PNG164/UI RGBA75 통과. 대화 납품, 원격 바이너리 업로드 아님.
+- UI_PARTS_FILE_QA_PASS / ORIGINAL_ART_COMPOSITE_PARTIAL / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 다음 Codex 원본5 재합성 및 실제 화면/입력/거래 후속 검수. Unity/main/제품/기획/Save/UserData/Discord/#85 HOLD 변경0.
+
+---
+
+# 2026-12-08 / 잡화·스킬 상점 통합 UI 시안 납품
+
+- 대표 직접 지시, 기획 ac5c2cc4/제품 491df250/가방 정본 8cb1ec85 대조. [상세 보고 7bc22d2c](https://github.com/HappyPaul812/Project-Limitless/commit/7bc22d2c38ea49d30b19c72c7d405e5431d87291).
+- 현행 잡화 구매·판매·수량 및 스킬 캐릭터별 구매/재확정/6슬롯 강화 승계 계약 조사. 승인 가방 60~120, 확장권, 20개 다중 스택, 만석/분류/잡화 스크롤 신규 연결은 미구현 표기. 하렌 미영입 현행 및 미래 영입 표본 별도. 5직업 상품과 신규/강화 구분.
+- 승인 원본12종 실제 Git blob 일치 합성(SkillListV2 5/EquipmentUI 7, 공유 스크롤2 동일 blob). 나머지 패널/탭/초상화/아이콘 원본 전체 합성 HOLD. 16:9/16:10, 55 Review PNG, Before는 코드 재현(실제 GameView 아님), 7상태·스크롤 상하. 장비 상점 기존 원화 재제작0.
+- ZIP LIMITLESS_General_Skill_Shop_UI_CONCEPT_REVIEW_20261208.zip 4588782 bytes SHA256 8d22fc0b95117933f73fc4402794ae4ce7f8bae88052878900ea3112d562eba6. CRC73/Manifest71/SHA256SUMS72/PNG67 통과. 대화 납품, 원격 바이너리 업로드 아님.
+- CONCEPT_ONLY / OFFLINE_FILE_QA_PASS / FULL_ORIGINAL_COMPOSITE_HOLD / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 다음 Codex 원본 전체 합성/실제 화면 대조·표적 QA, 대표 시안 승인. 신규 게임용 부품0, Unity/main/제품/기획/Save/UserData/Discord/#85 HOLD 변경0.
+
+---
+
+# 2026-12-07 / 동료·파티·펫 관리 UI v2 표적 보완 납품
+
+- 대표 직접 표적 보완 지시, [Codex b623ef93 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7480020795) 근거. [v2 상세 보고 8542905d](https://github.com/HappyPaul812/Project-Limitless/commit/8542905d05b3f650aa8d5f87b005468f24721d85).
+- 기존 승인 시안/공용 가방은행/v1 ZIP 실물 SHA 일치. 승인 UI 원본26/26 바이트 일치, 87 논리 부품 중67을 승인 원본26에 연결, v1 전용 후보20 바이트 보존. 새 대체 원화0. v1/승인 시안 ZIP 동봉, 448 배치/200 원화 위치 byte KEEP. 기존 기능·화면 상태 보호. 크기 차이는 오프라인 9-slice 렌더만.
+- 하렌 승인 투명 원본1254×1254 RGBA 역사적 승인 ZIP 실물 및 고정 main GitHub 실제 원본 Git blob 4d4f9dffed28da0671dabb7a8831ae476e9f8809 재계산 일치. PNG 원본 동봉 및 잘못된 배경형 참조 수정, 6위치 직접 합성. 다른8종 승인 시안 미리보기 복원, 나머지 참조 보호; 제품에 미리보기 사용 금지. 전체18종 실제 원본 조립은 Codex 별도 검수 필요.
+- PartyManagementPresenter/PetFacilityPresenter/WorldHudMenuPresenter 소스 직접 확인, 40화면 조작 안내 복원. 파티 Tab/Shift+Tab, 공용 방향/Enter/A, Esc/B; 펫 시설에 미구현 전용 Tab 추가 금지; 월드 Esc/B 메뉴 복귀. 기존 입력/스크롤 실제 실행 미검증, 신규 조회 상세 행 연결 검증 필요.
+- ZIP LIMITLESS_Companion_Party_Pet_UI_v2_TARGETED_REVIEW_20261207.zip 18204495 bytes SHA256 4acf10300314fc1822501a0fd74382ec9a898037e5b7305b899b2c6e483d4653. CRC112 / Manifest110 / SHA256SUMS111 / PNG100 / RGBA UI46 / Review45. 대화 납품이며 원격 바이너리 업로드 아님.
+- TARGETED_OFFLINE_CANDIDATE / APPROVED_UI_26_BYTE_MATCH / HAREN_TRANSPARENT_ORIGINAL_MATCH / INPUT_CODE_REVIEWED / NOT_UNITY_APPLIED. Codex 최종 오프라인 검수, 전체 원본 연결 및 대표 미술 승인 대기. Unity/main/Save/UserData/기획 변경0. 전체 재제작 금지.
+
+---
+
+# 2026-12-07 / 동료·파티·펫 관리 UI 독립 부품 검수 후보 — PARTIAL
+
+- 대표 게임용 UI 부품 제작 발주 및 Codex 4cf3bcb8 검수 [댓글7477340955](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7477340955) 기준. [납품 보고 ee93a873](https://github.com/HappyPaul812/Project-Limitless/commit/ee93a873fea2c2b093dd368a185bcbef52ee063c).
+- ZIP LIMITLESS_Companion_Party_Pet_UI_COMPLETE_REVIEW_20261207.zip 3225533 bytes SHA256 155dad2ccd238f30e0f251b0206ee40f44e49fd7fa86ab92af5c9fd475b4ef61. 독립 RGBA 후보87(9그룹×7상태63), 조립/상태/종합판43, CRC139/Manifest137/SHA256SUMS138/PNG130/alpha87 PASS. 두 화면비와 두 사수/동일종/대기/미영입/미래 하렌 및 스크롤 모의 표본. 대화 납품, 원격 바이너리 업로드 아님.
+- 승인 시안 ZIP 실물 및 기존 UI26부품 확보 실패, 정확한 기존 부품 재사용0. 공식 원화18개 경로 및 Git blob 확인, 실물 원화 합성0. 승인 시안 문서 기반 후보로 한정. 임시 원화 연결 영역 제품 사용 금지. 원본 재합성 도구 포함(로컬 실물 테스트 미실행). 다음은 Codex 로컬 승인 ZIP/26부품/공식 원화 비교·보존·재합성 및 미술 재검수. 실제 입력/저장/전투 미검증. 기존 기능·디자인 확정 변경 금지.
+- PARTIAL / FILE_QA_PASS / APPROVED_CONCEPT_EXACT_REUSE_HOLD / ORIGINAL_ART_COMPOSITE_HOLD / NOT_UNITY_APPLIED. 신규 캐릭터·펫 원화0, Unity/main/Save/UserData 변경0.
+
+---
+
+# 2026-12-07 / 동료·파티·펫 통합 UI 시안 납품
+
+- 기획 인계 [8b350356](https://github.com/HappyPaul812/Project-Limitless/commit/8b350356395665c2c59b22b141a512b2b29e543f), 승인 #135 7474928379, docs/planning 사수 BeastCompanion 확장 정본 blob 6d7775df400f7c08f0ca75c90616ff0d468e4906 및 동료 파티 편성 기획 확인. main PartyManagementPresenter 88ebce8f, PetFacilityPresenter db111eb6, CompanionRosterService 8975e003, BeastCompanionService 7b46f91d, WorldHudMenuPresenter 1c3a225b, DialoguePortraitCatalog ef93cc5c, SafeZonePetServiceRollout b8cb513c, BeastCompanionSystem fc70a541 직접 확인.
+- 월드 메뉴 조회 전용, 파티 NPC 초안 선택·해제·전후열·확정/취소, 펫 관리 NPC 사수별 교체, 분양 NPC 발견 종 권한 해금100T 분리. 주인공 고정+영입 동료 최대2, 미영입 숨김, 개인 가방0. 사수 0/1/2, 동일 종 동시 장착, 세린 대기 시 독립 장착 유지 및 동행 수 제외, 미래 하렌 영입 6인 표본, 하렌 실제 영입 정의 미구현 및 능력치 미정 표시. 펫 별도 HP/턴/전후열/파티슬롯 없음. 기존 TryEquip에는 빈 종으로 해제 기능 없음(새 버튼 추가 금지), 교체만 표시. 기본 Wolf/세린 Fox 현행 코드 기준, 분양 중복 결제 금지, 사수 0 기존 안내 대사 유지. 장소/전투/저장/경고 정책 보존. 실제 Lv/HP/MP/보유/영입 상태는 모의 표본.
+- 1280×720/800, 남색·금색, 금색 확정/청색 포커스, 6개 조작 상태 및 결합 상태, 긴 펫 목록 상하 스크롤·포커스 자동 노출 표본. 기존 승인 가방 UI 26개 부품 직접 읽어 합성 및 원본 SHA 일치, 장비/스킬/가방 승인 ZIP SHA 3/3 일치. Review64 PNG, 기존 비교는 코드 기반 모의 재현으로 실제 Unity 캡처 아님.
+- 공식 초상화 5종 및 승인 Wolf/Bear/Fox Run 3종·독침벌 Idle 1종의 원본 데이터 유래 저해상도 감색 미리보기 연결. 실제 전체 원본 합성 HOLD. 기존 시설의 기본 펫 레거시 아이콘 3종은 Git blob 원본 바이트 일치 및 별도 보존. 나머지 몬스터9종은 연결 자리만 표시. 플레이어 고정 초상화 없음으로 P 표시. ART_REFERENCES/ART_PLACEMENTS/REUSED_UI 및 적용 명세 포함. 신규 캐릭터·펫 원화/독립 제품용 부품 제작0.
+- ZIP LIMITLESS_Companion_Party_Pet_UI_CONCEPT_REVIEW_20261207.zip 7161670 bytes SHA256 d14affb18074a8f80fe6a846759c3cf328cf2f80982dc792d3acf0748c6b29eb. CRC83/83 Manifest81/81 SHA256SUMS82/82 PNG76/76 디코드, 재사용 출처26/26 PASS. 대화 납품, 원격 바이너리 업로드 아님.
+- CONCEPT_ONLY / USER_ART_REVIEW_PENDING / ORIGINAL_FULL_COMPOSITE_HOLD / NOT_UNITY_APPLIED. 실제 입력/저장/전투/스크롤 동작 미검증. 기존 능력치·전투 규칙·제품·원화·Unity·main·Save 변경0. Codex 검수 및 대표 승인 전 독립 부품 제작 보류.
+
+---
+
+# 2026-12-07 / 공용 가방·은행 제품용 독립 UI 부품 납품
+
+- 대표 발주, Codex 1f661ea9e71eb005579343802fb152d40888acce 원격 조회422, 동일 검수 [#135 댓글7474484754](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7474484754) 확인. v2 시안 PASS 및 중첩20 미반영 지적, Codex 로컬 원본 아이콘7개/검수 복사본44장 합성 확인은 해당 보고 근거. 최신 기획 [94755c18](https://github.com/HappyPaul812/Project-Limitless/commit/94755c18d31fe0bfffcd3d4cb5a597d271d72f38), b907f1d4, 8cb1ec85 기준. 승인 v2 ZIP SHA256 b6c4837e16765087d56fb08fcc82e81ff9e3ab8cf0be4e951296113762d254bb 및 장비 승인 ZIP a6afe929e3cabda2307413d6b0fc4cbf58e3ed378c9f328aa97c755283e9cee4 직접 일치 검증, v2 원본 ZIP 동봉.
+- Art/Reuse 27개 원본 바이트 KEEP, Art/New 84개 독립 RGBA(규격별 상태 파생 포함), 총111개. 기존 1040×650 패널, 공용 3분류, 가방·상세/은행 좌우 목록/수량·동작 영역 유지. 정상·호버·누름·선택·포커스·비활성·선택+포커스, 금색 확정/청색 모서리 조작 구분, 수량 최소·최대 비활성, 스크롤 트랙/손잡이. 순간 동작 버튼은 영구 선택 래치 금지. 부품별 좌표·동적 문구·입력 계약 명세. 드래그 강제0. 실기 입력 검증 아님.
+- 공용 가방60~120, 은행100~200, 스택 가능 소모품/잡템 최대20, 45→20+20+5=3칸 및 30→20+10=2칸, 선택 칸과 총 보유 수량 구분. 모든 모의 스택20 이하 확인. 45 표본은 가방/은행 각각 독립 보유 상태로 거래 결과 아님. 장비1칸 권장/실제 거래·만석·병합·저장 기술 계약 미확정 유지. 1280×720/800 개별 조립판·전후판·10단계 포커스 왕복·장문 스크롤·비활성·상태 비교 등 Review71 PNG.
+- 원본 아이콘7종 실제 연결 경로/Git blob SHA 명세, 기존 원화 축소·감색 32px 미리보기 272 위치 합성. 이번 환경에서 전체 원본 PNG 바이너리 반입 실패(원격 접근 및 컨테이너 다운로드 제한), 제품 아이콘으로 미리보기 사용 금지. Reference/IconPreviews 별도 보존, Tools/rebind_original_icons.py 로컬 원본 SHA 확인/개별 조립판 재합성 도구 및 배치 좌표 동봉. 이전 Codex 로컬 합성 PASS와 현재 납품의 원본 픽셀 합성 HOLD 구분. 원화 신규 제작0.
+- ZIP LIMITLESS_Bag_Bank_UI_COMPLETE_REVIEW_20261207.zip 12691238 bytes SHA256 ddfbfc1f6649d2e76a90131b6bfe2dcab6ddf0223bc4f452429980a35c5b2b48. CRC200/200 Manifest198/198 SHA256SUMS199/199 Art111/111 RGBA 및 투명 영역, 재사용27/27 바이트 일치. 대화 납품, 바이너리 원격 업로드 아님.
+- OFFLINE_FILE_QA_PASS / ORIGINAL_ICON_FULL_COMPOSITE_HOLD / PRODUCT_ART_REVIEW_PENDING / NOT_IMPLEMENTED / NOT_UNITY_APPLIED. 기존 승인 제품/원화·기획 수치·가격·레시피·Save/UserData·#85 HOLD 보호. Unity/제품/main 변경0.
+
+---
+
+# 2026-12-07 / 공용 가방·은행 UI v2 표적 보완 시안
+
+- Codex 545f790932aecdacc4b8c8420c6c21778fd2b1ce 원격 직접 조회422, 동일 검수 [#135 댓글7474025819](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7474025819) 확인. 기획 승인 정본 [b907f1d4](https://github.com/HappyPaul812/Project-Limitless/commit/b907f1d468492fcf5e8d7dde1248b60772f6a841) 직접 확인. v1 ZIP SHA256 f3eadb81c64f2bf1c33886abb75132f68290270266336d617f0da2fd53052495 일치 및 원본 ZIP 동봉.
+- 공용 가방 기본60/최대120, 은행 기본100/최대200칸, 소모품/장비/잡템 공통 용량 필터 유지. 모의 사용량 및 잔액은 실제 Save 아님. 승인 단계별 확장 비용·기획 데이터 변경0. 기존 1040×650 패널·남색/금색·청색 포커스·좌우 배치 유지, 12/12 기본 화면의 헤더·탭·하단 버튼·안내 픽셀 일치.
+- GitHub 승인 아이콘 7종 실제 원화 및 Git blob SHA 직접 확인: 회복약·마력 회복약·따끈 어묵탕·해빙 연고·슬라임 점액·서리 묻은 털뭉치·서리깃. 실제 원화에서 축소·64색 변환한 32px 검수 미리보기 7종 234개 위치에 합성. 원본 PNG 전체 바이트 반입 불가, 원본 픽셀 완전 일치 검수 HOLD. ICON_REFERENCES.tsv/ICON_PLACEMENTS.tsv와 로컬 원본 Git blob SHA 검증 후 재합성하는 Tools/rebind_original_icons.py 동봉. 기존 원화 재제작0.
+- 두 화면비 기본/최대 용량/3분류/긴 목록 전후, 독립 스크롤·자동 포커스 노출, 은행 좌우→수량−/+→출고→좌측 복귀→수량→입고 10단계 각 화면비, 금색 확정 선택과 청색 포커스 독립. 마우스/키보드/패드·드래그 비강제. 모의 목록·보유량·스크롤 예시, 실제 입력/저장/스택 규칙 검증 아님. 승인 기존 부품16종 참조, 신규 제품용 부품0.
+- ZIP LIMITLESS_Bag_Bank_UI_v2_CONCEPT_REVIEW_20261207.zip 6926180 bytes SHA256 b6c4837e16765087d56fb08fcc82e81ff9e3ab8cf0be4e951296113762d254bb. CRC70/70 Manifest68/68 SUMS69/69 PNG61/61 PASS. 대화 납품, 바이너리 원격 업로드 아님.
+- CONCEPT_ONLY / USER_REVIEW_PENDING / SOURCE_ICON_PREVIEW_LINKED_7 / FULL_RES_ORIGINAL_COMPOSITE_HOLD / NOT_IMPLEMENTED / NOT_UNITY_APPLIED. 전체 재제작0, Unity 실행/적용/제품/main/Save 변경0.
+
+---
+
+# 2026-12-07 / 공용 가방·은행 창고 신규 UI 설계 시안
+
+- 대표 최신 직접 발주: 싱글플레이 파티 공용 가방, 같은 저장 슬롯 공용 은행, 소모품/장비/잡템(전리품·제작 재료) 동일 3분류, 전체 용량 공유. 개인 가방 및 캐릭터 소유자 탭 제외. 최신 지시를 이 시안에 적용하되 기존 장비 기획/제품 계약은 직접 변경하지 않음. 기존 개인 가방 계약과의 충돌 및 장비/구매/제작 소유권 변경은 별도 기획·기술 정리 필요.
+- 장비 UI 제품 원화 최종 승인 #135 [7472827905](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7472827905), 스킬 최종 승인 [7470648448](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7470648448), 적용 보고7470846883 확인. 승인 장비 ZIP SHA256 a6afe929e3cabda2307413d6b0fc4cbf58e3ed378c9f328aa97c755283e9cee4, 스킬 ZIP b3c141c2e567f6b117e2ea1dbfb327c3fccb19602bd19077a4291495907a8d1b 일치. 장비 승인 UI 14종 실제 합성, REUSED_ART.tsv에 원본 경로/해시 기록. InventoryPresenter.cs main blob b1007b994f75dbd235bbb8fb494d502348b71154 확인. 기존 소모품 대상 선택은 가방 소유자 탭과 구분, 자동 대상 지정 금지.
+- 1040×650 패널, 1280×720/800, 가방 아이템 슬롯/수량/상세/사용·장착·정렬·닫기/공용 탈렌트, 은행 좌우 배치/공통 분류/입출고·수량±/정렬/전체 사용량. 금색 확정 선택과 청색 모서리 포커스 분리, 정상/호버/누름/포커스/비활성/빈 상태/이동 제한 표본. 드래그 강제0. 가방11/은행6칸은 합성 보유 행 수 예시, 실제 용량 산정 단위/최대 용량/확장 비용 미확정. 240T는 모의 잔액. 기존 효과/가격/레시피 변경0. 아이템 데이터·원본 아이콘 경로와 Git blob 확인, 실물 바이너리 반입 없음으로 연결 위치 및 텍스트 placeholder, 실제 아이콘 합성 HOLD. 독립 제품 부품 제작0.
+- ZIP LIMITLESS_Bag_Bank_UI_CONCEPT_REVIEW_20261207.zip 1476222 bytes SHA256 f3eadb81c64f2bf1c33886abb75132f68290270266336d617f0da2fd53052495. CRC25/25 Manifest23/23 SUMS24/24 PNG19/19, 두 화면×3분류×2화면비12장 및 상태/비교7장. 대화 납품, 바이너리 원격 업로드 아님.
+- CONCEPT_ONLY / USER_REVIEW_PENDING / OFFICIAL_ICON_COMPOSITE_HOLD / NOT_IMPLEMENTED / NOT_UNITY_APPLIED. 실제 입력/스크롤/용량·확장/스택/저장/은행 이동/장비 소유권 계약 및 기능 후속 검증. 기존 승인 장비·스킬·HUD·Save/UserData·#85 HOLD 보호. Unity/main/제품 변경0.
+
+---
+
+# 2026-12-07 / 장비 통합 UI 제품용 독립 부품 납품
+
+- 대표 최종 시안 승인 [#135 댓글7472091554](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7472091554), v2 검수 [7472038938](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7472038938) 확인. 승인 v2 ZIP SHA256 56d68cb7ebae98e3cc28924768409f80daf14997bfb0fbb490b4d7212d2efc32 및 스킬 ZIP b3c141c2e567f6b117e2ea1dbfb327c3fccb19602bd19077a4291495907a8d1b 일치. v2 ZIP 원본 동봉. 스킬 UI 32 PNG 바이트 KEEP, 신규 텍스트 없는 UI62 PNG, 총94 RGBA. REUSE.tsv/NEW_PARTS.tsv/초상화 바인딩/적용 명세 포함.
+- 1040×650 공통 패널, 145×38 캐릭터 선택/간격154 및 초상화 연결 위치 유지. 4슬롯, 보유 목록, 비교, 장착·해제·구매·판매·제작·닫기, 5종 조작 상태, 직업/길 제한·잠금·장착/미장착·잔액/재료 부족, 스크롤/안내. 금색 확정 선택과 청색 포커스 오버레이 분리(재사용 스킬 포커스 원화는 금색이므로 이 UI에서 청색 오버레이 조립). 구매/제작 공통 PrimaryAction, 판매 SecondaryAction 등 역할별 동적 라벨. 판매 외형만, 규칙 미확정 비활성 유지. 판매 버튼 배치 때문에 구매 버튼 기존 v2 폭584→280으로 분할; 다른 기본 배치 유지, 신규 슬롯/행 테두리 및 패널 스케일 미세 차이. 기능/실제 hit rect 검증 아님.
+- 16:9/16:10 3화면 독립 PNG 조립판, 제한 상태/미래 영입6인·상태 비교 및 v2 전후 비교 등 검수 PNG38장. 하렌 영입 전 노출 금지, 미편성 영입자 포함. 공식 초상화·기존 아이콘 실물 연결은 미실행, 신규 장비 아이콘44종 제작0. 합성 보유 상태/지갑/재료 표본. 기존 5/8/12/18%, 30/45/60/80T, 저항핵 봉인의 결정1+절연 기어2+20T/100%/저항20% 및 Main33 해금, 완성 핵 판매 금지 계약 보호. 교체 장소/판매가/귀속/가방 용량/자동 장착 등 미확정 계약 유지.
+- ZIP LIMITLESS_EquipmentIntegrated_UI_COMPLETE_REVIEW_20261207.zip 7790139 bytes SHA256 a6afe929e3cabda2307413d6b0fc4cbf58e3ed378c9f328aa97c755283e9cee4. CRC141/141 Manifest139/139 SHA256SUMS140/140 RGBA94/94 재사용 원본32/32 검증. 대화 납품, 바이너리 원격 업로드 아님.
+- OFFLINE_FILE_QA_PASS / PRODUCT_ART_REVIEW_PENDING / NOT_IMPLEMENTED / NOT_UNITY_APPLIED. 실제 Unity 렌더·입력·스크롤·공식 원화 연결 미검증. 제품·Unity·main·기획 수치·개인 Save 변경0.
+
+---
+
+# 2026-12-07 / 장비 통합 UI v2 표적 보완 시안
+
+- Codex c0bd4a4337da61a3023dce16eda028e45dcf0e81 원격 미푸시로 직접 조회422, 동일 검수 [#135 댓글7471553999](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7471553999) 확인. v1 ZIP SHA256 2f047cd60a6876a0f12bc7ae12efac43dbe74deb38dd3d1953f60bfcd8308844 일치, 원본14파일 보존. v1 배치 직접 표적 수정, 전체 디자인 재제작0.
+- 폴/마도사/지체의 길 합성 표본: 성구 치유사 전용 직업 불일치 및 바이저 시각의 길 전용 길 불일치 표시, 상세 사유. 마도핵 Main33 이전 잠금, 완성 핵 상점 판매 금지 유지. 선택=금색 채움/포커스=청색 모서리와 명시 문자, 활성화 전 데이터 변경 금지. 선택·장착 중·미장착·잔액 부족·재료 부족 구분. 기존 초상화 연결 영역 유지(주 화면 ROI 픽셀 일치), 미래 영입6인 각각 선택/포커스 비교, 하렌 실제 영입 전 미표시. 실제 초상화 실물 합성 HOLD.
+- 기획 e4a1809c/97ab9168 유지. 4슬롯, 5/8/12/18%, 30/45/60/80T, 저항핵 봉인의 결정1+절연 기어2+20T/100%/저항20% 그대로. 잔액/재료/소유 상태 합성 표본, 교체 장소/귀속/자동장착 등 미확정 유지. 16:9 및 16:10 개별 시안·상태·전후판 총26 PNG. 16:10 중앙 배치 오프라인. 초기 생성 보드의 가상 데이터 미사용.
+- ZIP LIMITLESS_EquipmentIntegrated_UI_v2_CONCEPT_REVIEW_20261207.zip 4372889 bytes SHA256 56d68cb7ebae98e3cc28924768409f80daf14997bfb0fbb490b4d7212d2efc32. CRC44/44 Manifest42/42 SUMS43/43 검증. 대화 납품, 바이너리 원격 업로드 아님.
+- CONCEPT_ONLY / USER_REVIEW_PENDING / NOT_IMPLEMENTED. 독립 제품 부품 제작0. 실제 입력/스크롤/공식 원화 합성 미검증. Unity/제품/기획 수치/main/Save 변경0.
+
+---
+
+# 2026-12-07 / 장비 목록·장비 상점·제작 통합 신규 UI 설계 시안
+
+- 대표 발주 및 기획 최신 캐릭터 선택 확정 e4a1809c3d5c76847beb5e783d783f57d675562d / 장비 최종 승인 97ab91685acf595cae084b833f8e5911b0c4055a 확인. 스킬 목록 승인 #135 댓글7470648448 및 적용 보고7470846883 확인. 미구현 신규 UI 설계, 기존 제품 화면 리뉴얼/기능 구현 아님.
+- 승인 스킬 ZIP의 캐릭터 선택 145×38/154 간격 및 패널1040×650 디자인 재사용. 주인공+영입 동료만(미편성 포함), 현행 하렌 영입 정의 없음으로 미표시, 미래 영입 6명 별도 시안. 폴 선택 4슬롯·개인 가방·구매/제작 대상·비교 동일 구조. 기본0%, Ch1~4 5/8/12/18%, 가격30/45/60/80T, 저항핵 봉인의 결정1+절연 기어2+20T, 성공100%, 저항20%(특수 기믹 제외), Main33 해금, 완성 핵 판매 금지. 초기 생성 시안의 가상 능력치/가격/아이템 및 임의 키 계약 폐기. 실제 Save 아닌 합성 보유 상태/지갑, 가방 용량 미확정. 교체 장소/해제/귀속/자동 장착 등 미확정 사항은 명세에 구분. 기존 원화 변경 및 재제작0, 공식 초상화/아이콘은 연결 위치만(실물 합성 HOLD).
+- 16:9/16:10 3화면 6장, 미래 영입/재료부족2장, 종합판1장, 승인 스킬 참조1장, 명세 및 무결성 문서. ZIP LIMITLESS_EquipmentIntegrated_UI_CONCEPT_REVIEW_20261207.zip 1230714 bytes SHA256 2f047cd60a6876a0f12bc7ae12efac43dbe74deb38dd3d1953f60bfcd8308844, CRC14/14 Manifest12/12 SUMS13/13 PASS. 대화 납품, 바이너리 원격 업로드 아님.
+- CONCEPT_ONLY / USER_REVIEW_PENDING / NOT_IMPLEMENTED. 독립 제품 부품 제작은 승인 후, Unity/제품/기획 데이터/main/개인 Save 변경0.
+
+---
+
+# 2026-12-07 / Issue #135 — 스킬 목록 UI 리뉴얼 납품
+
+- 월드 메뉴 스킬 OpenPanel(false)만 대상, 상점 OpenPanel(true) 제외. main SkillManagementPresenter.cs bf38e77fbe6875a5d9b7827210c598d15970e83f, SkillLoadoutService.cs e0684e09b95a0053cb69515dbfe08a8c800911e2, BattleSkillSystem.cs 4aafc6e4a610f8898a98af9e5bc77bf637c482d6, Chapter3SkillCatalog 및 Ch3 25종 승인 정본, Ch4 30종 최종 승인 57ef57f476907ad7a22cd51633a2f32bf35c964c 직접 확인. 대화창 최신 승인 7468481440 확인.
+- 현행 전투 밖 무료 장착/해제, Battle/타 modal/이동 잠금 차단. 구매·강화에만 Chapter3SkillShop 장소/해금 제한 적용. 사용자의 장소 규칙 변경 금지 지시 준수: 새로운 장착 제한 또는 허용 범위 추가0. 안전지대 전용 장착 의도라면 별도 기획 승인 필요. 캐릭터+직업 키 분리, 영입 동료만, 강화 원본 대체 및 동일 슬롯 승계, 동일 기술 슬롯 중복 금지. Chapter4 미구현 6계열은 레이아웃 fixture만.
+- 1040×650 패널, 145×38 캐릭터, 215×54 슬롯 6개, 522×340 보관함 viewport/506×54 실제 행, 장착·해제280×54/닫기298×54 유지 명세. 상태별 PNG 49개, 주인공 마도사/미엘 치유사 실제 스킬 정의 기반 합성 소유·장착 예시, 16:9/16:10 비교, 미장착 선택 및 6행 fixture. 기존 아이콘/공식 초상화 재제작0. 원본 경로·Git blob SHA 참조 TSV 포함. 실제 바이너리 미반입으로 빈 연결 프레임, 공식 원화 조립 검수 HOLD.
+- 2026-10-13 실제 Unity management_1280x720.png GitHub blob 41fbf3986804b2c0f819510d2451b27148c1352f 직접 열람, 원본 ZIP 미반입. 최신 코드 기반 기존 화면 재현 및 오프라인 새 조립판이며 실제 최신 GameView 비교 아님. 실제 원화/장문/포커스/스크롤/물리 입력 검수 HOLD. 기존 스킬 수치/효과/구매/강화/장착 규칙, HUD, 대화창, Save/UserData, #85 HOLD 보호.
+- ZIP LIMITLESS_SkillList_UI_REVIEW_20261207.zip 1202400 bytes SHA256 b3c141c2e567f6b117e2ea1dbfb327c3fccb19602bd19077a4291495907a8d1b. CRC68/68 Manifest66/66 SHA256SUMS67/67 Art49/49 RGBA/alpha 및 상태별 바이트 구분 PASS. 대화 납품, GitHub 바이너리 업로드 아님. OFFLINE_FILE_QA_PASS / OFFICIAL_ASSET_COMPOSITE_HOLD / ACTUAL_GAMEVIEW_HOLD / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. Unity 실행·제품/main 변경0.
+
+---
+
+# 2026-12-07 / Issue #135 — 퀘스트 목록 UI v2 표적 수정
+
+- 대표 지적: 메인/서브 탭과 혼합 목록 불일치로 v1 반려. 재작업 지시로 메인 탭 ActiveMainQuest 0/1, 서브 탭 ActiveSideQuests 0/N만 표시하는 시안 제출. 탭 전환 시 상세/선택은 해당 분류 내에서 갱신, 전역 추적은 임의 변경 금지. 원격 main QuestLogPresenter.cs blob 7a1b3beccaab0a10577a66c96fbdbd178edd652e 직접 확인. 현행은 단일 목록 섹션 구조이며 탭은 신규 UI 분류 제안, 런타임 적용 전 검수 필요. 기존 진행 중 목록만 유지, 완료 이력/수락/보고 기능 추가 금지.
+- 기존 남색·금색 계열 유지, v1 생성 시트는 Source 참조용으로 보존하고 제품 후보는 정밀 독립 RGBA 35종으로 정리. 탭·행 선택/포커스 구분, 상태별, 빈 목록, 스크롤 위치 표시 후보, 실제 Main24/Chapter3Side_Tea/SafeRoad 원문 기반 예시, 진행/재료 수치는 모의. 기존 54 높이 행, 320×48 닫기, 300×48 추적 클릭 영역 유지 명세. Q/View, Esc/B, 상하/패드, T/Y, Tab/Shift+Tab 포커스 유지. 탭 활성화 추가 입력은 Codex 검수 대상.
+- 1280×720/800 기존 코드 재현 및 분리 시안 비교. 실제 GameView 캡처 미확보, 상세 장문/입력/스크롤 실제 검증 HOLD. 기존 HUD/대화/퀘스트/보상/Save/UserData/Unity/main 변경0.
+- ZIP LIMITLESS_QuestList_UI_v2_TARGETED_REVIEW_20261207.zip, 3646828 bytes SHA256 05abe618800e396f0e8a520baf7181d41790840f24a0d945e3cc56e9a91ce472. CRC59/59 Manifest57/57 SUMS58/58 독립RGBA35/35 디코드 및 투명 영역 PASS. 기존 파일 v1 사용 금지. 대화 납품, 바이너리 원격 업로드 아님. OFFLINE_FILE_QA_PASS / ACTUAL_GAMEVIEW_HOLD / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED.
+
+---
+
+# 2026-12-07 / Issue #135 — 공용 대화창 UI v2 자동 진행 통합 검수 납품
+
+- 기존 대화창 및 자동 진행 생성 원천 4개 바이트 그대로 Source 보존. Art/Base32 및 Art/AutoPlay14 독립 RGBA 후보 총46종, 자동 ON/OFF 각각 일반·호버·누름·포커스·비활성 10종 및 보조 부품4. 기존 전체 디자인 재생성0. 일부 부품 크롭·정규화 및 독립 스크롤 thumb 파생. 생성 시안의 가상 캐릭터/대사/월드 및 Tab 자동진행 안내는 실제 게임 근거가 아니므로 제품 참조 금지.
+- main DialoguePresenter.cs blob a76427b15768a7f8d078f65067bcc497779359c4 직접 확인. 패널 폭84%/하단5%/높이23~40%, 초상화150×150 내부6px PreserveAspect, 본문28~24pt, 선택지250×48 가로2개/간격20, ScrollRect 장문 유지. 진행 안내 E/F/Enter/Space 또는 A, Esc/B, 상하/패드/휠. 현행 자동 진행 구현 미확인. 버튼144×50 우상단 배치 후보, 실제 선택지/장문/TTS 자동진행 정책 및 신규 포커스 입력은 기획·Codex 검증 필요.
+- 기존 코드 기반 재현 및 1280×720/800 중립 배경 비교판, 초상화 연결 자리·NPC·선택지·장문·자동 상태 비교판 포함. 공식 초상화 실물/실제 최신 GameView 미확보로 실제 화면 합성은 HOLD. 초상화·대사·TTS·스토리·퀘스트·Unity·main 변경0. 자동 버튼 추가 후보이며 작동 구현/입력 검증 아님.
+- ZIP LIMITLESS_CommonDialogue_UI_v2_AutoPlay_REVIEW_20261207.zip 8198619 bytes SHA256 3d53052ee675bb4d1038e1fde8b4c24134f8e9eba4d30c29159f8d2c562a0670. CRC59/59 Manifest57/57 SUMS58/58 독립RGBA46개 디코드·투명 영역 PASS. Manifest 자기/SUMS 제외, SUMS 최종 Manifest 포함. 대화 납품, GitHub 바이너리 업로드 아님.
+- OFFLINE_FILE_QA_PASS / ACTUAL_GAMEVIEW_HOLD / AUTO_RUNTIME_NOT_VERIFIED / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 기존 승인 UI 및 개인 Save/UserData/#85 HOLD 보호.
+
+---
+
+# 2026-12-07 / Issue #135 — 공용 확인·취소 팝업 UI 납품
+
+- 설정 v2 최종 승인 [7466434059](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7466434059), 제품 06a69a37/42 PASS 댓글 확인. 해당 로컬 SHA 직접 조회 422. main BootstrapLoader.cs blob d617802b9ccea1b6e81bef1d19b56cb8f0a4df10 lines402–426 실제 삭제 확인창 조사. 560×300 패널, 기존 제목/동적 이름·직업·Lv/복구불가 경고, 왼쪽 취소/오른쪽 삭제, 최초 취소 포커스, 170×50 버튼 및 Esc/패드 B 취소 계약 보존. 초기 생성 시안의 부정확한 버튼 순서/문구 및 가상 월드 배경 제외.
+- 원격 main UI/Core 검색에서 게임 종료 작은 팝업 구현 미확인(검색 결과만으로 미구현 단정 금지). DialoguePresenter/SideQuestNpcPresenter 실제 확인 선택지는 대화 패널 내부이며 별도 범위, 캐릭터 생성 최종 확인도 전체 화면이라 제외. 일반 확인 부품은 재사용 후보만, 미확인 기능 연결 금지.
+- 생성 원천 RGBA 시트에서 독립 부품 29종 정리/알파·정규화·누름 외형 보완, Normal/Cancel/DangerConfirm 각 5상태 총15 버튼 170×50, 패널2 560×300, 별도 포커스·경고·구분선·소품. 글자는 동적 렌더, 기존 사각형 Raycast 유지 명세. 삭제는 적색+기존 문구+삭제 라벨, 취소 기본 포커스. 비교판은 실제 코드 기반 재현(기존 Secondary Normal/Focused PNG 2개 Git blob 검증 원본 포함)이며 최신 실제 GameView 아님. 16:9/16:10은 중립 배경 오프라인 배치. 실제 종료/기타 팝업·Unity/입력/폰트 검증 HOLD.
+- ZIP LIMITLESS_CommonConfirmationPopup_UI_REVIEW_20261207.zip 2763734 bytes SHA256 54a48121ab21ea9578da7fddd5e4acaf16ca2d608b6b834d83c00c81c3075c94. CRC43/43 Manifest41/41 SUMS42/42 Art29/29 RGBA·투명 영역, 버튼 상태15 해시 구분 PASS. Manifest 자기/SUMS 제외, SUMS 최종 Manifest 포함. 대화 납품, GitHub 바이너리 업로드 아님.
+- OFFLINE_FILE_QA_PASS / ACTUAL_SCREEN_COMPARISON_HOLD / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 기존 설정 v2·타이틀·슬롯·HUD·승인 자산·개인 Save/UserData·#85 HOLD 보호. Unity 실행/제품/main 변경0. Codex 실제 로컬 삭제/종료 구현 및 캡처 검수 후 최종 판정.
+
+---
+
+# 2026-12-07 / Issue #135 — 설정 컨트롤러 UI v2 표적 보완 및 독립 부품 납품
+
+- 대표 직접 발주, Codex [a1534d56](https://github.com/HappyPaul812/Project-Limitless/commit/a1534d565984864aa594ca06ff416b8ae70b577f) 원문 및 [검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7404247840) 확인. 기존 v1 ZIP 실물 SHA256 6cdf4e615fcf18345b8374995cb5878399b7bc48546a4c4ca8158c2994ded30d 일치. main AudioSettingsPresenter.cs blob f591fdba7d3d15fa621367ceb6eb930aab024961 확인.
+- 기존 620×480 남색·금색 프레임 유지, v1 표적 시안에서 하단 안내 ROI 밖 픽셀 변경0. 기존 실제 캡처 WEBP/crop 및 v1 패널 원본 보존. 효과음 포커스/호버/누름/드래그/0·100 끝점/비활성/패드 A 선택 안내 추가, 상태 예시16개. Art/ 독립 RGBA PNG 36개(패널, 행 상태/포커스, 토글, 트랙/필/손잡이, 값칸, 닫기); 모든 부품 alpha min0 max255, 텍스트 없음. 독립 부품 조립 시안은 선·글자 배치 미세 차이 가능. 기존 F10 진입 버튼 원화 재제작0. OFF/100/100/11 기본, ON/0/52/disabled는 별도 합성 상태만.
+- 시각 손잡이18×30, 기존 hit 최소22×36/slider300×42 유지 명세, 끝점 중심 x199/477, fill0/278. 포커스 별도 표식 유지, 비활성은 기존 interactable=false의 예비 외형이며 신규 기능/음소거 연동 금지. 기존 5개 조작점/입력/모달/환경설정 JSON/Audio Mixer/Start 우선순위 보호. 실제 Raycast/drag/값/폰트/공용 패널 및 물리 입력 검증은 Codex 승인 후.
+- 실제 제공 캡처에 합성한 두 시안의 패널 외 변경 픽셀 각각0. 1280×720 및 1280×800 배치 비교판은 오프라인, 16:10은 16:9 배경 중앙 배치로 실제 Unity 캡처 아님. 실제 UI 기능 검수 미실행.
+- ZIP LIMITLESS_SettingsController_UI_v2_TARGETED_REVIEW_20261207.zip, 3431088 bytes, SHA256 e7339054152aa9b1ff649a65635ea56042bc58c6d28f88c75f492497df5ca662. ZIP CRC55/55, Manifest53/53, SUMS54/54, Art36/36 RGBA 및 투명 영역 PASS. Manifest 자기 자신/SUMS 제외, SUMS 최종 Manifest 포함. 대화 납품, 바이너리 GitHub 업로드 아님.
+- OFFLINE_QA_PASS / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. Unity 실행/제품 적용/main 변경0. 기존 승인 타이틀/슬롯/HUD/설정 버튼/Save/UserData/#85 HOLD 보호.
+
+---
+
+# 2026-12-04 / Issue #135 — 설정 컨트롤러 UI 리뉴얼 v1 비교 시안
+
+- 대표 직접 발주 및 실제 GameView 캡처 제공. main AudioSettingsPresenter.cs blob 9aac3ae1dc15ea6ee21c973cb3f9a53f6b0adc0b 직접 확인. #135 월드 HUD 46PASS/31 연결 승인 기록 [7378961270](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7378961270), [7379446634](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7379446634) 확인.
+- 실제 캡처 1031×633 WEBP SHA256 390dfb2b9c012a17b985adaf2a5431e348d68e759d3eea48b64bdb5c39c0a700, 게임 영역 (9,23)-(1023,593) 1014×570. 기존 설정 패널 ROI (261,95)-(751,475) 안에만 새 620×480 디자인을 축소 합성, 바깥 변경 픽셀0. 비교판 SHA256 dda9d37a17788e72a6ed2b19d800a42aa6fb9b8889d02e10b6141bc0eef480bc. 남색/금색 프레임, 슬라이더 18×30 시각 손잡이, 행 테두리+화살표 포커스, 수치칸, 닫기, 2줄 기존 조작 안내. 기존 설정 버튼·월드 원화 미변경.
+- 전체 음소거 OFF, 음성100/효과음100/배경음11 실제 캡처 그대로. 기존 0–100 정수, F10/버튼, Tab/Shift+Tab·상하/좌우/Enter/Esc/패드 B 및 기존 Start 우선순위/모달/저장/Audio Mixer 유지 계약. 새 항목0. ON 예시는 별도 상태판에만 표시. 오프라인 시안 폰트는 제품 폰트 교체 승인 아님. 16:9 및 16:10 중앙 배치 모의판, 16:10은 실제 16:9 캡처에 상하 여백을 둔 참고판(실제 게임 화면 아님).
+- ZIP LIMITLESS_SettingsController_UI_REVIEW_20261204.zip 2905485 bytes, SHA256 6cdf4e615fcf18345b8374995cb5878399b7bc48546a4c4ca8158c2994ded30d. CRC11/11, Manifest9/9, SUMS10/10 PASS. 원본 캡처·오프라인 전후/상태/화면비 비교·보고 포함. Manifest 자기/SUMS 제외, SUMS 최종 Manifest 포함. 대화 납품, GitHub 바이너리 업로드 아님.
+- VISUAL_CONCEPT / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 독립 제품 PNG 부품은 미술 승인 이후에만 제작. 실제 Unity Canvas/폰트/포커스/물리 입력/16:10/모달 회귀 NOT_VERIFIED. 기존 설정 버튼·타이틀·저장 슬롯·HUD·승인 원화·Save/UserData·#85 HOLD 보호. Unity 실행/제품/main 변경0.
+
+---
+
+# 2026-12-04 / Issue #124 — Main11 의문의 빛 VFX8 신규 납품
+
+- 대표 실제 플레이 기반 발주: 미엘 “저쪽에서 빛이 났어요.” 직전 파란 사각형 임시 오브젝트 대체. MainQuest10FieldFlow.cs/MainQuest11DungeonFlow.cs 및 Field03Official_20261012 자료 목록 확인. 정확한 대사/대상 바인딩 및 최신 캡처 원본 미확보. 과거 main10_step4_runtime.png blob f5fe18e254cf512acb63fd055932f0ab31de1729는 최신 해당 장면으로 단정하지 않음.
+- 신규 절차형 청백색 빛 256×256 RGBA 8프레임, 1024×512 4×2, 8FPS/125ms, 1초 loop, PPU128, Pivot Center. 캔버스 2×2 WU. 대칭 부유 입자 및 은은한 후광. 중심 alpha>=220 centroid (127.5,127.5) 8/8 동일, PNG 투명 가장자리 및 시트 셀 일치 8/8, GIF 8프레임 1초(120/130ms 교대) PASS. 기존 원화 사용/변경 없음.
+- ZIP LIMITLESS_Main11_MysteriousLight_VFX8_REVIEW_20261204.zip, 563521 bytes, SHA256 5d809a09618a270cb1ca4f9932b2edf7a82623564a4c6ab9aeca1a7dc0215099. CRC18/18 Manifest16/16 SUMS17/17 PASS. 독립8/시트/GIF/밝고 어두운 배경 및 128PPU 교정판/QA/Manifest/합성 HTML 포함. 대화 납품, 바이너리 GitHub 업로드 아님.
+- 실제 캡처 바이너리 반입 실패 및 최신 장면 미확보로 실제 입구 합성, 플레이어/NPC 실물 비교 HOLD. 합성 도구로 실제 로컬 캡처 선택 및 중심 클릭/화면 px/WU 지정 가능. PPU와 화면 px/WU는 별개. 실제 화풍·배율·대사 직전 표시/해제는 Codex 검수와 대표 미술 승인 필요.
+- OFFLINE_QA_PASS / EXACT_GAMEVIEW_COMPOSITE_HOLD / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 기존 NPC 좌표·월드·승인 VFX·Save/UserData·#85 HOLD·main 보호. Unity 실행/적용 및 제품 변경0.
+
+---
+
+# 2026-12-04 / Issue #135 — 저장 슬롯 좌측 일러스트 v4 독립 재제작 후보
+
+- 대표 직접 발주, v3 HOLD 후속. 지정 e19ff88c GitHub 조회 422(원문 미확보), #135 [v3 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7398573059) 및 기존 납품 인계로 보완 기준 확인.
+- main 공식 초상화 5인 실제 PNG 직접 열람: Portrait_Paul.png blob f32d83f0dbee9e5166c3db63b93ab940f9c39011, Portrait_Miel.png bbcd42e1f3a17eca73b4d7884f4f57e1699038e6, Serin_Portrait_InGame.png 9a2534afac1d5469d1f3ed75e886271189b82f02, Portrait_Taeon.png 46e52ebd13012ffba6255862e1a2054afebfd274, Haren/Haren_Portrait.png dbe41d703013e698f05cc61d0d0d7373a5be0524 (Unity/Client/Assets/_Project/Art/Portraits/). 폴·하렌 전투 시트, 세린 필드 시트 직접 대조. 세린 공식은 긴 갈색 머리·황동 헤드폰 청색 보석·붉은 망토·활/화살통, v3의 분홍 머리 정정.
+- 처음부터 독립 생성한 1254×1254 불투명 RGBA Art/SaveSlot_LeftIllustration_v4.png, SHA256 2a8d9698caf1e769d65185c22d1c1977ad6134eabfc073aae80dcf4dec76cf7d. 기존 합성 crop 재사용0, 로고/버튼/우측 UI 없음. 폴 전신·주 바퀴·전륜·발판 경계 내, 세린 갈색 머리/헤드폰/활/화살통. 태온·하렌 하체는 다른 인물에 가려짐. 폴 얼굴·헤어/일부 장비 정확 일치 미확정. 16:9/16:10 모의 배치도, 4:3 제외, 기존 로고 별도 1회 및 Preserve Aspect 제안.
+- 공식 5인 원본은 GitHub connector에서 직접 시각 열람했지만 원본 바이트를 ZIP 제작 환경에 반입 실패. Review/Official_5_Comparison.html은 실제 원본 URL과 신규 PNG를 나란히 표시(인터넷/로컬 원본 선택 필요), Docs/OfficialReferences.json 및 Build_Offline_Comparison.py(공식 원본 Git blob SHA 검증 후 비교 PNG 생성) 포함. **실제 원본 내장 오프라인 비교 PNG 미완료, PARTIAL**. 모의 배치도는 실제 Unity 캡처 아님.
+- ZIP LIMITLESS_SaveSlot_LeftIllustration_v4_REVIEW_20261204.zip, 5238746 bytes, SHA256 09c0e5f39aed5899c39c14859018f7aafa154157db79c8b1a78159d998909b0f. CRC9/9 Manifest7/7 SUMS8/8 PASS. ZIP 대화 납품(바이너리 GitHub 업로드 아님). REVIEW_CANDIDATE_PARTIAL / USER_VISUAL_REVIEW_PENDING / NOT_UNITY_APPLIED. 기존 타이틀/우측 슬롯/스크롤/입력/Save/UserData/#85 HOLD 보호. Unity/제품/main 변경0.
+
+---
+
+# 2026-12-04 / Issue #124 — 누락 아이템 아이콘 5종 오리지널 납품
+
+- 대표 직접 발주 및 [Codex 감사 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7397414691) 확인. 로컬 e20fec4f 직접 조회 422(REMOTE_NOT_PUSHED). main 실제 Art/Monsters/05_MossBeetle/Moss_Beetle_Battle_Final.png blob 8e7be4c80b0ffa2f9e8df81ac2b504fc25295c31, 06_ShadeBat/Shade_Bat_Battle_Final.png 6ec435cd6cd6423d73394c7b3e3e7c81550104df, 07_GraveWight/Grave_Wight_Battle_Final.png 7649dad0f3833b38dfb89d4608a3347690a84719 직접 이미지 열람. 기존 VenomSnakeScale_Original_128_RGBA.png b841a5e7bbfd03632280059834729a301f65bf43, Loot_IceBeetle_IceCarapace.png 660dcd7b9a3246231a526cde62883fd9b14920ec 비교 열람.
+- 독립 128×128 투명 RGBA 신규5: material_moss_beetle_shell(갈색 겹갑각·이끼·흰 꽃), material_shade_bat_wing(자주색 막·검푸른 뼈대), material_grave_wight_fragment(뼈·낡은 갑옷·천 조각 해석안), thaw_ointment(열린 연고 단지), warm_fish_cake_soup(어묵·국물·수증기). 새 생성 시트 분리/알파 정리/비율 유지 축소. 기존 몬스터 재작화·트레이스 없음. 각 실제 PNG SHA256/원화 출처는 Manifest. 128/50/40/30px 실제 크기 비교판 및 50/30 이진 실루엣 비교판 포함.
+- ZIP `LIMITLESS_ItemIcons_Missing5_Original_20261204.zip` 322127 bytes SHA256 `98395ba9c3558ee669579636b18d309ae2757f800010d8349c4dcf82c42d59ad`. CRC10/10, Manifest8/8, SUMS9/9, PNG7/7 decode PASS, Art5/5 규격·alpha min0/max255 및 경계 여백 PASS. Manifest 자기/SUMS 제외, SUMS에 최종 Manifest 포함. 대화 납품, GitHub 바이너리 미업로드.
+- USER_REVIEW_PENDING / OFFLINE_QA_PASS / NOT_UNITY_APPLIED. 30px 세부 질감 감소, 실제 제품 Canvas/상점/인벤토리 검수 및 화풍 승인 별도. 기존 ID/가격/드롭률/효과/원화/Save/UserData/#85 HOLD 보호. Unity 실행/제품/main 변경0.
+
+---
+
+# 2026-12-04 / Issue #135 — 저장 슬롯 좌측 일러스트 v3 대표 선택 및 독립 부품 납품
+
+- 기존 휠체어 v1/v2 좌측 일러스트 미승인 및 전면 재제작 발주. 대표 최종 선택: 분홍 머리 세린 헤드폰, 금발 미엘 치유사(휠체어 없음), 하렌 바이저, 태온 수호자, 폴 안경 없는 휠체어 마도사. 최종 선택 이미지에서 좌측 그림만 추출, 제품 PNG에 오른쪽 UI/하단 버튼 없음. 원본 crop (0,0)-(789,854), 789×854 RGBA, SHA256 ca05478fc7f5d91853526219c0cbb7bfa5fa5b91775406362628ebc31c5f7c54. crop 내부 RGB 원본 일치, 추가 재작화/비율 왜곡 없음. 원안에서 휠체어 일부가 화면 우측/하단 경계에 닿는 한계는 유지.
+- 사용자 최신 실제 GameView 캡처 1016×571 영역을 이용한 1280×720 오프라인 비교. 좌측 폭 478/1016, 상단 고정·비율 유지, 하단 별도 버튼 footer 예약(약 68px@720p), 우측 UI 변경 픽셀0. 기존 버튼은 별도 원본 캡처 비교용 합성, 제품에는 기존 버튼 프리팹 사용. 로고 포함 고정 그림이므로 저장 슬롯의 별도 로고 중복 방지. 타이틀/기타 승인 UI 보호. 실제 16:9/4:3 Unity 적용·입력·화면비 검수 미실행.
+- ZIP `LIMITLESS_SaveSlot_LeftIllustration_v3_REVIEW_20261204.zip`, 5713775 bytes, SHA256 `c85924027812ded6dc0d6790899e1c9dbae907250623b522b21cdeafdceb16ad`. CRC7/7, Manifest5/5, SUMS6/6, PNG4/4 PASS. Art1, Review3, Integration/Manifest/SUMS. Manifest 자기/SUMS 제외, 최종 Manifest SUMS 포함. 대화 납품(바이너리 GitHub 업로드 아님).
+- USER_SELECTED_ART / OFFLINE_QA_PASS / CODEX_REVIEW_PENDING / NOT_UNITY_APPLIED. Unity 6000.6.5f1, 기존 저장/스크롤/개인 Save/UserData/월드 HUD/#85 HOLD 보호. Unity/제품/main 변경0.
+
+---
+
+# 2026-12-03 / Issue #135 — 월드 HUD v2 표적 배치 보완 납품
+
+- 대표 발주 및 [Codex 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7371424969) 확인. 로컬 보고 7542c134a7a42dca7e710faa16f19257efded735은 REMOTE_NOT_PUSHED로 직접 조회 422. v1 ZIP 실물 SHA256 d8e01e3ac9b1f3ba3480708502e3385f7a7fdb5c5620e4456e9b2b0aad47e927 일치.
+- v1 Art 33/33 byte identical. WorldMenuBarFrame_Compact_v2.png 1000×132 RGBA 1종만 추가(기존 프레임 파생 9-slice LBRT24). 1280×720 top-left tray (766,590,500,66), 버튼 (774+81*i,594,78,58), icon32px, 검수 글자16px, 토글 기존 위치 유지. 순서 퀘스트/스킬/장비/가방/동료/도움말. 기존 5상태 부품과 접힘·펼침 유지, 조작 안내 도움말 내부.
+- 실제 v1 1017×569 접힘 캡처를 동일 1280×720 확대 기반 합성. 계단 ROI (625,560)-(758,683), 목표 ROI (810,546)-(963,589)에서 v1 펼침-접힘 변경 픽셀 각각 13403/6579 → v2 0/0. tray/토글 외 변경0, 상단 HUD 변경0. 캡처별 표적 검증이며 모든 카메라 위치 보장 아님. 기존 캡처에 없는 퀘스트 미니 패널을 임의 삽입하지 않음. 실제 TMP, 공식 길 문장, 퀘스트 미니/목표/NPC 공존 및 마우스·키보드·물리 게임패드 입력/모달 소유권 QA HOLD. 기존 Start/South/F10 충돌 확인 필요. 장비 연동/사수2펫 미구현 HOLD.
+- ZIP `LIMITLESS_WorldHUD_v2_TARGETED_REVIEW_20261203.zip`, 8225576 bytes, SHA256 `ae50cf4c808fe71231d84f440333b16012595535dc7fb2405b8c47618443ec39`. CRC45/45, Manifest34/34 Art, SUMS44/44, PNG41/41 decode PASS. Art34 RGBA 규격 검증. 1280×720 접힘/펼침 각각 및 비교판, v1 펼침 참고, compact 상태 비교, QA_Targeted_v2.json/Integration/Manifest/SUMS 포함. Manifest Art만, SUMS 자체 제외 최종 Manifest 포함. 기존 33개 승인 후보 원본 변경0. 신규 생성 시안은 실제 캡처 증거로 사용하지 않음.
+- 상태 TARGETED_LAYOUT_REVIEW_CANDIDATE / OFFLINE_QA_PASS / CODEX_REVIEW_PENDING / NOT_UNITY_APPLIED. ZIP 대화 납품, GitHub 바이너리 업로드 아님. Unity 실행/제품/main 변경0, 기존 UI v2/Save/UserData/#85 보호.
+
+---
+
+# 2026-12-03 / Issue #135 — 저장 슬롯 휠체어 일러스트 v2 무결성 표적 수정
+
+- 대표 발주 및 [Codex 검수 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7372075397) 확인. 로컬 보고 a578b4152297992c99b95e2d7dee4f92ffa56ab0은 REMOTE_NOT_PUSHED, GitHub 직접 조회 422; 댓글 및 기존 ZIP 실물로 불일치2 재현. 기존 ZIP SHA256 90b66c8d89037ef42be58e8abb2ce89ab7aa8ba1c961ec031ed61c7ddd07f824 일치.
+- 수정 파일 오직 Docs/Manifest.json 및 SHA256SUMS.txt. Manifest 파일 목록에서 자기 자신과 SUMS 제외, integrity_policy 명시. 최종 Manifest를 포함한 6개 파일을 SUMS에서 검증, SUMS 자체는 외부 ZIP SHA256 및 CRC로 검증. 순환 자기 참조 없음.
+- 납품 `LIMITLESS_SaveSlot_Wheelchair_Art_v2_TARGETED_REVIEW_20261203.zip` 3715322 bytes, SHA256 `2e97c89f8ba5b0deec171040242efb3eb8ff9fc1c416396310443d142f7dfa9c`. 자체 재개봉 CRC7/7, Manifest5/5, SUMS6/6, PNG4/4 규격·디코드 PASS. 나머지 payload5/5 byte identical, PNG4종 decoded pixels 변경0. 제품 후보 777×807 RGBA SHA256 c435079deb1bb426ac0b614c0e9ce26b31847880828ec9a1576b24046c5c369f 유지. Manifest SHA256 51d0809ec717a1e63512cf7a7e22facb4a9a862e91290cb17315a617519bc787 (2412 bytes), SUMS SHA256 ee33bae7c47d4393e5d5eb5a16b0a019b086ba3c672dc2d91b375829343e6bdc (568 bytes).
+- 상태 TARGETED_INTEGRITY_FIX / OFFLINE_QA_PASS / CODEX_REVIEW_PENDING / NOT_UNITY_APPLIED. 기존 PNG/리뷰/Integration 원본 모두 보호. 그림 재제작·픽셀 변경·Unity 실행/적용·제품/main 변경0. 기존 화면비/로고 중복 등 제품 적용 검수는 별도. ZIP 대화 납품, GitHub 바이너리 업로드 아님.
+
+---
+
+# 2026-12-03 / Issue #135 — 저장 슬롯 좌측 일러스트 휠체어 보완 (대표 정정)
+
+- 대표가 실제 캐릭터 선택 GameView를 제공하며 바위 때문에 좌측 메인 일러스트에 휠체어가 보이지 않는 점을 지적. 이전 50조합 슬롯 행 검수 계약은 지적을 잘못 해석한 것으로 이번 작업 범위에서 철회/보류. 별도 지시 없이 실행 금지.
+- 대표 확인 시안에서 왼쪽 일러스트만 분리한 독립 불투명 RGBA PNG 777×807 1종 납품. ZIP `LIMITLESS_SaveSlot_Wheelchair_Art_20261203_REVIEW.zip`, SHA256 `90b66c8d89037ef42be58e8abb2ce89ab7aa8ba1c961ec031ed61c7ddd07f824`, CRC7/7·SHA6/6 PASS. 사용자 캡처 좌측 패치 외 변경 픽셀0. Review 비교판 및 명세/Manifest 포함. ZIP은 대화 납품이며 GitHub 바이너리 업로드 아님.
+- 생성 시안 기반으로 좌측 풍경·로고·캐릭터 디테일 일부 차이 있음. 로고 포함 고정 합성 패널이며 기존 승인 로고 중복 방지 및 실제 v2 원화/배치 대조 필요. 우측 슬롯, 타이틀, 생성 UI, 월드 HUD, Save 보호. 실제 Unity 적용/제품 수정/main 변경0. Codex 검수 후 별도 적용 승인.
+
+---
+
+# 2026-12-03 / Issue #135 — 저장 슬롯 휠체어 외형 표적 검수 승인
+
+- 대표 지적 및 보완 승인. UI v2 슬롯 예시 시각 남성 사수 반복 사용으로 지체 외형 검수 누락 확인. 실제 최신 본편 표시 오류는 미확인.
+- [검수 계약](https://github.com/HappyPaul812/Project-Limitless/commit/42e446e09379ca4505b01fd4cd294618d7cc4c22): 실제 공식 원화·길/성별/직업 매핑 50조합, 지체10종 휠체어 바퀴·발판·전신 잘림/왜곡 집중 검사. 없는 원화/매핑은 BLOCKED, 정상 항목 KEEP, 오류에만 최소 수정. 개인 Save/UserData 대신 격리 합성 Save, 기존 슬롯/스크롤/Continue 보존. 50개는 검수 조합 수이지 저장 슬롯 개수 변경 아님.
+- 별도 Codex 착수 전 문서화만. 신규 원화·Unity/제품/main 변경0, 승인 UI v2 및 월드 HUD 보호.
+
+---
+
+# 2026-12-03 / Issue #135 — 싱글플레이 HUD 하단 메뉴 6종 확정
+
+- 대표 직접 지시: 하단 키 설명 대신 **퀘스트 | 스킬 | 장비 | 가방 | 동료 | 도움말**. 퀘스트 목록, 자신·동료 습득 스킬 목록/교체, 신규 장비, 인벤토리, 플레이어 제외 동료 캐릭터·펫(플레이어 사수면 펫2), 키 설명 및 기타 도움말. 기존 키 기능/상황별 상호작용 유지.
+- [결정 정본](https://github.com/HappyPaul812/Project-Limitless/blob/docs/art-renewal/문서/00_프로젝트/팀운영/20261203_WorldHUD_Menu6_User_Decision.md) / commit 987f564d1d5c970c1f17a55e4bf3d7c8d9217f62. 10/13 기존 기획의 전투 밖 무료 스킬 교체·최대6슬롯 유지, #46/#70 과거 격리 저장·복원 구현 보고 확인. 최신 로컬 스킬·인벤토리·동료 메뉴 동작 확인 필요. 장비 신규 구현 대기. 미확정 세부 기능 임의 추가 금지.
+- 대표 제공 실제 묘지 입구 화면 및 두 번째 남색·금색 외형 방향 계승. 이번 승인 범위는 여섯 상시 메뉴에 한정하며, 기존 상단 HUD·공식 길 문장·월드·UI v2 보호. 멀티플레이 HOLD. 이번은 문서화만, 신규 PNG/Unity/Codex/제품/main 변경0.
+
+---
+
+# 2026-12-03 / Issue #135 — 싱글플레이 월드 HUD 외형 파일럿
+
+- 대표 후임 진행 지시. 이전 4ac6562e 기준의 실제 10/23 F1·서릿길 마을 Unity 캡처 2장을 GitHub에서 다시 직접 열람. 최신 로컬 GameView 미확보. 원본 이미지의 컨테이너 반입 실패로 원본 픽셀 유지 합성 비교판 미완료. 생성한 UI 외형 파일럿은 실제 GameView가 아니며 신규 월드 그림을 만들지 않음.
+- 후보 파일 `a_clean_flat_ui_mockup_hud_design_for_a_2d_jrpg.png`, 1672×941 RGB, 1349992 bytes, SHA256 `fdb5e624d51859b1ffc7877bd247aa58cc96738c98cab57801f22038c38e5ba0`, PNG decode PASS. 대화 이미지 생성 결과이며 GitHub 바이너리 업로드 없음. 독립 게임용 부품 아님.
+- 실제 1280×720 배치에서 상단 Lv/EXP 320×72 및 하단 목표 안내 460×248 범위 유지 필요. 원형 빈 영역에는 기존 공식 길 문장 적용. 상황별 안내/상호작용 및 비활성·포커스 표현, 원본 비교 및 조작 QA 미완료. 미술 승인 전 양산/Unity 적용 금지.
+- 상태 `VISUAL_STYLE_PILOT / EXACT_GAMEVIEW_COMPOSITE_HOLD / USER_REVIEW_PENDING / NOT_UNITY_APPLIED`. UI v2, 기존 자산, Save, #85, main 보호. 신규 제품 부품 ZIP/Unity 실행/제품 수정0.
+
+---
+
+# 2026-12-03 / Issue #135 — 싱글플레이 월드 HUD 재시안 기준
+
+- 대표 재시안 지시 "그려봐 그럼." main 207ff5598e23f09c0207acea3a2c26e409f6e901의 WorldExperienceHud, QuestHudPresenter, QuestNavigationPresenter, Main23GuidanceHud, NpcInteractionPrompt, InteractionSystem, InventoryPresenter, PartyManagementPresenter 확인. 실제 2026-10-23 Unity 캡처 두 장 직접 열람: Evidence/Main23FirstPlayable20261023/F1_TwoTraces_UnityCameraUI.png blob e4f7fac959600105bac4fb2a63d4b274d6b29183 및 Evidence/Main23Presentation20261023/Village_Presentation_1280x720.png blob 59669318638ff867a0f58cf12e62bd7b6fa85e74. 과거 캡처이며 최신 로컬 GameView 미확보. 현재 제품과 동일하다고 단정 금지.
+- 실제 Main23 예시의 기존 상단 좌측 길 문장/Lv·이름/EXP(320×72), 우측 설정 F10, 상황별 목표 알림·월드 상호작용/캐릭터 머리 위 이름, 하단 좌측 목표 안내(460×248)/목표로 이동·조사/선택·마을 출구로 이동·이동 취소 유지. 화면 중앙 단일 플레이어, 직교 2D 탑다운 카메라·타일·원화 규모 보존. 파티 HP/MP 카드, 상시 가방/메뉴 버튼, 초상화, 미니맵, 동료 필드 동행 등 미확인 신규 표시 금지. 제안은 기존 패널 안의 남색/금색 테두리·문자 대비·간격·포커스 개선에 한정. 원화 재작화 금지.
+- 시안은 미술 검토용이며 실제 캡처와 신규 생성 그림을 혼동하지 않는다. 최신 로컬 GameView 및 실제 공식 원화와 픽셀 일치 검증, 입력/동선/해상도 QA는 별도. UI v2, Save/UserData, main, #85 보호. 부품 양산/Unity 적용 금지. 이전 멀티플레이 참고 시안 HOLD 유지.
+
+---
+
+# 2026-12-03 / Issue #135 — 월드 HUD 시안 보류 및 2D Top-Down 원칙 재확정
+
+- 대표 직접 결정: "이건 멀티 플레이 지원할 때 그때 쓰고. 그리고 우리는 2d 탑다운 게임이라는거 잊지 말아줄래?" 기존 설원 마을 HUD 생성 비교판은 **FUTURE_MULTIPLAYER_REFERENCE / SINGLEPLAYER_REJECTED / HOLD**. 현재 싱글플레이 제품 적용·부품 양산 금지. 멀티플레이 구현이나 사양 승인으로 해석하지 않는다.
+- 앞선 생성 비교판의 '현재 화면'은 실제 Unity 캡처가 아닌 생성 이미지였으며, 등장 캐릭터·HP/MP·퀘스트·버튼·필드 원근은 현행 제품 근거로 검증되지 않았다. 실제 비교 증빙으로 사용 금지.
+- LIMITLESS는 **2D Top-Down + 턴제 JRPG**. 월드 리뉴얼은 실제 현행 게임 카메라·타일/스프라이트·싱글플레이 필드 표시와 기능 계약을 기준으로 한다. 파티 전원 동행 연출, 새 초상화·버튼·정보·기능을 임의 추가하지 않는다. 남색·황금 UI 계승, 실제 휠체어 이동 동선과 필드 시야 보호. 마우스/키보드/게임패드 접근성 유지. 다음 시안 전 현행 코드와 실제 GameView 확보·대조 필수. 실제 자료 없으면 비교판 HOLD.
+- #135 최신 Codex [적용 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7364267287) 확인: UI v2 승인 부품 및 슬롯1~5 ScrollRect 로컬 제품 6bee3b4baa89764d4b87fec1770fe590db71f242 적용, 원격 제품 Push/병합 없음. 격리 가상 입력/합성 IME/Save 검증과 실제 물리 입력·Windows IME·화면 품질 미검증 구분. UI v2 추가 수정 금지.
+- 이번은 사용자 방향 정정 및 문서 인계만. 신규 원화/Unity 실행·적용/제품/main 변경0. 전투 HUD·상점·대화창 제외 유지.
+
+---
+
+# 2026-12-02 / Issue #135 — UI 구성 요소 v2 표적 보완 납품
+
+- 대표 직접 발주: #135 및 Codex 27f1fab4 검수 근거, 슬롯 장식/정보·Step1 임시 캐릭터·완료/비활성 단계 구분·선택/완료/비활성 문자 및 체크. 기존 PASS/공식 길 문장5/스크롤 유지, 전체 재제작 및 Unity 적용 금지. Codex [#135 댓글 7346609199](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7346609199) 직접 확인. 27f1fab4는 LOCAL_COMMITTED/REMOTE_NOT_PUSHED로 GitHub 직접 조회 422; 로컬 보고 원문 미열람. 기존 ZIP SHA256 6d2c8a45fe2fecb5fcb12b7cf51ea0442b11ccc8d1f1b8cc75ad76580840cfea 일치 확인.
+- Art 기존70 중 SlotRow 7상태 + Step_Complete/Inactive 2종만 수정(9), 슬롯 전용 장식 패널/헤더 장식2 추가, 총72 RGBA. 나머지61 PNG byte SHA256 일치, 기존 승인 Reference6 byte 동일. 기존 Step_Active/Check/배경/로고/카드/버튼/스크롤바 보호. 공식 PathSymbol5 미변경/신규 제작0; 기존 Step2~4 합성판의 단계띠 밖 pixel diff0 (native 1672×941, diff bbox (234,214,1438,276)), 실제 제품 PathSymbol 직접 참조 계약 유지.
+- 슬롯 승인 참고에 맞춘 독립 9slice 프레임과 row LBRT24/전용 패널32, 좌측 캐릭터·레벨/이름·위치/직업/길 문장·선택 체크/문자. 사용 불가 및 빈 슬롯 예시와 스크롤 상/하 정적 비교. 저장일·플레이시간은 기존 제품 데이터 미확정으로 추가하지 않음. 실제 BootstrapLoader는 고정1~5행; ScrollRect 구현/포커스 자동 스크롤 후속 검증, 기존 저장1~5 및 기능 보호. 예시 이름/레벨은 실제 Save 아님. 전체 확대/재제작 없음.
+- Step1 실제 main e750e4548bc402c5336caccfe94f0905caff2254의 CharacterCreation.unity 및 두 Base Walk128 PNG/meta 직접 확인. 남성 Git blob 085de3a4a13d2215fe52bd3385d87f6e19988c9c GUID 67d92138ffadaac4ebc6cc295a7719f6 fileID 5249180244662576433, 여성 blob 899baab5c5c6a63c298365ff8309a805e9e4a914 GUID 08b87531155d89246b5290f0c8dc08c5 fileID -4202641690109842950. 원본 512 RGBA 디코드 후 좌상단 128셀 64px 최근접 샘플링/최대63색/alpha80 threshold의 검수용 이미지2(Reference). 실제 제품 기존 Sprite 참조, Review/Reference import 금지. 슬롯 예시는 기존 Step4 HTML의 시각 남성 사수 검수용 축소 이미지와 길 문장 반복 사용, 실제 50종 외형 구현 검증 아님.
+- 완료 solid double rim+기존 Check+완료, 진행 중 기존 Step_Active+번호/진행 중, 비활성 interrupted inner rail+번호/대기. 회색조 실제 부품 조합 정적 시각 검토 PASS, 색상 비의존. 선택 체크+선택됨 및 사용 불가 별도 문자. 포커스 별도 상태 유지. 실제 입력/스크롤/Unity/Save 미검증.
+- 실물 ZIP LIMITLESS_UI_Components_v2_Targeted_20261202_REVIEW.zip, 31450896 bytes, SHA256 4b03995a6a4372cf3ad892cf545777c8f53ebb78346f5254fd4294a1ad695a45; CRC100/100, Manifest98/98, SHA256SUMS99/99, Art72/72 RGBA decode PASS. Docs/TargetedDelta.json 변경전후 및 보호61 해시, QA_Targeted.json, AssetContract/Layout/CODEX_Integration 갱신, Review/Targeted_Before_After.png, StepStates_Color/Grayscale, Slots_Approved_vs_V2, Slots_ScrollBottom, All6 포함. 기존 ZIP 별도 보존. 대화 다운로드 Limitless_remodeling 별도 경로, 사용자 F: 자동복사/GitHub 바이너리 업로드 아님.
+- 상태 TARGETED_COMPONENT_CANDIDATE / OFFLINE_QA / USER_REVIEW_PENDING / NOT_UNITY_APPLIED. 가려진 풍경/위치 고정 로고 기존 제약 유지. 기존 Unity6000.6.5f1/Save/UserData/공식 원화/#85 HOLD/main 보호. Unity/Codex 실행/제품 적용0. 다음: 대표·기획 표적 검수 및 Codex 변경9/추가2/보호61 대조, 기존 PASS 반복 금지. 실제 게임 적용 별도 승인. #136 별도 승인 대기.
+
+---
+
+# 2026-12-02 / Issue #135 — 4단계 미술 승인·UI 제품용 분리 부품 검수 납품
+
+- 대표 직접 승인·발주: "좋아 이걸 게임에 적용할 수 있게 각 부품으로". 4단계 USER_VISUAL_APPROVED. 타이틀~캐릭터 선택~생성 1~4단계 승인 방향 보호. 이번은 분리 부품 제작 및 적용 계약 후보이며 Unity/Codex 실제 적용 승인으로 확대하지 않음.
+- Library 실제 원본 3종 회수: 타이틀 SHA256 2666631081591ad3fa12eab07d5e86820a6e5c686fc02e8a9190e7a90d4522f9(기존 승인 해시 일치), 슬롯 f0b3d37c44c0b16bf70023623cb43151e73d8d33e34ccac81f056a64e8a4d30c, 기본 정보 cf80888ac8c41dea9511ae215c5b1f59d1041181d3dc254f218491dd74351c4b. 2~4단계 HTML/PNG 검수 자료 활용. 원본3 1672×941 RGB 보존.
+- Art 70개 RGBA PNG(고정 배경3+로고 위치고정 패치3, 공용 UI64). 기존 합성 원화의 숨은 풍경은 미복원, 컷아웃 투명부는 실제 지정 좌표에서 Opaque_Cover/패널로 반드시 덮음. LogoRegion은 하늘 포함 직사각 패치이며 투명 로고 독립 활용 불가. 프레임·버튼·행·카드·선택/포커스/스크롤·입력·진행 단계 등 CSS 기반 독립 재구성 후보, 원안 장식/배치 차이 있어 미술 검수 필요. 글자·캐릭터·문장·스킬 아이콘을 UI 부품에 합성하지 않음. 기존 공식 Sprite 직접 연결, 50 외형 READY 계약 및 PathDefinition/JobDefinition 유지.
+- ZIP LIMITLESS_UI_Components_20261202_REVIEW.zip 27365655 bytes SHA256 6d2c8a45fe2fecb5fcb12b7cf51ea0442b11ccc8d1f1b8cc75ad76580840cfea. CRC89/89, Manifest87/87, SUMS88/88 검증 PASS. PNG70 decode/RGBA/크기 PASS, 고정 배경의 남긴 픽셀 원본 일치, 실제 PNG 조합 6화면 및 부품판 포함. Review는 오프라인 정적 합성판(슬롯 예시 데이터, Step1 실제 기본 Sprite 미연결, Step4 축소 검수 샘플1종). Unity 화면·실제 조작·50 원화·Save 검증 아님.
+- Docs/AssetContract.json(Import 후보 및 9-slice LBRT), Docs/Layout.json(고정 배경 컷아웃/정규화 좌표·레이어 순서·6화면 배치 후보), Docs/CODEX_Integration.md(기존 기능 유지·접근성·저장·표적 QA). Art만 제품 후보, Reference/Review import 금지. 신규 70개 도입 여부는 실제 검수 후 결정. 현행 5슬롯 저장 구조 확대 별도 기획 승인, 스크롤형 UI 조건 및 게임패드 실제 조작 보존.
+- 상태 COMPONENT_CANDIDATE / OFFLINE_ASSEMBLY_QA / USER_REVIEW_PENDING / NOT_UNITY_APPLIED. 실물은 대화 다운로드, GitHub 바이너리/F: 자동복사 아님. Unity6000.6.5f1/원본 Save/GUID/기승인 원화/#85/main 보호. Codex·Unity 실행/제품 변경/main 변경0. 다음: 분리 부품 미술 검수 후 Codex 읽기 전용 현행 계약 대조 및 격리 적용 승인, 전체 입력·저장 회귀 검증. #136 별도 승인 대기.
+
+---
+
+# 2026-12-02 / Issue #135 — 3단계 미술 승인 및 4단계 최종 확인 시안
+
+- 대표 직접 승인: "좋아. 다음." 3단계 USER_VISUAL_APPROVED / NOT_UNITY_APPLIED. 4단계 오프라인 시안 납품, USER_VISUAL_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- main e750e4548bc402c5336caccfe94f0905caff2254의 최종_확인.md, Player_Appearance_선택_Save.md, FinalConfirmationController.cs 확인. 자동 Gender/Path/Job 매핑 READY50/BLOCKED0 최신 계약 우선. 이전 단계의 배경·공식 길 문장 축소본·5직업 정보 재사용. 좌측 캐릭터 이름/성별/미리보기, 중앙 선택한 길/실제 PassiveDescription 전문/직업 역할/패시브/시작 스킬3, 우측 6능력치 기본10+직업 보너스2개(+2씩), 추천 비강제. 게임 시작 황금색 강조·초기 포커스, 이전/다음 실제 기능 불변.
+- 공식 예시 원화 Unity/Client/Assets/_Project/Art/Characters/Player/Validated50/Vision/Visual_Marksman_Male.png, Git blob 998ae8e61c834ba06cfb7844daf6dc9af68b078a, 512×512 RGBA 직접 base64 열람/PNG 디코드. 첫 정면 128셀을 64px 최근접 샘플링/31색 양자화·알파 이진화한 미리보기용 데이터로 사용(원본 그대로가 아님). 나머지 49조합 원화 실제 연결 미완료로 명시적 빈 프리뷰 표시; 공식 TraitIcon 및 스킬 PNG 미연결(텍스트만). 원본 재작화0, 제품에서는 기존 정본 Sprite 자동 매핑 및 TraitIcon/SkillIcon 직접 참조 필요.
+- 실물 HTML LIMITLESS_CharacterCreation_Step4_Offline.html 2958194 bytes SHA256 21670f0473b971ced53b3f6c2ba44a2c0f65ac7b95dedaa296dc181e92896ef6; PNG LIMITLESS_CharacterCreation_Step4_Review.png 1648×928 1257656 bytes SHA256 805350d198cde57e289f4c707e1d3ef06440fa8265f1cae9d102bf5e5ea0f5bc. 대화 납품, GitHub 바이너리 업로드/F: 자동복사 아님.
+- Chromium 직접 URL 정책 차단으로 HTML 내용 주입 및 테스트 쿼리 대입 검수. 50/50 정보 표시/문장 이미지 로딩/6능력치/보너스2/스킬3/패널 넘침 없음, 예시 1종 원화 표시, 초기 게임 시작 포커스/Enter·Space/방향키/Escape 팝업 및 포커스 복귀 PASS, JS오류0. 물리 게임패드, 50종 실제 원화, Unity 런타임/이전·시작 실제 화면 전환/Save 미검증. URL 검수 파라미터는 이전 단계 선택값 전달 구현 아님. 게임 시작 버튼 시안은 안내 팝업만. 기존 승인 아트/Save/GUID/Unity6000.6.5f1/main 보호, Unity/Codex 호출0.
+- 다음: 4단계 미술 승인 후 타이틀부터 생성 4단계까지 통합 시각 검토·제품용 분리 자산 준비 및 Codex 적용 계약 제안. 사용자 별도 승인 전 실제 제품 적용 금지. #136 별도 승인 대기.
+
+---
+
+# 2026-12-02 / Issue #135 — 2단계 미술 승인 및 3단계 직업 선택 시안
+
+- 대표 직접 승인: "전임자가 2단계 했고 좋아 3단계 해봐." 2단계 USER_VISUAL_APPROVED, 제품 적용/실제 게임패드 검증은 미완료. 3단계 제작 승인 및 오프라인 시안 납품, USER_VISUAL_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 이전 2단계 HTML 실물 Library 회수(2949390 bytes), 배경·공식 길 문장 5종의 시안용 축소본 재사용. main e750e4548bc402c5336caccfe94f0905caff2254의 JobDefinitions 5종, PathDefinitions 5종, JobSelectionController, CharacterCreationStatsCalculator, BattleUiIconCatalog, 직업_선택.md 직접 읽기. 직업별 icon fileID 0으로 전용 직업 문장 없음. 신규 직업 문장을 임의 생성하지 않고 텍스트 카드로 구성, 공식 시작 스킬 PNG 실제 바이트는 미확보하여 텍스트로 표시. 향후 실제 카탈로그 Sprite 참조 권고. 5종 직업, 길별 추천2종, 15 시작 스킬명, 직업 고유 패시브 요약, 6능력치 기본10/직업 보너스 각 +2(총+4) 표시. 수호자 패시브는 현행 데이터의 1차 설계 문구 유지; 스킬 세부 수치 확정/변경하지 않음.
+- 시안에서 길 변경은 25조합 검수용 셀렉트이며 실제 제품은 이전 단계 선택값 유지. 실제 캐릭터 이름/외형/스프라이트 미연결. 이전/다음은 안내 팝업만; 실제 장면 전환·저장·물리 게임패드·Unity 검증 없음. 키보드/게임패드 API 입력 경로 제안 포함. 승인 후 실제 캐릭터 프리뷰와 원본 스킬 Sprite 연결, 4단계 최종 확인 후속.
+- 실물 HTML LIMITLESS_CharacterCreation_Step3_Offline.html 2951376 bytes SHA256 f294a318a6549c59c5d23d226c3c2e9fab2b9197a45299b1b20d3175e7cb0a4d; PNG LIMITLESS_CharacterCreation_Step3_Review.png 1648×928 1307997 bytes SHA256 b90d9d5728c5749bfbd2b4c19caaf753367d8b1e18864368e796ed791518196c. 대화 납품, GitHub 바이너리 업로드/F: 자동복사 아님.
+- Chromium 내용 주입 검수: 25/25 길×직업 선택, 각 추천2/선택1/시작스킬3/보너스2/길 이미지 로딩 PASS, 방향키·다음/Enter·Escape 팝업 PASS, JS 오류0, 패널 overflow0. 최종 문구 및 보너스 괄호 표기 소폭 보완 후 PNG 재캡처. 물리 게임패드 및 실제 제품 검증 별도. 기존 원화/Save/GUID/Unity6000.6.5f1/main 보호, Unity/Codex 호출0, #136 별도 승인 대기.
+
+---
+
+# 2026-12-02 / Issue #135 — 캐릭터 생성 2단계 공식 길 문장 오프라인 검수 시안
+
+- 상태: ART_PREVIEW / BROWSER_QA_PASS / USER_VISUAL_APPROVAL_PENDING / NOT_UNITY_APPLIED. 승인된 1단계 배경·타이틀 및 전임 브라우저 시안 레이아웃 재사용. 5종 선택 카드, 하단 상세·고유 능력 텍스트·비강제 추천 직업, 이전/다음 버튼. 기존 능력 설명은 전임 HTML 재사용, 최신 제품 수치 재검증 별도.
+- main e750e4548bc402c5336caccfe94f0905caff2254의 Unity/Client/Assets/_Project/Art/Characters/PathVisuals/ 실제 PNG 5종 직접 읽기·디코드: Symbols/PathSymbol_Vision.png c273d3dae605bca85edde7eaba8747ed530fdbed; Symbols/PathSymbol_Hearing.png d8c21bd15e34c24874e32942b15e984a1d740809; Intellectual/Path_Intellectual_Companion_Emblem.png 41177d9a44df784718029dfa1b31bf51b046fa48; Symbols/PathSymbol_Mobility.png 5abf7be0dc4f5d9a58738e975da55dc2a7484d23; EmotionalScar/Path_EmotionalScar_Heart.png 60cf9024c5cb769962fe72ec0ecabb9a7b3f38ef. 원화 재작화0. 시안 전용 80px 축소·64색 이내 양자화, 지적 비율 보정, 마음 외부 연결 검정 배경 마스킹. 제품 적용 시 기존 정본 Sprite 직접 참조 필수.
+- 실물: LIMITLESS_CharacterCreation_Step2_Offline.html 2949390 bytes SHA256 dc38b2a65a960b8b2304cd198cdd0ae571a2fbe9a9473f0507d2a2f3b1ae1ab7; LIMITLESS_CharacterCreation_Step2_Review.png 1648×928, 1424634 bytes SHA256 1a76d858d1e6a6613198c6978f385466e85b3f3551c042fd02172a9b7c13d74b. HTML 자체 이미지 포함. 대화 납품, GitHub 바이너리 업로드/F: 자동복사 아님.
+- Chromium HTML 내용 렌더 이미지5/5, 클릭 선택5/5, 좌우 선택/아래 다음 버튼 이동/Enter/ESC 안내 PASS, JS 오류0. 컨테이너 file:// 직접 열기 정책 차단으로 HTML 내용 주입 렌더로 검증. 물리 게임패드·Unity·실제 화면 전환/Save 미검증. 이전·다음은 시안 안내까지만.
+- 사용자 미술 승인 후 3단계 직업 선택. Codex 호출0/Unity 실행0/제품 적용0/main 변경0. 기존 원화/Save/입력·접근성 보호. #136 별도 승인 대기 유지.
+
+---
+
+# 2026-12-02 / Issue #135 — 캐릭터 생성 1단계 기본 정보 미술 승인
+
+- 대표 "좋아." 승인. 승인된 타이틀의 밝은 픽셀풍 배경과 남색·황금 프레임, 4단계 진행 표시, 남성/여성 카드, 이름 입력(한글/영문/숫자 1~12자), 다음 버튼의 미술 방향 승인. 시안은 GitHub 실제 Male/Female Base Walk 128 시트를 확인한 뒤 외형 참조로 그린 합성 시안이며 적용 시 기존 승인 Down Idle 원본 사용. 기존 성별+길+직업 자동 매핑 및 Save 보호. 실제 키보드/마우스/게임패드 입력·한글 IME·게임패드 이름 입력은 구현/검증 별도. 시안에는 이전 버튼이 없으므로 슬롯 복귀 경로는 후속 설계 검토. USER_VISUAL_APPROVED / PRODUCT_ASSET_PREPARATION_PENDING / NOT_UNITY_APPLIED. 다음 길 선택 5종, 기존 공식 PathSymbol/TraitIcon 및 비강제 추천 보존. Codex/Unity/main 변경0.
+
+---
+
+# 2026-12-01 / Issue #135 — 스크롤형 캐릭터 선택 게임패드 지원 조건부 승인
+
+- 대표 직접 승인 조건: "게임기로도 되면 승인,". 스크롤형 캐릭터 선택 디자인 방향은 게임패드로 전 과정 조작 가능하다는 조건으로 승인(USER_DIRECTION_CONDITIONALLY_APPROVED / GAMEPAD_QA_PENDING). 실제 구현/제품 적용 및 검증 완료 승인은 아님. 기존 마우스·키보드 지원도 보존.
+- 후속 구현/검증 조건: 방향 패드 및 왼쪽 스틱으로 행/버튼/스크롤 이동, 선택 항목 자동 스크롤과 명확한 포커스, 확인/취소 버튼으로 이어하기·새 캐릭터·삭제 확인·타이틀 복귀·시작 이야기 다시 보기 조작. 삭제는 취소 기본 포커스와 명시적 재확인, 입력 중복 방지. Xbox/PlayStation/Switch 계열 버튼 표기는 실제 플랫폼/장치 지원 및 매핑에 따라 결정; 콘솔 출시/빌드 지원을 확정한 것은 아님. 마우스·키보드·패드 전환 및 빈 목록/긴 목록/손상 저장 검증 필요.
+- 총 저장 가능 수 미확정, 기존 5슬롯 데이터 보존/호환 별도 기획·구현 검증. Codex 및 Unity 실행0, 실제 게임패드 QA 미실행, main/제품 변경0. #135 타이틀 승인 및 #136 NPC 별도 유지.
+
+---
+
+# 2026-12-01 / Issue #135 — 저장 슬롯 스크롤형 목록 전환
+
+- 대표 직접 정정: "저장 슬롯은 정확히 5개로 유지. 이건 아니고, 스크롤로 하게.." 기존 5개 고정 슬롯 UI 제약을 폐기하고 스크롤형 캐릭터 선택 목록으로 시안 수정. 전체 최대 저장 개수는 미확정(무제한으로 단정하지 않음). 한 화면에 보이는 행 수와 총 저장 가능 수를 분리. 휠, 클릭 가능한 스크롤바/상하 이동, 키보드 방향키 및 선택 포커스 자동 스크롤 권고.
+- 현행 BootstrapLoader/GameSaveService의 5슬롯 구현을 변경하는 것은 후속 기획·Codex 구현 및 저장 호환 검증 대상. 지금은 시각 설계만. 유효 캐릭터 이어하기/삭제, 새 캐릭터, 손상 저장 비활성/안내, 시작 이야기 다시 보기, 타이틀 복귀 유지 또는 제안; 실제 사용자 생성 캐릭터 데이터만 표시, 미구현 플레이 시간·저장 날짜 제외. #135 승인 타이틀 및 #136 NPC 별도 유지. Unity/Codex/제품/main 변경 없음.
+
+---
+
+# 2026-12-01 / Issue #136 — 아르벨 은행 안내인·장비 상인 2종 납품
+
+- 대표 별도 발주. #135 5인 독립 타이틀 미술 승인/슬롯 후속은 그대로 유지. 최신 기획 개인가방·은행·장비 계약 및 main e750e4548bc402c5336caccfe94f0905caff2254의 Arbel 서비스 목록 확인. 기존 시작마을 은행/장비 512 원본을 Library에서 확보해 Git blob 일치 확인. 역할 재사용 가능하나 지역 복식/최근 아르벨 화풍 차이로 신규 지역 전용 후보 2종 제안. 기존 승인 원본 변경0.
+- 은행: 올리브 외투, 안경·장부·열쇠, 차분한 자세. 장비: 적갈색 머리/수염, 실용복/가죽 앞치마/망치·칼집. 512 RGBA 정지 각각1, alpha 외곽0, 가시 높이414px/하단470. SHA256 은행 d43d4a8ba576d3a01c9d0cd251712e538302f90c2731f80732abc66c497c5c0a / 장비 b1da346ebd7690317a229be308bddb3799807e3b7e9711b6112fde36b5b4a06f. 512/128/40 비교판 기존 실물5(아르벨 잡화/펫 관리/서쪽 주민+시작마을 은행/장비) 및 신규2. 파티/포털은 GitHub 실물 직접 열람하였으나 컨테이너 복사 미완, 판에는 미포함. 40px 소품 판독 및 월드 배치 미검증.
+- ZIP LIMITLESS_Arbel_Service_NPC2_20261201.zip 3153164 bytes SHA256 a6ed5f26afd2fca10dacb762f192e0750acd33c61c6b5cad772b8e2d2cd706fb / CRC19, Manifest17, SUMS18 PASS. 대화 다운로드 실물, GitHub 바이너리/F: 자동복사 아님. [납품 보고](https://github.com/HappyPaul812/Project-Limitless/commit/38f1786737b6fa524ab5b08ef30c1063d1a8d635).
+- FILE_TECH_PASS / USER_ART_REVIEW_PENDING / NOT_UNITY_APPLIED. 초상화/애니메이션/TTS/Codex/Unity/기능/기존 원화/main 변경0. 대표 미술 승인 후 별도 배치 및 기능 기획/검증. 기존 #135 외관 개선 작업과 분리. UNKNOWN146/상업권 별도 HOLD.
+
+---
+
+# 2026-12-01 / Issue #135 — 5인 독립 타이틀 미술 승인
+
+- 대표 "좋아좋아." 승인. 실제 첨부 5인 시트를 참조하여 폴·미엘·태온·세린·하렌을 새롭게 그린 픽셀풍 독립 타이틀. 실제 원본 픽셀 합성 아님, 기존 승인 원화 변경0. 이전 A안은 슬롯 참고용으로만 유지.
+- 승인 PNG 리미트리스_꽃피는_계곡의_동료들.png (1672×941 RGB, 3135690 bytes) SHA256 2666631081591ad3fa12eab07d5e86820a6e5c686fc02e8a9190e7a90d4522f9, PNG verify PASS. 대화 실물이며 GitHub 바이너리 업로드/F: 자동복사 아님. [승인 보고](https://github.com/HappyPaul812/Project-Limitless/commit/9df15e44fa69b0ae4df0de9b8945ddb4cda81619).
+- USER_VISUAL_APPROVED / PRODUCT_ASSET_PREPARATION_PENDING / NOT_UNITY_APPLIED. 후속 적용용 배경·로고·안내 분리 검토 및 기존 5슬롯 화면 시안 제안. 현재 하단 안내가 이미지에 합성되어 있어 동적 UI 준비 미완. Unity/Codex 호출0, 제품/main 변경0. 별도 적용 승인 필요, 기존 Save/접근성/원화 보호, UNKNOWN146/상업권 HOLD 유지.
+
+---
+
+# 2026-12-01 / Issue #135 대표 피드백 — 독립 타이틀·저장 슬롯 분리 방향 수정
+
+- 대표 지적에 따라 제목+슬롯 동시 표시 A안을 첫 화면 후보에서 제외. A는 슬롯 화면의 색감·패널 참고용으로 보존. 독립 타이틀 → 입력(클릭/키/게임패드 확인, 자동 전환 여부 미확정) → 기존 5슬롯 구조 제안. 별도 로그인·중간 메뉴 추가 제안 없음. 타이틀 진입 입력의 슬롯 중복 실행 방지, 기존 저장/삭제 확인/인트로/접근성 보호. 강제 대기·시간 제한 없음 권고. 최종 디자인 및 전환 방식 승인 대기.
+- [수정 보고](https://github.com/HappyPaul812/Project-Limitless/commit/65b80733c2aaa03d461c805eb2ffe0232621ff55). REVISION_REQUIRED / USER_DIRECTION_REVIEW_PENDING / NOT_UNITY_APPLIED. 새 시안/원화 제작0, Unity/Codex 호출0, 제품/main 변경0, UNKNOWN146 및 상업권 별도 HOLD.
+
+---
+
+# 2026-12-01 / Issue #135 게임 외관 리뉴얼 2단계 — 타이틀 파일럿 A
+
+- 최신 기획 [149b8438](https://github.com/HappyPaul812/Project-Limitless/commit/149b84389e19713028d41369a41d49c94628e954) 및 역할 [37df9b67](https://github.com/HappyPaul812/Project-Limitless/commit/37df9b674583b8286802e91ee1eb7d5461e75c7b) 수용. 확인된 런타임 외부 미술0/필수 교체 발주0, UNKNOWN146·상업권 별도 HOLD. 전 챕터 공용 기존 외관 품질 개선 담당, Chapter4 신규 콘텐츠는 신규 아트 담당.
+- 기준 main e750e4548bc402c5336caccfe94f0905caff2254의 BootstrapLoader.cs/OpeningIntroController.cs 및 접근성·인트로 계약 직접 확인. 사용자 기존 공모전 PPTX 실제 과거 저장슬롯 캡처 직접 추출, 최신 GameView 미확보. 최신 코드 재구성 별도 표기. 과거 구표기/최신 LIMITLESS 및 인트로 다시보기 차이 구분.
+- 시안 A '따뜻한 여정': 1280×720, 왼쪽 타이틀과 임시 벡터 풍경/오른쪽 아이보리 5슬롯. 제목 serif/한글 sans, 숲빛 #315E50/아이보리 #F6F1E5/황동 #AB7430/위험 #833C36, 선택 테두리+방향 표식. 별도 신규 타이틀 씬 추가/기능 변경 아님. 문구·배경·치수·폰트는 미승인 후보. 기존 캐릭터·아이콘·환경·몬스터·VFX 보호.
+- 납품 Title_Comparison.png SHA256 00bdf119a7a22cc9491f9c7638d071a239c51aaa38ab94ef9560a430aef009a6, Title_Pilot_A.png SHA256 b6e1a1091b0c1ba0893650b3e46917e1a9ec7c7013a8d690e9c3da63c9696404, 코드 근사 및 SVG 포함. 대화 다운로드 실물, GitHub 바이너리/F: 자동 복사 아님. [상세 시각 감사·제안 커밋](https://github.com/HappyPaul812/Project-Limitless/commit/77a8ace78732e9330e9e6d84d65672904ff7a91f).
+- 상태 SOURCE_CODE_AUDIT_PASS / HISTORICAL_CAPTURE_CONFIRMED / LATEST_GAMEVIEW_NOT_VERIFIED / USER_DIRECTION_REVIEW_PENDING / NOT_UNITY_APPLIED. 다음: 대표 방향 승인/보완 → 타이틀 상세 원화/서체 및 상태별 UX 승인 → 별도 한도 여유 시 Unity QA. Codex 주간7% 보존, 호출0/Unity 실행0/제품 변경0/전체 화면 양산0/main 병합·제품 Push0. 기존 Save/UserData·슬롯·삭제 확인·입력/접근성·인트로 기능 보호.
+
+---
+
+## 2026-11-30 / Issue #124 탈롄트 화폐 아이콘 검수 납품 (최신)
+
+- 최신 외부 감사 [7274415291](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7274415291), 후속 [7276420934](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276420934), 최신 PLANNING_LATEST 및 피해 틱 승인 [7276867293](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276867293) 확인. 현재 사용자 발주에 따라 화폐 1종만 제작. 소형 HP/MP 물약 및 기존 승인 아이템은 변경하지 않음. 최신 로컬 외부 화폐 실사용 확정은 Codex 감사 근거이며 정확한 현행 리소스 매핑/슬롯 배율/외부 원화 바이트는 직접 미확보.
+- Art/TalentCurrency_Original_128_RGBA.png SHA256 8420e4cab7dcc5b29591278b9b1412b2e1e9f01ab212e8b5ea5288ff2344e1e8. 둥근 금화/굵은 대문자 T 음각/간결한 금속 테두리. 생성 원천 보존, 낮은 알파 제거 및 비율 유지 120px 이내 중앙 정렬. 128x128 RGBA, 네 변 투명, PNG verify PASS. 기존 외부 원화 직접 복제/트레이스 없음.
+- 실제 40/30/24/20/14/12px Lanczos 컬러/흑백 축소 PNG 12개, 밝고 어두운 UI 오프라인 1:1 비교판 및 12/14/20px 최근접 6배 확대판. 기존 잡템 참조 4개 비교용 바이트 복사, 원본과 복사본 해시 일치. 최신 런타임 승인 바이트 별도 검증 및 물약 실물 대조는 미완료. 자체 관찰상 12px 흑백에서도 T 형태가 남음. 독립 의미 판독, 실제 Unity 슬롯 및 전체 사용처 확인 미완료. 비교판은 Unity GameView 아님.
+- ZIP LIMITLESS_Issue124_TalentCurrency_Original_20261130.zip, 1753536 bytes, SHA256 73cbb4df9e253a47788621f863087d05e2ca00ab48c57afc45d2f5ad20a62ed8. CRC26/26, Manifest24/24 SHA+size, SHA256SUMS25/25 PASS. 대화 다운로드 실물, GitHub PNG 바이너리 업로드/F: 자동복사 아님. Art/1개만 신규 후보. Reference/Source/Review 비교 전용.
+- 기존 승인 아이템/물약/투사체/VFX/상태 원화 보호. 기능·가격·획득량·상점 로직·Unity·코드·Save/UserData·#85/#131/#132·main 변경0. Codex/Unity 실행·적용·main 병합/Push0. FILE_QA_PASS / CURRENT_RESOURCE_MAPPING_PENDING / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED. 대표 승인 및 실제 사용처 표적 검수 후 별도 연결.
+- 보고 51d1531775353eaad588c9ab8a41e8c6f05d21ed
+
+## 2026-11-30 / Issue #124 잔여 피해 틱 VFX 2종 (최신)
+
+- 최신 Codex 외부 감사 [7274415291](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7274415291), 후속 [7276420934](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276420934), 기획 발주 [7276179395](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7276179395) 확인. 이번 독/비마도사 화상 틱 2종만. 추가 화폐/물약 등 별도 발주 대상 임의 제작0.
+- backup/2026-11-27-final-sync 실제 BattlePoisonVisuals.cs blob 641619ff7cbb0f1aba3fca15a4e078164c009648, BattleActionPresenter.cs 071aac5d7a08dc3f5b825dc2c7a6eddc5f7c61a5, BattleSceneController.cs 2d86f64de47ab580ba1e92dc2aed9456d9c2f1e3 및 BattleFireballVisuals.cs 확인. 최신 로컬 제품 b7d571ae3e24937b9439b44f2aae7c3b9bfd600e fetch 404, 최신 마도사/비마도사 분기 및 현행 호출 직접 미검증.
+- PoisonTick_96px_6f_5x3_RGBA.png SHA256 a14b402c8979d1f74af63965713fa3444c49cda5916393ea0ea4b2eb25115fc0: 기존 PVFX AcidSplash 96셀/5열/14장 SliceGrid 후 Skip(3).Take(6), 시트480x288 슬롯3~8만 신규6장, 나머지 투명. 50ms/52UI/offset(0,8)/재생 index3(원본 슬롯6) 피해1회 계약. 독 상태 승인 원화 SHA 985fadadaa1d2991edb8a192297105a246a82c97389f6d463c3e8ecd35076aa4 비교용 바이트 보존. VenomWard/상태 아이콘 변경0.
+- NonMageBurnTick_32px_7f_4x2_RGBA.png SHA256 fe4c4a8f18612e4ea6b16f8df625bb6e1f053cd5955e388983309f8f3c157b15: 128x64/7장/마지막 셀 RGBA0, 60ms/46UI/offset(0,12)/index3 피해1회. 기존 마도사 화상 틱은 규격상 재사용 가능하나 사용자 발주 제자리 화염과 차별화하여 독립 후보 제작. 승인 마도사 Fireball 시트 SHA 1d733a23ad59beab6bb6bcea738d556a649fc57353d88a36abf45b18f318683a 일치 확인 및 비교용 원본 복사, 기존 외부 Fireball7도 이전 납품 ZIP에서 바이트 복사. 공유 Fireball/마도사/불씨망령 원본 덮어쓰기 금지.
+- 생성 원천2 보존. 격자별 추출, 채도/알파 기반 중성 배경 제거, 고정 셀 배율 축소, 경계 투명화 및 후반 감쇠. 독 확산/소멸 및 비마도사 제자리 불꽃. 개별 RGBA13장, 시트2, APNG2 프레임 픽셀·재생 간격 및 GIF4 프레임/재생 간격 검증 PASS. Review 실제 52/46px Point 근사 밝고 어두운 단색 배경 1x/3x, 독 HUD와 틱 비교, 기존 Fireball 및 마도사 동배율 비교. 독 AcidSplash 원본 실물 비교 미완료. 후반 약한 잔상, 밝은 배경 대비, 생성 배경 잔여, 실제 캐릭터/HUD 가림 및 타격 미검증. Unity GameView 아님.
+- ZIP LIMITLESS_Issue124_DamageTickVFX2_Original_20261130.zip 4312013 bytes SHA256 d438412d328190fac27c89b4c818f40f2cdc30efb3f939663fc1279e5dc3ac01. CRC46/46, Manifest44/44 SHA+size, SHA256SUMS45/45 PASS. Art/Frames만 신규 후보. Reference/Source/Review 비교 전용. 대화 다운로드 실물, F: 자동복사 또는 GitHub 바이너리 업로드 아님.
+- 기존 승인 투사체/VFX/상태/길/냉기/몬스터/보스 및 기능·피해·상태·타이밍·코드·GUID/meta·Save/UserData·#85/#131/#132·main 변경0. Unity/Codex 실행·적용 및 main 병합/Push0. FILE_QA_PASS / CURRENT_RUNTIME_NOT_VERIFIED / ACID_SOURCE_COMPARISON_PENDING / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 1443fc46adf59cdd80c3e57402e55ad1c0d02a9d
+
+## 2026-11-30 / Issue #124 공통 상태 표시 6종 (최신)
+
+- 기획 2f70c345b641d56057a9ca92c4242c7d6d067464 및 #124 7272592982, 최신 Codex 7273300975 확인. 도발v3/독v2/감전 기술 PASS 및 사용자 승인 대기 상태 유지. 공통6종 독립 제작.
+- Art/Status_{Silence,Incapacitated,Acting,CooldownStart,CooldownProgress,CooldownFinal}_Original_128_RGBA.png 각128×128 RGBA, 네 변 투명, PNG verify PASS. 생성 원천6 보존 및 알파 정리/비율 유지 120px 이내 중앙 정렬. 침묵 말풍선+금지선, 전투불능 파손 투구+X, 행동 중 연속 화살표, 재사용 대기 모래시계 상/중/하 모래 위치. 모래시계 장식도 다르므로 동일 프레임 아트 계약 및 12px 흑백 단계 판독 추가 검수 필요. 전투불능과 도발 투구 혼동 여부도 검수 필요.
+- SHA256: Silence 37aa1791ee06c0d05c9c0bab5ef69711d96be539cf97f1b5918177d943810ed3; Incapacitated 9ccfb7fa743d5c53362512ea8e3d77952c0e80ddce3c63c5927961357da81d18; Acting d947942a0ba49f2521bd25cc086fcc4960369b5c1243d21f85666f2d891a6e40; CooldownStart d9dfdab5972145ce29496fd1161e1611bea597e113ac76e5d1a5966298284a15; CooldownProgress b7703bfb28731a44b7e0fae560a008e6845419d70972f08b9ea027b0951e4799; CooldownFinal c37b9369567c07b5d5bdf9b00ec7ef250659ada7ec39c1da021193c4632b0d60.
+- 이전 v3 ZIP SHA e21cdf50a07ea572bbd442e461f90d65445923c623ca91f5e75593e7229e0129 일치. 도발/독/감전, 길5/냉기3 및 공유 승인 원화 등 17장 비교용 바이트 복사 및 원본 일치 검증. 신규 적용 후보 Art/6종만. 12/14/20/24/30/40px Lanczos 컬러/흑백 72개 축소 PNG, 12/14px 6배 확대, 무라벨 및 별도 정답, 승인 배경 오프라인 합성(어두운 명도 시험 포함). 생성 QA 포스터 미수록. 실제 Unity 화면/독립 판독 미검증.
+- 침묵 기존 상태명 병기, KO 기존 문자 옆 별도 표시 후보이며 일반 상태 슬롯 강제 추가 금지, 기존 배지 숨김/입력 차단 유지. 행동/재사용 3단계 기존 분기·타이밍·숫자 유지. 기능/수치/코드/Unity/Save/main/#85/#131/#132 변경0. 기존 원화 재제작0.
+- ZIP LIMITLESS_Issue124_CommonStatus6_Original_20261130.zip 5817757 bytes SHA256 8a68b96406000294ec40d1fb6293a49e50f887a7a0d8d9a7f567573ac44a830f, CRC113/113, Manifest111/111, SHA256SUMS112/112 PASS. 대화 다운로드 파일. GitHub 바이너리 업로드 및 F: 자동복사 아님. FILE_QA_PASS / SEMANTIC_QA_PENDING / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 fa091c285927f63351dbe9c3084ed89c208dd88d
+
+## 2026-11-30 / Issue #124 상태 아이콘 소형 가독성 보완 (최신)
+
+- 최신 Codex [7272777309](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272777309), 기획 [7272868641](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272868641) 및 공통 표시6종 발주 [7272592982](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7272592982) 확인. 불씨망령 방향/기능 PASS, 상태3 파일/12·14px 표시 PASS, 도발v2·독 12px 무색 형상 HOLD. 최신 로컬 실제 비교판 자체는 미열람. 대표 지시 범위 도발과 독만 보완.
+- Art/Status_Taunt_v3_128_RGBA.png SHA256 d8a35c072a60fd69c7a9682e1e5f16431ff41860aa51575953e21b1902ea13a2: 외곽 원과 작은 강조선 제거, 투구 및 세 굵은 집중 화살표 유지. Art/Status_Poison_v2_128_RGBA.png SHA256 985fadadaa1d2991edb8a192297105a246a82c97389f6d463c3e8ecd35076aa4: 외부 기포 제거, 단일 독액 방울과 단순 확대 해골. 생성 표적 재구성으로 기존 도상/색상/미감을 유지하되 픽셀 단위 국소 편집은 아님. 원천에서 두 도상을 분리(중간 투명 간격), 낮은 알파 정리, 비율 유지 120px 이내 중앙 배치. 이전 도발v2/독v1 원본 별도 Reference/Previous 바이트 보존 및 공인 SHA 일치.
+- Art/Status_Shock_Original_128_RGBA.png SHA256 ca710347c0ddddf89ae4a72fed62e01afa2ce750f273ce3445ee4c2f4bb43fa1 원본 바이트 KEEP, 재작화0. 이전 v2 ZIP SHA256 dc32bd40c45193efd956c84a42978a7e173f9239c246a944597be66e06d5558f 직접 일치 확인. Reference/Source 원본 보존.
+- 128×128 RGBA 3종 및 네 변 완전투명, PNG verify PASS. 실제 PNG에서 12/14/20/24/30/40px Lanczos 컬러/흑백 축소 60장, 12/14px 6배 최근접 확대판, 무라벨 흑백 1:1 및 별도 답안, 승인 배경 밝은/어두운 오프라인 비교. 기존 도발/독 대비 십자형/물방울 외곽의 시각 차이 개선 관찰, 12px 무색 내부 세부 및 독립 의미 판독은 여전히 미검증. 실제 Unity GameView 아님. 기존 라벨/숫자 및 슬롯 보호.
+- ZIP LIMITLESS_Issue124_StatusIcons_Pilot1_v3_SmallHUD_20261130.zip 6258388 bytes SHA256 e21cdf50a07ea572bbd442e461f90d65445923c623ca91f5e75593e7229e0129, CRC102/102, Manifest100/100 SHA+size, SHA256SUMS101/101 PASS. 대화 다운로드 실물. Art/3종 통합 검수(변경2, 감전 KEEP1), Reference/Source/Review 비교 전용. 기존 감사표는 이력 보존, 후속 변경된 과열/침묵 상태는 README와 QA에 명시.
+- 침묵/전투불능/행동 중/재사용 대기 3단계 총6종 기존 발주 유지, 이번에는 신규6종 제작0. 과열 Main18 원본 출처 PASS/미술 승인 HOLD, 원화 보호. 길 능력5 승인 재사용 및 후속12/14px 판독, 재작화0. 불씨망령/감전 기존 후보 보호. 기능·수치·타이밍·스킬/상태공유·승인 VFX/몬스터/보스/투사체·Save/UserData·#85/#131/#132·main 변경0. Codex/Unity 실행·적용·main 병합/Push0. FILE_QA_PASS / SMALL_HUD_SEMANTIC_QA_PENDING / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 e4357df06f2c1ac3993c500cf6a294eb0cc7514e
+
+## 2026-11-30 / Issue #124 상태 아이콘 파일럿 v2 (최신)
+
+- 대표 피드백: 도발 v1 갈고리/낚싯바늘 형태의 의미 판독 부족. 도발 v2는 투구 중심 세 방향 집중 화살표. 독/감전 변경 금지, 기존 도발 v1 Reference/V1 보존. v2는 구성 재작화, 기존 스킬 도발과 별개 상태 표시. 화살표는 의미적 집중 표시이며 실제 공격 방향 지시 아님.
+- Art/Status_Taunt_v2_128_RGBA.png SHA256 9b10a40c84fcc11939c49c8dcc3da0f0b9db6965a9800a32881556e427a7dfcb. 독 SHA256 62e7d644eb3e13da8978d59172caf332e4aa6a8fdc56246831c3a01529434f2f, 감전 ca710347c0ddddf89ae4a72fed62e01afa2ce750f273ce3445ee4c2f4bb43fa1 이전 ZIP과 동일. 128 RGBA 3종 검증. 신규 v2 원천 보존, 알파 정리 및 116px 이내 비율 유지 축소. 실제 40/30/24/20/14/12px 컬러·흑백, v1/v2/스킬 도발 비교, 승인 배경 오프라인 비교. 생성 QA 포스터 제외. 작은 크기 독립 의미 판독 및 실제 Unity 미검증.
+- ZIP LIMITLESS_Issue124_StatusIcons_Pilot1_v2_20261130.zip, 6682270 bytes, SHA256 dc32bd40c45193efd956c84a42978a7e173f9239c246a944597be66e06d5558f, CRC77/77, Manifest75/75, SHA256SUMS76/76 PASS. 이전 감사표·참조 원본 보존. Art 3종만 후보. 외부 실물 미확보 및 과열/침묵 HOLD 등 이전 감사 유지. Unity/Codex 실행·적용 및 기존 기능·수치·타이밍·공유 계약·승인 자산·Save/main/#85/#131/#132 변경0. 미술 승인 대기.
+- 보고 8a838cd4a9d7e9fb733c8bcf6a3af5c49b4339fa
+
+## 2026-11-30 / Issue #124 상태 HUD 실사용 감사 및 1차 파일럿 납품 (최신)
+
+- 대표 최신 발주: Chapter1~3 실사용 버프·디버프 오리지널화. 공통 규칙/리뉴얼 역할·인계/Issue #124 최신 [7269497861](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7269497861), 마도사 제품 적용 [7268868453](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268868453), 상태 선행 조사 [7215512593](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7215512593), 전체 UI 논의 보류 [7269453891](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7269453891), #88 냉기 기획 및 #89 승인/가독성 문서 확인. 전체 UI 신규 디자인 및 미승인 상태 양산0.
+- 실제 backup/2026-11-27-final-sync 코드: BattleUiIconCatalog.cs blob 29fc30c835148c92b3cc57066af3a15ddf372ce7, BattleSceneController.cs 2d86f64de47ab580ba1e92dc2aed9456d9c2f1e3, BattleCombatantStatusViewModel.cs, BattlePoisonVisuals.cs 641619ff7cbb0f1aba3fca15a4e078164c009648, Core/PathPresentationResolver.cs. 25행 표시 감사표(재사용 3단계 및 KO 문자 포함, 25개의 신규 상태 의미 아님). 최신 미Push 로컬 제품 직접 열람 및 전 상태 실제 발동 전수검증은 미완료. 코드의 활성 조건/적용 분기와 기존 Codex 실제 보고를 구분.
+- 우선 신규3: taunt -> status.taunt -> KenneyBattleIcons/pawn_right(별도 도발 스킬 공유 금지); poison -> status.poison -> BattlePoisonVisuals.LoadStatusIcon -> BattleStatusEffects/Poison/venom_ward_sheet 고정 index6(독 틱 AcidSplash 별도 KEEP); shock -> status.shock -> KenneyBattleIcons/power(썬더볼트 스킬 공유 금지). 기존 외부 참조 확인, 외부 PNG 실물 미확보. 기존 라벨/상태 규칙/횟수/해제/피해/중첩 보호.
+- KEEP: 철벽/맹세 각각 승인 스킬 동일 Sprite(7129650829), 화상/가이아 웰 각각 파이어 볼 v1/가이아 웰 v3(7209977130), 기세/회심의 일격 v2(7208383967), 방어 및 HasIceShell 갑각 닫힘 -> command.defend. 한기 cold.chill/동상 cold.frostbite/동결괴사 cold.necrosis -> BattleApprovedColdAssets.Icon, [#89 최종 승인](https://github.com/HappyPaul812/Project-Limitless/issues/89#issuecomment-6627893169) 및 [가독성 PARTIAL](https://github.com/HappyPaul812/Project-Limitless/issues/89#issuecomment-6787123247) 유지. 승인 냉기 아이콘3 실물 ZIP SHA f758b59b73847f18c13e0d48aafee2f58eac33802ec597a1c739078335b2baa3 및 개별3 SHA 재계산 일치, 재작화0. 5개 path.* 상태는 PathPresentationResolver.FindTraitIcon -> PathDefinitions.TraitStatusMarkerIds/TraitIcon, 승인 Trait5 원화 보호, 최신 실제 매핑 재확인 필요. 공식 PathSymbol5 보호.
+- HOLD/후속: 과열 overheat -> Main18/UI/Status_Overheat, 적용 및 표시 코드 확인, 출처/원화 승인 여부 미확인(HOLD_SOURCE). 침묵 silence는 B2 Silent Echo 등의 ApplyOrRefreshSilence 및 marker 확인, 전용 Sprite 매핑 없음/텍스트 표시 유지(TEXT_ONLY_HOLD), 별도 아이콘 추가는 후속 승인. 행동 중 status.acting -> Kenney arrowRight, cooldown 3단 -> hourglass_top/hourglass/hourglass_bottom, 버프/디버프와 구분하여 후속 제작. 전투불능은 배지 숨김+문자 유지. 치유/정화/사수 전용 지속 상태 임의 신규0. 실사용 여부 불명확한 다른 상태 HOLD.
+- 신규 Art/Status_Taunt_Original_128_RGBA.png SHA256 e48997675e74480ad63ee97908c4dcde03009df9c436a0b6fa51be16a6d424c9; Art/Status_Poison_Original_128_RGBA.png SHA256 62e7d644eb3e13da8978d59172caf332e4aa6a8fdc56246831c3a01529434f2f; Art/Status_Shock_Original_128_RGBA.png SHA256 ca710347c0ddddf89ae4a72fed62e01afa2ce750f273ce3445ee4c2f4bb43fa1. 독립 도상: 철제 투구+갈고리 강제 전환 / 독액 방울+해골 / 번개+깨진 고리. 생성 원천3개 도상 분리, 낮은 알파 정리, 비율 유지 116px 이내 배치, 128 RGBA/투명 네 변 PASS. 승인 자산 재작화0. Reference 18파일 기존 납품 ZIP 바이트 복사, 그 중 10개 별도 공인 SHA 일치(나머지는 납품 출처/해시 기록, 현재 실제 runtime byte 재검증 아님).
+- Docs/Status_Audit.csv 및 .md, Review/Style_Guide.png 1장, Color_Actual.png/Grayscale_Actual.png 실제 128/40/30/24/20/14/12px, 별도 3배 확대판, Blind_Grayscale_Actual.png+별도 정답표, 신규3 개별 실제 축소 컬러·흑백. 복구본 일반 HUD 슬롯 12 UI px 및 Cold 확장 분기 확인, 실제 해상도별 픽셀/최신 layout 미검증. #91 실게임 승인 Snowroad/Forest v2 원화2 ZIP 회수, 밝은 설원 및 Forest 명도 .37 어두운 스트레스 시험 합성; 실제 어두운 지하묘지/Unity GameView 캡처 아님. 12/14px 및 20/24px에서 독 내부 해골/도발 세부/감전과 썬더볼트 차이 독립 무라벨 의미 판독은 미검증, 기존 냉기 픽셀풍과 새 후보 미감 차이 및 기존 공유 아이콘 세부 판독은 대표 검수 대상. 색만으로 구분하지 않으며 기존 텍스트 보존.
+- ZIP LIMITLESS_Issue124_StatusIcons_Pilot1_20261130.zip, 5622637 bytes SHA256 fd8120fcccbbbd18450a46d63f13ae7060b2ce235a58dfbd3fe0f2585e31f0fe, CRC73/73, Manifest71/71 SHA+size, SHA256SUMS72/72 PASS. 대화 다운로드 실물, GitHub 바이너리 업로드/사용자 F: 자동복사 아님. Art/3개만 신규 교체 후보, Reference/Review/Source 비교 전용. 신규 미술 승인 필요. Unity 실행/적용·기능/수치/타이밍/상태코드/스킬·HUD 공유/기승인 VFX·투사체·몬스터·보스/GUID/meta/Save/UserData/#85/#131/#132/main 변경0, main 병합/Push0, Codex 실행0. STATUS_REFERENCE_AUDIT / PILOT3_FILE_QA_PASS / KEEP_APPROVED / OVERHEAT_SOURCE_HOLD / SILENCE_TEXT_ONLY_HOLD / LATEST_RUNTIME_NOT_VERIFIED / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED. 다음: 대표 도발/독/감전 미술 승인 후 별도 표시 QA, 과열 출처·현행 참조 확정, 침묵 표시 및 공용 행동/재사용 3단계 후속 논의.
+- 보고 커밋 aeed0d6e8d383ee7386dc7f54713fd82c80a7082
+
+## 2026-11-30 / Issue #124 불씨망령 전용 Fireball 검수 납품 (최신)
+
+- 최신 기획 [7269220870](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7269220870), 방향 감사/마도사 적용 [7268601481](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268601481), [7268868453](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268868453) 및 후속 UI 논의 보류 7269453891 확인. 신규 불씨망령 1종만.
+- backup/2026-11-27-final-sync BattleSceneController.cs 실제 ember_wraith Magic 분류 및 PlayBasicAttack 비아군 Fireball fallback 확인: BattleProjectiles/Fireball, 32px7장/60ms/52×52 UI/준비 .26초/비행 .35초/directional true/Orb/도착 피해 콜백. 명목 비행 index0~5, 전체 시퀀스 .42초. 최신 로컬 방향 코드 및 실제 발동 미검증. 기존 피해/상태/타격/방향 코드 보호. 정상 적 좌→아군 우, 원화 우향, 선단 우/잔상 좌.
+- 승인 불씨망령 Idle/Attack 통합 시트 SHA256 d25afb4cc932fd333f67854a28821bf239afa43c36ed937f479793e03285197a 및 #120 실제 적용/검수 [7004742285](https://github.com/HappyPaul812/Project-Limitless/issues/120#issuecomment-7004742285) 확인. 공식 PNG GitHub blob c43deefdd1cebe40b2141963da8c7028832373c7 응답 0 bytes 및 Library 검색 실패로 승인 몬스터 실물 직접 대조 미완료. 문서 설명과 사용자 발주 기준 검붉은 잿불/망령형 독립 디자인. 기존 몬스터 원화 재작화0.
+- Art/EmberWraith_Fireball_32px_7f_4x2_RGBA.png SHA256 b73981ef821d1331d183e53ca9f080c9bec5da637eebafe4c738f8198a701175. 생성 원천 1774×887 RGBA 4×2 중 7셀 추출, alpha<=24 정리, 25~28px 폭으로 크기 변화 완화, 우측 선단 정렬 및 32px 투명 중앙 배치. 128×64 시트, 마지막 셀 완전 RGBA0, 7개 개별 RGBA, 시트와 개별 픽셀 일치, 테두리 투명. APNG7장 60ms 픽셀 일치, GIF 밝고 어두운 2종 7장60ms, 반복은 검수용.
+- Reference 기존 외부 Fireball7/승인 기본 불7/승인 스킬 Fireball7을 이전 ZIP에서 바이트 복사. 실제 동일 52px Point 근사 밝고 어두운 비교 1x/3x (마도사 스킬 실제 80px임을 표기), 정상 우향/대각선 모식도. 생성 비교 포스터 제외. 어두운 배경에서 검붉은 잔상 대비 약할 수 있어 실제 게임 검수 필요. 비교판은 Unity GameView 아님. 다른 외부 VFX 신규 참조 확인 없음(전수 부재 단정 금지).
+- ZIP LIMITLESS_Issue124_EmberWraithFireball_Original_20261130.zip 1089391 bytes SHA256 169e6c31602194f0fabd72dd89e602669cdb98d24395aed82926eeead057fe4e. CRC39/39, Manifest37/37 SHA+size, SUMS38/38 PASS. 대화 다운로드 실물; GitHub PNG 바이너리 업로드/F: 자동복사 아님. Art/Frames만 신규 후보.
+- Codex 실행/Unity 실행·적용/기존 몬스터/마도사 승인 VFX/사수/깃털/공용 Fireball/기능·수치·타이밍·상태·코드/Save/UserData/main 변경0. main 병합/Push0. 신규 상태 아이콘0. FILE_QA_PASS / MONSTER_SOURCE_COMPARISON_PENDING / LATEST_RUNTIME_NOT_VERIFIED / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 커밋 8d17c13d53db07b21c2e1d96b7503b2eff0aa4d4
+
+## 2026-11-30 / Issue #124 적 전용 깃털 투사체 2종 납품 (최신)
+
+- 최신 [Codex GoldenArrow 전수 감사](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268153073) 및 [기획 발주](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7268263277) 확인. 열풍매/서리올빼미 실제 사용자2종, 5행동, 32셀8/80ms/52UI/준비.20초/비행.35초/도착 피해 및 상태 콜백 계약. Chapter1 사용0, 다른 적 Fireball/냉기 구체 제작0. 사수 방향 HOLD [7268163453] 유지.
+- Art/HeatwindHawk_FlameFeather_32px_8f_4x2_RGBA.png SHA256 becb9e2eee2cd3e184256bc5a8482a4a62effce71fc1e46721fdbf5c89c13d4d. 적갈색 길고 굽은 깃털과 주황색 불꽃. 공식 Heatwind_Hawk_Sprite_Sheet.png 경로 확인했으나 GitHub 응답 이미지 바이트 미확보, 실제 몬스터 원화 직접 대조 미완료.
+- Art/FrostOwl_FrostFeather_32px_8f_4x2_RGBA.png SHA256 9430e5fc0a5a9c7cbb90700d06fdb8731e05acc802b2c3c06497cdd1047ddc47. 청회색 넓은 겹깃과 얼음 입자. Library /LIMITLESS/Main24_Issue74_Owl_Attack02_20261103/Attack02_03_Idle00_Review.png 승인 비교판 실제 열람 및 비교 참고로 수록. 현행 런타임 원화 바이트 직접 검증은 아님.
+- 생성 원천16포즈에서 개별 독립 셀 추출, 동일 배율/우향 선단 기준 정렬, alpha 정리/경계 투명화. 단순 재색상 아님. 각각32×32 RGBA8장/4×2 128×64/80ms, APNG2 프레임 픽셀/간격 및 GIF4 재생간격 검증. 기존 GoldenArrow8/기본 화살8/정조준 후보8은 이전 납품 ZIP에서 비교용 바이트 복사; 정조준 현재 승인 HOLD. Reference는 교체용 아님. Review/Actual_UI_1x.png 및 3x.png 밝고 어두운 배경 52px, First5_Direction_2x.png 원화 우향/좌우 반전 모식도. 0~4 우선, 실제 Unity 방향·배율·피해/화상/한기 콜백 및 밝은 배경 가독성 미검증. 저해상도에서 서리 입자 및 두 깃털 모티프 판독성 표적 검수 필요.
+- ZIP LIMITLESS_Issue124_EnemyFeather2_Original_20261130.zip 2207780 bytes SHA256 eb66dc17b5d4dfc3d6ae920e046f37fabb103908f8f3fc59bee7813786d30622. CRC57/57, Manifest55/55 SHA+size, SUMS56/56 PASS. 신규 PNG16 및 시트2, 비교판3, APNG2/GIF4, 생성 원천/README/QA 수록. 대화 다운로드 실물, Windows F: 자동복사 또는 GitHub 바이너리 업로드 아님.
+- 기존 몬스터/사수 투사체/GoldenArrow/마도사 VFX 납품/공격 기능·수치·상태이상·타이밍·코드·Unity·GUID/meta·Save/UserData/#85/#131/#132/main 변경0. Unity 실행/적용·병합/Push0. 신규 상태 아이콘0. ART_CANDIDATE / FILE_QA_PASS / HAWK_SOURCE_COMPARISON_PENDING / GAMEVIEW_DIRECTION_NOT_VERIFIED / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED. 사용자 승인 및 Codex 실제 방향 전수 감사에 연계한 좁은 표적 QA 후 별도 연결.
+- 보고 커밋 66925d1762357441caa43ba3b97fb3fcb7da7cfe
+
+## 2026-11-30 / Issue #124 투사 KEEP 및 마도사 VFX 5계열 검수 납품 (최신)
+
+- 최신 기획 [7267966319](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7267966319) 및 사수 표적 QA [7267798997](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7267798997) 확인. 사수 대표 방향 조건부 승인, 방향 검증 완료/적용은 별도 Codex 보고 대기. backup/2026-11-27-final-sync 실제 BattleSceneController/BattleActionPresenter/BattleFireballVisuals/BattleThunderboltVisuals/BattleGaiaWallVisuals 코드 확인. 최신 로컬 제품 직접 접근 불가.
+- 투사 난도/회심 PlayFighterMeleeSkill -> PlayMeleeAttack(Transform/피격/숫자), 회오리 PlayWhirlwindAttack -> GetOrbSprite 런타임 생성 Texture2D/회전 참격. 확인한 호출 내 외부 VFX 참조 없음, 3종 KEEP, 신규0. 최신 제품 참조 최종 대조 필요.
+- FireballCharge_96px_2f_5x1_RGBA.png SHA256 a3ebcb210cb3a32a6eca9088eb5e7435c7e94bea8768790a45727290268882b9: 기존 SolarShrapnelCharge 초기 2셀, 50ms 3회 반복 총6장 .30초, 128px offset(0,-2). 원본 SolarShrapnelCharge 시트 전체 변경 금지.
+- FireballProjectile_32px_7f_4x2_RGBA.png SHA256 1d733a23ad59beab6bb6bcea738d556a649fc57353d88a36abf45b18f318683a: 이전 이관된 독립 생성 화염구 원천7장 정렬/축소, 60ms/80px/.42초 비행, 우향/반전 계약 유지. BurnTick 동일 전용 프레임7장 60ms/46px/offset(0,12)/index3 피해 1회, 별도 화상 신규 PNG 없음. 적 공유 Fireball 및 승인 Mage_BasicFire 덮어쓰기 금지. 기존 외부 Fireball 7 PNG Git blob SHA1 7/7 검증 및 비교용 수록.
+- FireballExplosion_96px_15f_5x3_RGBA.png SHA256 54703af7d46ce7075d5b89c1e79ccd143818c5413bd7ddaddbbff252b3492eb2: WarmExplosion 15장/50ms/192px/offset0/peak4(폭발 시작 후 명목 .20초), 피해 및 화상 1회. 기존 승인 스킬/화상 HUD Sprite는 변경 금지.
+- Thunderbolt_96px_14f_5x3_RGBA.png SHA256 45bc9bcbd3e013bcc8b1d7b9edaaca81dae5b533d996b015ccc6655604d74691: ElectricImpact 14장/50ms/144px/offset(0,18)/peak1(.05초), 모든 대상 동시 재생 및 피해 1회씩. 코드 생성 예고 54px/.14초 KEEP.
+- GaiaWell_96px_16f_5x4_RGBA.png SHA256 939e25e4aedcd4b09a546d6ba04703c0fba6df81f1a5fe5e4e2cb95bf8774187: ArcaneParry 16장/50ms/150px/offset(0,12)/Tint(.72,1,1,1)/peak8(.4초), 자연 암석과 마력, 기존 철벽과 구분. ArcaneParry 및 회복의 파동 공유 원본 보호.
+- 외부 원본 4시트 SolarShrapnelCharge blob 725ab44849c82591da0bba7493ea1240ac81615f, WarmExplosion 4fd01e77727b2558503a72dace6d798614c1758c, ElectricImpact 42c8d587f05ba0d06b5a2e2dcee4b561db9b7472, ArcaneParry 0bae34ac09e15f2fc1d5268661e5122c2ed59101 GitHub 원본 직접 시각 확인. 해당 4시트 원본 바이트 ZIP 미수록 및 직접 외부/신규 동배율 합성 미완료. 신규 원화는 생성 합성판에서 셀 추출/중성 배경·격자 alpha 제거/정규화; 화염구는 이전 독립 생성 원천 재사용. 밝은 배경 작은 입자 대비, 생성 배경 제거 잔여, 실제 캐릭터/휠체어/HUD 가림, 192px 폭발/150px 암벽 가독성, 비행/반전 및 실제 타격은 Codex 표적 검수 필요. 실제 UI 크기 정적 합성 및 GIF는 Unity GameView 아님. 승인 기본 불 및 철벽 원본 SHA 일치 보존·실제 표시 비교, 외부 화염구/화상 비교. 54개 개별 RGBA 및 5시트/APNG5, 사용하지 않는 셀 투명, APNG 프레임 픽셀/재생간격 및 시트-개별 일치 검증.
+- ZIP LIMITLESS_Issue124_MageVFX5_Original_20261130.zip 5419044 bytes SHA256 2dc3d6ed9c9a7860bb8ebc6cb4d9acc3e94a8c5a8ce47f48e1dca30bc355c955. CRC97/97, Manifest95/95, SHA256SUMS96/96 PASS. 대화 다운로드 파일, GitHub PNG 바이너리 업로드/F: 자동복사 아님. Art/Frames 신규 후보, Reference 비교 전용. Unity 실행/적용0, 기존 기능/수치/타이밍/승인15 아이콘/기본3투사체/수호자/치유사/사수/야수/상태 HUD/코드/GUID/meta/Save/UserData/#85/#131/#132/main 변경0. 상태 신규 아이콘0. FIGHTER_KEEP / MAGE_VFX5_CANDIDATE / FILE_QA_PASS / EXTERNAL_GRID_COMPARISON_PENDING / GAMEVIEW_NOT_VERIFIED / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 커밋 77963e830a8f70f922d55c368a7448a94299f7a6
+
+## 2026-11-30 / Issue #124 사수 VFX 검수 납품 (최신)
+
+- 최신 기획 [7265660895](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7265660895) 및 Codex 치유사 적용/사수 읽기 전용 감사 [7265689781](https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7265689781), 제품 05bd1e394a2e5e6ac23beded269a1cc2adb61453 확인. 11/27 복구 브랜치 backup/2026-11-27-final-sync의 BattleSceneController.cs 및 BattleActionPresenter.cs 실제 호출 확인. 최신 로컬 제품 직접 열람은 불가하며 Codex 보고와 대조.
+- 정조준: PlayAimedShot -> PlaySkillEmphasis -> PlayProjectileAttack, 기존 BattleProjectiles/GoldenArrow, 32셀8장, 80ms, 52×52 UI px, 중앙 Pivot, 우향/방향각 및 반전, 흰 tint, 준비 .08초 및 비행 .42초, 도착 후 단일 피해 1회. 기존 스킬 강조 및 160%/대상 규칙 보존. 기본 화살과 차별화하기 위해 금빛 가속 궤적이 있는 신규 독립 후보 1종 제작.
+- Art/AimedShot_32px_8f_4x2_RGBA.png 128×64 RGBA SHA256 c7205e606059461dec65185a593060f0076a9d76380bceb963695f1bdb40a444. 생성 원천7개 가시 포즈 중 비행5개 선택, 충돌처럼 보이는 2개 제외, 정렬/고정 배율 축소 및 보간 3장으로 8장 구성. 실제 비행 .42초에서는 뒤 프레임 일부가 보이지 않을 수 있음. 기본 화살과 독립 디자인이지만 화살 몸체 계열은 유지. 52px 어두운 배경에서 금빛 구분 개선 가능, 밝은 배경 및 화살촉의 세부 가독성/보간 잔상은 표적 QA 필요.
+- 화살비: PlaySharpshooterArrowRain -> PlayProjectileVolleyAttack, 기존 GoldenArrow 80ms/52 UI px/중앙 Pivot, 조준 .10초, 3발 상승 .13초(+220 UI px, +90도), 대기 .16초, 대상별 장식3발 낙하 .18초(-90도, .03초씩 시차), 모두 종료 뒤 공유 타격 1회(대상당120% 1회). 별도 광역 VFX 시트 불필요. 승인 기본 화살 재사용 제안, 새 화살비 생성 시안은 납품 제외. 사수 기본 공격 원화/적 공유 GoldenArrow 변경 금지, 스킬 호출별 별도 참조로 후속 승인 연결. 회복/수치/타이밍/후열 규칙/쿨타임 변경 금지.
+- 동료의 습격: PlayBeastCompanionAssault -> 승인 Beast RunResourcePath 또는 장착 MonsterDefinition 프레임, Run6/12FPS/Transform 이동/접촉 1회 및 코드 피격 반응. 실제 호출 내 별도 외부 VFX 참조 없음. 늑대·곰·여우 Run6 및 장착 몬스터 외형/공용 승인 아이콘 KEEP. 외부 잔여 전수 부재는 단정하지 않음.
+- Reference/GoldenArrow/의 원본 8 PNG를 복구 브랜치에서 직접 fetch 후 Git blob SHA1 8/8 재계산 일치. Reference/ApprovedBasicArrow/는 기존 납품 ZIP 승인 기본 화살 시트 SHA256 ea91f0f3e37687ce1d6626f98dcd9e4183e540a04a87929e9b3c6ff8026d9f3b 일치 및 개별8장 바이트 복사. 비교 전용, 신규 임포트/덮어쓰기 금지. 실제 기존 외부/승인 기본/신규 52 UI px 밝고 어두운 비교판 1x/3x. APNG 8장 80ms 및 시트-개별 프레임 픽셀 일치, GIF 밝고 어두운 후보/재사용 및 화살비 이동 목업. 목업은 실제 게임 화면이 아니며 캐릭터/HUD 없이 방향·배치 시연, Unity 타격/가독성 미검증.
+- ZIP LIMITLESS_Issue124_SharpshooterVFX_Original_20261130.zip, 979272 bytes, SHA256 0505c0b19800e5ee3ec01e4bd75b7320a2eac99177458186e2f615a3d6cc35bc. CRC40/40, Manifest38/38 SHA+size, SHA256SUMS39/39 PASS. Art/ 및 Frames/AimedShot만 신규 게임용 후보. 대화 다운로드 파일, GitHub 바이너리 업로드나 F: 자동복사 아님.
+- Unity 실행/적용, 제품 코드, 기능/수치/타이밍, 승인15아이콘/기본3투사체/수호자/치유사/야수/공유 GoldenArrow/Save/UserData/#85/#131/#132/main 변경0. 상태 HUD 신규 제작0, 전체 스킬 VFX 완료 후 진행 정책 유지. AimedShot_NEW_CANDIDATE / ArrowRain_REUSE_PROPOSED / Companion_KEEP / FILE_QA_PASS / GAMEVIEW_NOT_VERIFIED / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 커밋 7f393c0ac72346ca47fb8bcf382e2fde843a5baf
+
+## 2026-11-30 / Issue #124 치유사 VFX 3종 검수 납품 (최신)
+
+- 최신 기획 발주 https://github.com/HappyPaul812/Project-Limitless/issues/124#issuecomment-7263228026 및 2026-11-27 최종 복구 브랜치 backup/2026-11-27-final-sync (기획 기록 e8aa097415bda2a0727ee701b2cffb837a1ddbaa)의 실제 BattleSceneController.cs, BattleActionPresenter.cs, BattleGaiaWallVisuals.cs, BattleCleanseVisuals.cs 확인. 수호자 마감 자산 보호. 이번 작업 치유사 VFX 3계열 후보만. 기존 승인 고유 VFX 대체본의 전수 부재는 독립 확인하지 못했으므로 교체 직전 최신 로컬 참조 확인 필요.
+- 치유의 빛: Art/HealingLight_96px_14f_5x3_RGBA.png (480x288), SHA256 917eb5a18e96d62e0c189a2df0c7e5ee4725e56ff72f4d2e609acbdcb11fe2e6. RadiantHeal 14셀/50ms/peak7(.35초 명목)/96x96 UI/offset(0,-42)/UI pivot(.5,29/96) 유지. 기존 Resources.LoadAll<Sprite> 이름순 계약에 맞춘 개별 00~13 PNG. 마지막 미사용 셀 투명.
+- 회복의 파동: Art/HealingWave_96px_16f_5x4_RGBA.png (480x384), SHA256 3cde0629d64ea43dd9aec02d7656e44cb616bdf3fb7d53f323869b841f59f478. 실제 PlayHealingWave는 시전자 ArcaneParry 16셀/180x180 UI/offset(0,12)/Tint(.72,1,1,1) + 살아 있는 아군별 RadiantHeal 14셀/78x78 UI/offset(0,-42)/UI pivot(.5,29/96)/Tint(1,.94,.62,1)를 동시에 50ms로 재생. 총 max(16,14)=16장(.8초 명목), 회복 index7, 짧은 배열 마지막 프레임 유지. 시전자용 파동만 독립 디자인, 아군별 치유광은 치유의 빛 후보 공유 계약 유지. 생성 원천14장에서 7~8 및 12~13 사이 보간 2장으로 16장 정규화. 가이아 웰의 공용 ArcaneParry 원본 및 경로 덮어쓰기 금지.
+- 정화: Art/Cleanse_96px_16f_5x4_RGBA.png (480x384), SHA256 50a9341dd3b332dacf8a88893b0e3bdc75ddd54701de51d24778ae6b5b4932d0. SpectralBloom 16셀/50ms/release7(.35초 명목)/132x132 UI/offset(0,-8)/Tint(.68,1,.86,1). 기존 승인 정화 버튼 및 상태/스킬 카탈로그 변경 금지. 전용 신규 시트 후보, 기존 외부 공유 원본 덮어쓰기 금지. 미사용4셀 완전 투명.
+- 기존 ArcaneParry 원본 480x384 (Git blob 0bae34ac09e15f2fc1d5268661e5122c2ed59101) 및 SpectralBloom 원본 480x384 (Git blob e76742734e43f78b3a19510a07aa6551c6956791) 직접 시각 확인, RadiantHeal/radiant_heal_00.png blob 892807899560eb7f64472e26db86f7535fc9ef67 확인. 기존 RadiantHeal 전체 시퀀스 및 원본 바이트를 검수 ZIP에 수록하지 못했으므로 기존/신규 동일 배율 합성 비교 미완료. Review는 신규 후보 실제 UI 크기 밝고 어두운 배경 Point 근사 및 기존 Tint 곱 합성, 아군 배치 합성은 게임 캐릭터 없는 목업이며 Unity GameView 아님.
+- 생성 원천3 보존, 셀별 축소/경계 alpha taper/중앙 인물 및 광무리 alpha 감쇠. 금백 단일 치유광, 넓은 낮은 파동, 청백/금백 및 보라색 파편의 정화. 중앙 인물 잔상 및 밝은 배경 대비, 정화 release에서 해로운 파편의 소멸 판독, 휠체어/HUD 가림은 실제 검수 필요. 치유사 기본 공격 빛과 별도. 46개 96x96 RGBA 개별 PNG, 시트3, APNG3(모든 프레임 픽셀 및 50ms 일치), GIF8(밝고 어두운 단독 및 합성 목업) 포함. 시트-개별 픽셀 일치 및 미사용 셀 투명 확인.
+- ZIP LIMITLESS_Issue124_HealerVFX3_Original_20261130.zip, 8846978 bytes, SHA256 d9dae90c66b3d37ea8b9704e140d5b44e3c9adcec68002400baed7e4334f6f16. ZIP CRC73/73, Manifest71/71 SHA+size, SHA256SUMS72/72 PASS. 대화 다운로드 파일, GitHub PNG 바이너리 업로드/F: 자동복사 아님.
+- 기능/수치/타이밍/기존 VFX/상태 HUD 공유/승인15 아이콘/기본3투사체/수호자/코드/GUID/meta/Unity/Save/UserData/#85/#131/#132/main 변경0. Unity 실행/적용·main 병합/Push0. 전체 스킬 VFX 완료 전 버프·디버프 신규 제작 금지(최신 정책 우선). FILE_QA_PASS / EXTERNAL_COMPARISON_PENDING / GAMEVIEW_NOT_VERIFIED / USER_ART_APPROVAL_PENDING / NOT_UNITY_APPLIED.
+- 보고 커밋 ea134c6db3a7f204b974ff5b3003e392a702423b
+
 ## 2026-11-27 / Issue #124 직업별 상태 HUD 교체 준비 (최신)
 
 - 대표 최신 지시: 직업별 스킬 VFX 교체가 마감된 직업부터 해당 버프/디버프/상태 HUD 오리지널화 준비. 기존 고유 승인 자산은 KEEP, 외부 실사용 참조만 신규 제작. 기능·수치·타이밍·턴/중첩/해제·HUD 라벨·공유 계약 유지. 수호자 VFX2 납품(7215314368)은 현재 검수/승인 대기이며 교체 완료 아님. 이번은 읽기 전용 참조 조사 및 문서화만, 신규 PNG/ZIP/Unity 작업0.
@@ -532,7 +1124,7 @@
 - **실 ZIP** `LIMITLESS_WALK8_FIX.zip` **4,687,734 bytes / SHA256 `d840e5ddd8ac2666e4b0c7a9f4b2d0bdfc688b5ff03e01a0019ba7808d6b86b8` / 18 entries / CRC PASS / Manifest 16/16 SHA PASS**. `Walk00`, `Walk04` 기존 SHA 바이트 동일, 나머지 **Walk01·02·03·05·06·07 6개 파일만 픽셀 변형**. 8개 전부 512×512 RGBA, Sheet **2048×1024 4×2**, GIF128/40 **각 8프레임×100ms=기존 게임 10FPS 정확**. 128/40 Old/New 실제 비교판 + 지지/스윙 표시 계획도 + 픽셀별 변경량 CSV/QA/Manifest.
 - **Codex 최종 3ZIP 검사 근거**: [#60 검수](https://github.com/HappyPaul812/Project-Limitless/issues/60#issuecomment-6594793586), [기획 후속 지시](https://github.com/HappyPaul812/Project-Limitless/issues/60#issuecomment-6594918071). 기존 파일럿의 Idle `KEEP_CANDIDATE`, Walk `WALK_CONTACT_HOLD` 분리. 이번 것은 발끝/무릎 **서로 다른 국소 픽셀 워프**로 스윙 위치를 강화했지만 완전 수작업 8다리 독립 IK/발 지면 고정까지 검증한 것이 아님. **`WALK_TARGETED_FILE_QA_PASS / WALK_GAIT_ART_REVIEW_PENDING / ACTUAL_CONTACT_NOT_VERIFIED`**; 미술 PASS로 승격 금지. 반복 같은 방식으로 실패하면 다리별 레이어·관절 작화로 제작 방식 전환 필요.
 - 공격·발사 신규 Attack8/Shoot8 0. VenomBee 신규 작업0, 기존 Idle10+Attack10=20 및 키포즈5·출처 CC BY3/4 충돌 HOLD 유지. Chapter2 공식 몬스터·보스·Wolf/Bear/Fox·기승인 환경/NPC·Chapter4 메카닉 Spider·Unity/Scene/Prefab/GUID/meta·MonsterDefinition/Spawn/AI/독/Drop·Save/UserData·main 변경0. **승인 필요:** 바울 대표 Walk8 모션 미술 판정 및 Codex 실제 Unity 10FPS·PPU256 접지 격리 QA 후에만 후속 Attack8/Shoot8 검토.
- 
+
 ## 2026-11-03 / 신규: 유기형 Spider v5 승인 후 Idle8·Walk8 16프레임 파일럿 / Bee 표적 계약 HOLD (최신)
 
 - 바울 대표 **ForestSpider Organic v5 원화 최종 미술 승인** [Issue #60 댓글](https://github.com/HappyPaul812/Project-Limitless/issues/60#issuecomment-6593591885). 승인 원화 `c600cd2264f6a0323771288666d16b49aa213ad938036d0746ed6f7f1d50adb9` **바이트 보존**, 원화 재작업 0. 승인 범위는 **정지 원화**로 신규 모션 품질·Unity 본편 적용 승인 아님.
@@ -625,7 +1217,7 @@
 - **P3 일반 NPC 최소 투자:** 초상화 없이 가만히 서 있는 상인·주민대표·남문 경비/퀘스트 NPC는 과도한 고급화와 반복 polishing 불필요. 오리지널화+역할 식별/스타일·기능만 검수. 기존 OGA03/09/20 후보 보존. 태온·경비 비슷하다는 피드백은 유효하지만 **새로운 전면 재제작·장기 미술 QA 발주 금지**. 공식 태온과 기존 OGA20 직접 A/B는 [#72 읽기전용 보고](https://github.com/HappyPaul812/Project-Limitless/issues/72#issuecomment-6485438666)에서도 OGA20 원본 미확보로 HOLD; 이 이슈가 P1 숲거미 파일럿을 막지 않는다.
 - **VenomBee #63 홀드 지속:** 좌향 1포즈 TECH PASS/기존 우향 Idle10+Attack10 실전 교체 ART HOLD, 바울 대표 승인 전 키포즈·20프레임 제작0, PilotBee CC BY3.0/4.0 버전 충돌 여전히 미해결. 기존 원화·조사·계약·ZIP 변경0.
 - **이번 작업 한정:** GitHub `docs/art-renewal`의 정책 보고·담당 행동요령·최신 인계·Issue #60 결과만 기록. 신규 PNG/ZIP 생성 0, 기존 게임 Unity/Save/Quest/몬스터·펫·환경·NPC 기능/main 변경0. 승인 필요: **향후 숲거미 파일럿 디자인(1포즈) 심사**, 애니메이션은 별도 명시 승인.
- 
+
 ## 2026-10-28 / Issue #60 후속 — OGA20·태온 참고 비교판 및 숲거미 CC0 정적 조사 (현재 최신)
 
 - 담당 보고서: [Renewal_Issue60_GateGuard_Taeon_Spider_Review_20261028.md](../../Renewal_Issue60_GateGuard_Taeon_Spider_Review_20261028.md) commit fc23cd6fa9ed8aa9b03157c40dc4639a1297879c. 기존 #60 후보·#63 VenomBee 조사/제작 계약과 기존54행 감사 원형 보존.
@@ -772,7 +1364,7 @@
 - 승인 v5 정적 1포즈 SHA256 `b770c73c36b9035a2bb0e70b8c126090b5fa248d27db542af077094d12ee2ea1` **확인·보호**. 이전 v1/v2 런 재활용/게임 코드 변경/Unity 원본 적용 없음. 기존 원본 v3/v4/v5 변경0.
 - **반드시 구분:** 이 작업은 *그림 6마리 합성 소스를 분리한 import 후보*로, 4→5/5→6 경계의 원화 겹침·모션/알파 프린지·05→00 루프는 실제 미술 심사 필요. **ART_NOT_YET_APPROVED / UNITY_NOT_APPLIED**. 유저가 ZIP 내려받아 승인한 뒤 Codex 새GUID 격리QA; 이 ZIP만 있으면 Unity에 넣을 수 있는 구조지만 즉시 공식 반영하지 않음.
 - [완료 내역과 Codex 기술 지시](../../Wolf_Run6_ArtPilot_Composite_ImportCandidate_20261021.md), 문서 최초 커밋 `768f77f3e2d68386311e8badd3eb0c58806d5e50`.
-  
+
 
 
 ## 2026-10-21 Wolf v4 미술 HOLD → 세 영역만 AlphaFix v5 실제 PNG/ZIP 납품 (최신)
@@ -782,7 +1374,7 @@
 - 새 **`Wolf_KeyArt_v3_AlphaFix_v5.png`** 실제 파일 952×1306 RGBA SHA256 **`b770c73c36b9035a2bb0e70b8c126090b5fa248d27db542af077094d12ee2ea1`**. 원본 v4 기반 국소 alpha 감소 2,174px (**가슴 900, 다리 237, 앞발 1,037**). 전체 RGB 변경 0, Alpha 증가 0, 변경 영역 외 변화 0. v3/v4 원본 PNG 덮어쓰기0.
 - 실제 ZIP **`Limitless_Wolf_KeyArt_v3_TargetedAlphaFix_v5.zip`** 2,214,467 bytes/13 entries/SHA256 **`920459eb2ef4e160461b2b6425a9b183da633cd14411655a4d5affdbaf3d8bc7`**. 이번 대화 Sandbox 다운로드만 제공, GitHub ZIP 바이너리·사용자 F: 자동저장 아님. Assets/ v5 단일 PNG, Manifest old/new SHA, QA/Changed_Alpha_Coordinates_v4_to_v5.csv(2,174 행), 2배 가슴/다리/앞발 v4↔v5 실제 이미지, 128px BeforeAfter(2배경), Alpha 변경 오버레이/오프라인 QA. ZIP `testzip` CRC PASS, PNG 디코드/해시 readback PASS.
 - [v5 실제 납품·픽셀·검증 기록](../../Wolf_v4_HOLD_TargetedAlphaFix_v5_ActualDelivery_20261021.md), 최초 commit `56e901f271e63c70ba6bd745f3f60bd57ff061fd`. **Codex 실제 GameView 아님 / User 미술 승인 대기**. Wolf Run·Bear·Fox·Snake 모션/원본 Unity/Field09 5+B/Save/MonsterDefs/main 변경 없음. `CODEX_WOLF_V5_DELTA_ART_QA_PENDING / USER_ART_APPROVAL_PENDING / MONSTER_ANIMATION_HOLD`.
-  
+
 
 
 ## 2026-10-21 Snake v3 PASS 권고 보존 · Wolf v4 한정 알파 보정 실제 PNG/ZIP 납품 (현재 최신)

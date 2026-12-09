@@ -214,7 +214,10 @@ namespace ProjectLimitless.Core
                     continue;
                 }
                 if (!state.Notify(type, targetId)) continue;
-                if (state.CurrentObjective == null && string.IsNullOrEmpty(state.Definition.TurnInNpcId)) Complete(state);
+                if (state.CurrentObjective == null && string.IsNullOrEmpty(state.Definition.TurnInNpcId))
+                {
+                    if (!Complete(state) && GameSaveService.CurrentSlotIndex > 0) GameSaveService.SaveCurrentSession();
+                }
                 else Changed?.Invoke();
             }
         }
@@ -248,20 +251,13 @@ namespace ProjectLimitless.Core
             if (reward == null || reward.Experience < 0 || reward.Currency < 0
                 || EconomyService.GetCurrency() > int.MaxValue - reward.Currency) return false;
             var requirements = DeliveryRequirements(state.Definition);
-            // TryApply는 동일 보상ID를 각각 검사합니다. 서브 납품은 먼저 합산하여 부분 지급 가능성도 차단합니다.
-            var rewardCounts = new Dictionary<string, long>(StringComparer.Ordinal);
-            foreach (var item in reward.Items ?? Array.Empty<ItemReward>())
-            {
-                if (item == null || item.Count <= 0 || !ItemCatalog.TryGet(item.ItemId, out _)) return false;
-                rewardCounts.TryGetValue(item.ItemId, out long count); rewardCounts[item.ItemId] = count + item.Count;
-            }
-            foreach (var pair in rewardCounts)
-            {
-                ItemCatalog.TryGet(pair.Key, out ItemDefinition item);
-                requirements.TryGetValue(pair.Key, out int removed);
-                if ((long)InventoryService.GetItemCount(pair.Key) - removed + pair.Value > item.MaxStack) return false;
-            }
+            // 재료를 소비한 뒤 확보된 칸까지 포함해 보상 전체를 검사하고, 부족하면 가방을 복구합니다.
             InventoryEntry[] before = InventoryService.ExportSaveData();
+            var questBefore = ExportSaveData();
+            var resourcesBefore = PartyResourceService.ExportSaveData();
+            int levelBefore = GameSessionData.Level;
+            int experienceBefore = GameSessionData.CurrentExperience;
+            int currencyBefore = EconomyService.GetCurrency();
             delivering = true;
             try
             {
@@ -274,13 +270,22 @@ namespace ProjectLimitless.Core
                 if (GameSessionData.Level > previousLevel)
                 {
                     CharacterGrowthStats growth = CharacterGrowthCalculator.Calculate(GameSessionData.SelectedJobId, GameSessionData.Level);
-                    int hp = CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth);
+                    int hp = EquipmentService.MaxHp(PartyResourceService.PlayerCharacterId,
+                        CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth));
                     if (GameSessionData.SelectedJobId == "sharpshooter") hp = BeastCompanionService.GetEffectiveMaxHp(hp,
                         BeastCompanionService.GetEquippedId(PartyResourceService.PlayerCharacterId));
                     PartyResourceService.HealFully(PartyResourceService.PlayerCharacterId, hp,
                         CharacterGrowthCalculator.CalculateMaxMp(GameSessionData.SelectedJobId, growth));
                 }
-                if (GameSaveService.CurrentSlotIndex > 0) GameSaveService.SaveCurrentSession();
+                if (GameSaveService.CurrentSlotIndex > 0 && !GameSaveService.SaveCurrentSession())
+                {
+                    EconomyService.Import(currencyBefore);
+                    GameSessionData.ConfigureProgress(levelBefore, experienceBefore);
+                    PartyResourceService.ImportSaveData(resourcesBefore);
+                    InventoryService.ImportSaveData(before);
+                    ImportSaveData(questBefore);
+                    return false;
+                }
             }
             finally { delivering = false; }
             Changed?.Invoke();
@@ -310,15 +315,60 @@ namespace ProjectLimitless.Core
             return completed.Contains(questId);
         }
 
+        private static bool IsAutomaticRewardPending(QuestRuntimeState state) =>
+            !state.Definition.IsItemDelivery && state.CurrentObjective == null &&
+            string.IsNullOrEmpty(state.Definition.TurnInNpcId);
+
+        public static bool HasPendingAutomaticRewards => active.Values.Any(IsAutomaticRewardPending);
+
+        public static bool TryClaimPendingAutomaticRewards()
+        {
+            bool claimed = false;
+            foreach (var quest in active.Values.Where(IsAutomaticRewardPending).ToArray())
+                claimed |= Complete(quest);
+            return claimed;
+        }
+
         private static bool Complete(QuestRuntimeState state, bool publish = true)
         {
+            if (publish && GameSaveService.CurrentSlotIndex > 0)
+            {
+                if (delivering) return false;
+                var quest = ExportSaveData();
+                var inventory = InventoryService.ExportSaveData();
+                var companions = CompanionRosterService.ExportSaveData();
+                var resources = PartyResourceService.ExportSaveData();
+                int currency = EconomyService.GetCurrency();
+                int level = GameSessionData.Level;
+                int experience = GameSessionData.CurrentExperience;
+                delivering = true;
+                try
+                {
+                    if (!Complete(state, publish: false)) return false;
+                    if (GameSaveService.SaveCurrentSession())
+                    {
+                        Changed?.Invoke();
+                        return true;
+                    }
+                    EconomyService.Import(currency);
+                    InventoryService.ImportSaveData(inventory);
+                    CompanionRosterService.ImportSaveData(companions);
+                    PartyResourceService.ImportSaveData(resources);
+                    GameSessionData.ConfigureProgress(level, experience);
+                    ImportSaveData(quest);
+                    return false;
+                }
+                finally { delivering = false; }
+            }
+
             // 보상을 먼저 원자적으로 지급해야 인벤토리 부족 시 완료 기록만 남는 손실을 피할 수 있습니다.
             int previousLevel = GameSessionData.Level;
             if (!state.Definition.Reward.TryApply()) return false;
             if (GameSessionData.Level > previousLevel)
             {
                 CharacterGrowthStats growth = CharacterGrowthCalculator.Calculate(GameSessionData.SelectedJobId, GameSessionData.Level);
-                int maxHp = CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth);
+                int maxHp = EquipmentService.MaxHp(PartyResourceService.PlayerCharacterId,
+                    CharacterGrowthCalculator.CalculateMaxHp(GameSessionData.SelectedJobId, growth));
                 if (GameSessionData.SelectedJobId == "sharpshooter")
                     maxHp = BeastCompanionService.GetEffectiveMaxHp(maxHp,
                         BeastCompanionService.GetEquippedId(PartyResourceService.PlayerCharacterId));
@@ -348,7 +398,6 @@ namespace ProjectLimitless.Core
             if (string.IsNullOrEmpty(questId) || (!questId.StartsWith("side_ch4_", StringComparison.Ordinal)
                     && !questId.EndsWith("_chapter4", StringComparison.Ordinal))
                 || !QuestCatalog.TryGet(questId, out var definition)
-                || (definition.QuestType == QuestType.Main && type != QuestObjectiveType.GenericSignal && type != QuestObjectiveType.DefeatEncounter)
                 || delivering || GameSaveService.CurrentSlotIndex <= 0) return false;
 
             var before = ExportSaveData();
@@ -365,6 +414,8 @@ namespace ProjectLimitless.Core
                 report = progress.CurrentObjective == null && type == QuestObjectiveType.TalkToNpc
                     && targetId == definition.TurnInNpcId;
                 if (!report && !progress.Notify(type, targetId)) return false;
+                // 보고 대상이 없는 마지막 조사·승리를 일반 퀘스트와 같은 완료 지점으로 연결합니다.
+                report |= progress.CurrentObjective == null && string.IsNullOrEmpty(definition.TurnInNpcId);
             }
             else return false;
 
@@ -372,6 +423,7 @@ namespace ProjectLimitless.Core
             int level = GameSessionData.Level;
             int experience = GameSessionData.CurrentExperience;
             var resources = report ? PartyResourceService.ExportSaveData() : null;
+            var inventory = report ? InventoryService.ExportSaveData() : null;
             delivering = true;
             try
             {
@@ -385,6 +437,7 @@ namespace ProjectLimitless.Core
                     EconomyService.Import(currency);
                     GameSessionData.ConfigureProgress(level, experience);
                     PartyResourceService.ImportSaveData(resources);
+                    InventoryService.ImportSaveData(inventory);
                 }
                 ImportSaveData(before);
                 return false;

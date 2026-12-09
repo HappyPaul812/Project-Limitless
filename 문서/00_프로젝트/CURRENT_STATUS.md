@@ -1,3 +1,15 @@
+> **2026-12-09 통합 구현 PARTIAL.** 공용 가방 확장과 재수령, 영입자 장비, 공방 제작·매개체 강화 연결. 합성 규칙 시험 18건 통과, Unity 배치 Play Mode·실입력 미완료. 승인 조우 실물 데이터가 없어 8+3 및 보스 드롭 HOLD, 맵 8씬 보호. API 기준 마지막 제품 수정 `bae16f86`. [상세 인계](팀운영/인계/Chapter4_Integrated_Systems_20261209.md).
+
+> 12월 9일 마감 통합. 승인 계약과 제품 계보 e2df1198 → e0f01674 → 74e95c0c → 415f933d를 포함합니다. 오늘의 검증·HOLD·복구는 상세 인계 및 Issue #135를 참조하세요. [상세 인계](EOD_20261209_Closeout.md)
+
+
+## 2026-12-09 전류살쾡이 v2·세 마을 서비스 NPC
+
+- 구현 `e0f01674726917bbb78aa1b07b83ede921aaab72` (`codex/service-npc-apply-20261209`, LOCAL_COMMITTED / REMOTE_NOT_PUSHED).
+- 전류살쾡이 v2 미술 PARTIAL, Unity 격리 재생 PASS, 본편 HOLD. 승인 서비스 NPC 원화 PASS, 제품 검증 PARTIAL.
+- 세 마을 Unity Play 감사에서 Main33 표시·1T 거래·은행·제작·합성 슬롯 복원을 확인했습니다. 실제 휠체어 동선, 물리 입력 3종 및 두 화면비는 미확인입니다.
+- [상세 인계](./팀운영/인계/Service_NPC_Apply_Wildcat_v2_20261209.md)
+
 > **2026-12-08 마감:** Chapter4 맵 8씬과 콘텐츠 단계별 구현, 승인 UI 31개 스프라이트 및 기존 원본 참조, 보류 범위는 [마감 보고](EOD_Approved_Integration_20261208.md). 이전 검증과 이번 자산 배치 스모크를 구분합니다. 제품 후보의 자산 및 문서 커밋 286939e5.
 
 ## 2026-12-08 Chapter4 콘텐츠 구현 및 재개 체크포인트
