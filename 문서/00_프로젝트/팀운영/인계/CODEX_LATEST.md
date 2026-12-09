@@ -1,3 +1,5 @@
+> **2026-12-09 잔여 UI 완성 부품·기갑토끼 v5 최종 검수:** [검수 상세·실물 증거](./Remaining_UI_Complete_Rabbit_v5_Final_QA_20261209.md). 두 납품 PARTIAL. UI 7 RGBA 부품 규격 PASS, 공식34+포커스3·보호15 대조, 공식 재조립 24장 일치·6장 마름모 영역만 변경. NPC·공용 분기 여백 및 제품 입력 미결. 기갑토끼 67 보호, 서향 잔상·장갑·전환 PARTIAL, 중복 전격 호 제거 및 격리 3회 반복 재생 PASS. 제품 연결 별도. 통합 구현 e2df1198·main·승인 제품·Save/UserData·Discord·#85 HOLD 보호.
+
 > **2026-12-09 잔여 UI v2·기갑토끼 v4 최종 표적 검수:** [상세 인계 및 증거](./Remaining_UI_v2_Rabbit_v4_Final_QA_20261209.md). 두 납품 PARTIAL. UI 공식 34종 재합성 및 두 화면비 레이아웃 표적 확인, 실제 화면·입력 미검증. 기갑토끼 보호 51개 유지 및 패키지 무결성 통과. 서향 지면 흔적과 뒷발 회전·전격 노출 미결. 기존 승인 제품·Save/UserData·Discord·#85 HOLD 보호. 대표 승인 대기.
 
 > **2026-12-08 마감:** [제품 범위·보류·담당별 재개 순서](../../EOD_Approved_Integration_20261208.md). 자산 통합 286939e5, 기갑토끼/잔여 UI PARTIAL 및 #85 HOLD 유지. 실제 원격·로컬·복구 SHA는 Issue #135와 통합 PR 완료 댓글 참조.
