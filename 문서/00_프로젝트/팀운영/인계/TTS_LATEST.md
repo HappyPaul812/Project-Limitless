@@ -1,5 +1,12 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-09 Chapter4 v2 첫 실제 배치 40/40 성공 — 109/234, 운영 표준 확정
+
+- 사용자 로그 check-full: 기존72 SHA 일치,162 격리, Chapter4 69/234 로컬 검증, 파일럿 승인 True, FULL GATES 일치, PT 2026-12-09 attempts0/40, pending165. 기존 사고 복구 v2는 Last quota classification differs 검사에서 중단, 수정 v2.1로 복구 후 사전 검사 PASS. 실제 보관본/해시 미제출. 잠금 직접 삭제 금지 원칙 유지.
+- 사용자 종료 로그 `[DONE] 109/234 selected STAGING ONLY; 125 pending. 40 attempted; 40 saved. Listen to new WAVs. No Unity.` 40시도 40저장, 109/234(46.58%), 미제작125, 기존234+신규109=343 보호. 파일럿4 청취 승인 유지, 나머지105 청취 승인 미보고. 실제 파일/완료 원장 독립 검증 없음. 실패0으로 후순위 재검토 실사용 입증은 아님.
+- 대표 지시 “앞으로 이렇게 해”: Chapter4 v2 운영 유지. 일40/그룹10 로컬 상한, 실제 무료 잔량·과금 차단·제공자 허용 범위 확인, 일시 제한만 후순위 보류 후 원래 프로젝트에서 제한 해제 및 잔량 재확인, 불명/일일/공유 제한·인증·과금·IO HOLD. 후임은 TTS.md 최신 표준 우선. 다음 PT 날짜에 check-full 후 실제 잔량 확인 및 run. 125개 잔여는 40씩 성공 가정 시 40+40+40+5, 보장 아님. 신규 청취 및 Runtime ID 검증 전 Unity 금지. 기존162/590 감사 미완. 이번 문서 기록 추가 API0/main/Unity 변경0.
+
+
 ## 2026-12-08 Chapter4 일시 제한 후순위 재검토 v2 납품 — 명확한 단기 제한만, 실제 적용 대기
 
 - 대표 제공 실제 공용 엔진 Renewal_Auto_TTS_Failover_v2.py SHA256 1afab6af73ade778a6a458794afcf7589b1ebb87e814b69d66220cabb529f75a, 앞선 실제 진단과 일치. 333~384행 request는 ATTEMPT 선기록, 성공 WAV/sidecar, FAIL 상태 저장, 옵션으로 429 프로젝트 당일 QUARANTINE, 그 외 HOLD. 253~257행 당일 격리, 387~396행 최소 시도 그룹 선택. 기존 Chapter4 어댑터는 auto_failover_on_429=False, 실패 시 전량 중단. 기존 엔진 파일 자체 및 v1 원본 변경0.
