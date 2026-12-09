@@ -642,7 +642,7 @@
 # PLANNING / 2026-11-24 — 안전 통합 및 로컬 동기화 승인 (5시간 잔여24%)
 
 - 대표 요청 “지금 안전한 통합해 5시간 한도가 24%라 안되나?” → [Issue #131 안전 통합 발주](https://github.com/HappyPaul812/Project-Limitless/issues/131). #85 검증 제품7파일, #124 전투 UI/Ch1 잡템4, #130 Main24·25 및 승인 음성19개를 최신 실제 local main 기반 별도 통합 worktree에서 선별 결합. 정확한 한도 사용량은 미확인, 24% 내 완료 보장 없음.
-- Unity6000.6.5f1 고정, 통합 후보 커밋 우선, 클린 Import/컴파일 및 최소 통합 스모크 1회. 기존 223/27 PASS 등 전수 반복 금지. #85 Search 예외 재현 또는 제품 검증 FAIL/충돌/한도 부족 시 후보 보존 후 원본 반영 HOLD. 
+- Unity6000.6.5f1 고정, 통합 후보 커밋 우선, 클린 Import/컴파일 및 최소 통합 스모크 1회. 기존 223/27 PASS 등 전수 반복 금지. #85 Search 예외 재현 또는 제품 검증 FAIL/충돌/한도 부족 시 후보 보존 후 원본 반영 HOLD.
 - 안전 검증 PASS 및 원본 보호/충돌0 확인 시에만 local main FF-only/no-autostash 동기화 승인. 사용자 미커밋/미추적·Save/UserData·Discord/키·11/23 복구 ref 보존. 원격 Push 별도 승인, Main26 이후 신규 작업 금지. 실제 실행 및 결과 대기, 통합 완료로 해석 금지.
 
 ---
@@ -1920,7 +1920,7 @@
 - `grass_slime`: Library `귀여운 숲 슬라임 16종 스프라이트 시트.png`, **2026-08-19 16:06 KST, 1254×1254 RGBA**, SHA256 `d07ea34216b1e2ff3ecbe1b8afb23d0bada56e5e944109fe8652602a59b21991`. 최초 GitHub [`139fba10`](https://github.com/HappyPaul812/Project-Limitless/commit/139fba10c70292d79145f72524f6867172df4774) **16:35 KST**에 1254 원화 우/하 +2px 투명Padding→1256 애니시트 16프레임 적용 사실을 문서화. 현행 Unity PNG SHA `1c422147f0a8fe7ee234e0ab771ab098ac32c44338d5efecc4f3f08a3174de34`; **2픽셀 편집차 때문에 SHA가 다름**, 실제 활성 PNG 1254² 영역 RGBA 픽셀 일치·추가 우/하 alpha=0 검사만 **LOCAL_PIXEL_CHECK_PENDING**.
 - **원본+읽기전용 확인 팩** `LIMITLESS_Ch1_Monster4_Original_Provenance_Evidence_20261110.zip` (4PNG/검증 Python/README, **6파일 / 2,765,032 bytes / SHA256 `773893c79511a398a08bd08a3575fd20cca4bd80fcbdb6f9d66a8f8f17103be4`**, ZIP CRC PASS) 대화 다운로드로 제공. GitHub 원격 바이너리 업로드0. Codex는 필요시 PC 로컬 `F:\Downloads` 원본이나 해당 ZIP과 현재 활성 이미지 4개를 읽기전용 비교.
 - 상세 기획 [`Chapter1_Monster4_UserDeclared_Provenance_Pending_20261110.md`](../../Chapter1_Monster4_UserDeclared_Provenance_Pending_20261110.md) 최신 commit `096f46a7976926174d93cbaded34fd811ec43c63`, docs/planning. **분류: B2 3종 USER_TEAM_ORIGINAL_SOURCE_SHA_CONFIRMED; slime USER_ORIGIN_SOURCE_FOUND / LOCAL_PIXEL_QA_PENDING; 기본펫 Wolf/Bear/Fox 3/3 ORIGINAL_CONFIRMED; 감사 범위 확정 외부 실사용 몬스터·펫0. 법적 권리 완전보장과 구별**.
-- Save/UserData/원본 Unity/Scene/Prefab/GUID/meta/현재 사용자 상태/로컬 main/원격 main 변경0. 기획 GitHub docs/planning 정본문서만 업데이트. 다음은 Codex **슬라임 변환 pixel diff 1종만 추가**, 이미 확인된 B2 3종/기존 Unity PASS 재검사 금지. PASS 후 Issue #57 분류만 별도 기록. 
+- Save/UserData/원본 Unity/Scene/Prefab/GUID/meta/현재 사용자 상태/로컬 main/원격 main 변경0. 기획 GitHub docs/planning 정본문서만 업데이트. 다음은 Codex **슬라임 변환 pixel diff 1종만 추가**, 이미 확인된 B2 3종/기존 Unity PASS 재검사 금지. PASS 후 Issue #57 분류만 별도 기록.
 
 ---
 
@@ -2166,7 +2166,7 @@
 # PLANNING / 2026-11-04 10:25 — #89 냉기VFX·#90 거미Attack3 실제 라이브러리 ZIP 파일검수
 
 - 바울 대표의 Windows 로컬 경로 `F:\Downloads\LIMITLESS_SPIDER_ATTACK3_ISSUE90.zip`, `F:\Downloads\Limitless_Ch3_ColdVFX_Issue89_Pilot_20261104.zip` 전달 접수. **직접 검사한 것은 ChatGPT Library 동일이름·보고용량 ZIP의 바이트**이고, 사용자 `F:` 드라이브 원본은 `NOT_VERIFIED`. 두 보관 ZIP의 SHA가 [#89](https://github.com/HappyPaul812/Project-Limitless/issues/89#issuecomment-6619789789)/[#90](https://github.com/HappyPaul812/Project-Limitless/issues/90#issuecomment-6619839416) 보고값과 일치.
-- #89 VFX ZIP SHA `83b4efeee62cdb4cabf7dbcc4d2aea21cbefdb4507e03f53b8c59d8079e9e4ba`, CRC PASS·SUMS16/16·Manifest15/15, 신규 RGBA512 세 장 alpha변 접촉0. 512/128 형태 구별되나 한기의 **밝은 설원 대비 약함**, 동상/동결괴사 **40px 실루엣의 유사성** 사용자 미술 검토 필요. 
+- #89 VFX ZIP SHA `83b4efeee62cdb4cabf7dbcc4d2aea21cbefdb4507e03f53b8c59d8079e9e4ba`, CRC PASS·SUMS16/16·Manifest15/15, 신규 RGBA512 세 장 alpha변 접촉0. 512/128 형태 구별되나 한기의 **밝은 설원 대비 약함**, 동상/동결괴사 **40px 실루엣의 유사성** 사용자 미술 검토 필요.
 - #90 Spider Attack3 ZIP SHA `91411d159d401f1772e80e848d78550dd62552f65c1a76d659c15d8b0df44d3e`, CRC PASS·SUMS19/19·Manifest19/19, 신규 RGBA512 세 장 alpha변 접촉0. Prepare/Contact/Recover 공격 의미 명확하나 10FPS 연속 연결의 방향·두부·앞다리/접지 도약이 **미검증**. Attack8 완성3/8, Shoot8 0.
 - [실물 검수·기획 판정 보고](../../20261104_Issue89_90_LibraryZip_ArtReview.md) `docs/planning` commit `6f313419ff83c9e915962ae65410e559aaff836a`. 두 담당의 기존 납품 보고는 유효하나 **ART_FINAL_APPROVAL_PENDING / NOT_UNITY_APPLIED**. 기존 올빼미/Spider v5/Idle/Walk·Bee RIGHTS_HOLD·승인 파일 SHA·개인Save/원본 Unity 유지. 다음 단계는 실루엣·연속성의 최소 시각 검토 후 사용자 승인; Codex는 F: 실제 해시와 필요한 격리 Unity 시야/타이밍만, 과거 QA 전수 반복X.
 
@@ -3098,7 +3098,7 @@
 
 # PLANNING 2026-10-22 Fox Run6 v7 — 바울 대표 최종 미술·모션 승인 완료
 
-**사용자 직접 승인 원문:** “Fox Run6 v7도 이대로 최종 승인..”  
+**사용자 직접 승인 원문:** “Fox Run6 v7도 이대로 최종 승인..”
 **최신 상태:** `FOX_RUN6_V7_USER_ART_MOTION_APPROVED / ASSET_FROZEN / CODEX_GAME_APPLY_REQUESTED / GAME_APPLY_NOT_YET_VERIFIED / GITHUB_MAIN_UNCHANGED`. 이전 `ART_PASS_RECOMMENDED / USER_APPROVAL_PENDING`은 승인 전 역사 기록으로 보존하지만 **현재 승인은 확정**.
 
 - 승인 실물: `F:\Downloads\Limitless_Beast_Fox_Run6_v7_Frame03_ForelegFix.zip`; 실제 Codex SHA256 `de6139858b2f5de95c9e8256a350f0e45744f15e404efb00161688c88e1c0030`, CRC/Manifest26/26/SHA256SUMS27/27/alpha CSV6/6, Strip/Atlas 정확6/6. v5 ManifestFix 대비 Frame00·01·02·04·05 PNG **5개 압축바이트 동일**, Frame03 **6,275 RGBA픽셀만** 개선. v6 미술반려 전신교체본 사용 금지.
@@ -3248,7 +3248,7 @@
 
 바울 대표가 사용자 Windows 실제 ZIP 경로 3종을 제공. 납품 문서 GitHub 확인:
 - Village v6 `F:\Downloads\Limitless_Chapter3_FrostwayVillage_Environment_GameArt_VariantTiles_v6.zip`, art-new 신고 SHA256 `519ed96fa6157b7de451830412d6e881b633241b0f8cc459d186465765a4ea7e`: 기존43 PNG 바이트 유지 + 신규 변형 타일6, 총49PNG, ZIP71. **Codex 실제 SHA/실Unity 혼합5x5·대표미술 승인 대기**, OPEN16 원본CSV/좌표JSON Codex 기보유·해결0.
-- Bear Run6 v1 `F:\Downloads\Limitless_Beast_Bear_Run6_v1.zip`, renewal 신고 SHA256 `1a29475207c0f99db87726b637d301e5010bf5ef6790e2415ad679f67ffd7f19`, 37항목, source6+strip+atlas/12FPS. **승인된 Bear 정적 원화 기준이었다고 확인 불가**, AI 소스 콘셉트 보드에서 포즈 추출한 **미술 파일럿**. 
+- Bear Run6 v1 `F:\Downloads\Limitless_Beast_Bear_Run6_v1.zip`, renewal 신고 SHA256 `1a29475207c0f99db87726b637d301e5010bf5ef6790e2415ad679f67ffd7f19`, 37항목, source6+strip+atlas/12FPS. **승인된 Bear 정적 원화 기준이었다고 확인 불가**, AI 소스 콘셉트 보드에서 포즈 추출한 **미술 파일럿**.
 - Fox Run6 v1 `F:\Downloads\Limitless_Beast_Fox_Run6_v1.zip`, renewal 신고 SHA256 `6d352219505497a261ffe2c1d687cece28bdf4859003d16fce88334d9a15f43d`, 37항목. **Fox 역시 승인된 고해상도 원본 근거 없음**, 새 AI 콘셉트 추출 파일럿.
 - 각각 파일 기술 오프라인 PASS(아트 담당 신고)이나 기획세션 사용자 F: ZIP 바이너리 직접 readback 불가. **아직 모든 산출물 사용자 최종 미술 승인/본편 Unity Import 0**. Codex 사전 기술 QA와 모션 Play 검수 후 Bear/Fox 별도 PASS/HOLD, Village tile OPEN16 별도 판단.
 - [기획 검수 계약](https://github.com/HappyPaul812/Project-Limitless/blob/docs/planning/문서/00_프로젝트/20261022_Frostway_v6_Bear_Fox_Run6_Isolated_QA_Contract.md) `docs/planning` commit `42e0e5e9f6c6d9778d25aaf01193f950acd1fddb`. 승인 Wolf Run6 v5 및 10/21 `main`/local `SYNC_COMPLETE` 기준 보호, 과거 Main22·Wolf 106 PASS 재검사 금지, main 직접 쓰기/미승인 Import 금지.

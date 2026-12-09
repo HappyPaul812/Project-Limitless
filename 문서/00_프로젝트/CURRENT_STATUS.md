@@ -1,5 +1,8 @@
 > **2026-12-09 통합 구현 PARTIAL.** 공용 가방 확장과 재수령, 영입자 장비, 공방 제작·매개체 강화 연결. 합성 규칙 시험 18건 통과, Unity 배치 Play Mode·실입력 미완료. 승인 조우 실물 데이터가 없어 8+3 및 보스 드롭 HOLD, 맵 8씬 보호. API 기준 마지막 제품 수정 `bae16f86`. [상세 인계](팀운영/인계/Chapter4_Integrated_Systems_20261209.md).
 
+> 12월 9일 마감 통합. 승인 계약과 제품 계보 e2df1198 → e0f01674 → 74e95c0c → 415f933d를 포함합니다. 오늘의 검증·HOLD·복구는 상세 인계 및 Issue #135를 참조하세요. [상세 인계](EOD_20261209_Closeout.md)
+
+
 ## 2026-12-09 전류살쾡이 v2·세 마을 서비스 NPC
 
 - 구현 `e0f01674726917bbb78aa1b07b83ede921aaab72` (`codex/service-npc-apply-20261209`, LOCAL_COMMITTED / REMOTE_NOT_PUSHED).
