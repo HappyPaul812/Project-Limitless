@@ -4,7 +4,7 @@
 
 - 구현 `e0f01674726917bbb78aa1b07b83ede921aaab72` (`codex/service-npc-apply-20261209`, LOCAL_COMMITTED / REMOTE_NOT_PUSHED).
 - 전류살쾡이 v2 미술 PARTIAL, Unity 격리 재생 PASS, 본편 HOLD. 승인 서비스 NPC 원화 PASS, 제품 검증 PARTIAL.
-- 세 마을 실제 조작·시점·재접속은 Unity Bee 단계 이후 Play 감사에서 확인해야 합니다.
+- 세 마을 Unity Play 감사에서 Main33 표시·1T 거래·은행·제작·합성 슬롯 복원을 확인했습니다. 실제 휠체어 동선, 물리 입력 3종 및 두 화면비는 미확인입니다.
 - [상세 인계](./Service_NPC_Apply_Wildcat_v2_20261209.md)
 
 > **2026-12-08 마감:** [제품 범위·보류·담당별 재개 순서](../../EOD_Approved_Integration_20261208.md). 자산 통합 286939e5, 기갑토끼/잔여 UI PARTIAL 및 #85 HOLD 유지. 실제 원격·로컬·복구 SHA는 Issue #135와 통합 PR 완료 댓글 참조.
