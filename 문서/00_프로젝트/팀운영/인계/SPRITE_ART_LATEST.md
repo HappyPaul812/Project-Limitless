@@ -1,5 +1,9 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-09 / Chapter4 뇌철거미 개별 모션 — PARTIAL
+
+- 기획3959044c/Codex af4186ba 확인. 보관 ZIP2 및 Spider v3 d7ad4062 SHA 일치, 보관 문양형/Chapter4 청색 원형 핵 별개 디자인 유지, 보관 계열 미술 승인 HOLD. 기존 기본20/보관파생20/전리품8 포함68 byte KEEP. 신규 방향12, 북향 대기4·국소 교대 발 보행6 후보, 전하응집6/전기거미줄5 원본 변형+VFX, 일반거미줄/피격/쓰러짐 기존 재사용, 펫 원본 재사용 및 경로 후보. 관절 보행/외형 정합/공격 연결/펫 독립 습격 HOLD. 후보63 PNG/14 GIF+경로1. ZIP SHA256 893bda6340d11f625586e3e0788f17029aabc7e9b4e408895ba1ff907f0a5768 CRC169 Manifest167 SHA168. [상세](../../Chapter4_ThunderSpider_Final_Review_20261209.md) 2a38b33c. Unity/main/Save 변경0.
+
 ## 2026-12-09 / 전류살쾡이 v2 표적 검수 — PARTIAL
 
 - Codex a4654bee 확인. 몬스터8 v4 공통28/기본20/기존 보호75 byte KEEP. 동서 이름 교환, 북향 후면10 PNG 및 독립 돌진8 PNG, 신규 GIF3 재디코딩 4/6/8. 기존 전기발톱·충전·피격·쓰러짐·펫·남향 보호. 후면 좌우 발 교대, 기존 외형 및 돌진 눈/장갑/꼬리/배경 경계/회복 HOLD. ZIP SHA256 2b30cd82bc1300bed4abdb440caef019fc145606d03da0978895b721e20adb51 CRC190 Manifest188 SHA189. [상세](../../Chapter4_CurrentWildcat_v2_Targeted_Review_20261209.md) 142cb8f2. Unity/main/Save 변경0.
