@@ -122,6 +122,7 @@ namespace ProjectLimitless.EditorTools
                 if (EquipmentService.PathUpgrade(player) == 0)
                     Require(WorkshopRecipes.TryCraft(player, recipe), "매개체 실제 거래 및 저장");
                 Require(!WorkshopRecipes.TryCraft(player, recipe) && EquipmentService.PathUpgrade(player) == 1, "강화 중복 차단");
+                Require(GameSaveService.SaveCurrentSession(town.Item1), "현재 마을과 Main33 상태를 격리 슬롯에 저장");
                 Require(GameSaveService.TryLoadSlot(1, out var save), "실제 격리 Save 읽기");
                 GameSaveService.RestoreSession(1, save);
                 Require(EquipmentService.PathUpgrade(player) == 1 && Role(town.Item2 + "-crafting"), "저장 복원 후 강화 및 제작 NPC");
