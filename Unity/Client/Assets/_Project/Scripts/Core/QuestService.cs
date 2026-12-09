@@ -338,7 +338,6 @@ namespace ProjectLimitless.Core
             if (string.IsNullOrEmpty(questId) || (!questId.StartsWith("side_ch4_", StringComparison.Ordinal)
                     && !questId.EndsWith("_chapter4", StringComparison.Ordinal))
                 || !QuestCatalog.TryGet(questId, out var definition)
-                || (definition.QuestType == QuestType.Main && type != QuestObjectiveType.GenericSignal && type != QuestObjectiveType.DefeatEncounter)
                 || delivering || GameSaveService.CurrentSlotIndex <= 0) return false;
 
             var before = ExportSaveData();
@@ -355,6 +354,8 @@ namespace ProjectLimitless.Core
                 report = progress.CurrentObjective == null && type == QuestObjectiveType.TalkToNpc
                     && targetId == definition.TurnInNpcId;
                 if (!report && !progress.Notify(type, targetId)) return false;
+                // 보고 대상이 없는 마지막 조사·승리를 일반 퀘스트와 같은 완료 지점으로 연결합니다.
+                report |= progress.CurrentObjective == null && string.IsNullOrEmpty(definition.TurnInNpcId);
             }
             else return false;
 
@@ -362,6 +363,7 @@ namespace ProjectLimitless.Core
             int level = GameSessionData.Level;
             int experience = GameSessionData.CurrentExperience;
             var resources = report ? PartyResourceService.ExportSaveData() : null;
+            var inventory = report ? InventoryService.ExportSaveData() : null;
             delivering = true;
             try
             {
@@ -375,6 +377,7 @@ namespace ProjectLimitless.Core
                     EconomyService.Import(currency);
                     GameSessionData.ConfigureProgress(level, experience);
                     PartyResourceService.ImportSaveData(resources);
+                    InventoryService.ImportSaveData(inventory);
                 }
                 ImportSaveData(before);
                 return false;

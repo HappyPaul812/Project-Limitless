@@ -24,6 +24,7 @@ namespace ProjectLimitless.World
         }
 
         private static readonly List<Site> Sites = new();
+        private static readonly List<(Transform Marker, string Id)> EncounterAnchors = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
@@ -36,6 +37,7 @@ namespace ProjectLimitless.World
         private static void Bind(Scene scene, LoadSceneMode mode)
         {
             Sites.Clear();
+            EncounterAnchors.Clear();
             if (!scene.name.StartsWith("World_Chapter4_", StringComparison.Ordinal)) return;
             Transform markers = null;
             foreach (var root in scene.GetRootGameObjects())
@@ -58,6 +60,8 @@ namespace ProjectLimitless.World
             {
                 Add(markers, "guide", Auxiliary, "ch4_aux_guide", QuestObjectiveType.TalkToNpc);
                 Add(markers, "aux", Auxiliary, CircuitTarget, QuestObjectiveType.GenericSignal);
+                Add(markers, "supply_gauge", "main_37_chapter4", "ch4_supply_gauge", QuestObjectiveType.Interact);
+                Add(markers, "boss_gate", "main_37_chapter4", "ch4_boss_ready", QuestObjectiveType.Interact);
                 Add(markers, "A", "main_37_chapter4", "ch4_control_circuit", QuestObjectiveType.GenericSignal);
                 Add(markers, "B", "main_37_chapter4", "ch4_control_circuit", QuestObjectiveType.GenericSignal);
             }
@@ -91,7 +95,9 @@ namespace ProjectLimitless.World
             foreach (var target in targets)
             {
                 var anchor = markers.Find(target.Marker);
-                if (anchor != null) QuestNavigationTarget.Attach(anchor.gameObject, target.Id, "지정 전투 위치");
+                if (anchor == null) continue;
+                QuestNavigationTarget.Attach(anchor.gameObject, target.Id, "지정 전투 위치");
+                EncounterAnchors.Add((anchor, target.Id));
             }
         }
 
@@ -134,6 +140,20 @@ namespace ProjectLimitless.World
 
         public static bool TryInteract(Transform player)
         {
+            // 승인 전투 정의가 없는 현재 제품에서는 활성 조우에만 보류 안내를 내고 승리 상태를 쓰지 않습니다.
+            foreach (var encounter in EncounterAnchors)
+            {
+                if (!encounter.Marker || encounter.Marker.gameObject.scene != player.gameObject.scene ||
+                    ((Vector2)(encounter.Marker.position - player.position)).sqrMagnitude > Radius * Radius ||
+                    DialoguePresenter.Instance == null) continue;
+                foreach (var quest in QuestService.ActiveQuests)
+                {
+                    if (quest.CurrentObjective?.ObjectiveType != QuestObjectiveType.DefeatEncounter ||
+                        quest.CurrentObjective.TargetId != encounter.Id) continue;
+                    DialoguePresenter.Instance.Show(quest.Definition.DisplayName, "지정 전투를 아직 시작할 수 없습니다.");
+                    return true;
+                }
+            }
             Site nearest = null;
             float distance = Radius * Radius;
             foreach (var site in Sites)
@@ -148,7 +168,8 @@ namespace ProjectLimitless.World
 
             if (nearest.QuestId.StartsWith("main_", StringComparison.Ordinal))
             {
-                InteractMainCircuit(nearest);
+                if (nearest.Type == QuestObjectiveType.GenericSignal) InteractMainCircuit(nearest);
+                else InspectMainObjective(nearest);
                 return true;
             }
             if (!QuestCatalog.TryGet(nearest.QuestId, out var quest)) return false;
@@ -178,6 +199,23 @@ namespace ProjectLimitless.World
             bool saved = QuestService.TryCommitChapter4Action(nearest.QuestId, nearest.Type, nearest.Target);
             DialoguePresenter.Instance.Show(quest.DisplayName, saved ? "목표를 기록했습니다." : "현재 조사 목표를 확인하세요.");
             return true;
+        }
+
+        private static void InspectMainObjective(Site site)
+        {
+            var quest = QuestService.ActiveMainQuest;
+            bool active = quest?.Definition.QuestId == site.QuestId && quest.CurrentObjective?.TargetId == site.Target;
+            if (active)
+            {
+                bool saved = QuestService.TryCommitChapter4Action(site.QuestId, site.Type, site.Target);
+                DialoguePresenter.Instance.Show(quest.Definition.DisplayName, saved
+                    ? "확인한 내용을 기록했습니다." : "기록을 저장하지 못했습니다. 다시 확인해 주세요.");
+                return;
+            }
+            if (site.Target == "ch4_boss_ready" && QuestService.GetState(site.QuestId) == QuestState.Completed)
+                DialoguePresenter.Instance.Show("보스 구역", "동력 차단과 진입 준비를 마쳤습니다.");
+            else
+                DialoguePresenter.Instance.Show("설비", "앞선 목표를 먼저 확인하세요.");
         }
 
         private static void InteractMainCircuit(Site site)
