@@ -1,3 +1,11 @@
+# 2026-12-09 / 플레이어 전투 모션 PILOT5 공식 원본 조사 — 제작 HOLD
+
+- 기획 [104a5edd](https://github.com/HappyPaul812/Project-Limitless/commit/104a5edd21fa151a3e275f8675b8d29d31a0eebb) 확인. 길 매개체 강화 외형 취소. 지정 5종 실제 원본 PNG 시각 확인 및 Git blob/SHA256/IHDR 512×512 RGBA 확인 5/5. [원본 감사 및 모션 후보](../../Player_CombatMotion_Pilot5_SourceAudit_20261209.md), commit 9fd39025a066da6bd2255807428a06b3bf1b1932.
+- SOURCE_VISUAL_CHECK_5_OF_5 / NEW_MOTION_ART_HOLD / NOT_UNITY_APPLIED. 세션 신규 포즈 이미지 생성 기능 없음 및 컨테이너 GitHub 원본 파일 다운로드 DNS 실패. 신규 프레임 0/65, GIF 0/20, 검수 ZIP 미제작. 이동 시트 단순 변형으로 신규 전투 모션을 가장하지 않음.
+- 다음: 해당 원본 바이트 확보/해시 대조 후 좌향 Attack4/Skill4/Hit2/KO3 독립 제작 및 검수. 파일명 LIMITLESS_Player_CombatMotion_PILOT5_REVIEW_20261209.zip. 파일럿 승인 전 잔여45종 금지. 기존50시트/800 Sprite·월드·동료·Unity/main 보호. 이번 기록 외 제품 변경0.
+
+---
+
 # 2026-12-08 / 도움말 UI 게임용 독립 부품 검수 납품
 
 - 대표 v2 승인 및 Codex 35c55704 [검수 전문](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7511944471) 기준. [상세 납품 c23a3a13](https://github.com/HappyPaul812/Project-Limitless/commit/c23a3a1316aa82b3ab7aceb1ff02c16111709906).
