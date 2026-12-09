@@ -1,3 +1,11 @@
+# 2026-12-09 / 플레이어 전투 모션 1차 10종 제작 초안 — ART HOLD
+
+- 대표 후속 지시로 10종 제작 확대. 공식 PNG 10종 GitHub 실제 시각 확인 및 Git blob/SHA256 10/10. [초안 납품 및 HOLD 보고](../../Player_CombatMotion_PHASE1_10_Draft_20261209.md), commit a492fbe12871d29219be83f9cdd0a85727753a58.
+- 신규 생성 통합판에서 독립 128 RGBA 후보130(픽셀 해시 고유130), GIF40 프레임수 정상, 512 시트10, 정적 128/40px 검토판. ZIP188개/10785499 bytes/SHA256 6658487744b70f616541407111c7e103d070a07e78883f668deb5cf6fbccc2c0, CRC/SHA 검증 PASS. 파일 LIMITLESS_Player_CombatMotion_PHASE1_10_DRAFT_REVIEW_20261209.zip, 대화 납품용.
+- DRAFT_ART_HOLD_NOT_UNITY_APPLIED: 원본 PNG 미동봉, 원화 충실도·투명 경계·저해상도 확대·사수 Skill 인접포즈 분리 2쌍 미결. 정식 원본 비교판/실게임 검증 미완. 파일럿 미술 승인 전 40종 확대 금지. 기존50/800·동료·Unity/main 변경0.
+
+---
+
 # 2026-12-09 / 플레이어 전투 모션 PILOT5 공식 원본 조사 — 제작 HOLD
 
 - 기획 [104a5edd](https://github.com/HappyPaul812/Project-Limitless/commit/104a5edd21fa151a3e275f8675b8d29d31a0eebb) 확인. 길 매개체 강화 외형 취소. 지정 5종 실제 원본 PNG 시각 확인 및 Git blob/SHA256/IHDR 512×512 RGBA 확인 5/5. [원본 감사 및 모션 후보](../../Player_CombatMotion_Pilot5_SourceAudit_20261209.md), commit 9fd39025a066da6bd2255807428a06b3bf1b1932.
