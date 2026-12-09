@@ -1,3 +1,5 @@
+> **2026-12-09 Chapter4 통합 구현 PARTIAL.** [단계별 구현·검증·HOLD](./Chapter4_Integrated_Systems_20261209.md). 마지막 제품 수정 `bae16f8628e0208e623f11028daea022feef0bfa`. 가방·장비·공방 연결, 별도 컴파일과 규칙 시험 18건 통과. Unity 배치 Play Mode, 실제 입력·화면비와 승인 조우 11건 실전은 미검증. main과 8씬 보호. 제품 커밋 LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
+
 > **2026-12-08 마감:** [제품 범위·보류·담당별 재개 순서](../../EOD_Approved_Integration_20261208.md). 자산 통합 286939e5, 기갑토끼/잔여 UI PARTIAL 및 #85 HOLD 유지. 실제 원격·로컬·복구 SHA는 Issue #135와 통합 PR 완료 댓글 참조.
 
 > **2026-12-08 잔여 UI·기갑토끼 v3 표적 검수:** [검수 기록](../../Remaining_UI_Rabbit_v3_QA_20261208.md). 두 납품 PARTIAL. 잔여 UI 공식 원본 34종 재합성, 인트로/마차/현장 표식/목표 HUD 가독성 문제만 보완. 기갑토끼 기존 19장·뒷발 4포즈 KEEP, 알파 정리와 F1 후보 배율 두 화면비·격리 루프 및 양방향 습격 감사 PASS. SHA 자체 참조·Manifest 실제 수량, 서향 장갑 연속성·뒷발 회전·제품 전투 이벤트 및 펫 앵커 미결. 기존 승인 도움말67·제품·Save/UserData·Discord·#85 HOLD 보호. 본편 적용·병합·Push 없음.
