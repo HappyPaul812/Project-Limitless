@@ -1,5 +1,13 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-10 Chapter4 v2 quota 계열 중단 — 142/234 확보, 다음 PT 복구 대기
+
+- 사용자 진단 원장 748행 SHA bbedffd9c71b6ee2e0d1384782bd678f70abf3a76321d7827c44849a8c91c65e, event747 PROJECT_2 ch4stage_main36_paul_003 ATTEMPT, event748 429/quota 분류(원격 세부 quota 유형/숫자 HTTP 코드 미확인). PT 2026-12-10 attempts 9/9/8/8=34, success 9/8/8/8=33. 당일 로컬 잔여6은 실제 무료 잔량 보장 아님. 12/08과 동일 패턴, 12/09 40/40 성공. 당일 재시도 금지, 원장/잠금 보존.
+- 실제 v2 ZIP 소스와 세션 JSON SHA 대조: PID10364, PT2026-12-10, batch CH4, policy SHORT_WINDOW_DEFER_SAME_PROJECT_ONLY의 SHA가 사용자 세션 잠금 1f5f9c63ae6c5631375723e3e34ef83851a5ad61027bf00bd7f1838de82dd6e4와 일치. 엄격 모드 SHA는 불일치. 선택적 후순위 모드는 활성화됐으나 단기 제한 분류 또는 안전 조건을 충족하지 못한 것으로 판단. 실제 응답 본문 미확보로 어느 조건이 실패했는지 단정 불가. v2 변경 없음, 40/10 운영 유지, 제공자 제한 우회 금지.
+- 파일럿4+신규138=142/234, 미제작92. Main30~35 완성, Main36 7/28, Main37~39 미제작, partial0. PCM/sidecar 존재 검사만, 신규33 및 이전 청취 미보고, 기존234+142=376 보호. Runtime ID 및 기존162/590 감사 미완, Unity 금지.
+- 사고 전용 복구기 Chapter4_QuotaHold_Recovery_20261210.py SHA256 e5f301de2164997aace700b09883e62d74a461173a2888bcc7e27df4e342f102, 7711 bytes. 직전 실사용 복구 v2.1 기반, 최신 원장/세 잠금 SHA, 세션 모드/PID, 후보 blob, 142 PCM/sidecar 및 92 pending 확인. 다음 PT 12/11 KST17:00 이후 check → READY → 다른 작업 종료 확인 후 archive + ARCHIVE_CH4_QUOTA_HOLD → v2 check-full. compile 및 분류/세션 SHA 단위 검사15 PASS. 실제 Windows 보관 동작 미검증, 이번 기록 API0/Unity/main 변경0.
+
+
 ## 2026-12-09 Chapter4 v2 첫 실제 배치 40/40 성공 — 109/234, 운영 표준 확정
 
 - 사용자 로그 check-full: 기존72 SHA 일치,162 격리, Chapter4 69/234 로컬 검증, 파일럿 승인 True, FULL GATES 일치, PT 2026-12-09 attempts0/40, pending165. 기존 사고 복구 v2는 Last quota classification differs 검사에서 중단, 수정 v2.1로 복구 후 사전 검사 PASS. 실제 보관본/해시 미제출. 잠금 직접 삭제 금지 원칙 유지.
