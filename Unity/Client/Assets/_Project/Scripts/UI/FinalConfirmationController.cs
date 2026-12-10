@@ -69,7 +69,7 @@ namespace ProjectLimitless.UI
 
         private void CreateCharacter(Transform parent, Font font)
         {
-            Image panel = Panel(parent, "CharacterPanel", new Vector2(.13f, .48f), new Vector2(245, 420));
+            Image panel = Panel(parent, "CharacterPanel", -441.5f, new Vector2(245, 420));
             Heading(panel.transform, font, "캐릭터 미리보기", .92f);
             Image previewFrame = MakeImage(panel.transform, "PreviewFrame", new Color(.025f, .045f, .075f, 1)); SetRect(previewFrame.rectTransform, new Vector2(.5f, .66f), new Vector2(175, 190)); AddOutline(previewFrame.gameObject, new Color(.32f, .4f, .52f, 1), 2);
             Sprite selectedSprite = GameSessionData.SelectedPlayerVisual == PlayerVisualType.Female ? femalePreviewSprite : malePreviewSprite;
@@ -92,7 +92,7 @@ namespace ProjectLimitless.UI
 
         private void CreateSelection(Transform parent, Font font)
         {
-            Image panel = Panel(parent, "SelectionPanel", new Vector2(.49f, .49f), new Vector2(535, 440));
+            Image panel = Panel(parent, "SelectionPanel", -27.5f, new Vector2(535, 440));
             string jobBonuses = job == null ? "데이터 없음" : string.Join(" · ", job.StatBonuses.Select(b => $"{StatName(b.Stat)} +{b.Amount}"));
             string skills = job == null ? "• 데이터 없음" : string.Join("\n", job.StartingSkills.Select(s => $"• {s.SkillName}"));
             bool recommended = path != null && job != null && path.RecommendedJobs.Any(item => item.Id == job.JobId);
@@ -129,7 +129,7 @@ namespace ProjectLimitless.UI
 
         private void CreateStats(Transform parent, Font font)
         {
-            Image panel = Panel(parent, "StatsPanel", new Vector2(.82f, .49f), new Vector2(300, 400)); Heading(panel.transform, font, "최종 능력치", .9f);
+            Image panel = Panel(parent, "StatsPanel", 414f, new Vector2(300, 400)); Heading(panel.transform, font, "최종 능력치", .9f);
             Text note = MakeText(panel.transform, "Note", "기본 10 + 직업", font, 15, new Vector2(.5f, .8f), new Vector2(260, 28)); note.color = new Color(.72f, .78f, .88f, 1);
             int V(CharacterStatType stat) => CharacterCreationStatsCalculator.GetFinalStat(path, job, stat);
             CreateStat(panel.transform, font, "체력", V(CharacterStatType.Health), .27f, .65f);
@@ -168,7 +168,17 @@ namespace ProjectLimitless.UI
         }
 
         private void MoveFocus(int direction) { int index = controls.FindIndex(item => item.gameObject == EventSystem.current.currentSelectedGameObject); EventSystem.current.SetSelectedGameObject(controls[(index + direction + controls.Count) % controls.Count].gameObject); }
-        private Image Panel(Transform parent, string name, Vector2 anchor, Vector2 size) { Image panel = MakeImage(parent, name, new Color(.055f, .08f, .13f, .97f)); BootstrapLoader.ApplyArt(panel, "Panel_Main"); SetRect(panel.rectTransform, anchor, size); AddOutline(panel.gameObject, new Color(.32f, .4f, .52f, 1), 2); return panel; }
+        private Image Panel(Transform parent, string name, float centerX, Vector2 size)
+        {
+            Image panel = MakeImage(parent, name, new Color(.055f, .08f, .13f, .97f));
+            BootstrapLoader.ApplyArt(panel, "Panel_Main");
+
+            // 같은 중심 앵커에서 배치해 화면비가 바뀌어도 패널 사이 24px 간격을 유지합니다.
+            SetRect(panel.rectTransform, new Vector2(.5f, .49f), size);
+            panel.rectTransform.anchoredPosition = new Vector2(centerX, 0f);
+            AddOutline(panel.gameObject, new Color(.32f, .4f, .52f, 1), 2);
+            return panel;
+        }
         private void Heading(Transform parent, Font font, string label, float y) { Text text = MakeText(parent, "Heading", label, font, 22, new Vector2(.5f, y), new Vector2(260, 34)); text.color = gold; text.fontStyle = FontStyle.Bold; }
         private Button MakeButton(Transform parent, string name, string label, Font font, Vector2 anchor, bool primary) { GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, primary ? new Vector2(260, 60) : new Vector2(220, 52)); Image image = obj.GetComponent<Image>(); image.color = primary ? new Color(.16f, .4f, .58f, 1f) : new Color(.075f, .16f, .25f, 1f); Button button = obj.GetComponent<Button>(); button.targetGraphic = image; button.colors = CtaColors(); BootstrapLoader.ApplyButtonArt(button, primary ? "UIRenewalV2/Button_Primary" : "UIRenewalV2/Button_Secondary"); Outline outline = obj.GetComponent<Outline>(); outline.effectColor = primary ? focusGold : new Color(.48f, .55f, .64f, 1f); outline.effectDistance = new Vector2(primary ? 3 : 1, primary ? -3 : -1); MakeText(obj.transform, "Label", $"[ {label} ]", font, primary ? 22 : 19, Vector2.one * .5f, new Vector2(240, 48)).fontStyle = FontStyle.Bold; EventTrigger trigger = obj.AddComponent<EventTrigger>(); AddTrigger(trigger, EventTriggerType.Select, _ => { outline.effectColor = focusGold; outline.effectDistance = new Vector2(5, -5); }); AddTrigger(trigger, EventTriggerType.Deselect, _ => { outline.effectColor = primary ? focusGold : new Color(.48f, .55f, .64f, 1f); outline.effectDistance = new Vector2(primary ? 3 : 1, primary ? -3 : -1); }); return button; }
         private static Navigation Nav(Selectable left, Selectable right) => new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = left, selectOnRight = right, selectOnUp = left, selectOnDown = right };
