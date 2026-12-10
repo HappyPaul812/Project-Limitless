@@ -113,16 +113,15 @@ namespace ProjectLimitless.UI
             GameObject canvasObject = new GameObject("PathSelectionCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             Canvas canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1280, 720); scaler.matchWidthOrHeight = .5f;
-            Image background = MakeImage(canvas.transform, "Background", new Color(.018f, .03f, .06f, 1f)); Stretch(background.rectTransform);
-            Text title = MakeText(canvas.transform, "Title", "길 선택", font, 34, new Vector2(.5f, .94f), new Vector2(600, 44)); title.color = gold; title.fontStyle = FontStyle.Bold;
-            MakeText(canvas.transform, "Guide", "당신이 걸어갈 길을 선택하세요.\n길은 전투 특성에 영향을 주지만, 직업 선택을 제한하지 않습니다.", font, 17, new Vector2(.5f, .865f), new Vector2(900, 58));
-            CharacterCreationController.CreateStepIndicator(canvas.transform, font, 2);
-            CreateCards(canvas.transform, font);
-            CreateDetail(canvas.transform, font);
-            previousButton = MakeButton(canvas.transform, "PreviousButton", "[ 이전 ]", font, new Vector2(.35f, .055f), () => SceneManager.LoadSceneAsync(previousSceneName, LoadSceneMode.Single));
-            chooseButton = MakeButton(canvas.transform, "ChooseButton", "[ 이 길을 선택 ]", font, new Vector2(.65f, .055f), Confirm);
+            Transform frame = CharacterCreationController.CreateRenewalFrame(canvas.transform, font);
+            MakeText(frame, "Guide", "당신이 걸어갈 길을 선택하세요. 모든 길에서 원하는 직업을 선택할 수 있습니다.", font, 16, new Vector2(.5f, .689f), new Vector2(900, 31));
+            CharacterCreationController.CreateStepIndicator(frame, font, 2);
+            CreateCards(frame, font);
+            CreateDetail(frame, font);
+            previousButton = MakeButton(frame, "PreviousButton", "[ 이전 ]", font, new Vector2(.13f, .09f), () => SceneManager.LoadSceneAsync(previousSceneName, LoadSceneMode.Single));
+            chooseButton = MakeButton(frame, "ChooseButton", "[ 이 길을 선택 ]", font, new Vector2(.87f, .09f), Confirm);
             controls.Add(previousButton); controls.Add(chooseButton);
-            notice = MakeText(canvas.transform, "Notice", string.Empty, font, 15, new Vector2(.5f, .012f), new Vector2(700, 22)); notice.color = new Color(1f, .7f, .45f, 1f);
+            notice = MakeText(frame, "Notice", string.Empty, font, 15, new Vector2(.5f, .09f), new Vector2(700, 22)); notice.color = new Color(1f, .7f, .45f, 1f);
             ConfigureNavigation();
         }
 
@@ -134,7 +133,7 @@ namespace ProjectLimitless.UI
                 PlayerPathDefinition path = pathDefinitions[i];
                 GameObject cardObject = new GameObject($"PathCard{i + 1}", typeof(Image), typeof(Button), typeof(Outline));
                 cardObject.transform.SetParent(parent, false);
-                SetRect(cardObject.GetComponent<RectTransform>(), new Vector2(.15f + i * .175f, .64f), new Vector2(190, 190));
+                SetRect(cardObject.GetComponent<RectTransform>(), new Vector2(.185f + i * .158f, .525f), new Vector2(181, 175));
                 Button card = cardObject.GetComponent<Button>(); card.targetGraphic = cardObject.GetComponent<Image>(); card.onClick.AddListener(() => SelectPath(captured));
                 Outline outline = cardObject.GetComponent<Outline>();
                 Image symbol = MakeImage(cardObject.transform, "PathSymbol", Color.clear); symbol.sprite = path.PathSymbol; symbol.color = symbol.sprite == null ? Color.clear : Color.white; symbol.preserveAspect = true; SetRect(symbol.rectTransform, new Vector2(.5f, .75f), new Vector2(76, 76));
@@ -150,8 +149,8 @@ namespace ProjectLimitless.UI
 
         private void CreateDetail(Transform parent, Font font)
         {
-            Image panel = MakeImage(parent, "PathDetailPanel", new Color(.05f, .075f, .12f, .98f)); BootstrapLoader.ApplyArt(panel, "Panel_Main"); SetRect(panel.rectTransform, new Vector2(.5f, .285f), new Vector2(1040, 210)); AddOutline(panel.gameObject, gold, 2);
-            detailPathSymbol = MakeImage(panel.transform, "PathSymbol", Color.clear); detailPathSymbol.preserveAspect = true; SetRect(detailPathSymbol.rectTransform, new Vector2(.1f, .55f), new Vector2(110, 110));
+            Image panel = MakeImage(parent, "PathDetailPanel", new Color(.05f, .075f, .12f, .98f)); BootstrapLoader.ApplyArt(panel, "Panel_Main"); SetRect(panel.rectTransform, new Vector2(.5f, .28f), new Vector2(1000, 136)); AddOutline(panel.gameObject, gold, 2);
+            detailPathSymbol = MakeImage(panel.transform, "PathSymbol", Color.clear); detailPathSymbol.preserveAspect = true; SetRect(detailPathSymbol.rectTransform, new Vector2(.1f, .55f), new Vector2(85, 85));
             detailName = MakeText(panel.transform, "PathName", string.Empty, font, 27, new Vector2(.27f, .72f), new Vector2(260, 38)); detailName.color = gold; detailName.fontStyle = FontStyle.Bold;
             detailTraitIcon = MakeImage(panel.transform, "TraitIcon", Color.clear); detailTraitIcon.preserveAspect = true; SetRect(detailTraitIcon.rectTransform, new Vector2(.205f, .48f), new Vector2(30, 30));
             detailTrait = MakeText(panel.transform, "TraitName", string.Empty, font, 21, new Vector2(.31f, .48f), new Vector2(210, 32)); detailTrait.fontStyle = FontStyle.Bold;
@@ -175,7 +174,7 @@ namespace ProjectLimitless.UI
 
         private static Button MakeButton(Transform parent, string name, string label, Font font, Vector2 anchor, Action action)
         {
-            GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, new Vector2(250, 48));
+            GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, new Vector2(name == "ChooseButton" ? 198 : 134, 44));
             obj.GetComponent<Image>().color = new Color(.12f, .32f, .5f, 1f); AddOutline(obj, new Color(.88f, .7f, .32f, 1f), 2); Button button = obj.GetComponent<Button>();
             BootstrapLoader.ApplyButtonArt(button, name == "ChooseButton" ? "UIRenewalV2/Button_Primary" : "UIRenewalV2/Button_Secondary");
             button.onClick.AddListener(() => action()); MakeText(obj.transform, "Label", label, font, 20, Vector2.one * .5f, new Vector2(230, 40)).fontStyle = FontStyle.Bold; return button;
