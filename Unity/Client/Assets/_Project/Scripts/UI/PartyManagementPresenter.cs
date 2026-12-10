@@ -163,6 +163,7 @@ namespace ProjectLimitless.UI
             {
                 var definition = CompanionCatalog.Find(pair.Key);
                 bool player = pair.Key == "player";
+                pair.Value.GetComponentInParent<ListButtonArt>()?.Mark(player || draft.Contains(pair.Key));
                 pair.Value.text = player ? "[고정] " + GameSessionData.PlayerName + " · Player · " + RowLabel(rows[pair.Key]) + BeastLabel(pair.Key)
                     : (draft.Contains(pair.Key) ? "[✓ 선택] " : "[미선택] ") + definition.DisplayName + " · "
                         + definition.JobName + " · " + definition.PathName + " · " + RowLabel(rows[pair.Key]) + BeastLabel(pair.Key);
@@ -187,7 +188,7 @@ namespace ProjectLimitless.UI
         private void AddMember(string id)
         {
             Button select = MakeButton(content, id, "", () => { if (id == "player") ToggleRow(id); else ToggleCompanion(id); });
-            SharedBagBankStyle.ApplyButton(select, "BagRowScroll");
+            ListButtonArt.Bind(select, "SharedBagBankUI/BagRowScroll");
             select.gameObject.AddComponent<LayoutElement>().preferredHeight = 60;
             memberLabels[id] = select.GetComponentInChildren<Text>(); focus.Add(select);
             Sprite portrait = DialoguePortraitCatalog.GetPortrait(id)

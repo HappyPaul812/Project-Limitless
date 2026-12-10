@@ -19,6 +19,7 @@ namespace ProjectLimitless.UI
     {
         private static PetFacilityPresenter instance;
         private readonly Dictionary<string, Sprite> createdIcons = new Dictionary<string, Sprite>();
+        private readonly Dictionary<string, ListButtonArt> beastRows = new();
         private GameObject panel;
         private Transform owner;
         private Transform rows;
@@ -114,6 +115,7 @@ namespace ProjectLimitless.UI
         {
             // Destroy는 프레임 끝에 실행됩니다. 즉시 비활성화해 모드 전환 직후 옛 버튼을 누르지 못하게 합니다.
             foreach (Transform row in rows) { row.gameObject.SetActive(false); Destroy(row.gameObject); }
+            beastRows.Clear();
             balance.text = $"보유 탈렌트: {EconomyService.GetCurrency()}";
             message.text = string.Empty;
             Button first = null;
@@ -152,6 +154,7 @@ namespace ProjectLimitless.UI
                         ? $"{beast.DisplayName} · {(BeastCompanionService.IsUnlocked(captured) ? "보유 중" : "100 탈렌트")}"
                         : $"{beast.DisplayName} {(BeastCompanionService.GetEquippedId(selectedCharacterId) == captured ? "· 장착 중" : "")}";
                     Button row = AddRow(index++, label, () => { selectedBeastId = captured; ShowDetails(); });
+                    beastRows[captured] = ListButtonArt.Bind(row, "SharedBagBankUI/BagRowScroll");
                     if (first == null) first = row;
                 }
                 if (index == 0) message.text = "승리 기록이 있는 분양 대상이 없습니다.";
@@ -166,6 +169,9 @@ namespace ProjectLimitless.UI
 
         private void ShowDetails()
         {
+            // 읽고 있는 펫과 조작 포커스를 승인된 선택·포커스 상태로 분리합니다.
+            foreach (var pair in beastRows)
+                pair.Value.Mark(pair.Key == selectedBeastId);
             if (selectedBeastId == null)
             { details.text = "목록에서 펫을 선택하세요."; portrait.sprite = null; portrait.enabled = false; actionButton.gameObject.SetActive(false); return; }
             BeastCompanionDefinition beast = BeastCompanionCatalog.Get(selectedBeastId);
