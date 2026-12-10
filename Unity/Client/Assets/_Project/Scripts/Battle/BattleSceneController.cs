@@ -489,6 +489,10 @@ namespace ProjectLimitless.Battle
         private void CreateTimeline(Transform parent, Font font)
         {
             Image timelinePanel = MakeImage(parent, "TurnTimelinePanel", new Color(.035f, .055f, .09f, .98f)); SetRect(timelinePanel.rectTransform, new Vector2(.5f, .895f), new Vector2(1080, 62)); AddOutline(timelinePanel.gameObject, new Color(.35f, .43f, .56f, 1f), 1);
+            BootstrapLoader.ApplySprite(timelinePanel, ListButtonArt.Get("SharedBagBankUI/Panel_Outer"));
+            Sprite turnArrow = ApprovedRenewalArt.Instance?.BattleTurnArrow;
+            if (turnArrow != null)
+                MakeSpriteIcon(timelinePanel.transform, "CurrentTurnArtwork", turnArrow, new Vector2(.08f, .5f), new Vector2(27, 26));
             timelineText = MakeText(timelinePanel.transform, "Timeline", string.Empty, font, 17, Vector2.one * .5f, new Vector2(1040, 54)); timelineText.supportRichText = true;
         }
 
@@ -3273,6 +3277,7 @@ namespace ProjectLimitless.Battle
                     $"\nEXP {gain.CurrentExperience} / {ExperienceProgression.RequiredExp(gain.Level)}";
                 // 읽는 시간을 강요하지 않고 명시적인 입력으로 결과를 닫습니다.
                 Image resultPanel = MakeImage(battleCanvasRect, "VictoryResult", panel);
+                BootstrapLoader.ApplySprite(resultPanel, ListButtonArt.Get("SharedBagBankUI/Panel_Outer"));
                 resultPanel.raycastTarget = true;
                 SetRect(resultPanel.rectTransform, Vector2.one * .5f, new Vector2(620, 390));
                 AddOutline(resultPanel.gameObject, gold, 2f);
@@ -3285,6 +3290,20 @@ namespace ProjectLimitless.Battle
                 rewardCurrencyIcon.preserveAspect = true;
                 rewardCurrencyIcon.raycastTarget = false;
                 SetRect(rewardCurrencyIcon.rectTransform, new Vector2(.245f, .684f), new Vector2(25, 25));
+                // 보상 표시는 이미 적용된 성장 결과에서 읽고 전투 보상과 저장 시점은 그대로 둡니다.
+                var renewalArt = ApprovedRenewalArt.Instance;
+                if (renewalArt?.BattleExperienceFill != null && gain.Level < CharacterGrowthCalculator.MaxLevel)
+                {
+                    float progress = Mathf.Clamp01((float)gain.CurrentExperience / ExperienceProgression.RequiredExp(gain.Level));
+                    Image track = MakeImage(resultPanel.transform, "VictoryExperienceTrack", new Color(.08f, .1f, .13f));
+                    BootstrapLoader.ApplySprite(track, renewalArt.BattleResourceTrack);
+                    SetRect(track.rectTransform, new Vector2(.5f, .17f), new Vector2(380, 9));
+                    Image fill = MakeImage(track.transform, "VictoryExperienceFill", Color.white);
+                    BootstrapLoader.ApplySprite(fill, renewalArt.BattleExperienceFill);
+                    fill.rectTransform.anchorMin = Vector2.zero;
+                    fill.rectTransform.anchorMax = new Vector2(progress, 1);
+                    fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
+                }
                 Button returnButton = MakeAuxiliaryButton(resultPanel.transform, "VictoryReturn", "필드로", battleFont,
                     new Vector2(.5f, .08f), BattleUiIconCatalog.Cancel,
                     () => BattleSceneFlow.ReturnToField(true));

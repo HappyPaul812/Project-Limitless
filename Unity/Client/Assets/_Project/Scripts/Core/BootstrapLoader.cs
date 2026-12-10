@@ -136,6 +136,16 @@ namespace ProjectLimitless.Core
             Text hint = MakeText(prompt.transform, "Label", "아무 키나 누르거나 화면을 클릭하세요 · 패드 확인",
                 font, 22, Vector2.one * .5f, Vector2.zero);
             Stretch(hint.rectTransform);
+            // 공식 데이터가 비어 있는 동안에는 출시 화면에 예약용 마크를 표시하지 않습니다.
+            // 상단 우측 F10 버튼 바로 아래에 배치해 두 영역의 입력과 표시가 겹치지 않습니다.
+            Image rating = MakeImage(art, "TitleRatingReservation", Color.clear);
+            ApplySprite(rating, ApprovedRenewalArt.Instance?.TitleRatingReservation);
+            RectTransform ratingRect = rating.rectTransform;
+            ratingRect.anchorMin = ratingRect.anchorMax = ratingRect.pivot = Vector2.one;
+            ratingRect.sizeDelta = new Vector2(146, 90);
+            ratingRect.anchoredPosition = new Vector2(-24, -64);
+            rating.raycastTarget = false;
+            rating.gameObject.SetActive(false);
             titleAdvance.Enable();
         }
 

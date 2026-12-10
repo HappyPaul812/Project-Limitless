@@ -13,6 +13,11 @@ namespace ProjectLimitless.UI
         public Sprite BattleHpLow;
         public Sprite BattleTargetGround;
         public Sprite BattleTargetArrow;
+        public Sprite BattleTurnArrow;
+        public Sprite BattleExperienceFill;
+        public Sprite TitleRatingReservation;
+        public Sprite HelpRatingAgeSlot;
+        public Sprite HelpRatingContentSlot;
 
         private static ApprovedRenewalArt instance;
         internal static ApprovedRenewalArt Instance =>

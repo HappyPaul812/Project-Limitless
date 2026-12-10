@@ -195,6 +195,7 @@ namespace ProjectLimitless.UI
                     heading.text = "      " + heading.text;
                 }
             }
+            if (section.id == "about") AddRatingReservation();
             for (int i = 0; i < topics.Length; i++)
             {
                 topicArt[i].Mark(i == Mathf.Min(index, topics.Length - 1));
@@ -219,6 +220,24 @@ namespace ProjectLimitless.UI
             Canvas.ForceUpdateCanvases();
             scroll.StopMovement();
             scroll.verticalNormalizedPosition = 1;
+        }
+
+        private void AddRatingReservation()
+        {
+            // 정식 심의 전에는 목차·포커스·스크롤에 빈 개발용 프레임을 노출하지 않습니다.
+            var panel = At(articleBody, "AboutRatingReservation", 0, 0, 670, 286);
+            var layout = panel.gameObject.AddComponent<LayoutElement>();
+            layout.preferredHeight = 286;
+            ListButtonArt.Surface(panel.gameObject.AddComponent<Image>(), Art + "Panel_Detail");
+            Label(panel, "RatingHeading", "게임물 등급분류 정보", 22, 16, 12, 638, 34, Gold);
+            var age = At(panel, "OfficialAgeMark", 16, 74, 131, 81).gameObject.AddComponent<Image>();
+            var contents = At(panel, "OfficialContentMarks", 158, 74, 497, 81).gameObject.AddComponent<Image>();
+            BootstrapLoader.ApplySprite(age, ApprovedRenewalArt.Instance?.HelpRatingAgeSlot);
+            BootstrapLoader.ApplySprite(contents, ApprovedRenewalArt.Instance?.HelpRatingContentSlot);
+            age.raycastTarget = contents.raycastTarget = false;
+            Label(panel, "ClassificationDetails", "게임명 · 제작/배급 · 등급분류번호 · 제작연월일 · 신고/등록번호",
+                17, 16, 177, 638, 40, Color.white);
+            panel.gameObject.SetActive(false);
         }
 
         private void AddWorldIllustration()

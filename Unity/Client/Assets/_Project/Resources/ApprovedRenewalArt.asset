@@ -20,3 +20,8 @@ MonoBehaviour:
   BattleHpLow: {fileID: 21300000, guid: a65d907e9c0159c7b2f141802df45338, type: 3}
   BattleTargetGround: {fileID: 21300000, guid: 095e50996dac55068dc1da881ee4608f, type: 3}
   BattleTargetArrow: {fileID: 21300000, guid: a39008b714f75c9cbf9f461619652297, type: 3}
+  BattleTurnArrow: {fileID: 21300000, guid: 29804089dcb25e5d89234dfc570fc3ca, type: 3}
+  BattleExperienceFill: {fileID: 21300000, guid: 6080421ac59d5d9aafe8b7b095748ab3, type: 3}
+  TitleRatingReservation: {fileID: 21300000, guid: 72c636ca446c5c439eb07539b212e960, type: 3}
+  HelpRatingAgeSlot: {fileID: 21300000, guid: 9b0aa811af8c5d7f8d2ffd05eca0b583, type: 3}
+  HelpRatingContentSlot: {fileID: 21300000, guid: 0e4ec737a27e50e98734462b3c550a7a, type: 3}
