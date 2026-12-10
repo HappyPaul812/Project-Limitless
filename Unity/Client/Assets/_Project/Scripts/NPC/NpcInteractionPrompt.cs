@@ -1,3 +1,4 @@
+using ProjectLimitless.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -103,7 +104,9 @@ namespace ProjectLimitless.NPC
             backgroundObject.transform.SetParent(promptRoot.transform, false);
             Image background = backgroundObject.GetComponent<Image>();
             background.color = new Color(0.03f, 0.05f, 0.09f, 0.9f);
-            Stretch(backgroundObject.GetComponent<RectTransform>(), Vector2.zero, Vector2.zero);
+            ApprovedPartView.Apply(background, "interaction_prompt_frame");
+            background.raycastTarget = false;
+            Stretch(backgroundObject.GetComponent<RectTransform>(), new Vector2(6, 4), new Vector2(-6, -4));
 
             GameObject textObject = new GameObject("PromptText", typeof(Text));
             textObject.transform.SetParent(backgroundObject.transform, false);

@@ -26,7 +26,9 @@ namespace ProjectLimitless.UI
         private const float CaptionVerticalPadding = 20f;
         private CanvasGroup content;
         private Text narration;
-        private Text pauseLabel;
+        private Text pauseLabel, pauseButtonLabel;
+        private Image pauseFrame;
+        private Button nextButton;
         private Image glow;
         private Image glowCore;
         private Image captionShade;
@@ -58,7 +60,11 @@ namespace ProjectLimitless.UI
             if (keyboard == null || transitioning || AudioSettingsPresenter.BlocksSceneInput) return;
             if (keyboard.escapeKey.wasPressedThisFrame) { Finish(); return; }
             if (keyboard.pKey.wasPressedThisFrame) TogglePause();
-            if (!paused && (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame)) RequestAdvance();
+            // 선택된 버튼의 Enter/A는 EventSystem에 맡겨 한 입력으로 두 문장이 넘어가지 않게 합니다.
+            var selected = EventSystem.current?.currentSelectedGameObject;
+            if (!paused && ((selected == null && keyboard.enterKey.wasPressedThisFrame) ||
+                (keyboard.spaceKey.wasPressedThisFrame && (selected == null || selected == nextButton?.gameObject))))
+                RequestAdvance();
         }
 
         private IEnumerator PlaySequence()
@@ -153,6 +159,9 @@ namespace ProjectLimitless.UI
         {
             paused = !paused;
             pauseLabel.text = paused ? "일시정지됨 · P로 계속" : string.Empty;
+            pauseFrame.gameObject.SetActive(paused);
+            pauseButtonLabel.text = paused ? "[ 계속 ]" : "[ 일시정지 ]";
+            nextButton.interactable = !paused;
             if (paused) voicePlayback.Pause();
             else voicePlayback.Resume();
         }
@@ -197,18 +206,59 @@ namespace ProjectLimitless.UI
             glow = MakeImage(content.transform, "AbstractLight", new Color(1f, .72f, .27f, .1f)); glow.sprite = glowSprite; glow.preserveAspect = true; SetRect(glow.rectTransform, new Vector2(.5f, .59f), new Vector2(500, 500));
             glowCore = MakeImage(content.transform, "AbstractLightCore", new Color(1f, .9f, .62f, .16f)); glowCore.sprite = glowSprite; glowCore.preserveAspect = true; SetRect(glowCore.rectTransform, new Vector2(.5f, .59f), new Vector2(220, 220));
             captionShade = MakeImage(content.transform, "CaptionShade", new Color(.01f, .02f, .04f, .68f)); captionShade.sprite = glowSprite; SetRect(captionShade.rectTransform, new Vector2(.5f, CaptionAnchorY), new Vector2(300, 80));
+            BootstrapLoader.ApplySprite(captionShade, Resources.Load<Sprite>("CommonDialogueV2/Panel_Plain"));
             narration = MakeText(content.transform, "Narration", string.Empty, font, 30, new Vector2(.5f, CaptionAnchorY), new Vector2(CaptionMaxTextWidth, 150)); narration.lineSpacing = 1.25f; narration.verticalOverflow = VerticalWrapMode.Overflow;
             string[] order = { "path.emotional-scar", "path.hearing", "path.vision", "path.mobility", "path.intellectual" };
             for (int i = 0; i < order.Length; i++) { pathSymbols[i] = MakeImage(content.transform, $"PathSymbol{i + 1}", Color.clear); pathSymbols[i].sprite = PathPresentationResolver.Find(order[i])?.PathSymbol; pathSymbols[i].preserveAspect = true; SetRect(pathSymbols[i].rectTransform, new Vector2(.27f + i * .115f, .69f), new Vector2(112, 112)); }
-            Button skip = MakeButton(canvasObject.transform, "Skip", "건너뛰기", font, new Vector2(.9f, .06f), Finish);
-            Toggle toggle = new GameObject("SkipNextTime", typeof(Toggle)).GetComponent<Toggle>(); toggle.transform.SetParent(canvasObject.transform, false); SetRect(toggle.GetComponent<RectTransform>(), new Vector2(.27f, .06f), new Vector2(440, 32));
-            Image toggleBackground = MakeImage(toggle.transform, "Background", new Color(.12f, .16f, .22f, 1f)); SetRect(toggleBackground.rectTransform, new Vector2(.03f, .5f), new Vector2(24, 24));
+            var panel = MakeImage(canvasObject.transform, "IntroControlsPanel", Color.clear);
+            BootstrapLoader.ApplySprite(panel, Resources.Load<Sprite>("CommonDialogueV2/Panel_Plain"));
+            SetRect(panel.rectTransform, new Vector2(.5f, 0f), new Vector2(1100, 68));
+            panel.rectTransform.anchoredPosition = new Vector2(0f, 44f);
+
+            // 승인 버튼의 크기를 공유하고 고정 간격으로 한 줄에 배치합니다.
+            Vector2 center = Vector2.one * .5f;
+            nextButton = MakeButton(panel.transform, "IntroNext", "다음", font, center, RequestAdvance);
+            nextButton.GetComponent<RectTransform>().anchoredPosition = new Vector2(38f, 0f);
+            BootstrapLoader.ApplyButtonArt(nextButton, "CommonDialogueV2/Choice_Primary");
+            Button pause = MakeButton(panel.transform, "IntroPause", "일시정지", font, center, TogglePause);
+            pause.GetComponent<RectTransform>().anchoredPosition = new Vector2(228f, 0f);
+            BootstrapLoader.ApplyButtonArt(pause, "CommonDialogueV2/Choice_Secondary");
+            pauseButtonLabel = pause.GetComponentInChildren<Text>();
+            Button skip = MakeButton(panel.transform, "Skip", "건너뛰기", font, center, Finish);
+            skip.GetComponent<RectTransform>().anchoredPosition = new Vector2(418f, 0f);
+            BootstrapLoader.ApplyButtonArt(skip, "CommonDialogueV2/Choice_Secondary");
+
+            Toggle toggle = new GameObject("SkipNextTime", typeof(Image), typeof(Toggle)).GetComponent<Toggle>();
+            toggle.GetComponent<Image>().color = Color.clear;
+            toggle.transform.SetParent(panel.transform, false);
+            RectTransform toggleRect = toggle.GetComponent<RectTransform>();
+            SetRect(toggleRect, center, new Vector2(430, 44));
+            toggleRect.anchoredPosition = new Vector2(-298f, 0f);
+            Image toggleBackground = MakeImage(toggle.transform, "Background", new Color(.12f, .16f, .22f, 1f));
+            SetRect(toggleBackground.rectTransform, new Vector2(0f, .5f), new Vector2(24, 24));
+            toggleBackground.rectTransform.anchoredPosition = new Vector2(14f, 0f);
             Image check = MakeImage(toggleBackground.transform, "Checkmark", new Color(1f, .78f, .3f, 1f)); Stretch(check.rectTransform); toggle.targetGraphic = toggleBackground; toggle.graphic = check; toggle.isOn = UserSettingsService.SkipOpeningIntro; toggle.onValueChanged.AddListener(UserSettingsService.SetSkipOpeningIntro);
-            MakeText(toggle.transform, "Label", "다음부터 시작 이야기를 자동으로 건너뜁니다.", font, 16, new Vector2(.56f, .5f), new Vector2(385, 30)).alignment = TextAnchor.MiddleLeft;
+            BootstrapLoader.ApplySprite(toggleBackground, Resources.Load<Sprite>("SettingsControllerV2/ToggleBox_Normal"));
+            BootstrapLoader.ApplySprite(check, Resources.Load<Sprite>("SettingsControllerV2/ToggleCheck_Normal"));
+            Text toggleLabel = MakeText(toggle.transform, "Label", "다음부터 시작 이야기를 자동으로 건너뜁니다.", font, 16, new Vector2(0f, .5f), new Vector2(390, 30));
+            toggleLabel.rectTransform.anchoredPosition = new Vector2(231f, 0f);
+            toggleLabel.alignment = TextAnchor.MiddleLeft;
+            pauseFrame = ApprovedPartView.Add(canvasObject.transform, "intro_paused_frame", new Vector2(.5f, .92f), new Vector2(278, 48), Vector2.zero);
+            pauseFrame.gameObject.SetActive(false);
             pauseLabel = MakeText(canvasObject.transform, "PauseState", string.Empty, font, 18, new Vector2(.5f, .92f), new Vector2(500, 34)); pauseLabel.color = new Color(1f, .82f, .4f, 1f);
-            MakeText(canvasObject.transform, "Controls", "클릭 / Enter / Space: 다음   P: 일시정지   Esc: 건너뛰기", font, 14, new Vector2(.5f, .02f), new Vector2(620, 24)).color = new Color(.72f, .78f, .88f, 1f);
-            EventSystem.current.SetSelectedGameObject(skip.gameObject);
+            toggle.navigation = Horizontal(skip, nextButton);
+            nextButton.navigation = Horizontal(toggle, pause);
+            pause.navigation = Horizontal(nextButton, skip);
+            skip.navigation = Horizontal(pause, toggle);
+            nextButton.Select();
         }
+
+        private static Navigation Horizontal(Selectable left, Selectable right) => new Navigation
+        {
+            mode = Navigation.Mode.Explicit,
+            selectOnLeft = left,
+            selectOnRight = right
+        };
 
         private static void EnsureAudioOutput()
         {
@@ -244,8 +294,8 @@ namespace ProjectLimitless.UI
             float textHeight = Mathf.Max(narration.fontSize * 1.25f, Mathf.Ceil(narration.preferredHeight));
             narration.rectTransform.sizeDelta = new Vector2(textWidth, textHeight);
             captionShade.rectTransform.sizeDelta = new Vector2(
-                textWidth + CaptionHorizontalPadding * 2f,
-                textHeight + CaptionVerticalPadding * 2f);
+                Mathf.Max(1080f, textWidth + CaptionHorizontalPadding * 2f),
+                Mathf.Max(142f, textHeight + CaptionVerticalPadding * 2f));
         }
 
         private static Button MakeButton(Transform parent, string name, string label, Font font, Vector2 anchor, UnityEngine.Events.UnityAction action) { GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, new Vector2(170, 44)); obj.GetComponent<Image>().color = new Color(.12f, .32f, .5f, 1f); Button button = obj.GetComponent<Button>(); button.onClick.AddListener(action); MakeText(obj.transform, "Label", $"[ {label} ]", font, 17, Vector2.one * .5f, new Vector2(160, 38)); return button; }

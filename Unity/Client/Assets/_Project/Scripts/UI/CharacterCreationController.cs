@@ -230,7 +230,7 @@ namespace ProjectLimitless.UI
             inputModule.AssignDefaultActions();
         }
 
-        /// <summary>외부 이미지 없이 uGUI 패널을 겹쳐 판타지 RPG 분위기의 Character Creation 화면을 만듭니다.</summary>
+        /// <summary>공식 배경과 기존 외형·이름 입력을 기본 정보 화면에 연결합니다.</summary>
         private void CreateInterface()
         {
             Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -244,64 +244,73 @@ namespace ProjectLimitless.UI
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             scaler.matchWidthOrHeight = 0.5f;
 
-            CreateLayeredBackground(canvasObject.transform);
-            Image backdrop = CreateImage(canvasObject.transform, "RenewalBackdrop", Color.white);
-            Stretch(backdrop.rectTransform);
-            BootstrapLoader.ApplyArt(backdrop, "creation_Base");
-            Image logo = CreateImage(canvasObject.transform, "RenewalLogo", Color.white);
-            BootstrapLoader.ApplyArt(logo, "creation_LogoRegion");
-            BootstrapLoader.SetNormalizedRect(logo.rectTransform, 337, 0, 162, 106);
-            AddBackdropCover(canvasObject.transform, "HeaderCover", 507, 106, 660, 84);
-            AddBackdropCover(canvasObject.transform, "PanelCover", 147, 191, 1378, 594);
-            AddBackdropCover(canvasObject.transform, "FooterCover", 26, 803, 1634, 118);
-            Image contentPanel = CreateImage(canvasObject.transform, "ContentPanel", new Color(0.025f, 0.045f, 0.08f, 0.78f));
-            SetRect(contentPanel.rectTransform, new Vector2(0.5f, 0.48f), new Vector2(1050f, 538f));
-            BootstrapLoader.ApplyArt(contentPanel, "Panel_Main");
-            Outline contentOutline = contentPanel.gameObject.AddComponent<Outline>();
-            contentOutline.effectColor = new Color(0.25f, 0.35f, 0.5f, 0.55f);
-            contentOutline.effectDistance = new Vector2(2f, -2f);
+            Transform frame = CreateRenewalFrame(canvasObject.transform, font);
 
-            Text subtitle = CreateText(canvasObject.transform, "Subtitle", "캐릭터 생성", font, 25, new Vector2(0.5f, 0.845f), new Vector2(520f, 42f));
-            subtitle.color = new Color(0.82f, 0.88f, 0.96f, 1f);
-            CreateDivider(canvasObject.transform, new Vector2(0.5f, 0.805f), 460f);
-
-            maleButton = CreateChoiceButton(canvasObject.transform, "MaleButton", "남성", malePreviewSprite, font, new Vector2(0.35f, 0.615f), out maleLabel, out maleBackground, out maleOutline);
-            femaleButton = CreateChoiceButton(canvasObject.transform, "FemaleButton", "여성", femalePreviewSprite, font, new Vector2(0.65f, 0.615f), out femaleLabel, out femaleBackground, out femaleOutline);
+            maleButton = CreateChoiceButton(frame, "MaleButton", "남성", malePreviewSprite, font, new Vector2(0.35f, 0.615f), out maleLabel, out maleBackground, out maleOutline);
+            femaleButton = CreateChoiceButton(frame, "FemaleButton", "여성", femalePreviewSprite, font, new Vector2(0.65f, 0.615f), out femaleLabel, out femaleBackground, out femaleOutline);
             maleButton.onClick.AddListener(() => SelectVisual(PlayerVisualType.Male));
             femaleButton.onClick.AddListener(() => SelectVisual(PlayerVisualType.Female));
             // 검수용 축소본 대신 씬의 기존 남녀 기본 Sprite를 카드에서 직접 표시합니다.
             SetRect(maleButton.GetComponent<RectTransform>(), new Vector2(.235f, .495f), new Vector2(178f, 258f));
             SetRect(femaleButton.GetComponent<RectTransform>(), new Vector2(.39f, .495f), new Vector2(178f, 258f));
 
-            selectionLabel = CreateText(canvasObject.transform, "SelectionLabel", "현재 선택: 남성", font, 21, new Vector2(0.5f, 0.405f), new Vector2(500f, 34f));
+            selectionLabel = CreateText(frame, "SelectionLabel", "현재 선택: 남성", font, 21, new Vector2(0.5f, 0.405f), new Vector2(500f, 34f));
             selectionLabel.color = new Color(0.76f, 0.84f, 0.94f, 1f);
-            SetRect(selectionLabel.rectTransform, new Vector2(.315f, .715f), new Vector2(800, 20));
+            SetRect(selectionLabel.rectTransform, new Vector2(.315f, .687f), new Vector2(800, 20));
             selectionLabel.fontSize = 14;
 
-            Image namePanel = CreateImage(canvasObject.transform, "NamePanel", new Color(0.055f, 0.08f, 0.13f, 0.96f));
+            Image namePanel = CreateImage(frame, "NamePanel", new Color(0.055f, 0.08f, 0.13f, 0.96f));
+            BootstrapLoader.ApplyArt(namePanel, "Panel_Main");
             SetRect(namePanel.rectTransform, new Vector2(.66f, .495f), new Vector2(465f, 258f));
             Outline namePanelOutline = namePanel.gameObject.AddComponent<Outline>();
             namePanelOutline.effectColor = new Color(0.28f, 0.38f, 0.52f, 0.9f);
             namePanelOutline.effectDistance = new Vector2(2f, -2f);
-            Text nameLabel = CreateText(canvasObject.transform, "NameLabel", "캐릭터 이름", font, 22, new Vector2(.66f, .579f), new Vector2(460f, 34f));
+            Text nameLabel = CreateText(frame, "NameLabel", "캐릭터 이름", font, 22, new Vector2(.66f, .579f), new Vector2(460f, 34f));
             nameLabel.fontStyle = FontStyle.Bold;
             nameLabel.color = new Color(0.94f, 0.83f, 0.57f, 1f);
-            nameInputField = CreateNameInputField(canvasObject.transform, font, new Vector2(.66f, .505f), out nameInputOutline);
-            nameErrorLabel = CreateText(canvasObject.transform, "NameError", string.Empty, font, 18, new Vector2(.66f, .438f), new Vector2(445f, 28f));
+            nameInputField = CreateNameInputField(frame, font, new Vector2(.66f, .505f), out nameInputOutline);
+            nameErrorLabel = CreateText(frame, "NameError", string.Empty, font, 18, new Vector2(.66f, .438f), new Vector2(445f, 28f));
             nameErrorLabel.color = new Color(1f, 0.65f, 0.62f, 1f);
             nameInputField.onValueChanged.AddListener(_ => nameErrorLabel.text = string.Empty);
-            startButton = CreateTextButton(canvasObject.transform, "StartButton", "다음", font, new Vector2(0.5f, 0.125f), new Vector2(380f, 68f), out startButtonOutline);
+            startButton = CreateTextButton(frame, "StartButton", "다음", font, new Vector2(.89f, .09f), new Vector2(171f, 49f), out startButtonOutline);
             startButton.onClick.AddListener(StartGame);
-            Text keyboardHelp = CreateText(canvasObject.transform, "KeyboardHelp", "Tab / 방향키 : 이동     Enter / Space : 선택", font, 18, new Vector2(0.5f, 0.04f), new Vector2(760f, 30f));
+            Text keyboardHelp = CreateText(frame, "KeyboardHelp", "Tab / 방향키 : 이동     Enter / Space : 선택", font, 18, new Vector2(.45f, .09f), new Vector2(760f, 30f));
             keyboardHelp.color = new Color(0.7f, 0.77f, 0.86f, 1f);
 
-            CreateStepIndicator(canvasObject.transform, font, 1);
+            CreateStepIndicator(frame, font, 1);
 
             ConfigureNavigation();
             ConfigureFocusFeedback();
         }
 
-        /// <summary>전체 4단계 중 현재 화면이 1단계임을 텍스트와 테두리로 함께 표시합니다.</summary>
+        /// <summary>승인된 고정 배경의 투명 컷아웃과 로고 위치를 16:9 프레임에 함께 맞춥니다.</summary>
+        internal static Transform CreateRenewalFrame(Transform parent, Font font)
+        {
+            Image surround = CreateImage(parent, "BackdropSurround", new Color(.018f, .03f, .06f));
+            Stretch(surround.rectTransform);
+            Image backdrop = CreateImage(parent, "RenewalBackdrop", new Color(.035f, .065f, .11f));
+            Stretch(backdrop.rectTransform);
+            var fit = backdrop.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            fit.aspectRatio = 1672f / 941f;
+            BootstrapLoader.ApplyArt(backdrop, "creation_Base");
+            Transform frame = backdrop.transform;
+            Image logo = CreateImage(frame, "RenewalLogo", Color.white);
+            BootstrapLoader.ApplyArt(logo, "creation_LogoRegion");
+            BootstrapLoader.SetNormalizedRect(logo.rectTransform, 337, 0, 162, 106);
+            AddBackdropCover(frame, "HeaderCover", 507, 106, 660, 84);
+            AddBackdropCover(frame, "PanelCover", 147, 191, 1378, 594);
+            AddBackdropCover(frame, "FooterCover", 26, 803, 1634, 118);
+            Image header = CreateImage(frame, "HeaderPlaque", new Color(.035f, .065f, .11f));
+            BootstrapLoader.ApplyArt(header, "Panel_Main");
+            BootstrapLoader.SetNormalizedRect(header.rectTransform, 507, 106, 660, 84);
+            var heading = CreateText(header.transform, "CreationTitle", "캐릭터 생성", font, 28,
+                Vector2.one * .5f, new Vector2(400, 46));
+            heading.fontStyle = FontStyle.Bold;
+            heading.color = new Color(.98f, .82f, .48f);
+            return frame;
+        }
+
         private static void AddBackdropCover(Transform parent, string name, int x, int y, int width, int height)
         {
             Image image = CreateImage(parent, name, new Color(.035f, .065f, .11f, 1f));
@@ -318,8 +327,8 @@ namespace ProjectLimitless.UI
                 bool active = step == currentStep;
                 string state = active ? "진행 중" : complete ? "완료" : "대기";
                 Image panel = CreateImage(parent, $"Step{step}", new Color(.08f, .13f, .22f, 1));
-                SetRect(panel.rectTransform, new Vector2(.5f, currentStep == 1 ? .761f : .975f), new Vector2(148f, 32f));
-                panel.rectTransform.anchoredPosition = new Vector2((index - 1.5f) * 154f, 0f);
+                SetRect(panel.rectTransform, new Vector2(.5f, .743f), new Vector2(204f, 36f));
+                panel.rectTransform.anchoredPosition = new Vector2((index - 1.5f) * 208f, 0f);
                 BootstrapLoader.ApplyArt(panel, active ? "Step_Active" : complete ? "Step_Complete" : "Step_Inactive");
                 CreateText(panel.transform, "Label", $"{(complete ? "✓" : step.ToString())} {steps[index]} · {state}",
                     font, 14, Vector2.one * .5f, new Vector2(140f, 30f));
@@ -467,41 +476,6 @@ namespace ProjectLimitless.UI
             return colors;
         }
 
-        /// <summary>
-        /// 단색 Image 여러 장을 위아래로 겹쳐 외부 이미지 없이 짙은 네이비 그라데이션과 약한 비네트 느낌을 냅니다.
-        /// 가장자리 장식은 반투명이라 중앙 UI와 글자의 대비를 해치지 않습니다.
-        /// </summary>
-        private static void CreateLayeredBackground(Transform parent)
-        {
-            Image baseLayer = CreateImage(parent, "BackgroundBase", new Color(0.018f, 0.03f, 0.06f, 1f));
-            Stretch(baseLayer.rectTransform);
-
-            Image upperBlue = CreateImage(parent, "BackgroundUpperBlue", new Color(0.035f, 0.075f, 0.13f, 0.9f));
-            SetArea(upperBlue.rectTransform, new Vector2(0f, 0.54f), Vector2.one);
-            Image middleBlue = CreateImage(parent, "BackgroundMiddleBlue", new Color(0.025f, 0.055f, 0.1f, 0.72f));
-            SetArea(middleBlue.rectTransform, new Vector2(0f, 0.28f), new Vector2(1f, 0.68f));
-            Image lowerShade = CreateImage(parent, "BackgroundLowerShade", new Color(0.008f, 0.018f, 0.04f, 0.78f));
-            SetArea(lowerShade.rectTransform, Vector2.zero, new Vector2(1f, 0.34f));
-
-            Image topVignette = CreateImage(parent, "VignetteTop", new Color(0f, 0.005f, 0.02f, 0.42f));
-            SetArea(topVignette.rectTransform, new Vector2(0f, 0.9f), Vector2.one);
-            Image bottomVignette = CreateImage(parent, "VignetteBottom", new Color(0f, 0f, 0.01f, 0.58f));
-            SetArea(bottomVignette.rectTransform, Vector2.zero, new Vector2(1f, 0.1f));
-            Image leftVignette = CreateImage(parent, "VignetteLeft", new Color(0f, 0.005f, 0.02f, 0.32f));
-            SetArea(leftVignette.rectTransform, Vector2.zero, new Vector2(0.08f, 1f));
-            Image rightVignette = CreateImage(parent, "VignetteRight", new Color(0f, 0.005f, 0.02f, 0.32f));
-            SetArea(rightVignette.rectTransform, new Vector2(0.92f, 0f), Vector2.one);
-        }
-
-        /// <summary>제목 아래에 금색 중앙선과 양쪽 푸른 보조선을 배치합니다.</summary>
-        private static void CreateDivider(Transform parent, Vector2 anchor, float width)
-        {
-            Image line = CreateImage(parent, "TitleDivider", new Color(0.76f, 0.61f, 0.3f, 0.9f));
-            SetRect(line.rectTransform, anchor, new Vector2(width, 2f));
-            Image centerMark = CreateImage(parent, "TitleDividerMark", new Color(0.98f, 0.83f, 0.48f, 1f));
-            SetRect(centerMark.rectTransform, anchor, new Vector2(54f, 4f));
-        }
-
         private static Text CreateText(Transform parent, string name, string value, Font font, int fontSize, Vector2 anchor, Vector2 size)
         {
             GameObject textObject = new GameObject(name, typeof(Text));
@@ -543,12 +517,6 @@ namespace ProjectLimitless.UI
         }
 
         /// <summary>부모 화면의 정규화된 두 지점 사이를 Image가 채우게 합니다.</summary>
-        private static void SetArea(RectTransform rectTransform, Vector2 anchorMin, Vector2 anchorMax)
-        {
-            rectTransform.anchorMin = anchorMin;
-            rectTransform.anchorMax = anchorMax;
-            rectTransform.offsetMin = Vector2.zero;
-            rectTransform.offsetMax = Vector2.zero;
-        }
+
     }
 }

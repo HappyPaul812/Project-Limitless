@@ -61,24 +61,23 @@ namespace ProjectLimitless.UI
             GameObject canvasObject = new GameObject("FinalConfirmationCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster)); canvasObject.transform.SetParent(transform, false);
             canvasObject.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1280, 720); scaler.matchWidthOrHeight = .5f;
-            Image background = MakeImage(canvasObject.transform, "Background", new Color(.018f, .03f, .06f, 1)); Stretch(background.rectTransform);
-            Text title = MakeText(canvasObject.transform, "Title", "LIMITLESS", font, 36, new Vector2(.5f, .92f), new Vector2(650, 48)); title.color = gold; title.fontStyle = FontStyle.Bold;
-            MakeText(canvasObject.transform, "Subtitle", "캐릭터 최종 확인", font, 22, new Vector2(.5f, .86f), new Vector2(500, 34));
-            CreateSteps(canvasObject.transform, font); CreateCharacter(canvasObject.transform, font); CreateSelection(canvasObject.transform, font); CreateStats(canvasObject.transform, font); CreateButtons(canvasObject.transform, font);
+            Transform frame = CharacterCreationController.CreateRenewalFrame(canvasObject.transform, font);
+            MakeText(frame, "Subtitle", "캐릭터 최종 확인", font, 17, new Vector2(.5f, .687f), new Vector2(500, 29));
+            CreateSteps(frame, font); CreateCharacter(frame, font); CreateSelection(frame, font); CreateStats(frame, font); CreateButtons(frame, font);
         }
 
         private void CreateCharacter(Transform parent, Font font)
         {
-            Image panel = Panel(parent, "CharacterPanel", new Vector2(.13f, .48f), new Vector2(245, 420));
+            Image panel = Panel(parent, "CharacterPanel", -403f, new Vector2(225, 326));
             Heading(panel.transform, font, "캐릭터 미리보기", .92f);
-            Image previewFrame = MakeImage(panel.transform, "PreviewFrame", new Color(.025f, .045f, .075f, 1)); SetRect(previewFrame.rectTransform, new Vector2(.5f, .66f), new Vector2(175, 190)); AddOutline(previewFrame.gameObject, new Color(.32f, .4f, .52f, 1), 2);
+            Image previewFrame = MakeImage(panel.transform, "PreviewFrame", new Color(.025f, .045f, .075f, 1)); SetRect(previewFrame.rectTransform, new Vector2(.5f, .66f), new Vector2(143, 148)); AddOutline(previewFrame.gameObject, new Color(.32f, .4f, .52f, 1), 2);
             Sprite selectedSprite = GameSessionData.SelectedPlayerVisual == PlayerVisualType.Female ? femalePreviewSprite : malePreviewSprite;
-            Image characterImage = MakeImage(previewFrame.transform, "CharacterImage", Color.white); characterImage.sprite = selectedSprite; characterImage.preserveAspect = true; SetRect(characterImage.rectTransform, Vector2.one * .5f, new Vector2(155, 170));
-            Image pathVisual = MakeImage(previewFrame.transform, "PathVisualPreview", Color.clear); SetRect(pathVisual.rectTransform, Vector2.one * .5f, new Vector2(155, 170));
+            Image characterImage = MakeImage(previewFrame.transform, "CharacterImage", Color.white); characterImage.sprite = selectedSprite; characterImage.preserveAspect = true; SetRect(characterImage.rectTransform, Vector2.one * .5f, new Vector2(124, 132));
+            Image pathVisual = MakeImage(previewFrame.transform, "PathVisualPreview", Color.clear); SetRect(pathVisual.rectTransform, Vector2.one * .5f, new Vector2(124, 132));
             Image pathSymbol = MakeImage(previewFrame.transform, "PathSymbol", Color.clear); SetRect(pathSymbol.rectTransform, new Vector2(.82f, .72f), new Vector2(34, 34));
             PathVisualPreview.Apply(characterImage, pathVisual, pathSymbol, selectedSprite, GameSessionData.SelectedPlayerPathId, GameSessionData.SelectedPlayerVisual);
             MakeText(panel.transform, "PreviewStatus", PathVisualPreview.GetDisplayName(GameSessionData.SelectedPlayerPathId), font, 12,
-                new Vector2(.5f, .41f), new Vector2(210, 30));
+                new Vector2(.5f, .375f), new Vector2(210, 22));
             if (selectedSprite == null)
             {
                 // Sprite 참조가 끊겨도 불투명한 흰 사각형이 캐릭터처럼 보이지 않게 하고 원인을 Console에 남깁니다.
@@ -92,7 +91,7 @@ namespace ProjectLimitless.UI
 
         private void CreateSelection(Transform parent, Font font)
         {
-            Image panel = Panel(parent, "SelectionPanel", new Vector2(.49f, .49f), new Vector2(535, 440));
+            Image panel = Panel(parent, "SelectionPanel", -21.5f, new Vector2(490, 341));
             string jobBonuses = job == null ? "데이터 없음" : string.Join(" · ", job.StatBonuses.Select(b => $"{StatName(b.Stat)} +{b.Amount}"));
             string skills = job == null ? "• 데이터 없음" : string.Join("\n", job.StartingSkills.Select(s => $"• {s.SkillName}"));
             bool recommended = path != null && job != null && path.RecommendedJobs.Any(item => item.Id == job.JobId);
@@ -110,7 +109,7 @@ namespace ProjectLimitless.UI
             SetRect(traitIcon.rectTransform, new Vector2(.31f, .69f), new Vector2(26, 26));
             Text traitName = MakeText(panel.transform, "TraitName", path?.PassiveName ?? "특성 없음", font, 18, new Vector2(.52f, .69f), new Vector2(190, 28));
             traitName.fontStyle = FontStyle.Bold; traitName.alignment = TextAnchor.MiddleLeft;
-            Text traitDescription = MakeText(panel.transform, "TraitDescription", path?.PassiveDescription ?? "길 데이터를 확인할 수 없습니다.", font, 14, new Vector2(.57f, .57f), new Vector2(420, 68));
+            Text traitDescription = MakeText(panel.transform, "TraitDescription", path?.PassiveDescription ?? "길 데이터를 확인할 수 없습니다.", font, 14, new Vector2(.57f, .55f), new Vector2(420, 58));
             traitDescription.color = new Color(.78f, .83f, .9f, 1f); traitDescription.alignment = TextAnchor.UpperLeft; traitDescription.horizontalOverflow = HorizontalWrapMode.Wrap; traitDescription.verticalOverflow = VerticalWrapMode.Truncate;
 
             Image divider = MakeImage(panel.transform, "SectionDivider", new Color(.28f, .36f, .47f, 1f));
@@ -121,7 +120,7 @@ namespace ProjectLimitless.UI
             recommendation.color = new Color(1f, .84f, .46f, 1f);
             Text jobName = MakeText(panel.transform, "JobName", job?.DisplayName ?? "직업 미선택", font, 23, new Vector2(.19f, .335f), new Vector2(160, 32));
             jobName.fontStyle = FontStyle.Bold; jobName.alignment = TextAnchor.MiddleLeft;
-            Text jobDetails = MakeText(panel.transform, "JobDetails", $"역할  {job?.RoleName ?? "-"}\n능력치  {jobBonuses}\n패시브  {(job == null ? "-" : job.Passive.PassiveName)}", font, 15, new Vector2(.3f, .21f), new Vector2(280, 100));
+            Text jobDetails = MakeText(panel.transform, "JobDetails", $"역할  {job?.RoleName ?? "-"}\n능력치  {jobBonuses}\n패시브  {(job == null ? "-" : job.Passive.PassiveName)}", font, 15, new Vector2(.3f, .188f), new Vector2(263, 66));
             jobDetails.alignment = TextAnchor.UpperLeft;
             Text skillList = MakeText(panel.transform, "StartingSkills", $"시작 스킬\n{skills}", font, 15, new Vector2(.75f, .2f), new Vector2(210, 112));
             skillList.alignment = TextAnchor.UpperLeft;
@@ -129,7 +128,7 @@ namespace ProjectLimitless.UI
 
         private void CreateStats(Transform parent, Font font)
         {
-            Image panel = Panel(parent, "StatsPanel", new Vector2(.82f, .49f), new Vector2(300, 400)); Heading(panel.transform, font, "최종 능력치", .9f);
+            Image panel = Panel(parent, "StatsPanel", 375.5f, new Vector2(256, 326)); Heading(panel.transform, font, "최종 능력치", .9f);
             Text note = MakeText(panel.transform, "Note", "기본 10 + 직업", font, 15, new Vector2(.5f, .8f), new Vector2(260, 28)); note.color = new Color(.72f, .78f, .88f, 1);
             int V(CharacterStatType stat) => CharacterCreationStatsCalculator.GetFinalStat(path, job, stat);
             CreateStat(panel.transform, font, "체력", V(CharacterStatType.Health), .27f, .65f);
@@ -150,12 +149,12 @@ namespace ProjectLimitless.UI
 
         private void CreateButtons(Transform parent, Font font)
         {
-            Button previous = MakeButton(parent, "PreviousButton", "이전", font, new Vector2(.39f, .095f), false); Button start = MakeButton(parent, "StartButton", "게임 시작", font, new Vector2(.66f, .095f), true);
+            Button previous = MakeButton(parent, "PreviousButton", "이전", font, new Vector2(.13f, .09f), false); Button start = MakeButton(parent, "StartButton", "게임 시작", font, new Vector2(.87f, .09f), true);
             previous.onClick.AddListener(() => SceneManager.LoadSceneAsync(previousSceneName, LoadSceneMode.Single));
             start.interactable = path != null && job != null && !string.IsNullOrWhiteSpace(GameSessionData.PlayerName);
             start.onClick.AddListener(StartConfirmedGame); controls.Add(previous); controls.Add(start);
             previous.navigation = Nav(start, start); start.navigation = Nav(previous, previous);
-            MakeText(parent, "Help", "Tab / Shift+Tab / 방향키: 이동   Enter / Space: 선택", font, 15, new Vector2(.53f, .02f), new Vector2(760, 24)).color = new Color(.7f, .77f, .86f, 1);
+            MakeText(parent, "Help", "Tab / Shift+Tab / 방향키: 이동   Enter / Space: 선택", font, 15, new Vector2(.5f, .09f), new Vector2(760, 24)).color = new Color(.7f, .77f, .86f, 1);
         }
 
         private void StartConfirmedGame()
@@ -168,9 +167,19 @@ namespace ProjectLimitless.UI
         }
 
         private void MoveFocus(int direction) { int index = controls.FindIndex(item => item.gameObject == EventSystem.current.currentSelectedGameObject); EventSystem.current.SetSelectedGameObject(controls[(index + direction + controls.Count) % controls.Count].gameObject); }
-        private Image Panel(Transform parent, string name, Vector2 anchor, Vector2 size) { Image panel = MakeImage(parent, name, new Color(.055f, .08f, .13f, .97f)); SetRect(panel.rectTransform, anchor, size); AddOutline(panel.gameObject, new Color(.32f, .4f, .52f, 1), 2); return panel; }
+        private Image Panel(Transform parent, string name, float centerX, Vector2 size)
+        {
+            Image panel = MakeImage(parent, name, new Color(.055f, .08f, .13f, .97f));
+            BootstrapLoader.ApplyArt(panel, "Panel_Main");
+
+            // 같은 중심 앵커에서 배치해 화면비가 바뀌어도 패널 사이 24px 간격을 유지합니다.
+            SetRect(panel.rectTransform, new Vector2(.5f, .411f), size);
+            panel.rectTransform.anchoredPosition = new Vector2(centerX, 0f);
+            AddOutline(panel.gameObject, new Color(.32f, .4f, .52f, 1), 2);
+            return panel;
+        }
         private void Heading(Transform parent, Font font, string label, float y) { Text text = MakeText(parent, "Heading", label, font, 22, new Vector2(.5f, y), new Vector2(260, 34)); text.color = gold; text.fontStyle = FontStyle.Bold; }
-        private Button MakeButton(Transform parent, string name, string label, Font font, Vector2 anchor, bool primary) { GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, primary ? new Vector2(260, 60) : new Vector2(220, 52)); Image image = obj.GetComponent<Image>(); image.color = primary ? new Color(.16f, .4f, .58f, 1f) : new Color(.075f, .16f, .25f, 1f); Button button = obj.GetComponent<Button>(); button.targetGraphic = image; button.colors = CtaColors(); Outline outline = obj.GetComponent<Outline>(); outline.effectColor = primary ? focusGold : new Color(.48f, .55f, .64f, 1f); outline.effectDistance = new Vector2(primary ? 3 : 1, primary ? -3 : -1); MakeText(obj.transform, "Label", $"[ {label} ]", font, primary ? 22 : 19, Vector2.one * .5f, new Vector2(240, 48)).fontStyle = FontStyle.Bold; EventTrigger trigger = obj.AddComponent<EventTrigger>(); AddTrigger(trigger, EventTriggerType.Select, _ => { outline.effectColor = focusGold; outline.effectDistance = new Vector2(5, -5); }); AddTrigger(trigger, EventTriggerType.Deselect, _ => { outline.effectColor = primary ? focusGold : new Color(.48f, .55f, .64f, 1f); outline.effectDistance = new Vector2(primary ? 3 : 1, primary ? -3 : -1); }); return button; }
+        private Button MakeButton(Transform parent, string name, string label, Font font, Vector2 anchor, bool primary) { GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, primary ? new Vector2(174, 48) : new Vector2(130, 44)); Image image = obj.GetComponent<Image>(); image.color = primary ? new Color(.16f, .4f, .58f, 1f) : new Color(.075f, .16f, .25f, 1f); Button button = obj.GetComponent<Button>(); button.targetGraphic = image; button.colors = CtaColors(); BootstrapLoader.ApplyButtonArt(button, primary ? "UIRenewalV2/Button_Primary" : "UIRenewalV2/Button_Secondary"); Outline outline = obj.GetComponent<Outline>(); outline.effectColor = primary ? focusGold : new Color(.48f, .55f, .64f, 1f); outline.effectDistance = new Vector2(primary ? 3 : 1, primary ? -3 : -1); MakeText(obj.transform, "Label", $"[ {label} ]", font, primary ? 22 : 19, Vector2.one * .5f, new Vector2(126, 42)).fontStyle = FontStyle.Bold; EventTrigger trigger = obj.AddComponent<EventTrigger>(); AddTrigger(trigger, EventTriggerType.Select, _ => { outline.effectColor = focusGold; outline.effectDistance = new Vector2(5, -5); }); AddTrigger(trigger, EventTriggerType.Deselect, _ => { outline.effectColor = primary ? focusGold : new Color(.48f, .55f, .64f, 1f); outline.effectDistance = new Vector2(primary ? 3 : 1, primary ? -3 : -1); }); return button; }
         private static Navigation Nav(Selectable left, Selectable right) => new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = left, selectOnRight = right, selectOnUp = left, selectOnDown = right };
         private static ColorBlock CtaColors() { ColorBlock c = ColorBlock.defaultColorBlock; c.normalColor = Color.white; c.highlightedColor = new Color(1.25f, 1.18f, 1.08f, 1); c.selectedColor = new Color(1.18f, 1.12f, 1.02f, 1); c.pressedColor = new Color(.62f, .72f, .82f, 1); c.disabledColor = new Color(.48f, .52f, .58f, .72f); return c; }
         private static void CreateSteps(Transform parent, Font font) => CharacterCreationController.CreateStepIndicator(parent, font, 4);

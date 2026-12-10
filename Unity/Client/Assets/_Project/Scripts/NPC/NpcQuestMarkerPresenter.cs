@@ -1,4 +1,5 @@
 using ProjectLimitless.Core;
+using ProjectLimitless.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,7 @@ namespace ProjectLimitless.NPC
         private VillageNpcRole roleData;
         private GameObject markerRoot;
         private Text markerText;
+        private Image markerFrame, markerIcon;
 
         public static NpcQuestMarkerPresenter GetOrAdd(NpcController npc, VillageNpcRole role)
         {
@@ -37,12 +39,26 @@ namespace ProjectLimitless.NPC
             EnsureView();
             NpcQuestMarkerState state = QuestService.GetNpcMarkerState(roleData.NpcId);
             markerRoot.SetActive(state != NpcQuestMarkerState.None);
-            if (state == NpcQuestMarkerState.Available)
-            { markerText.text = "✦ 새 이야기"; markerText.color = new Color(1f, 0.82f, 0.28f); }
-            else if (state == NpcQuestMarkerState.ActiveObjective)
-            { markerText.text = "◆ 현재 목표"; markerText.color = new Color(0.4f, 0.85f, 1f); }
-            else if (state == NpcQuestMarkerState.ReadyToTurnIn)
-            { markerText.text = "✓ 완료 보고"; markerText.color = new Color(0.5f, 1f, 0.58f); }
+            switch (state)
+            {
+                case NpcQuestMarkerState.Available:
+                    Display("새 이야기", "quest_marker_frame_new", ListButtonArt.Get("WorldHudV2/Symbol_quest"));
+                    break;
+                case NpcQuestMarkerState.ActiveObjective:
+                    Display("현재 목표", "quest_marker_frame_active", ListButtonArt.Get("ApprovedParts/quest_marker_active_icon"));
+                    break;
+                case NpcQuestMarkerState.ReadyToTurnIn:
+                    Display("완료 보고", "quest_marker_frame_done", ListButtonArt.Get("ApprovedParts/quest_marker_done_icon"));
+                    break;
+            }
+        }
+
+        private void Display(string label, string frame, Sprite icon)
+        {
+            ApprovedPartView.Apply(markerFrame, frame);
+            BootstrapLoader.ApplySprite(markerIcon, icon);
+            markerIcon.enabled = icon != null;
+            markerText.text = label;
         }
 
         private void EnsureView()
@@ -61,6 +77,9 @@ namespace ProjectLimitless.NPC
             GameObject backgroundObject = new GameObject("Background", typeof(Image));
             backgroundObject.transform.SetParent(markerRoot.transform, false);
             Image background = backgroundObject.GetComponent<Image>();
+            markerFrame = background;
+            background.raycastTarget = false;
+            markerIcon = ApprovedPartView.Add(background.transform, "QuestStateIcon", new Vector2(.5f, .5f), new Vector2(28, 28), new Vector2(-73, 0));
             background.color = new Color(0.025f, 0.04f, 0.07f, 0.88f);
             Stretch(background.rectTransform, Vector2.zero, Vector2.zero);
 
@@ -71,7 +90,7 @@ namespace ProjectLimitless.NPC
             markerText.fontSize = 27;
             markerText.fontStyle = FontStyle.Bold;
             markerText.alignment = TextAnchor.MiddleCenter;
-            Stretch(markerText.rectTransform, new Vector2(8f, 3f), new Vector2(-8f, -3f));
+            Stretch(markerText.rectTransform, new Vector2(49f, 3f), new Vector2(-8f, -3f));
         }
 
         private static void Stretch(RectTransform rect, Vector2 min, Vector2 max)

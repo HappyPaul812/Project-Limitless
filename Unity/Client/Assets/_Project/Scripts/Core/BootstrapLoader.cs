@@ -136,6 +136,16 @@ namespace ProjectLimitless.Core
             Text hint = MakeText(prompt.transform, "Label", "아무 키나 누르거나 화면을 클릭하세요 · 패드 확인",
                 font, 22, Vector2.one * .5f, Vector2.zero);
             Stretch(hint.rectTransform);
+            // 공식 데이터가 비어 있는 동안에는 출시 화면에 예약용 마크를 표시하지 않습니다.
+            // 상단 우측 F10 버튼 바로 아래에 배치해 두 영역의 입력과 표시가 겹치지 않습니다.
+            Image rating = MakeImage(art, "TitleRatingReservation", Color.clear);
+            ApplySprite(rating, ApprovedRenewalArt.Instance?.TitleRatingReservation);
+            RectTransform ratingRect = rating.rectTransform;
+            ratingRect.anchorMin = ratingRect.anchorMax = ratingRect.pivot = Vector2.one;
+            ratingRect.sizeDelta = new Vector2(146, 90);
+            ratingRect.anchoredPosition = new Vector2(-24, -64);
+            rating.raycastTarget = false;
+            rating.gameObject.SetActive(false);
             titleAdvance.Enable();
         }
 
@@ -586,11 +596,33 @@ namespace ProjectLimitless.Core
 
         internal static void ApplyArt(Image image, string name)
         {
-            Sprite sprite = LoadArt(name);
+            ApplySprite(image, LoadArt(name));
+        }
+
+        internal static void ApplySprite(Image image, Sprite sprite)
+        {
             if (sprite == null) return;
             image.sprite = sprite;
             image.type = sprite.border == Vector4.zero ? Image.Type.Simple : Image.Type.Sliced;
             image.color = Color.white;
+        }
+
+        // 같은 승인 부품을 사용하는 화면에서 포인터와 키보드 포커스 상태를 함께 연결합니다.
+        internal static void ApplyButtonArt(Button button, string normalPath)
+        {
+            Sprite normal = Resources.Load<Sprite>(normalPath + "_Normal");
+            if (normal == null) return;
+            var image = button.GetComponent<Image>();
+            ApplySprite(image, normal);
+            button.targetGraphic = image;
+            button.transition = Selectable.Transition.SpriteSwap;
+            button.spriteState = new SpriteState
+            {
+                highlightedSprite = Resources.Load<Sprite>(normalPath + "_Hover"),
+                pressedSprite = Resources.Load<Sprite>(normalPath + "_Pressed"),
+                selectedSprite = Resources.Load<Sprite>(normalPath + "_Focused"),
+                disabledSprite = Resources.Load<Sprite>(normalPath + "_Disabled")
+            };
         }
 
         internal static void SetNormalizedRect(RectTransform rect, float x, float y, float width, float height)

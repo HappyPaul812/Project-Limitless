@@ -1,6 +1,7 @@
 using System;
 using ProjectLimitless.Core;
 using ProjectLimitless.Player;
+using ProjectLimitless.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace ProjectLimitless.World
@@ -18,13 +19,16 @@ namespace ProjectLimitless.World
             panel.gameObject.AddComponent<UnityEngine.UI.GraphicRaycaster>();
             var scaler=panel.gameObject.AddComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,720);
             var background=Rect(panel.transform,"Panel",new Vector2(820,460),Vector2.zero);
-            background.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(.035f,.055f,.08f,.98f);
+            var plate = background.gameObject.AddComponent<UnityEngine.UI.Image>();
+            plate.color = new Color(.035f, .055f, .08f, .98f);
+            ApprovedPartView.ApplyDialoguePanel(plate);
             Text(background,"Title",title,new Vector2(760,80),new Vector2(0,170));
             for(int i=0;i<options.Length;i++)
             {
                 int index=i;var button=Rect(background,"Option"+i,new Vector2(720,62),new Vector2(0,90-i*72));
                 button.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(.15f,.23f,.32f);
                 var b=button.gameObject.AddComponent<UnityEngine.UI.Button>();Text(button,"Text",options[i],new Vector2(680,54),Vector2.zero);
+                ApprovedPartView.ApplyChoice(b, i == options.Length - 1);
                 b.onClick.AddListener(()=>panel.Select(index));if(i==0)b.Select();
             }
             panel.cancel=new InputAction("Main21ChoiceCancel",InputActionType.Button);panel.cancel.AddBinding("<Keyboard>/escape");panel.cancel.AddBinding("<Gamepad>/buttonEast");

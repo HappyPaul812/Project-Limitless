@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b4fcd7fd67347a3aa192d8795000774, type: 3}
+  m_Name: ApprovedRenewalArt
+  m_EditorClassIdentifier:
+  HelpHeaderDivider: {fileID: 21300000, guid: 2852477c18175e44bc74f4c6244d283b, type: 3}
+  HelpBodyFocus: {fileID: 21300000, guid: 5586383b1ea05e3990ed6eb0f02213f0, type: 3}
+  HelpWorldIllustration: {fileID: 21300000, guid: 2a75c121a2ab5da4b96baab569d50916, type: 3}
+  BattleResourceTrack: {fileID: 21300000, guid: 0aae5381894f53578c28cda15ad0f182, type: 3}
+  BattleHpNormal: {fileID: 21300000, guid: 450ff711aef15f109f77c93b7b7bc7d5, type: 3}
+  BattleHpLow: {fileID: 21300000, guid: a65d907e9c0159c7b2f141802df45338, type: 3}
+  BattleTargetGround: {fileID: 21300000, guid: 095e50996dac55068dc1da881ee4608f, type: 3}
+  BattleTargetArrow: {fileID: 21300000, guid: a39008b714f75c9cbf9f461619652297, type: 3}
+  BattleTurnArrow: {fileID: 21300000, guid: 29804089dcb25e5d89234dfc570fc3ca, type: 3}
+  BattleExperienceFill: {fileID: 21300000, guid: 6080421ac59d5d9aafe8b7b095748ab3, type: 3}
+  TitleRatingReservation: {fileID: 21300000, guid: 72c636ca446c5c439eb07539b212e960, type: 3}
+  HelpRatingAgeSlot: {fileID: 21300000, guid: 9b0aa811af8c5d7f8d2ffd05eca0b583, type: 3}
+  HelpRatingContentSlot: {fileID: 21300000, guid: 0e4ec737a27e50e98734462b3c550a7a, type: 3}
+  BattleFrame: {fileID: 21300000, guid: f3fcc458cfff5a0c8fdf4d0509436069, type: 3}
+  BattleNameTag: {fileID: 21300000, guid: c014d24658d056c88193ea983d380411, type: 3}
+  BattleSlotFocus: {fileID: 21300000, guid: 38ebc55a5d2b59a68dc885ea62929755, type: 3}
+  BattleSlotSelectedFocus: {fileID: 21300000, guid: 7d7c3e71a8e454e5994a44ad3168fb37, type: 3}
+  BattleFocusCorners: {fileID: 21300000, guid: d57a7caf73915cb3ba53727f6c84a679, type: 3}
+  BattleActorGround: {fileID: 21300000, guid: 7aa1e26b61475903b86d7749f0d6e57f, type: 3}
+  BattleFormationTag: {fileID: 21300000, guid: 697487e2f0d95226a17a547de4c0f5fd, type: 3}
+  BattleMpFill: {fileID: 21300000, guid: b7b7cf6f44f95c7daa02f85f545aee00, type: 3}
+  BattlePetOwnerTag: {fileID: 21300000, guid: 9d05ad69fc135ad2bfe96865ed848277, type: 3}

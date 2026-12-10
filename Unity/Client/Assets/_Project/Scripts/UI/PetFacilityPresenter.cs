@@ -19,6 +19,7 @@ namespace ProjectLimitless.UI
     {
         private static PetFacilityPresenter instance;
         private readonly Dictionary<string, Sprite> createdIcons = new Dictionary<string, Sprite>();
+        private readonly Dictionary<string, ListButtonArt> beastRows = new();
         private GameObject panel;
         private Transform owner;
         private Transform rows;
@@ -110,12 +111,18 @@ namespace ProjectLimitless.UI
             WorldModalState.Release(this);
         }
 
+        private Image portraitFrame;
+        private Image adoptionLock;
+
         private void RebuildRows()
         {
             // Destroy는 프레임 끝에 실행됩니다. 즉시 비활성화해 모드 전환 직후 옛 버튼을 누르지 못하게 합니다.
             foreach (Transform row in rows) { row.gameObject.SetActive(false); Destroy(row.gameObject); }
+            beastRows.Clear();
             balance.text = $"보유 탈렌트: {EconomyService.GetCurrency()}";
             message.text = string.Empty;
+            adoptionLock.enabled = false;
+            portraitFrame.enabled = false;
             Button first = null;
             int index = 0;
             if (!adoption && selectedCharacterId == null)
@@ -140,6 +147,7 @@ namespace ProjectLimitless.UI
                 {
                     Button back = AddRow(index++, "← 사수 다시 선택", () =>
                     { selectedCharacterId = null; selectedBeastId = null; RebuildRows(); });
+                    ApprovedPartView.Add(back.transform, "Back", new Vector2(0,.5f), new Vector2(24,24), new Vector2(30,0));
                     first = back;
                 }
                 string[] ids = adoption ? BeastCompanionService.GetDiscoveredMonsterPets()
@@ -152,6 +160,7 @@ namespace ProjectLimitless.UI
                         ? $"{beast.DisplayName} · {(BeastCompanionService.IsUnlocked(captured) ? "보유 중" : "100 탈렌트")}"
                         : $"{beast.DisplayName} {(BeastCompanionService.GetEquippedId(selectedCharacterId) == captured ? "· 장착 중" : "")}";
                     Button row = AddRow(index++, label, () => { selectedBeastId = captured; ShowDetails(); });
+                    beastRows[captured] = ListButtonArt.Bind(row, "SharedBagBankUI/BagRowScroll");
                     if (first == null) first = row;
                 }
                 if (index == 0) message.text = "승리 기록이 있는 분양 대상이 없습니다.";
@@ -166,11 +175,17 @@ namespace ProjectLimitless.UI
 
         private void ShowDetails()
         {
+            // 읽고 있는 펫과 조작 포커스를 승인된 선택·포커스 상태로 분리합니다.
+            foreach (var pair in beastRows)
+                pair.Value.Mark(pair.Key == selectedBeastId);
+            portraitFrame.enabled = false;
+            adoptionLock.enabled = false;
             if (selectedBeastId == null)
             { details.text = "목록에서 펫을 선택하세요."; portrait.sprite = null; portrait.enabled = false; actionButton.gameObject.SetActive(false); return; }
             BeastCompanionDefinition beast = BeastCompanionCatalog.Get(selectedBeastId);
             portrait.sprite = GetIcon(beast);
             portrait.enabled = portrait.sprite != null;
+            portraitFrame.enabled = portrait.enabled;
             string effect = BeastCompanionService.GetPassiveDescription(selectedBeastId);
             if (adoption)
             {
@@ -179,6 +194,7 @@ namespace ProjectLimitless.UI
                     + (owned ? "보유 중" : EconomyService.CanAfford(BeastCompanionService.MonsterPetPrice) ? "구매 가능" : "탈렌트 부족");
                 actionButton.gameObject.SetActive(!owned);
                 actionButton.interactable = !owned && EconomyService.CanAfford(BeastCompanionService.MonsterPetPrice);
+                adoptionLock.enabled = !owned && !actionButton.interactable;
                 actionButton.GetComponentInChildren<Text>().text = "분양";
             }
             else
@@ -246,6 +262,13 @@ namespace ProjectLimitless.UI
             rect.offsetMin = rect.offsetMax = Vector2.zero;
             title = AddText("Title", panel.transform, new Vector2(30, -30), new Vector2(500, 50), 30);
             balance = AddText("Balance", panel.transform, new Vector2(550, -30), new Vector2(310, 50), 22);
+            var topLeft = new Vector2(0,1);
+            ApprovedPartView.Add(panel.transform, "PetViewport", topLeft, new Vector2(425,340), new Vector2(237.5f,-270));
+            ApprovedPartView.Add(panel.transform, "PetCard", topLeft, new Vector2(406,320), new Vector2(682,-252));
+            ApprovedPartView.Add(panel.transform, "InfoPanel", topLeft, new Vector2(380,202), new Vector2(682,-316));
+            ApprovedPartView.Add(panel.transform, "Info", topLeft, new Vector2(30,30), new Vector2(654,-165));
+            ApprovedPartView.Add(panel.transform, "Divider", topLeft, new Vector2(330,8), new Vector2(680,-221));
+            portraitFrame = ApprovedPartView.Add(panel.transform, "PetFrame", topLeft, new Vector2(124,124), new Vector2(565,-165));
             GameObject listViewport = new GameObject("PetListViewport", typeof(Image), typeof(Mask), typeof(ScrollRect));
             listViewport.transform.SetParent(panel.transform, false);
             SetTopLeft((RectTransform)listViewport.transform, new Vector2(25, -100), new Vector2(425, 340));
@@ -268,6 +291,7 @@ namespace ProjectLimitless.UI
             SetTopLeft(portrait.rectTransform, new Vector2(510, -110), new Vector2(110, 110));
             details = AddText("Details", panel.transform, new Vector2(510, -235), new Vector2(350, 170), 21);
             actionButton = AddButton("Action", panel.transform, new Vector2(525, -430), new Vector2(150, 52), "선택", ApplySelection);
+            adoptionLock = ApprovedPartView.Add(actionButton.transform, "Lock", new Vector2(0,.5f), new Vector2(22,22), new Vector2(24,0));
             Button close = AddButton("Close", panel.transform, new Vector2(710, -430), new Vector2(140, 52), "닫기", Close);
             SharedBagBankStyle.ApplyButton(actionButton, "PrimaryButton");
             SharedBagBankStyle.ApplyButton(close, "PrimaryButton", "CloseButton_Normal");

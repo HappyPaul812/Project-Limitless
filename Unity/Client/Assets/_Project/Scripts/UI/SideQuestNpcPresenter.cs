@@ -56,8 +56,9 @@ namespace ProjectLimitless.UI
             var rect = box.GetComponent<RectTransform>(); rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f);
             rect.sizeDelta = new Vector2(760, 160 + 58 * (quests.Length + 2));
             box.GetComponent<UnityEngine.UI.Image>().color = new Color(.04f, .055f, .08f, .98f);
+            ApprovedPartView.ApplyDialoguePanel(box.GetComponent<UnityEngine.UI.Image>());
             MakeText(box.transform, npc.DisplayName + " — 의뢰 선택", new Vector2(0, -24), new Vector2(710, 44), 28);
-            MakeText(box.transform, "↑↓ / 패드: 선택   Enter / A: 확인   Esc / B: 닫기", new Vector2(0, -70), new Vector2(710, 36), 20);
+            MakeText(box.transform, "↑↓ / 패드: 선택   Enter / A: 확인   Esc / B: 닫기", new Vector2(0, -76), new Vector2(690, 30), 18);
             var buttons = new System.Collections.Generic.List<UnityEngine.UI.Button>();
             for (int i = 0; i < quests.Length; i++)
             {
@@ -132,6 +133,7 @@ namespace ProjectLimitless.UI
             rect.anchoredPosition = new Vector2(0, -124 - 58 * index); rect.sizeDelta = new Vector2(710, 50);
             var image = obj.GetComponent<UnityEngine.UI.Image>(); image.color = new Color(.16f, .2f, .29f, 1);
             var button = obj.GetComponent<UnityEngine.UI.Button>(); button.targetGraphic = image;
+            ApprovedPartView.ApplyChoice(button, label == "닫기" || label == "기존 이야기 / 상점·업무");
             MakeText(obj.transform, label, Vector2.zero, new Vector2(690, 48), 24, true);
             button.onClick.AddListener(() => { if (Time.frameCount > openedFrame && IsOpen) action(); }); return button;
         }
