@@ -50,13 +50,13 @@ public sealed class Main22GuidanceHud : MonoBehaviour
  void Start(){
   travel=GetComponent<Main22MouseTravel>();var root=new GameObject("Main22Guidance",typeof(RectTransform),typeof(Canvas),typeof(UnityEngine.UI.CanvasScaler),typeof(UnityEngine.UI.GraphicRaycaster),typeof(CanvasGroup));root.transform.SetParent(transform,false);var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=80;group=root.GetComponent<CanvasGroup>();var scaler=root.GetComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,720);scaler.matchWidthOrHeight=1;
   if(EventSystem.current==null){var es=new GameObject("Main22EventSystem",typeof(EventSystem),typeof(InputSystemUIInputModule));es.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();}
-  var panel=Rect(root.transform,"Panel",new Vector2(460,218),new Vector2(18,18));panel.anchorMin=panel.anchorMax=Vector2.zero;panel.pivot=Vector2.zero;var plate = panel.gameObject.AddComponent<UnityEngine.UI.Image>();
+  var panel=Rect(root.transform,"Panel",new Vector2(460,230),new Vector2(18,18));panel.anchorMin=panel.anchorMax=Vector2.zero;panel.pivot=Vector2.zero;var plate = panel.gameObject.AddComponent<UnityEngine.UI.Image>();
   plate.color = new Color(.035f, .055f, .08f, .96f);
   ApprovedPartView.ApplyDialoguePanel(plate);
-  text=Text(panel,"CurrentGoal",new Vector2(428,112),new Vector2(16,98),18);text.alignment=TextAnchor.UpperLeft;
-  Button(panel,"Navigate","목표로 이동",new Vector2(205,42),new Vector2(16,50),()=>travel.GoTo(Chapter3Main22Flow.CurrentSite()));
-  action=Button(panel,"Interact","조사 / 선택",new Vector2(205,42),new Vector2(238,50),()=>Chapter3Main22Flow.NearestInRange()?.TryInteract());actionText=action.GetComponentInChildren<UnityEngine.UI.Text>();
-  Button(panel,"ReturnRoute","마을 출구로 이동",new Vector2(428,34),new Vector2(16,8),()=>travel.GoTo(FindObjectsByType<Main22Site>(FindObjectsSortMode.None).FirstOrDefault(s=>s.SiteKind==Main22Site.Kind.SouthGate||s.SiteKind==Main22Site.Kind.NorthGate)));
+  text=Text(panel,"CurrentGoal",new Vector2(404,103),new Vector2(28,112),18);text.alignment=TextAnchor.UpperLeft;
+  Button(panel,"Navigate","목표로 이동",new Vector2(193,42),new Vector2(28,64),()=>travel.GoTo(Chapter3Main22Flow.CurrentSite()));
+  action=Button(panel,"Interact","조사 / 선택",new Vector2(193,42),new Vector2(239,64),()=>Chapter3Main22Flow.NearestInRange()?.TryInteract());actionText=action.GetComponentInChildren<UnityEngine.UI.Text>();
+  Button(panel,"ReturnRoute","마을 출구로 이동",new Vector2(404,34),new Vector2(28,22),()=>travel.GoTo(FindObjectsByType<Main22Site>(FindObjectsSortMode.None).FirstOrDefault(s=>s.SiteKind==Main22Site.Kind.SouthGate||s.SiteKind==Main22Site.Kind.NorthGate)));
  }
  void Update(){if(group==null)return;bool show=Chapter3Main22Flow.Unlocked&&!WorldModalState.IsOpen;group.alpha=show?1:0;group.blocksRaycasts=group.interactable=show;if(!show)return;var target=Chapter3Main22Flow.CurrentSite();var p=FindAnyObjectByType<PlayerController>();string direction="";if(target!=null&&p!=null){var diff=target.transform.position-p.transform.position;direction=$"{(diff.y>.5f?"북":diff.y<-.5f?"남":"")}{(diff.x>.5f?"동":diff.x<-.5f?"서":"")}쪽 · {diff.magnitude:0.0}m → {target.Title}";}
   text.text=$"Main22 · 북풍의 징후 {(Chapter3Main22Flow.Completed?"완료":$"{Mathf.Max(0,Chapter3Main22Flow.Step+1)}/5")}\n{Chapter3Main22Flow.Hint}\n{direction}\n마우스 클릭 이동/조사 · E/F · 패드 A";

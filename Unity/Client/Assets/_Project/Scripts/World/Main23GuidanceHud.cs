@@ -50,19 +50,19 @@ public sealed class Main23GuidanceHud : MonoBehaviour
  void Start(){
   travel=GetComponent<Main23MouseTravel>();var root=new GameObject("Main23Guidance",typeof(RectTransform),typeof(Canvas),typeof(UnityEngine.UI.CanvasScaler),typeof(UnityEngine.UI.GraphicRaycaster),typeof(CanvasGroup));root.transform.SetParent(transform,false);var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=80;group=root.GetComponent<CanvasGroup>();var scaler=root.GetComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,720);scaler.matchWidthOrHeight=1;
   if(EventSystem.current==null){var es=new GameObject("Main23EventSystem",typeof(EventSystem),typeof(InputSystemUIInputModule));es.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();}
-  var panel=Rect(root.transform,"Panel",new Vector2(460,248),new Vector2(18,18));panel.anchorMin=panel.anchorMax=Vector2.zero;panel.pivot=Vector2.zero;var plate = panel.gameObject.AddComponent<UnityEngine.UI.Image>();
+  var panel=Rect(root.transform,"Panel",new Vector2(460,260),new Vector2(18,18));panel.anchorMin=panel.anchorMax=Vector2.zero;panel.pivot=Vector2.zero;var plate = panel.gameObject.AddComponent<UnityEngine.UI.Image>();
   plate.color = new Color(.035f, .055f, .08f, .96f);
   ApprovedPartView.ApplyDialoguePanel(plate);
-  text=Text(panel,"CurrentGoal",new Vector2(428,144),new Vector2(16,98),17);text.alignment=TextAnchor.UpperLeft;
-  Button(panel,"Navigate","목표로 이동",new Vector2(205,42),new Vector2(16,50),() =>
+  text=Text(panel,"CurrentGoal",new Vector2(404,133),new Vector2(28,112),17);text.alignment=TextAnchor.UpperLeft;
+  Button(panel,"Navigate","목표로 이동",new Vector2(193,42),new Vector2(28,64),() =>
   {
    if (gameObject.scene.name == Main24F2Traversal.SceneId && Chapter3Main24Flow.Step == 5)
     travel.GoToPoint(Main24FrostOwlCandidate.EncounterPosition);
    else travel.GoTo(Chapter3Main23Flow.CurrentSite());
   });
-  action=Button(panel,"Interact","조사 / 선택",new Vector2(205,42),new Vector2(238,50),()=>Chapter3Main23Flow.NearestInRange()?.TryInteract());actionText=action.GetComponentInChildren<UnityEngine.UI.Text>();
-  Button(panel,"CancelTravel","이동 취소",new Vector2(205,34),new Vector2(238,8),()=>travel.Cancel());
-  Button(panel,"ReturnRoute","마을 출구로 이동",new Vector2(205,34),new Vector2(16,8),()=>travel.GoTo(FindObjectsByType<Main23Site>(FindObjectsSortMode.None).FirstOrDefault(s=>s.SiteKind==Main23Site.Kind.SouthGate||s.SiteKind==Main23Site.Kind.Start||s.SiteKind==Main23Site.Kind.F2Return||s.SiteKind==Main23Site.Kind.F3South||s.SiteKind==Main23Site.Kind.F4South)));
+  action=Button(panel,"Interact","조사 / 선택",new Vector2(193,42),new Vector2(239,64),()=>Chapter3Main23Flow.NearestInRange()?.TryInteract());actionText=action.GetComponentInChildren<UnityEngine.UI.Text>();
+  Button(panel,"CancelTravel","이동 취소",new Vector2(193,34),new Vector2(239,22),()=>travel.Cancel());
+  Button(panel,"ReturnRoute","마을 출구로 이동",new Vector2(193,34),new Vector2(28,22),()=>travel.GoTo(FindObjectsByType<Main23Site>(FindObjectsSortMode.None).FirstOrDefault(s=>s.SiteKind==Main23Site.Kind.SouthGate||s.SiteKind==Main23Site.Kind.Start||s.SiteKind==Main23Site.Kind.F2Return||s.SiteKind==Main23Site.Kind.F3South||s.SiteKind==Main23Site.Kind.F4South)));
  }
  void Update(){if(group==null)return;bool show=Chapter3Main22Flow.Completed&&!WorldModalState.HidesWorldGuidance;group.alpha=show?1:0;group.blocksRaycasts=group.interactable=show&&!WorldModalState.IsOpen;if(!show)return;var target=Chapter3Main23Flow.CurrentSite();var p=FindAnyObjectByType<PlayerController>();string direction="";if(gameObject.scene.name==Main24F2Traversal.SceneId&&Chapter3Main24Flow.Step==5&&p!=null){var dist=Vector2.Distance(p.transform.position,Main24FrostOwlCandidate.EncounterPosition);direction=$"동쪽 숲길 · {dist:0.0}m → 서리올빼미";}else if(target!=null&&p!=null){var diff=target.transform.position-p.transform.position;direction=$"{(diff.y>.5f?"북":diff.y<-.5f?"남":"")}{(diff.x>.5f?"동":diff.x<-.5f?"서":"")}쪽 · {diff.magnitude:0.0}m → {target.DisplayTitle}";}
   text.text=$"Main23 · 따뜻한 땅을 떠난 자들 {(Chapter3Main23Flow.Completed?"완료":$"{Mathf.Max(0,Chapter3Main23Flow.Step+1)}/5")}\n{Chapter3Main23Flow.Hint}\n{direction}\n표식 클릭: 이동·선택 / E·F: 상호작용\nEsc: 이동·창 취소 / 우클릭: 이동 취소";
