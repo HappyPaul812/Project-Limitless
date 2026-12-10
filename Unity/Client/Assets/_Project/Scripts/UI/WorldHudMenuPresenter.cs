@@ -20,7 +20,7 @@ namespace ProjectLimitless.UI
         private static readonly Vector2 Center = Vector2.one * .5f;
         private static readonly Vector2 BottomRight = new Vector2(1, 0);
         private static readonly string[] Names = { "Quest", "Skill", "Equipment", "Bag", "Companion", "Help" };
-        private static readonly string[] Labels = { "퀘스트", "스킬", "장비 · 잠김", "가방", "동료", "도움말" };
+        private static readonly string[] Labels = { "퀘스트", "스킬", "장비", "가방", "동료", "도움말" };
         private readonly Button[] items = new Button[6];
         private readonly Vector3[] corners = new Vector3[4];
         private readonly Rect[] protectedAreas = new Rect[5];
@@ -32,7 +32,8 @@ namespace ProjectLimitless.UI
         private CanvasGroup group;
         private Button toggle, back, detailOrigin;
         private Image arrow;
-        private Text title, body, reason, companionGuide;
+        private Text title, body, companionGuide;
+        private WorldHelpView help;
         private Font font;
         private bool expanded;
         internal static bool IsInstalled => active != null;
@@ -84,14 +85,11 @@ namespace ProjectLimitless.UI
                 int index = i;
                 var button = MakeButton(tray, Names[i], "MenuItem", Center, new Vector2(78, 58), new Vector2(-203 + 81 * i, 0));
                 items[i] = button;
-                var icon = MakeImage(Place(button.transform, "Icon", Center, new Vector2(32, 32), new Vector2(0, 11)), "Icon_" + Names[i]);
-                MakeText(button.transform, Labels[i], i == 2 ? 14 : 16, Center, new Vector2(76, 20), new Vector2(0, -17));
-                if (i == 2) { button.interactable = false; icon.color = Color.gray; }
-                else button.onClick.AddListener(() => deferred = () => OpenItem(index));
+                MakeImage(Place(button.transform, "Icon", Center, new Vector2(32, 32), new Vector2(0, 11)), "Icon_" + Names[i]);
+                MakeText(button.transform, Labels[i], 16, Center, new Vector2(76, 20), new Vector2(0, -17));
+                button.onClick.AddListener(() => deferred = () => OpenItem(index));
             }
-            reason = MakeText(dock, "장비 기능은 준비 중입니다.", 15, BottomRight, new Vector2(315, 28), new Vector2(-330, 36));
-            reason.gameObject.AddComponent<Outline>().effectColor = Color.black;
-            Button[] selectable = { items[0], items[1], items[3], items[4], items[5] };
+            Button[] selectable = items;
             for (int i = 0; i < selectable.Length; i++)
                 selectable[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
                     selectOnLeft = selectable[(i + selectable.Length - 1) % selectable.Length],
@@ -111,6 +109,7 @@ namespace ProjectLimitless.UI
                 12, Center, new Vector2(460, 16), new Vector2(0, -170));
             back.onClick.AddListener(() => deferred = Cancel);
             detail.gameObject.SetActive(false);
+            help = WorldHelpView.Create(root, font, () => deferred = ReturnFromHelp);
             SetExpanded(false);
             // Tab과 오른쪽 스틱 누르기는 다른 월드 화면이 열려 있으면 기존 동작에 양보합니다.
             toggleInput = new InputAction("WorldMenuToggle", InputActionType.Button, "<Keyboard>/tab");
@@ -141,6 +140,7 @@ namespace ProjectLimitless.UI
 
         private void RequestToggle()
         {
+            if (help != null && help.IsOpen) return;
             if (expanded || (!WorldModalState.IsOpen && !PlayerController.IsMovementLocked))
                 deferred = Toggle;
         }
@@ -156,7 +156,7 @@ namespace ProjectLimitless.UI
             group.interactable = group.blocksRaycasts = visible;
             if (expanded && EventSystem.current?.currentSelectedGameObject == null)
                 (detail.gameObject.activeSelf ? back : items[0]).Select();
-            if (expanded && !detail.gameObject.activeSelf) PositionDock();
+            if (expanded && !detail.gameObject.activeSelf && (help == null || !help.IsOpen)) PositionDock();
         }
 
         private void Toggle()
@@ -179,7 +179,6 @@ namespace ProjectLimitless.UI
         {
             expanded = value;
             tray.gameObject.SetActive(value);
-            reason.gameObject.SetActive(value);
             arrow.sprite = Load(value ? "Symbol_up" : "Symbol_down");
             if (!value)
             {
@@ -190,6 +189,7 @@ namespace ProjectLimitless.UI
 
         private void Close()
         {
+            if (help != null) help.gameObject.SetActive(false);
             detail.gameObject.SetActive(false);
             dock.gameObject.SetActive(true);
             toggle.gameObject.SetActive(true);
@@ -202,6 +202,7 @@ namespace ProjectLimitless.UI
 
         private void Cancel()
         {
+            if (help != null && help.IsOpen) { help.Back(); return; }
             if (!detail.gameObject.activeSelf) { Close(); return; }
             detail.gameObject.SetActive(false);
             dock.gameObject.SetActive(true);
@@ -219,13 +220,38 @@ namespace ProjectLimitless.UI
             {
                 case 0: Close(); QuestLogPresenter.Instance?.Open(); break;
                 case 1: Close(); SkillManagementPresenter.Instance?.Open(); break;
+                case 2:
+                    var inventory = InventoryPresenter.Instance;
+                    if (inventory != null) { Close(); inventory.OpenEquipment(); }
+                    break;
                 case 3: Close(); InventoryPresenter.Instance?.Open(); break;
                 case 4: ShowDetail(index, CompanionList()); break;
+                case 5 when help != null: OpenHelp(); break;
                 case 5: ShowDetail(index, "이동 · WASD / 방향키 / 패드 왼쪽 스틱\n상호작용 · E / F / 패드 A\n"
                     + "월드 메뉴 · Tab / 패드 오른쪽 스틱 누르기\n메뉴 이동 · 방향키 / 패드 방향키·왼쪽 스틱\n"
                     + "선택 · Enter / 패드 A / 클릭\n뒤로 · Esc / 패드 B\n"
                     + "퀘스트 · Q / 패드 View   |   스킬 · K   |   가방 · I\n퀘스트 추적 · T / 패드 Y   |   설정 · F10"); break;
             }
+        }
+
+        private void OpenHelp()
+        {
+            // 도움말이 열려도 같은 월드 메뉴가 모달과 이동 잠금을 소유합니다.
+            WorldModalState.TryAcquire(this);
+            menuCanvas.sortingOrder = DetailSortingOrder;
+            dock.gameObject.SetActive(false);
+            toggle.gameObject.SetActive(false);
+            help.Open();
+        }
+
+        private void ReturnFromHelp()
+        {
+            help.gameObject.SetActive(false);
+            dock.gameObject.SetActive(true);
+            toggle.gameObject.SetActive(true);
+            WorldModalState.TryAcquire(this, keepWorldGuidance: true);
+            menuCanvas.sortingOrder = DockSortingOrder;
+            items[5].Select();
         }
 
         private static string CompanionList()

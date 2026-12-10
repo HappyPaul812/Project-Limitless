@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ProjectLimitless.Core;
 using ProjectLimitless.Monster;
+using ProjectLimitless.UI;
 using ProjectLimitless.World;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -709,8 +710,10 @@ namespace ProjectLimitless.Battle
                 name.fontStyle = FontStyle.Bold;
                 Image hpBackground = MakeImage(row.transform, "HpBarBackground", new Color(.08f, .1f, .13f, 1f));
                 SetRect(hpBackground.rectTransform, new Vector2(.74f, .68f), new Vector2(128, 9));
+                BootstrapLoader.ApplySprite(hpBackground, ApprovedRenewalArt.Instance?.BattleResourceTrack);
                 AddOutline(hpBackground.gameObject, new Color(.25f, .3f, .38f, 1f), 1);
                 Image hpFill = MakeImage(hpBackground.transform, "HpFill", new Color(.25f, .72f, .46f, 1f));
+                BootstrapLoader.ApplySprite(hpFill, ApprovedRenewalArt.Instance?.BattleHpNormal);
                 Stretch(hpFill.rectTransform);
                 // 상단 HUD는 한눈에 판단할 짧은 요약만 담당합니다. 정확한 HP 숫자와 모든 현재 정보는
                 // 기존 상세 팝업에 남겨 두어 작은 칸이 긴 설명으로 복잡해지지 않게 합니다.
@@ -3458,9 +3461,13 @@ namespace ProjectLimitless.Battle
             hpFillRect.anchorMax = new Vector2(healthRatio, 1f);
             hpFillRect.offsetMin = Vector2.zero;
             hpFillRect.offsetMax = Vector2.zero;
-            row.HpFill.color = healthRatio <= .3f
-                ? new Color(.82f, .28f, .24f, 1f)
-                : new Color(.25f, .72f, .46f, 1f);
+            bool low = healthRatio <= .3f;
+            var art = ApprovedRenewalArt.Instance;
+            Sprite fill = low ? art?.BattleHpLow : art?.BattleHpNormal;
+            row.HpFill.sprite = fill;
+            row.HpFill.type = Image.Type.Simple;
+            row.HpFill.color = fill != null ? Color.white :
+                low ? new Color(.82f, .28f, .24f, 1f) : new Color(.25f, .72f, .46f, 1f);
 
             if (!combatant.IsAlive)
             {

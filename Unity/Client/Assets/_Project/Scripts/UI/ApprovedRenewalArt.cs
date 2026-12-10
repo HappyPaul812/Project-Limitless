@@ -1,0 +1,19 @@
+using UnityEngine;
+
+namespace ProjectLimitless.UI
+{
+    /// <summary>승인 원본 경로와 GUID를 보존하면서 런타임에서 필요한 스프라이트를 참조합니다.</summary>
+    internal sealed class ApprovedRenewalArt : ScriptableObject
+    {
+        public Sprite HelpHeaderDivider;
+        public Sprite HelpBodyFocus;
+        public Sprite HelpWorldIllustration;
+        public Sprite BattleResourceTrack;
+        public Sprite BattleHpNormal;
+        public Sprite BattleHpLow;
+
+        private static ApprovedRenewalArt instance;
+        internal static ApprovedRenewalArt Instance =>
+            instance != null ? instance : instance = Resources.Load<ApprovedRenewalArt>(nameof(ApprovedRenewalArt));
+    }
+}

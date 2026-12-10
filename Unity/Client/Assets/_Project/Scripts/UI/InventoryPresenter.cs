@@ -90,9 +90,18 @@ namespace ProjectLimitless.UI
                 || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame)) Close();
         }
 
-        public void Open()
+        public void Open() => Open(null);
+
+        internal void OpenEquipment() => Open(ItemCategory.Equipment);
+
+        private void Open(ItemCategory? category)
         {
             if (!WorldModalState.TryAcquire(this)) return;
+            if (category.HasValue)
+            {
+                itemCategory = category;
+                RefreshCategoryArt();
+            }
             BuildItemRows();
             BuildTargetRows();
             currencyIcon.sprite = CurrencyPresentation.Icon;
@@ -311,15 +320,20 @@ namespace ProjectLimitless.UI
         {
             // 같은 탭을 다시 누르면 퀘스트 물품도 포함하는 기존 전체 조회로 돌아갑니다.
             itemCategory = itemCategory == categories[index] ? null : categories[index];
-            for (int i = 0; i < categoryButtons.Count; i++)
-                SharedBagBankStyle.ApplyButton(categoryButtons[i], "CategoryTab",
-                    itemCategory == categories[i] ? "CategoryTab_Selected" : "CategoryTab_Normal");
+            RefreshCategoryArt();
             BuildItemRows();
             BuildTargetRows();
             selectedItem = visibleItems.FirstOrDefault();
             messageLabel.text = string.Empty;
             Refresh();
             categoryButtons[index].Select();
+        }
+
+        private void RefreshCategoryArt()
+        {
+            for (int i = 0; i < categoryButtons.Count; i++)
+                SharedBagBankStyle.ApplyButton(categoryButtons[i], "CategoryTab",
+                    itemCategory == categories[i] ? "CategoryTab_Selected" : "CategoryTab_Normal");
         }
 
         private void KeepFocusedItemVisible()
