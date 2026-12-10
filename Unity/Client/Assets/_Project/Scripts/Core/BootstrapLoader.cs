@@ -586,11 +586,33 @@ namespace ProjectLimitless.Core
 
         internal static void ApplyArt(Image image, string name)
         {
-            Sprite sprite = LoadArt(name);
+            ApplySprite(image, LoadArt(name));
+        }
+
+        internal static void ApplySprite(Image image, Sprite sprite)
+        {
             if (sprite == null) return;
             image.sprite = sprite;
             image.type = sprite.border == Vector4.zero ? Image.Type.Simple : Image.Type.Sliced;
             image.color = Color.white;
+        }
+
+        // 같은 승인 부품을 사용하는 화면에서 포인터와 키보드 포커스 상태를 함께 연결합니다.
+        internal static void ApplyButtonArt(Button button, string normalPath)
+        {
+            Sprite normal = Resources.Load<Sprite>(normalPath + "_Normal");
+            if (normal == null) return;
+            var image = button.GetComponent<Image>();
+            ApplySprite(image, normal);
+            button.targetGraphic = image;
+            button.transition = Selectable.Transition.SpriteSwap;
+            button.spriteState = new SpriteState
+            {
+                highlightedSprite = Resources.Load<Sprite>(normalPath + "_Hover"),
+                pressedSprite = Resources.Load<Sprite>(normalPath + "_Pressed"),
+                selectedSprite = Resources.Load<Sprite>(normalPath + "_Focused"),
+                disabledSprite = Resources.Load<Sprite>(normalPath + "_Disabled")
+            };
         }
 
         internal static void SetNormalizedRect(RectTransform rect, float x, float y, float width, float height)

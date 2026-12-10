@@ -87,7 +87,9 @@ namespace ProjectLimitless.UI
             for (int i = 0; i < cards.Count; i++)
             {
                 bool active = pathDefinitions[i].Id == selectedPathId;
-                cards[i].GetComponent<Image>().color = active ? selected : normal;
+                Image card = cards[i].GetComponent<Image>();
+                card.color = active ? selected : normal;
+                BootstrapLoader.ApplyArt(card, active ? "Card_Selected" : "Card_Normal");
                 cardOutlines[i].effectColor = active ? focusGold : new Color(.28f, .35f, .45f, 1f);
                 cardOutlines[i].effectDistance = active ? new Vector2(4, -4) : new Vector2(2, -2);
                 cards[i].transform.localScale = active ? Vector3.one * 1.03f : Vector3.one;
@@ -148,7 +150,7 @@ namespace ProjectLimitless.UI
 
         private void CreateDetail(Transform parent, Font font)
         {
-            Image panel = MakeImage(parent, "PathDetailPanel", new Color(.05f, .075f, .12f, .98f)); SetRect(panel.rectTransform, new Vector2(.5f, .285f), new Vector2(1040, 210)); AddOutline(panel.gameObject, gold, 2);
+            Image panel = MakeImage(parent, "PathDetailPanel", new Color(.05f, .075f, .12f, .98f)); BootstrapLoader.ApplyArt(panel, "Panel_Main"); SetRect(panel.rectTransform, new Vector2(.5f, .285f), new Vector2(1040, 210)); AddOutline(panel.gameObject, gold, 2);
             detailPathSymbol = MakeImage(panel.transform, "PathSymbol", Color.clear); detailPathSymbol.preserveAspect = true; SetRect(detailPathSymbol.rectTransform, new Vector2(.1f, .55f), new Vector2(110, 110));
             detailName = MakeText(panel.transform, "PathName", string.Empty, font, 27, new Vector2(.27f, .72f), new Vector2(260, 38)); detailName.color = gold; detailName.fontStyle = FontStyle.Bold;
             detailTraitIcon = MakeImage(panel.transform, "TraitIcon", Color.clear); detailTraitIcon.preserveAspect = true; SetRect(detailTraitIcon.rectTransform, new Vector2(.205f, .48f), new Vector2(30, 30));
@@ -174,7 +176,9 @@ namespace ProjectLimitless.UI
         private static Button MakeButton(Transform parent, string name, string label, Font font, Vector2 anchor, Action action)
         {
             GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, new Vector2(250, 48));
-            obj.GetComponent<Image>().color = new Color(.12f, .32f, .5f, 1f); AddOutline(obj, new Color(.88f, .7f, .32f, 1f), 2); Button button = obj.GetComponent<Button>(); button.onClick.AddListener(() => action()); MakeText(obj.transform, "Label", label, font, 20, Vector2.one * .5f, new Vector2(230, 40)).fontStyle = FontStyle.Bold; return button;
+            obj.GetComponent<Image>().color = new Color(.12f, .32f, .5f, 1f); AddOutline(obj, new Color(.88f, .7f, .32f, 1f), 2); Button button = obj.GetComponent<Button>();
+            BootstrapLoader.ApplyButtonArt(button, name == "ChooseButton" ? "UIRenewalV2/Button_Primary" : "UIRenewalV2/Button_Secondary");
+            button.onClick.AddListener(() => action()); MakeText(obj.transform, "Label", label, font, 20, Vector2.one * .5f, new Vector2(230, 40)).fontStyle = FontStyle.Bold; return button;
         }
         private static Navigation Nav(Selectable left, Selectable right, Selectable up, Selectable down) => new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = left, selectOnRight = right, selectOnUp = up, selectOnDown = down };
         private static void CreateEventSystem() { if (EventSystem.current != null) return; InputSystemUIInputModule module = new GameObject("EventSystem", typeof(EventSystem)).AddComponent<InputSystemUIInputModule>(); module.AssignDefaultActions(); }

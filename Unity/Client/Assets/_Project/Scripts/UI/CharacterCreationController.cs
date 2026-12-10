@@ -279,6 +279,7 @@ namespace ProjectLimitless.UI
             selectionLabel.fontSize = 14;
 
             Image namePanel = CreateImage(canvasObject.transform, "NamePanel", new Color(0.055f, 0.08f, 0.13f, 0.96f));
+            BootstrapLoader.ApplyArt(namePanel, "Panel_Main");
             SetRect(namePanel.rectTransform, new Vector2(.66f, .495f), new Vector2(465f, 258f));
             Outline namePanelOutline = namePanel.gameObject.AddComponent<Outline>();
             namePanelOutline.effectColor = new Color(0.28f, 0.38f, 0.52f, 0.9f);

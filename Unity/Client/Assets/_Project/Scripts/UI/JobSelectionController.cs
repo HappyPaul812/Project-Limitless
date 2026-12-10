@@ -100,6 +100,7 @@ namespace ProjectLimitless.UI
             {
                 JobDefinition job = jobDefinitions[i]; bool selected = job.JobId == selectedJobId; bool recommended = recommendedJobIds.Contains(job.JobId);
                 jobBackgrounds[i].color = selected ? selectedColor : normalColor;
+                BootstrapLoader.ApplyArt(jobBackgrounds[i], selected ? "Card_Selected" : "Card_Normal");
                 jobOutlines[i].effectColor = selected ? accentColor : mutedColor;
                 jobOutlines[i].effectDistance = selected ? new Vector2(4, -4) : new Vector2(2, -2);
                 string recommendationBadge = recommended ? " <color=#FFDB8A>[추천 직업]</color>" : string.Empty;
@@ -149,7 +150,7 @@ namespace ProjectLimitless.UI
 
         private void CreateSummary(Transform parent, Font font)
         {
-            Image panel = Image(parent, "CharacterSummary", new Color(.055f, .08f, .13f, .97f)); SetRect(panel.rectTransform, new Vector2(.13f, .48f), new Vector2(190, 390)); AddOutline(panel.gameObject, mutedColor, 2);
+            Image panel = Image(parent, "CharacterSummary", new Color(.055f, .08f, .13f, .97f)); BootstrapLoader.ApplyArt(panel, "Panel_Main"); SetRect(panel.rectTransform, new Vector2(.13f, .48f), new Vector2(190, 390)); AddOutline(panel.gameObject, mutedColor, 2);
             Text heading = Text(panel.transform, "Heading", "캐릭터 미리보기", font, 16, new Vector2(.5f, .92f), new Vector2(160, 30)); heading.color = accentColor;
             Image preview = Image(panel.transform, "Preview", Color.white); preview.sprite = GameSessionData.SelectedPlayerVisual == PlayerVisualType.Female ? femalePreviewSprite : malePreviewSprite; preview.preserveAspect = true; SetRect(preview.rectTransform, new Vector2(.5f, .67f), new Vector2(145, 155));
             characterPreview = preview;
@@ -176,7 +177,7 @@ namespace ProjectLimitless.UI
 
         private void CreateDetail(Transform parent, Font font)
         {
-            Image panel = Image(parent, "DetailPanel", new Color(.055f, .08f, .13f, .97f)); SetRect(panel.rectTransform, new Vector2(.735f, .505f), new Vector2(535, 490)); AddOutline(panel.gameObject, mutedColor, 2);
+            Image panel = Image(parent, "DetailPanel", new Color(.055f, .08f, .13f, .97f)); BootstrapLoader.ApplyArt(panel, "Panel_Main"); SetRect(panel.rectTransform, new Vector2(.735f, .505f), new Vector2(535, 490)); AddOutline(panel.gameObject, mutedColor, 2);
             detailName = Text(panel.transform, "Name", "", font, 28, new Vector2(.5f, .925f), new Vector2(490, 38)); detailName.color = accentColor; detailName.fontStyle = FontStyle.Bold;
             detailRecommendation = Text(panel.transform, "Recommendation", "", font, 14, new Vector2(.5f, .855f), new Vector2(240, 24)); detailRecommendation.color = new Color(1, .86f, .54f, 1); detailRecommendation.fontStyle = FontStyle.Bold;
             detailRole = Text(panel.transform, "Role", "", font, 17, new Vector2(.5f, .775f), new Vector2(480, 42)); detailRole.fontStyle = FontStyle.Bold;
@@ -210,7 +211,7 @@ namespace ProjectLimitless.UI
         private static Navigation Nav(Selectable left, Selectable right, Selectable up, Selectable down) => new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = left, selectOnRight = right, selectOnUp = up, selectOnDown = down };
         private static string StatName(CharacterStatType stat) => new[] { "체력", "힘", "민첩", "감각", "지능", "의지" }[(int)stat];
         private static void CreateEventSystem() { if (EventSystem.current != null) return; InputSystemUIInputModule module = new GameObject("EventSystem", typeof(EventSystem)).AddComponent<InputSystemUIInputModule>(); module.AssignDefaultActions(); }
-        private static Button TextButton(Transform parent, string name, string label, Font font, Vector2 anchor) { GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, new Vector2(230, 52)); Image image = obj.GetComponent<Image>(); image.color = new Color(.12f, .32f, .5f, 1); Button button = obj.GetComponent<Button>(); button.targetGraphic = image; button.colors = CtaColors(); Outline outline = obj.GetComponent<Outline>(); outline.effectColor = new Color(.88f, .7f, .32f, 1); outline.effectDistance = new Vector2(2, -2); Text text = Text(obj.transform, "Label", $"[ {label} ]", font, 22, Vector2.one * .5f, new Vector2(210, 44)); text.color = new Color(.98f, .94f, .82f, 1); text.fontStyle = FontStyle.Bold; return button; }
+        private static Button TextButton(Transform parent, string name, string label, Font font, Vector2 anchor) { GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, new Vector2(230, 52)); Image image = obj.GetComponent<Image>(); image.color = new Color(.12f, .32f, .5f, 1); Button button = obj.GetComponent<Button>(); button.targetGraphic = image; button.colors = CtaColors(); BootstrapLoader.ApplyButtonArt(button, name == "NextButton" ? "UIRenewalV2/Button_Primary" : "UIRenewalV2/Button_Secondary"); Outline outline = obj.GetComponent<Outline>(); outline.effectColor = new Color(.88f, .7f, .32f, 1); outline.effectDistance = new Vector2(2, -2); Text text = Text(obj.transform, "Label", $"[ {label} ]", font, 22, Vector2.one * .5f, new Vector2(210, 44)); text.color = new Color(.98f, .94f, .82f, 1); text.fontStyle = FontStyle.Bold; return button; }
         private static ColorBlock CtaColors() { ColorBlock c = ColorBlock.defaultColorBlock; c.normalColor = Color.white; c.highlightedColor = new Color(1.25f, 1.18f, 1.08f, 1); c.selectedColor = new Color(1.18f, 1.12f, 1.02f, 1); c.pressedColor = new Color(.62f, .72f, .82f, 1); c.disabledColor = new Color(.48f, .52f, .58f, .72f); return c; }
         private static ColorBlock SelectableColors() { ColorBlock c = ColorBlock.defaultColorBlock; c.normalColor = Color.white; c.highlightedColor = new Color(.82f, .88f, .98f, 1); c.selectedColor = new Color(.92f, .82f, .58f, 1); c.pressedColor = new Color(.68f, .68f, .68f, 1); return c; }
         private static void CreateSteps(Transform parent, Font font) => CharacterCreationController.CreateStepIndicator(parent, font, 3);
