@@ -18,3 +18,5 @@ MonoBehaviour:
   BattleResourceTrack: {fileID: 21300000, guid: 0aae5381894f53578c28cda15ad0f182, type: 3}
   BattleHpNormal: {fileID: 21300000, guid: 450ff711aef15f109f77c93b7b7bc7d5, type: 3}
   BattleHpLow: {fileID: 21300000, guid: a65d907e9c0159c7b2f141802df45338, type: 3}
+  BattleTargetGround: {fileID: 21300000, guid: 095e50996dac55068dc1da881ee4608f, type: 3}
+  BattleTargetArrow: {fileID: 21300000, guid: a39008b714f75c9cbf9f461619652297, type: 3}

@@ -27,7 +27,7 @@ namespace ProjectLimitless.Battle
             public Image SpriteImage;
             public Sprite IdleSprite;
             public Image GroundMarker;
-            public Text TargetArrow;
+            public Graphic TargetArrow;
             public Text TurnMarker;
             public bool UsesPlaceholderVisual;
             public MonsterSpriteSheetAnimation MonsterAnimation;
@@ -567,7 +567,8 @@ namespace ProjectLimitless.Battle
             // GroundMarker의 RectTransform은 대상 표시 기준으로 계속 보관하지만 평상시 Graphic은 숨깁니다.
             // 근거리 이동·Projectile·피격 연출은 ActionRoot/SpriteImage를 사용하므로 회색 발판을 없애도 좌표가 바뀌지 않습니다.
             Image marker = MakeImage(hitObject.transform, "GroundMarker", Color.clear);
-            SetRect(marker.rectTransform, new Vector2(.5f, .12f), new Vector2(104, 7));
+            SetRect(marker.rectTransform, new Vector2(.5f, .12f), new Vector2(106, 8));
+            BootstrapLoader.ApplySprite(marker, ApprovedRenewalArt.Instance?.BattleTargetGround);
             BattleParticipantSetup setup = participantSetups[combatant];
             MonsterDefinition visualDefinition = BattleVisualResolver.ResolveMonsterPresentation(setup.MonsterDefinition);
             Sprite sprite = setup.VisualType == BattleParticipantVisualType.Player ? BattleEncounterContext.PlayerBattleSprite
@@ -617,11 +618,12 @@ namespace ProjectLimitless.Battle
             // 대상 화살표는 넓은 HitArea나 상태 표시판이 아니라 SpriteImage의 자식입니다.
             // 부모 Sprite의 가로 중앙(anchor x = 0.5)과 위쪽(anchor y = 1)을 기준으로 삼기 때문에
             // 전열/후열이나 Sprite 크기가 달라도 선택 대상의 실제 표시 영역 중앙 위에 정확히 따라갑니다.
-            Text targetArrow = MakeText(spriteImage.transform, "TargetArrow", "▼", font, 25,
-                new Vector2(.5f, 1f), new Vector2(34, 30));
+            Sprite arrowArt = ApprovedRenewalArt.Instance?.BattleTargetArrow;
+            Graphic targetArrow = arrowArt != null
+                ? MakeSpriteIcon(spriteImage.transform, "TargetArrow", arrowArt, new Vector2(.5f, 1f), new Vector2(34, 27))
+                : MakeText(spriteImage.transform, "TargetArrow", "▼", font, 25, new Vector2(.5f, 1f), new Vector2(34, 30));
             targetArrow.rectTransform.anchoredPosition = new Vector2(0f, 13f);
-            targetArrow.color = focusGold;
-            targetArrow.fontStyle = FontStyle.Bold;
+            targetArrow.color = arrowArt != null ? Color.white : focusGold;
             targetArrow.gameObject.SetActive(false);
 
             // 전장 주변에는 꼭 필요한 행동 중 표시만 남깁니다. 도발·방어·재사용 정보는 상단 HP HUD가
@@ -3359,7 +3361,7 @@ namespace ProjectLimitless.Battle
                 view.SpriteImage.color = !combatant.IsAlive ? new Color(.35f, .35f, .4f, .45f) : targetSelection && !canAttack ? new Color(.42f, .45f, .5f, .42f) : normalVisual;
                 // 평상시 회색 발판은 완전히 숨기고, 대상 선택 중 공격 가능한 참가자에게만 얇은 금색 선을 보여 줍니다.
                 view.GroundMarker.gameObject.SetActive(canAttack);
-                view.GroundMarker.color = new Color(1f, .78f, .28f, .92f);
+                view.GroundMarker.color = view.GroundMarker.sprite != null ? Color.white : new Color(1f, .78f, .28f, .92f);
                 view.TargetArrow.gameObject.SetActive(false);
                 view.TurnMarker.gameObject.SetActive(combatant == currentActor && combatant.IsAlive);
                 combatantJobs.TryGetValue(combatant, out JobDefinition statusJob);

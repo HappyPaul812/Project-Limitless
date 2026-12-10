@@ -11,6 +11,8 @@ namespace ProjectLimitless.UI
         public Sprite BattleResourceTrack;
         public Sprite BattleHpNormal;
         public Sprite BattleHpLow;
+        public Sprite BattleTargetGround;
+        public Sprite BattleTargetArrow;
 
         private static ApprovedRenewalArt instance;
         internal static ApprovedRenewalArt Instance =>
