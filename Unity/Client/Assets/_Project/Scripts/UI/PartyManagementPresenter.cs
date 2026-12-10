@@ -154,6 +154,8 @@ namespace ProjectLimitless.UI
             else Close();
         }
 
+        private readonly Dictionary<string, (Image selected, Image formation, Image front)> memberArt = new();
+
         private void Refresh()
         {
             summary.text = "현재 편성 · Player 고정 + 동료 " + draft.Count + "/2\n"
@@ -163,7 +165,13 @@ namespace ProjectLimitless.UI
             {
                 var definition = CompanionCatalog.Find(pair.Key);
                 bool player = pair.Key == "player";
-                pair.Value.GetComponentInParent<ListButtonArt>()?.Mark(player || draft.Contains(pair.Key));
+                bool selected = player || draft.Contains(pair.Key);
+                pair.Value.GetComponentInParent<ListButtonArt>()?.Mark(selected);
+                var art = memberArt[pair.Key];
+                art.selected.enabled = selected;
+                bool front = rows[pair.Key] == FormationRow.Front;
+                ApprovedPartView.Apply(art.formation, front ? "ArrowUp" : "ArrowDown");
+                art.front.enabled = front;
                 pair.Value.text = player ? "[고정] " + GameSessionData.PlayerName + " · Player · " + RowLabel(rows[pair.Key]) + BeastLabel(pair.Key)
                     : (draft.Contains(pair.Key) ? "[✓ 선택] " : "[미선택] ") + definition.DisplayName + " · "
                         + definition.JobName + " · " + definition.PathName + " · " + RowLabel(rows[pair.Key]) + BeastLabel(pair.Key);
@@ -179,7 +187,7 @@ namespace ProjectLimitless.UI
         private void BuildRows()
         {
             foreach (Transform child in content) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
-            focus.Clear(); memberLabels.Clear();
+            focus.Clear(); memberLabels.Clear(); memberArt.Clear();
             AddMember("player");
             foreach (CompanionDefinition definition in CompanionCatalog.All.Where(x => CompanionRosterService.IsUnlocked(x.CharacterId))) AddMember(definition.CharacterId);
             focus.Add(confirm); focus.Add(cancel);
@@ -195,14 +203,41 @@ namespace ProjectLimitless.UI
                 ?? (id == "companion_haren" ? DialoguePortraitCatalog.GetPortrait("story_haren") : null);
             if (portrait != null)
             {
+                ApprovedPartView.Add(select.transform, "PortraitFrame", new Vector2(.06f,.5f), new Vector2(54,54), Vector2.zero);
                 var imageObject = new GameObject("Portrait", typeof(RectTransform), typeof(Image));
                 imageObject.transform.SetParent(select.transform, false);
                 Image image = imageObject.GetComponent<Image>(); image.sprite = portrait; image.preserveAspect = true; image.raycastTarget = false;
                 Rect(image.rectTransform,0,0,.12f,1); Rect(memberLabels[id].rectTransform,.13f,0,.99f,1);
             }
+            if (PartyResourceService.TryGet(id, out var resources))
+            {
+                AddResourceBar(select.transform, "HP", -8, resources.CurrentHp, resources.MaxHp);
+                AddResourceBar(select.transform, "MP", -18, resources.CurrentMp, resources.MaxMp);
+            }
+            var right = new Vector2(1,.5f);
+            var chip = ApprovedPartView.Add(select.transform, "StatusChip", right, new Vector2(36,28), new Vector2(-22,0));
+            var check = ApprovedPartView.Add(chip.transform, "Check", new Vector2(.5f,.5f), new Vector2(20,20), Vector2.zero);
+            memberLabels[id].rectTransform.anchorMax = new Vector2(.88f,1);
             Button row = MakeButton(content, id + "_Row", "↔ 전열 / 후열 변경", () => ToggleRow(id));
             SharedBagBankStyle.ApplyButton(row, "PrimaryButton");
             row.gameObject.AddComponent<LayoutElement>().preferredHeight = 40; focus.Add(row);
+            var direction = ApprovedPartView.Add(row.transform, "ArrowUp", right, new Vector2(24,24), new Vector2(-26,0));
+            var front = ApprovedPartView.Add(row.transform, "Front", new Vector2(0,.5f), new Vector2(24,24), new Vector2(24,0));
+            memberArt[id] = (check, direction, front);
+        }
+
+        // 자원 서비스에 값이 있는 캐릭터만 실제 HP와 MP 비율을 표시합니다.
+        private static void AddResourceBar(Transform parent, string resource, float offset, int current, int maximum)
+        {
+            if (maximum <= 0) return;
+            var center = new Vector2(.5f,.5f);
+            var track = ApprovedPartView.Add(parent, resource + "Track", new Vector2(.77f,.5f), new Vector2(68,8), new Vector2(0,offset));
+            var fill = ApprovedPartView.Add(track.transform, resource + "Fill", center, new Vector2(68,8), Vector2.zero);
+            if (fill.sprite == null) return;
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillOrigin = (int)Image.OriginHorizontal.Left;
+            fill.fillAmount = Mathf.Clamp01((float)current / maximum);
         }
 
         private void CreateUi()
@@ -220,13 +255,17 @@ namespace ProjectLimitless.UI
             SharedBagBankStyle.ApplyPanel(panel.GetComponent<Image>());
             Rect(panel.GetComponent<RectTransform>(), .07f,.07f,.93f,.93f);
             Text title = MakeText(panel.transform, "파티 편성", 32); Rect(title.rectTransform,.03f,.87f,.97f,.98f);
-            summary = MakeText(panel.transform, "", 24); Rect(summary.rectTransform,.03f,.38f,.36f,.85f);
+            var slot = ApprovedPartView.Add(panel.transform, "PartySlot", new Vector2(.19f,.65f), Vector2.zero, Vector2.zero);
+            Rect(slot.rectTransform,.025f,.39f,.365f,.85f);
+            summary = MakeText(panel.transform, "", 21); Rect(summary.rectTransform,.05f,.42f,.345f,.80f);
             message = MakeText(panel.transform, "", 20); Rect(message.rectTransform,.03f,.12f,.97f,.3f);
             var root = new GameObject("RosterScroll", typeof(RectTransform), typeof(ScrollRect)); root.transform.SetParent(panel.transform,false);
             Rect(root.GetComponent<RectTransform>(),.38f,.32f,.97f,.85f); scroll = root.GetComponent<ScrollRect>();
+            var roster = ApprovedPartView.Add(root.transform, "RosterPanel", new Vector2(.5f,.5f), Vector2.zero, Vector2.zero);
+            Rect(roster.rectTransform,0,0,1,1);
             var viewport = new GameObject("Viewport", typeof(RectTransform),typeof(Image),typeof(Mask)); viewport.transform.SetParent(root.transform,false);
             Rect(viewport.GetComponent<RectTransform>(),0,0,1,1); viewport.GetComponent<Image>().color = new Color(.1f,.12f,.16f);
-            viewport.GetComponent<Mask>().showMaskGraphic = true;
+            viewport.GetComponent<Mask>().showMaskGraphic = false;
             var list = new GameObject("Content",typeof(RectTransform),typeof(VerticalLayoutGroup),typeof(ContentSizeFitter)); list.transform.SetParent(viewport.transform,false);
             content = list.GetComponent<RectTransform>(); content.anchorMin = new Vector2(0,1); content.anchorMax = Vector2.one;
             content.pivot = new Vector2(.5f,1); content.sizeDelta = Vector2.zero;

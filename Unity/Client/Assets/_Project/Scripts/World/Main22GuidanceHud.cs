@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ProjectLimitless.Core;
 using ProjectLimitless.Player;
+using ProjectLimitless.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -49,7 +50,9 @@ public sealed class Main22GuidanceHud : MonoBehaviour
  void Start(){
   travel=GetComponent<Main22MouseTravel>();var root=new GameObject("Main22Guidance",typeof(RectTransform),typeof(Canvas),typeof(UnityEngine.UI.CanvasScaler),typeof(UnityEngine.UI.GraphicRaycaster),typeof(CanvasGroup));root.transform.SetParent(transform,false);var canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=80;group=root.GetComponent<CanvasGroup>();var scaler=root.GetComponent<UnityEngine.UI.CanvasScaler>();scaler.uiScaleMode=UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,720);scaler.matchWidthOrHeight=1;
   if(EventSystem.current==null){var es=new GameObject("Main22EventSystem",typeof(EventSystem),typeof(InputSystemUIInputModule));es.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();}
-  var panel=Rect(root.transform,"Panel",new Vector2(460,218),new Vector2(18,18));panel.anchorMin=panel.anchorMax=Vector2.zero;panel.pivot=Vector2.zero;panel.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(.035f,.055f,.08f,.96f);
+  var panel=Rect(root.transform,"Panel",new Vector2(460,218),new Vector2(18,18));panel.anchorMin=panel.anchorMax=Vector2.zero;panel.pivot=Vector2.zero;var plate = panel.gameObject.AddComponent<UnityEngine.UI.Image>();
+  plate.color = new Color(.035f, .055f, .08f, .96f);
+  ApprovedPartView.ApplyDialoguePanel(plate);
   text=Text(panel,"CurrentGoal",new Vector2(428,112),new Vector2(16,98),18);text.alignment=TextAnchor.UpperLeft;
   Button(panel,"Navigate","목표로 이동",new Vector2(205,42),new Vector2(16,50),()=>travel.GoTo(Chapter3Main22Flow.CurrentSite()));
   action=Button(panel,"Interact","조사 / 선택",new Vector2(205,42),new Vector2(238,50),()=>Chapter3Main22Flow.NearestInRange()?.TryInteract());actionText=action.GetComponentInChildren<UnityEngine.UI.Text>();
@@ -61,6 +64,6 @@ public sealed class Main22GuidanceHud : MonoBehaviour
  }
  static RectTransform Rect(Transform parent,string name,Vector2 size,Vector2 pos){var t=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();t.SetParent(parent,false);t.anchorMin=t.anchorMax=Vector2.zero;t.pivot=Vector2.zero;t.sizeDelta=size;t.anchoredPosition=pos;return t;}
  static UnityEngine.UI.Text Text(Transform parent,string name,Vector2 size,Vector2 pos,int font){var t=Rect(parent,name,size,pos).gameObject.AddComponent<UnityEngine.UI.Text>();t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.fontSize=font;t.color=Color.white;t.raycastTarget=false;t.alignment=TextAnchor.MiddleCenter;return t;}
- static UnityEngine.UI.Button Button(Transform parent,string name,string label,Vector2 size,Vector2 pos,UnityEngine.Events.UnityAction click){var t=Rect(parent,name,size,pos);t.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(.15f,.25f,.35f);var b=t.gameObject.AddComponent<UnityEngine.UI.Button>();Text(t,"Text",size,Vector2.zero,16).text=label;b.onClick.AddListener(click);return b;}
+ static UnityEngine.UI.Button Button(Transform parent,string name,string label,Vector2 size,Vector2 pos,UnityEngine.Events.UnityAction click){var t=Rect(parent,name,size,pos);t.gameObject.AddComponent<UnityEngine.UI.Image>().color=new Color(.15f,.25f,.35f);var b=t.gameObject.AddComponent<UnityEngine.UI.Button>();ApprovedPartView.ApplyChoice(b, name != "Navigate" && name != "Interact");Text(t,"Text",size,Vector2.zero,16).text=label;b.onClick.AddListener(click);return b;}
 }
 }

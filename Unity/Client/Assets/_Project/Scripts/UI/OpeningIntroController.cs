@@ -27,6 +27,7 @@ namespace ProjectLimitless.UI
         private CanvasGroup content;
         private Text narration;
         private Text pauseLabel, pauseButtonLabel;
+        private Image pauseFrame;
         private Button nextButton;
         private Image glow;
         private Image glowCore;
@@ -158,6 +159,7 @@ namespace ProjectLimitless.UI
         {
             paused = !paused;
             pauseLabel.text = paused ? "일시정지됨 · P로 계속" : string.Empty;
+            pauseFrame.gameObject.SetActive(paused);
             pauseButtonLabel.text = paused ? "[ 계속 ]" : "[ 일시정지 ]";
             nextButton.interactable = !paused;
             if (paused) voicePlayback.Pause();
@@ -226,6 +228,8 @@ namespace ProjectLimitless.UI
             SetRect(panel.rectTransform, new Vector2(.5f, .06f), new Vector2(1210, 76));
             panel.transform.SetSiblingIndex(nextButton.transform.GetSiblingIndex());
             MakeText(toggle.transform, "Label", "다음부터 시작 이야기를 자동으로 건너뜁니다.", font, 16, new Vector2(.56f, .5f), new Vector2(385, 30)).alignment = TextAnchor.MiddleLeft;
+            pauseFrame = ApprovedPartView.Add(canvasObject.transform, "intro_paused_frame", new Vector2(.5f, .92f), new Vector2(278, 48), Vector2.zero);
+            pauseFrame.gameObject.SetActive(false);
             pauseLabel = MakeText(canvasObject.transform, "PauseState", string.Empty, font, 18, new Vector2(.5f, .92f), new Vector2(500, 34)); pauseLabel.color = new Color(1f, .82f, .4f, 1f);
             MakeText(canvasObject.transform, "Controls", "클릭 / Enter / Space: 다음   P: 일시정지   Esc: 건너뛰기", font, 14, new Vector2(.59f, .038f), new Vector2(510, 24)).color = new Color(.72f, .78f, .88f, 1f);
             toggle.navigation = Horizontal(skip, nextButton);
