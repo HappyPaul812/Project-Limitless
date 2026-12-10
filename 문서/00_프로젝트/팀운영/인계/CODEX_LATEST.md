@@ -1,3 +1,5 @@
+> **2026-12-10 캐릭터 생성·시작 이야기 UI 부분 적용.** 제품 04d36e62. Bootstrap에서 시작 마을까지 격리 Play Mode PASS, 1280×720/800 실제 Canvas 캡처 완료. 마음의 상처 문장 검은 배경 및 실기 마우스·패드 검증은 미결입니다. [적용·검증 기록](../../Creation_Intro_UI_Apply_QA_20261210.md).
+
 > **2026-12-09 Chapter4 통합 구현 PARTIAL.** [단계별 구현·검증·HOLD](./Chapter4_Integrated_Systems_20261209.md). 마지막 제품 수정 `bae16f8628e0208e623f11028daea022feef0bfa`. 가방·장비·공방 연결, 별도 컴파일과 규칙 시험 18건 통과. Unity 배치 Play Mode, 실제 입력·화면비와 승인 조우 11건 실전은 미검증. main과 8씬 보호. 제품 커밋 LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
 
 > 12월 9일 마감 통합. 승인 계약과 제품 계보 e2df1198 → e0f01674 → 74e95c0c → 415f933d를 포함합니다. 오늘의 검증·HOLD·복구는 상세 인계 및 Issue #135를 참조하세요. [상세 인계](../../EOD_20261209_Closeout.md)
