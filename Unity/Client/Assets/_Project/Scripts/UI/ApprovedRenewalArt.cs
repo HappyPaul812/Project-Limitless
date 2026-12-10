@@ -15,6 +15,15 @@ namespace ProjectLimitless.UI
         public Sprite BattleTargetArrow;
         public Sprite BattleTurnArrow;
         public Sprite BattleExperienceFill;
+        public Sprite BattleFrame;
+        public Sprite BattleNameTag;
+        public Sprite BattleSlotFocus;
+        public Sprite BattleSlotSelectedFocus;
+        public Sprite BattleFocusCorners;
+        public Sprite BattleActorGround;
+        public Sprite BattleFormationTag;
+        public Sprite BattleMpFill;
+        public Sprite BattlePetOwnerTag;
         public Sprite TitleRatingReservation;
         public Sprite HelpRatingAgeSlot;
         public Sprite HelpRatingContentSlot;

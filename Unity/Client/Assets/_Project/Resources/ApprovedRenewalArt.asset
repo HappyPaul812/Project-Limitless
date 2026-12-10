@@ -25,3 +25,12 @@ MonoBehaviour:
   TitleRatingReservation: {fileID: 21300000, guid: 72c636ca446c5c439eb07539b212e960, type: 3}
   HelpRatingAgeSlot: {fileID: 21300000, guid: 9b0aa811af8c5d7f8d2ffd05eca0b583, type: 3}
   HelpRatingContentSlot: {fileID: 21300000, guid: 0e4ec737a27e50e98734462b3c550a7a, type: 3}
+  BattleFrame: {fileID: 21300000, guid: f3fcc458cfff5a0c8fdf4d0509436069, type: 3}
+  BattleNameTag: {fileID: 21300000, guid: c014d24658d056c88193ea983d380411, type: 3}
+  BattleSlotFocus: {fileID: 21300000, guid: 38ebc55a5d2b59a68dc885ea62929755, type: 3}
+  BattleSlotSelectedFocus: {fileID: 21300000, guid: 7d7c3e71a8e454e5994a44ad3168fb37, type: 3}
+  BattleFocusCorners: {fileID: 21300000, guid: d57a7caf73915cb3ba53727f6c84a679, type: 3}
+  BattleActorGround: {fileID: 21300000, guid: 7aa1e26b61475903b86d7749f0d6e57f, type: 3}
+  BattleFormationTag: {fileID: 21300000, guid: 697487e2f0d95226a17a547de4c0f5fd, type: 3}
+  BattleMpFill: {fileID: 21300000, guid: b7b7cf6f44f95c7daa02f85f545aee00, type: 3}
+  BattlePetOwnerTag: {fileID: 21300000, guid: 9d05ad69fc135ad2bfe96865ed848277, type: 3}

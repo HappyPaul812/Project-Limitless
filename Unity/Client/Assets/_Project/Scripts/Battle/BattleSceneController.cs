@@ -27,6 +27,8 @@ namespace ProjectLimitless.Battle
             public Image SpriteImage;
             public Sprite IdleSprite;
             public Image GroundMarker;
+            public Image FocusCorners;
+            public Image ActorGround;
             public Graphic TargetArrow;
             public Text TurnMarker;
             public bool UsesPlaceholderVisual;
@@ -43,6 +45,7 @@ namespace ProjectLimitless.Battle
         private sealed class CombatantHpRow
         {
             public Image Background;
+            public Image FocusArt;
             public Outline Border;
             public Text Name;
             public Image HpFill;
@@ -126,6 +129,10 @@ namespace ProjectLimitless.Battle
         private Transform hpHudTransform;
         private Image detailPopup;
         private Text detailPopupText;
+        private Image detailFormation;
+        private Image detailPetOwner;
+        private Image detailMpTrack;
+        private Image detailMpFill;
         private Image detailPathIcon;
         private Image detailTraitIcon;
         private Image skillDetailPopup;
@@ -536,6 +543,14 @@ namespace ProjectLimitless.Battle
                 artwork.raycastTarget = false;
                 battlefield.color = new Color(.045f, .08f, .12f, .12f);
             }
+            Sprite frame = ApprovedRenewalArt.Instance?.BattleFrame;
+            if (frame != null)
+            {
+                Image trim = MakeSpriteIcon(battlefield.transform, "ApprovedBattlefieldFrame", frame, Vector2.one * .5f, Vector2.zero);
+                trim.preserveAspect = false;
+                trim.color = Color.white;
+                Stretch(trim.rectTransform);
+            }
             MakeText(battlefield.transform, "EnemySide", "적군", Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"), 15, new Vector2(.06f, .94f), new Vector2(70, 24)).color = new Color(.78f, .82f, .88f, .8f);
             MakeText(battlefield.transform, "AllySide", "아군", Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"), 15, new Vector2(.94f, .94f), new Vector2(70, 24)).color = new Color(.78f, .82f, .88f, .8f);
             return battlefield;
@@ -573,6 +588,10 @@ namespace ProjectLimitless.Battle
             Image marker = MakeImage(hitObject.transform, "GroundMarker", Color.clear);
             SetRect(marker.rectTransform, new Vector2(.5f, .12f), new Vector2(106, 8));
             BootstrapLoader.ApplySprite(marker, ApprovedRenewalArt.Instance?.BattleTargetGround);
+            var actorGround = MakeSpriteIcon(hitObject.transform, "ActorGround",
+                ApprovedRenewalArt.Instance?.BattleActorGround, new Vector2(.5f,.12f), new Vector2(90,6));
+            actorGround.color = Color.white;
+            actorGround.gameObject.SetActive(false);
             BattleParticipantSetup setup = participantSetups[combatant];
             MonsterDefinition visualDefinition = BattleVisualResolver.ResolveMonsterPresentation(setup.MonsterDefinition);
             Sprite sprite = setup.VisualType == BattleParticipantVisualType.Player ? BattleEncounterContext.PlayerBattleSprite
@@ -650,7 +669,11 @@ namespace ProjectLimitless.Battle
 
             // 공용 시트 재생기는 Configure 시점에 첫 Idle 프레임을 넣으므로, 최초 지역 변수보다
             // 실제 Image에 표시된 프레임을 복귀 기준으로 보관해야 Attack 뒤 그림이 비지 않습니다.
-            CombatantView view = new CombatantView { HitArea = hitArea, ActionRoot = hitObject.GetComponent<RectTransform>(), SpriteImage = spriteImage, IdleSprite = spriteImage.sprite, GroundMarker = marker, TargetArrow = targetArrow, TurnMarker = turnMarker, UsesPlaceholderVisual = placeholder, MonsterAnimation = monsterAnimation, CharacterAnimation = characterAnimation, LastHp = combatant.CurrentHp };
+            var corners = MakeSpriteIcon(hitObject.transform, "TargetFocusCorners",
+                ApprovedRenewalArt.Instance?.BattleFocusCorners, new Vector2(.5f,.45f), displaySize);
+            corners.color = Color.white;
+            corners.gameObject.SetActive(false);
+            CombatantView view = new CombatantView { HitArea = hitArea, ActionRoot = hitObject.GetComponent<RectTransform>(), SpriteImage = spriteImage, IdleSprite = spriteImage.sprite, GroundMarker = marker, FocusCorners = corners, ActorGround = actorGround, TargetArrow = targetArrow, TurnMarker = turnMarker, UsesPlaceholderVisual = placeholder, MonsterAnimation = monsterAnimation, CharacterAnimation = characterAnimation, LastHp = combatant.CurrentHp };
             if (combatant == main20Boss.Boss && monsterAnimation != null)
             {
                 var overlay = spriteImage.gameObject.AddComponent<Main20PhaseOverlay>();
@@ -711,6 +734,14 @@ namespace ProjectLimitless.Battle
                 Image row = MakeImage(hpHud, $"HpRow_{combatant.Id}", new Color(.055f, .08f, .13f, .96f));
                 SetRect(row.rectTransform, new Vector2(x, y), new Vector2(286, 32));
                 Outline border = AddOutline(row.gameObject, new Color(.2f, .27f, .36f, 1f), 1);
+                var art = ApprovedRenewalArt.Instance;
+                var focusArt = MakeSpriteIcon(row.transform, "ApprovedSlotFocus", art?.BattleSlotFocus, Vector2.one * .5f, new Vector2(286,32));
+                focusArt.preserveAspect = false;
+                focusArt.color = Color.white;
+                focusArt.enabled = false;
+                var nameTag = MakeSpriteIcon(row.transform, "ApprovedNameTag", art?.BattleNameTag, new Vector2(.27f,.68f), new Vector2(142,17));
+                nameTag.preserveAspect = false;
+                nameTag.color = Color.white;
                 Text name = MakeText(row.transform, "Name", combatant.DisplayName, font, 12,
                     new Vector2(.27f, .68f), new Vector2(140, 17));
                 name.fontStyle = FontStyle.Bold;
@@ -734,6 +765,7 @@ namespace ProjectLimitless.Battle
                 combatantHpRows.Add(combatant, new CombatantHpRow
                 {
                     Background = row,
+                    FocusArt = focusArt,
                     Border = border,
                     Name = name,
                     HpFill = hpFill,
@@ -779,6 +811,17 @@ namespace ProjectLimitless.Battle
             detailPopup = MakeImage(canvas, "CombatantDetailPopup", new Color(.035f, .06f, .1f, .98f));
             SetRect(detailPopup.rectTransform, Vector2.one * .5f, new Vector2(310, 140));
             AddOutline(detailPopup.gameObject, gold, 2);
+            var art = ApprovedRenewalArt.Instance;
+            detailFormation = MakeSpriteIcon(detailPopup.transform, "FormationTag", art?.BattleFormationTag, new Vector2(.23f,.88f), new Vector2(94,25));
+            detailPetOwner = MakeSpriteIcon(detailPopup.transform, "PetOwnerTag", art?.BattlePetOwnerTag, new Vector2(.47f,.11f), new Vector2(182,23));
+            detailMpTrack = MakeSpriteIcon(detailPopup.transform, "MpTrack", art?.BattleResourceTrack, new Vector2(.68f,.88f), new Vector2(106,8));
+            detailMpFill = MakeSpriteIcon(detailMpTrack.transform, "MpFill", art?.BattleMpFill, Vector2.one * .5f, new Vector2(106,8));
+            detailMpFill.type = Image.Type.Filled;
+            detailMpFill.fillMethod = Image.FillMethod.Horizontal;
+            foreach (var image in new[] { detailFormation, detailPetOwner, detailMpTrack, detailMpFill })
+                image.color = Color.white;
+            MakeText(detailFormation.transform, "FormationText", string.Empty, font, 13, Vector2.one * .5f, new Vector2(94,25));
+            MakeText(detailPetOwner.transform, "PetOwnerText", string.Empty, font, 12, Vector2.one * .5f, new Vector2(176,23));
             detailPopupText = MakeText(detailPopup.transform, "DetailText", string.Empty, font, 16,
                 new Vector2(.44f, .5f), new Vector2(238, 118));
             detailPopupText.alignment = TextAnchor.MiddleLeft;
@@ -808,7 +851,11 @@ namespace ProjectLimitless.Battle
         {
             focusedCombatant = combatant;
             if (combatantViews.TryGetValue(combatant, out CombatantView view))
-                view.TargetArrow.gameObject.SetActive(choosingTarget && view.HitArea.interactable);
+            {
+                bool target = choosingTarget && view.HitArea.interactable;
+                view.TargetArrow.gameObject.SetActive(target);
+                view.FocusCorners.gameObject.SetActive(target && view.FocusCorners.sprite != null);
+            }
             RefreshDetailPopupPreference();
         }
 
@@ -816,7 +863,10 @@ namespace ProjectLimitless.Battle
         {
             if (focusedCombatant == combatant) focusedCombatant = null;
             if (combatantViews.TryGetValue(combatant, out CombatantView view))
+            {
                 view.TargetArrow.gameObject.SetActive(false);
+                view.FocusCorners.gameObject.SetActive(false);
+            }
             RefreshDetailPopupPreference();
         }
 
@@ -851,6 +901,12 @@ namespace ProjectLimitless.Battle
             foreach (KeyValuePair<Combatant, CombatantHpRow> pair in combatantHpRows)
             {
                 bool highlighted = pair.Key == preferred;
+                // 대상 입력 중과 일반 정보 조회의 포커스 모양을 구분합니다.
+                var art = ApprovedRenewalArt.Instance;
+                pair.Value.FocusArt.sprite = combatantViews.TryGetValue(pair.Key, out CombatantView view) && view.FocusCorners.gameObject.activeSelf
+                    ? art?.BattleSlotSelectedFocus : art?.BattleSlotFocus;
+                pair.Value.FocusArt.gameObject.SetActive(highlighted && pair.Value.FocusArt.sprite != null);
+                pair.Value.FocusArt.enabled = true;
                 pair.Value.Background.color = highlighted
                     ? new Color(.14f, .23f, .34f, 1f)
                     : new Color(.055f, .08f, .13f, .96f);
@@ -877,6 +933,13 @@ namespace ProjectLimitless.Battle
             if (combatant.UsesMp) detailLines.Insert(Math.Min(2, detailLines.Count), $"MP {combatant.CurrentMp} / {combatant.MaxMp}");
             string detailText = string.Join("\n", detailLines);
             detailPopupText.text = detailText;
+            detailFormation.GetComponentInChildren<Text>(true).text = combatant.Slot.Row == FormationRow.Front ? "전열" : "후열";
+            detailMpTrack.gameObject.SetActive(combatant.UsesMp && detailMpTrack.sprite != null && detailMpFill.sprite != null);
+            detailMpFill.fillAmount = combatant.UsesMp ? Mathf.Clamp01((float)combatant.CurrentMp / combatant.MaxMp) : 0f;
+            bool hasBeast = combatant.Side == BattleSide.Allies && BeastCompanionService.IsSharpshooter(combatant.Id);
+            detailPetOwner.gameObject.SetActive(hasBeast && detailPetOwner.sprite != null);
+            if (hasBeast)
+                detailPetOwner.GetComponentInChildren<Text>(true).text = "야수 · " + BeastCompanionCatalog.GetEquippedOrDefault(combatant).DisplayName;
             if (detailPathIcon != null)
             {
                 // 큰 공식 문장은 캐릭터의 고정 Path 정체성을, 작은 아이콘은 전투 특성을 나타냅니다.
@@ -890,7 +953,8 @@ namespace ProjectLimitless.Battle
                 detailTraitIcon.color = detailTraitIcon.sprite == null ? Color.clear : Color.white;
             }
             int lineCount = detailLines.Count;
-            detailPopup.rectTransform.sizeDelta = new Vector2(310, Mathf.Max(116, 34 + lineCount * 23));
+            detailPopup.rectTransform.sizeDelta = new Vector2(310, Mathf.Max(148, (hasBeast ? 62 : 48) + lineCount * 23));
+            detailPopupText.rectTransform.anchoredPosition = new Vector2(0, hasBeast ? 0 : -9);
             detailPopupText.rectTransform.sizeDelta = new Vector2(238, detailPopup.rectTransform.sizeDelta.y - 20);
             detailPopup.gameObject.SetActive(true);
             detailPopup.rectTransform.SetAsLastSibling();
@@ -3380,6 +3444,8 @@ namespace ProjectLimitless.Battle
                 view.SpriteImage.color = !combatant.IsAlive ? new Color(.35f, .35f, .4f, .45f) : targetSelection && !canAttack ? new Color(.42f, .45f, .5f, .42f) : normalVisual;
                 // 평상시 회색 발판은 완전히 숨기고, 대상 선택 중 공격 가능한 참가자에게만 얇은 금색 선을 보여 줍니다.
                 view.GroundMarker.gameObject.SetActive(canAttack);
+                view.ActorGround.gameObject.SetActive(!canAttack && combatant == currentActor && combatant.IsAlive && view.ActorGround.sprite != null);
+                view.FocusCorners.gameObject.SetActive(canAttack && combatant == focusedCombatant && view.FocusCorners.sprite != null);
                 view.GroundMarker.color = view.GroundMarker.sprite != null ? Color.white : new Color(1f, .78f, .28f, .92f);
                 view.TargetArrow.gameObject.SetActive(false);
                 view.TurnMarker.gameObject.SetActive(combatant == currentActor && combatant.IsAlive);
