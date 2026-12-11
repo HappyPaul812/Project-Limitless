@@ -21,6 +21,8 @@ namespace ProjectLimitless.UI
         private const string Art = "SkillListV2/";
         private GameObject panel;
         private Text shopDetail, managementDetail;
+        private ScrollRect shopDetailScroll;
+        private Button shopDetailFocus;
         private ScrollRect detailScroll;
         private Button detailFocus;
         private readonly List<Image> managementDecorations = new();
@@ -110,16 +112,19 @@ namespace ProjectLimitless.UI
                     else if (rowTop + 54f > top + height)
                         libraryContent.anchoredPosition = new Vector2(0, rowTop + 54f - height);
                 }
-                return;
             }
-            if (EventSystem.current?.currentSelectedGameObject == detailFocus.gameObject)
+            Button focusedDetail = shopping ? shopDetailFocus : detailFocus;
+            if (EventSystem.current?.currentSelectedGameObject == focusedDetail.gameObject)
             {
                 var keyboard = Keyboard.current;
                 var pad = Gamepad.current;
                 float direction = (keyboard?.upArrowKey.wasPressedThisFrame == true || pad?.dpad.up.wasPressedThisFrame == true) ? 1f
                     : (keyboard?.downArrowKey.wasPressedThisFrame == true || pad?.dpad.down.wasPressedThisFrame == true) ? -1f : 0f;
                 if (direction != 0f)
-                    detailScroll.verticalNormalizedPosition = Mathf.Clamp01(detailScroll.verticalNormalizedPosition + direction * .15f);
+                {
+                    var scroll = shopping ? shopDetailScroll : detailScroll;
+                    scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition + direction * .15f);
+                }
             }
         }
         public void Open() => OpenPanel(false);
@@ -170,7 +175,6 @@ namespace ProjectLimitless.UI
             foreach (Button old in characterButtons) { focus.Remove(old); old.gameObject.SetActive(false); Destroy(old.gameObject); }
             characterButtons.Clear();
             Button player = ButtonAt(panel.transform, "Player", "주인공", new Vector2(24, -100), new Vector2(145, 38));
-            if (!shopping)
             {
                 var appearance = PlayerAppearanceCatalog.ForCombination(GameSessionData.SelectedPlayerVisual,
                     GameSessionData.SelectedPlayerPathId, GameSessionData.SelectedJobId);
@@ -181,7 +185,7 @@ namespace ProjectLimitless.UI
             foreach (CompanionDefinition member in CompanionCatalog.All.Where(value => CompanionRosterService.IsUnlocked(value.CharacterId)))
             {
                 Button memberButton = ButtonAt(panel.transform, member.CharacterId, member.DisplayName, new Vector2(24 + memberIndex++ * 154, -100), new Vector2(145, 38));
-                if (!shopping) StyleCharacter(memberButton, DialoguePortraitCatalog.GetPortrait(member.CharacterId)
+                StyleCharacter(memberButton, DialoguePortraitCatalog.GetPortrait(member.CharacterId)
                     ?? (member.CharacterId == "companion_haren" ? DialoguePortraitCatalog.GetPortrait("story_haren") : null));
                 string id = member.CharacterId, jobId = member.JobId; memberButton.onClick.AddListener(() => ChooseCharacter(id, jobId)); characterButtons.Add(memberButton);
             }
@@ -204,8 +208,7 @@ namespace ProjectLimitless.UI
                 }
                 slotButtons[i].GetComponentInChildren<Text>().text = $"{i + 1}. {skill?.DisplayName ?? "비어 있음"}";
             }
-            if (!shopping)
-                foreach (var button in characterButtons)
+            foreach (var button in characterButtons)
                     button.GetComponent<ListButtonArt>().Mark(button.name == (characterId == PartyResourceService.PlayerCharacterId ? "Player" : characterId));
             // 이전 행은 즉시 비활성화하고 파괴 예약합니다. 같은 프레임의 레이아웃 중복을 방지합니다.
             foreach (Transform child in libraryContent) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
@@ -224,10 +227,15 @@ namespace ProjectLimitless.UI
                 row.onClick.AddListener(() => ChooseSkill(captured));
                 if (shopping)
                 {
-                    var trigger = row.gameObject.AddComponent<EventTrigger>();
-                    var entry = new EventTrigger.Entry { eventID = EventTriggerType.Select };
-                    entry.callback.AddListener(_ => ChooseSkill(captured));
-                    trigger.triggers.Add(entry);
+                    var art = ListButtonArt.Bind(row, "EquipmentIntegrated/ItemRow");
+                    art.Mark(captured == selectedSkillId);
+                    art.Focused = () =>
+                    {
+                        ChooseSkill(captured);
+                        ListButtonArt.Reveal(libraryScroll, (RectTransform)row.transform);
+                    };
+                    SetFramedIcon(row.transform, "ShopIcon", "Icon_Frame", LoadIcon(skill), 10, 34);
+                    FormatLabel(row, 54, 12);
                 }
                 else
                 {
@@ -258,8 +266,7 @@ namespace ProjectLimitless.UI
         {
             if (selectedSkillId != id) pendingPurchase = null;
             selectedSkillId = id;
-            if (!shopping)
-                foreach (var row in libraryButtons)
+            foreach (var row in libraryButtons)
                     row.GetComponent<ListButtonArt>().Mark(row.name == "Library_" + id);
             ShowDetail();
         }
@@ -275,6 +282,13 @@ namespace ProjectLimitless.UI
                     $"{offer.Skill.DisplayName} · {offer.Price}T\n{offer.Skill.Description}\nMP {offer.Skill.MpCost} · 재사용 {offer.Skill.CooldownTurns}턴 · {offer.Skill.TargetDescription}" +
                     (before == null ? "" : $"\n강화 전: {before.DisplayName} · {before.EffectDescription}");
                 if (pendingPurchase != null) detail.text += "\n구매 / 강화 버튼을 다시 눌러 확정하세요.";
+                if (lastDetailSkill != selectedSkillId)
+                {
+                    lastDetailSkill = selectedSkillId;
+                    Canvas.ForceUpdateCanvases();
+                    shopDetailScroll.StopMovement();
+                    shopDetailScroll.verticalNormalizedPosition = 1f;
+                }
                 return;
             }
             notice.text = "장착·해제는 현재 캐릭터 슬롯에 자동 저장됩니다.";
@@ -373,7 +387,16 @@ namespace ProjectLimitless.UI
             content.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             libraryScroll = scrollObject.GetComponent<ScrollRect>(); libraryScroll.viewport = viewport.GetComponent<RectTransform>(); libraryScroll.content = libraryContent;
             libraryScroll.horizontal = false; libraryScroll.movementType = ScrollRect.MovementType.Clamped;
-            shopDetail = Label(panel.transform, "ShopDetails", "", new Vector2(24, -388), new Vector2(440, 148), 18);
+            shopDetail = Label(panel.transform, "ShopDetails", "", new Vector2(39, -344), new Vector2(426, 199), 17);
+            shopDetail.verticalOverflow = VerticalWrapMode.Truncate;
+            var shopDetailFrame = ListButtonArt.Decorate(panel.transform, Art + "Panel_Detail");
+            shopDetailFrame.name = "ShopDetailFrame";
+            SetRect(shopDetailFrame.rectTransform, new Vector2(24, -330), new Vector2(464, 225));
+            shopDetailFrame.transform.SetSiblingIndex(shopDetail.transform.GetSiblingIndex());
+            shopDetailScroll = ListButtonArt.WrapText(shopDetail, Art);
+            shopDetailFocus = shopDetailScroll.gameObject.AddComponent<Button>();
+            shopDetailFocus.targetGraphic = shopDetailFrame;
+            shopDetailFocus.navigation = new Navigation { mode = Navigation.Mode.None };
             AddPanel("Panel_Detail", new Vector2(24, -388), new Vector2(440, 148));
             managementDetail = Label(panel.transform, "Details", "", new Vector2(37, -399), new Vector2(414, 126), 18);
             detailScroll = ListButtonArt.WrapText(managementDetail, Art);
@@ -399,17 +422,6 @@ namespace ProjectLimitless.UI
             var shopControls = Label(panel.transform, "ShopControls",
                 "마우스 클릭 실행 · Tab / Shift+Tab · 방향 / 패드 · Enter / A · 휠 · Esc / B",
                 new Vector2(24, -619), new Vector2(990, 25), 17);
-            var shopGuide = ListButtonArt.Decorate(shopControls.transform, "Chapter4Shop/GuideStrip");
-            // 안내 배경을 글자 뒤에 배치하고 입력 영역은 그대로 유지합니다.
-            shopGuide.transform.SetParent(panel.transform, false);
-            var guideRect = shopGuide.rectTransform;
-            guideRect.anchorMin = shopControls.rectTransform.anchorMin;
-            guideRect.anchorMax = shopControls.rectTransform.anchorMax;
-            guideRect.pivot = shopControls.rectTransform.pivot;
-            guideRect.anchoredPosition = shopControls.rectTransform.anchoredPosition;
-            guideRect.sizeDelta = shopControls.rectTransform.sizeDelta;
-            shopGuide.transform.SetSiblingIndex(shopControls.transform.GetSiblingIndex());
-            shopGuide.name = "ShopGuide";
             shopControls.raycastTarget = false;
             panel.SetActive(false);
         }
@@ -419,34 +431,34 @@ namespace ProjectLimitless.UI
             bool manage = !shopping;
             lastDetailSkill = null;
             focus.Remove(detailFocus);
-            if (manage) focus.Insert(focus.IndexOf(equipButton), detailFocus);
+            focus.Remove(shopDetailFocus);
+            focus.Insert(focus.IndexOf(equipButton), manage ? detailFocus : shopDetailFocus);
             foreach (var art in managementDecorations) art.gameObject.SetActive(manage);
             panel.transform.Find("Controls").gameObject.SetActive(manage);
-            panel.transform.Find("ShopGuide").gameObject.SetActive(shopping);
             panel.transform.Find("ShopControls").gameObject.SetActive(shopping);
             detailScroll.gameObject.SetActive(manage);
-            shopDetail.gameObject.SetActive(shopping);
+            shopDetailScroll.gameObject.SetActive(shopping);
             detail = manage ? managementDetail : shopDetail;
             Image frame = panel.GetComponent<Image>();
             Image library = libraryScroll.GetComponent<Image>();
-            if (manage)
-            {
-                ListButtonArt.Surface(frame, Art + "Panel_Outer");
-                ListButtonArt.Surface(library, Art + "Panel_Library");
-            }
-            else
-            {
-                frame.sprite = library.sprite = null;
-                frame.color = new Color(.035f, .055f, .09f, .98f);
-                library.color = new Color(.06f, .1f, .15f);
-            }
-            libraryScroll.verticalScrollbar = manage ? libraryScrollbar : null;
-            libraryScrollbar.gameObject.SetActive(manage);
+            ListButtonArt.Surface(frame, Art + "Panel_Outer");
+            ListButtonArt.Surface(library, Art + "Panel_Library");
+            panel.transform.Find("ShopDetailFrame").gameObject.SetActive(shopping);
+            SetRect(library.rectTransform, manage ? new Vector2(494, -192) : new Vector2(506, -175),
+                manage ? new Vector2(522, 340) : new Vector2(510, 376));
+            SetRect(libraryTitle.rectTransform, manage ? new Vector2(494, -148) : new Vector2(506, -143), new Vector2(510, 32));
+            libraryScroll.verticalScrollbar = libraryScrollbar;
+            libraryScrollbar.gameObject.SetActive(true);
             StyleModeButton(equipButton, "Equip");
             StyleModeButton(removeButton, "Remove");
             StyleModeButton(closeButton, "Close");
-            foreach (var slot in slotButtons)
+            // 상점의 장착 슬롯은 조회용입니다. 상점 선택은 구매 대기 상태만 변경합니다.
+            for (int i = 0; i < slotButtons.Count; i++)
             {
+                Button slot = slotButtons[i];
+                SetRect((RectTransform)slot.transform,
+                    new Vector2(24 + (i % 2) * 224, manage ? -192 - (i / 2) * 64 : -175 - (i / 2) * 49),
+                    new Vector2(215, manage ? 54 : 42));
                 StyleModeButton(slot, "Slot");
                 if (manage) FormatLabel(slot, 49, 10);
                 else
@@ -469,11 +481,9 @@ namespace ProjectLimitless.UI
             }
             else
             {
-                if (button.TryGetComponent(out ListButtonArt art)) art.enabled = false;
-                button.image.sprite = null;
-                button.image.type = Image.Type.Simple;
-                button.image.color = new Color(.12f, .25f, .38f);
-                button.transition = Selectable.Transition.ColorTint;
+                string skin = key == "Slot" ? Art + "Slot" : key == "Equip"
+                    ? "EquipmentIntegrated/PrimaryAction" : "EquipmentIntegrated/SecondaryAction";
+                ListButtonArt.Bind(button, skin).enabled = true;
             }
         }
 

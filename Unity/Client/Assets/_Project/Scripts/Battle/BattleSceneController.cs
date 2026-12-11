@@ -48,6 +48,7 @@ namespace ProjectLimitless.Battle
             public Image FocusArt;
             public Outline Border;
             public Text Name;
+            public Text HpValue;
             public Image HpFill;
             public Text FallenStatus;
             public Image FallenIcon;
@@ -94,6 +95,7 @@ namespace ProjectLimitless.Battle
         private TurnOrderQueue turnOrder;
         private Combatant currentActor;
         private Text timelineText;
+        private readonly List<Text> timelineUpcoming = new();
         private Text bossTelegraphText;
         private Text messageText;
         private Button attackButton;
@@ -205,7 +207,7 @@ namespace ProjectLimitless.Battle
             Stretch(overlay.rectTransform);
             Image panel = MakeImage(overlay.transform, "Panel", new Color(.07f, .13f, .22f, 1f));
             SetRect(panel.rectTransform, new Vector2(.5f, .5f), new Vector2(520, 300));
-            AddOutline(panel.gameObject, gold, 3);
+            ListButtonArt.Surface(panel, "SharedBagBankUI/Panel_Outer");
             Text title = MakeText(panel.transform, "Title", "우선순위 결정", battleFont, 28,
                 new Vector2(.5f, .82f), new Vector2(440, 42));
             title.color = gold;
@@ -468,16 +470,18 @@ namespace ProjectLimitless.Battle
             GameObject canvasObject = new GameObject("BattleCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             Canvas canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             battleCanvasRect = canvasObject.GetComponent<RectTransform>();
-            CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1280, 720); scaler.matchWidthOrHeight = .5f;
+            CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1280, 720); scaler.matchWidthOrHeight = 0f;
             Image background = MakeImage(canvasObject.transform, "Background", navy); Stretch(background.rectTransform);
 
-            Text title = MakeText(canvasObject.transform, "Title", "전투", font, 31, new Vector2(.5f, .965f), new Vector2(260, 42)); title.color = gold; title.fontStyle = FontStyle.Bold;
+            Text title = MakeText(canvasObject.transform, "Title", "전투", font, 31, new Vector2(.075f, .941f), new Vector2(260, 42)); title.color = gold; title.fontStyle = FontStyle.Bold;
             if (ProjectLimitless.World.Main24FrostOwlCandidate.IsEncounter)
             {
                 title.text="서리올빼미";
+                title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(.5f, .941f);
                 title.fontSize=24;title.rectTransform.sizeDelta=new Vector2(1000,42);
             }
             CreateTimeline(canvasObject.transform, font);
+            title.transform.SetAsLastSibling();
             Image battlefield = CreateBattlefield(canvasObject.transform);
             battlefieldTransform = battlefield.transform;
             bossTelegraphText = MakeText(battlefield.transform, "BossTelegraph", string.Empty, font, 20,
@@ -495,12 +499,31 @@ namespace ProjectLimitless.Battle
 
         private void CreateTimeline(Transform parent, Font font)
         {
-            Image timelinePanel = MakeImage(parent, "TurnTimelinePanel", new Color(.035f, .055f, .09f, .98f)); SetRect(timelinePanel.rectTransform, new Vector2(.5f, .895f), new Vector2(1080, 62)); AddOutline(timelinePanel.gameObject, new Color(.35f, .43f, .56f, 1f), 1);
+            Image timelinePanel = MakeImage(parent, "TurnTimelinePanel", new Color(.035f, .055f, .09f, .98f)); SetRect(timelinePanel.rectTransform, new Vector2(.5f, .939f), new Vector2(1228, 60));
             BootstrapLoader.ApplySprite(timelinePanel, ListButtonArt.Get("SharedBagBankUI/Panel_Outer"));
             Sprite turnArrow = ApprovedRenewalArt.Instance?.BattleTurnArrow;
             if (turnArrow != null)
-                MakeSpriteIcon(timelinePanel.transform, "CurrentTurnArtwork", turnArrow, new Vector2(.08f, .5f), new Vector2(27, 26));
-            timelineText = MakeText(timelinePanel.transform, "Timeline", string.Empty, font, 17, Vector2.one * .5f, new Vector2(1040, 54)); timelineText.supportRichText = true;
+                MakeSpriteIcon(timelinePanel.transform, "CurrentTurnArtwork", turnArrow, new Vector2(.115f, .64f), new Vector2(27, 26));
+            timelineText = MakeText(timelinePanel.transform, "Timeline", string.Empty, font, 18,
+                new Vector2(.225f, .53f), new Vector2(205, 47));
+            timelineText.alignment = TextAnchor.MiddleLeft;
+            timelineText.supportRichText = true;
+            var nextTitle = MakeText(timelinePanel.transform, "NextTurnTitle", "다음 행동 순서", font, 13,
+                new Vector2(.405f, .78f), new Vector2(155, 18));
+            nextTitle.alignment = TextAnchor.MiddleLeft;
+            for (int i = 0; i < 7; i++)
+            {
+                var chip = MakeImage(timelinePanel.transform, "NextTurn_" + i, panel);
+                SetRect(chip.rectTransform, new Vector2(.39f + i * .075f, .32f), new Vector2(84, 21));
+                ListButtonArt.Surface(chip, "SkillListV2/Slot_Normal");
+                chip.raycastTarget = false;
+                var name = MakeText(chip.transform, "Name", string.Empty, font, 13,
+                    Vector2.one * .5f, new Vector2(78, 20));
+                name.resizeTextForBestFit = true;
+                name.resizeTextMinSize = 9;
+                name.resizeTextMaxSize = 13;
+                timelineUpcoming.Add(name);
+            }
         }
 
         /// <summary>확정 지역 배경을 전장 안에 표시하고, 미정 지역은 기존 임시 전장을 유지합니다.</summary>
@@ -508,7 +531,7 @@ namespace ProjectLimitless.Battle
         {
             // HP 정보는 바로 위의 전용 HUD가 맡습니다. 전장은 HUD 아래와 명령 패널 위에만 배치해
             // 참가자가 6명으로 늘어나도 HP 항목이 Sprite나 도발 표시 위에 그려지지 않게 합니다.
-            Image battlefield = MakeImage(parent, "SideViewBattlefield", new Color(.045f, .08f, .12f, 1f)); SetRect(battlefield.rectTransform, new Vector2(.5f, .46f), new Vector2(1180, 320)); AddOutline(battlefield.gameObject, new Color(.28f, .37f, .5f, 1f), 2);
+            Image battlefield = MakeImage(parent, "SideViewBattlefield", new Color(.045f, .08f, .12f, 1f)); SetRect(battlefield.rectTransform, new Vector2(.5f, .452f), new Vector2(1228, 334)); AddOutline(battlefield.gameObject, new Color(.28f, .37f, .5f, 1f), 2);
             if (ProjectLimitless.World.Main24FrostOwlCandidate.IsEncounter)
             {
                 // 새 후보의4:3 표시에서도 전장 테두리가 잘리지 않게 가로만 부모 폭에 맞춥니다.
@@ -541,7 +564,8 @@ namespace ProjectLimitless.Battle
                 artwork.sprite = backdrop;
                 artwork.preserveAspect = true;
                 artwork.raycastTarget = false;
-                battlefield.color = new Color(.045f, .08f, .12f, .12f);
+                battlefield.color = Color.clear;
+                battlefield.GetComponent<Outline>().enabled = false;
             }
             Sprite frame = ApprovedRenewalArt.Instance?.BattleFrame;
             if (frame != null)
@@ -697,30 +721,34 @@ namespace ProjectLimitless.Battle
         {
             Image hpHud = MakeImage(canvas, "TopHpHud", new Color(.025f, .045f, .075f, .97f));
             hpHudTransform = hpHud.transform;
-            SetRect(hpHud.rectTransform, new Vector2(.5f, .765f), new Vector2(1080, 116));
-            AddOutline(hpHud.gameObject, new Color(.35f, .43f, .56f, 1f), 1);
+            SetRect(hpHud.rectTransform, new Vector2(.5f, .785f), new Vector2(1228, 125));
+            ListButtonArt.Surface(hpHud, "SharedBagBankUI/Panel_Outer");
 
-            CreateHpRoster(hpHud.transform, font, enemies, 6, 3, .74f, .31f, "적군");
-            CreateHpRoster(hpHud.transform, font, allies, 3, 3, .14f, 0f, "아군");
+            CreateHpRoster(hpHud.transform, font, enemies, 6, 2, "적군 · HP");
+            CreateHpRoster(hpHud.transform, font, allies, 3, 1, "아군 · HP / MP는 상세에서 확인");
         }
 
         /// <summary>
         /// 한 진영의 참가자를 상단 HUD의 가로 격자에 배치합니다.
         /// index를 열 수(3)로 나눈 나머지는 가로 위치, 몫은 세로 줄이 됩니다.
-        /// 따라서 적 1~3명은 첫 줄만, 4~6명은 둘째 줄까지 사용하고 아군 1~3명은 항상 한 줄만 사용합니다.
+        /// 적군은 두 열, 아군은 한 열에 최대 세 줄로 배치합니다.
         /// Formation은 읽기만 하므로 이 표시 순서와 크기는 N대N 전투 판정에 영향을 주지 않습니다.
         /// </summary>
         private void CreateHpRoster(Transform hpHud, Font font, Formation formation, int maximumItems,
-            int columnsPerRow, float firstRowY, float rowStep, string title)
+            int columnsPerRow, string title)
         {
             List<Combatant> members = formation.Members.Take(maximumItems).ToList();
             if (members.Count == 0) return;
 
+            bool enemy = formation.Side == BattleSide.Enemies;
+            const float firstRowY = .70f;
+            const float rowStep = .263f;
             if (hpHud.Find($"{formation.Side}Title") == null)
             {
                 Text rosterTitle = MakeText(hpHud, $"{formation.Side}Title", title, font, 13,
-                    new Vector2(.055f, firstRowY), new Vector2(72, 24));
+                    new Vector2(enemy ? .127f : .628f, .932f), new Vector2(275, 19));
                 rosterTitle.fontStyle = FontStyle.Bold;
+                rosterTitle.alignment = TextAnchor.MiddleLeft;
             }
 
             for (int index = 0; index < members.Count; index++)
@@ -729,13 +757,15 @@ namespace ProjectLimitless.Battle
                 if (combatantHpRows.ContainsKey(combatant)) continue;
                 int column = index % columnsPerRow;
                 int rowIndex = index / columnsPerRow;
-                float x = .22f + column * .29f;
+                float x = enemy ? .122f + column * .228f : .755f;
+                float width = enemy ? 272 : 562;
                 float y = firstRowY - rowIndex * rowStep;
                 Image row = MakeImage(hpHud, $"HpRow_{combatant.Id}", new Color(.055f, .08f, .13f, .96f));
-                SetRect(row.rectTransform, new Vector2(x, y), new Vector2(286, 32));
+                SetRect(row.rectTransform, new Vector2(x, y), new Vector2(width, 32));
+                ListButtonArt.Surface(row, "SkillListV2/Slot_Normal");
                 Outline border = AddOutline(row.gameObject, new Color(.2f, .27f, .36f, 1f), 1);
                 var art = ApprovedRenewalArt.Instance;
-                var focusArt = MakeSpriteIcon(row.transform, "ApprovedSlotFocus", art?.BattleSlotFocus, Vector2.one * .5f, new Vector2(286,32));
+                var focusArt = MakeSpriteIcon(row.transform, "ApprovedSlotFocus", art?.BattleSlotFocus, Vector2.one * .5f, new Vector2(width, 32));
                 focusArt.preserveAspect = false;
                 focusArt.color = Color.white;
                 focusArt.enabled = false;
@@ -746,14 +776,16 @@ namespace ProjectLimitless.Battle
                     new Vector2(.27f, .68f), new Vector2(140, 17));
                 name.fontStyle = FontStyle.Bold;
                 Image hpBackground = MakeImage(row.transform, "HpBarBackground", new Color(.08f, .1f, .13f, 1f));
-                SetRect(hpBackground.rectTransform, new Vector2(.74f, .68f), new Vector2(128, 9));
+                SetRect(hpBackground.rectTransform, new Vector2(.64f, .68f), new Vector2(enemy ? 78 : 176, 9));
                 BootstrapLoader.ApplySprite(hpBackground, ApprovedRenewalArt.Instance?.BattleResourceTrack);
                 AddOutline(hpBackground.gameObject, new Color(.25f, .3f, .38f, 1f), 1);
                 Image hpFill = MakeImage(hpBackground.transform, "HpFill", new Color(.25f, .72f, .46f, 1f));
                 BootstrapLoader.ApplySprite(hpFill, ApprovedRenewalArt.Instance?.BattleHpNormal);
                 Stretch(hpFill.rectTransform);
-                // 상단 HUD는 한눈에 판단할 짧은 요약만 담당합니다. 정확한 HP 숫자와 모든 현재 정보는
-                // 기존 상세 팝업에 남겨 두어 작은 칸이 긴 설명으로 복잡해지지 않게 합니다.
+                // 정확한 HP는 게이지 옆에도 표시합니다. MP와 전체 상태 설명은 기존 상세 창에서 확인합니다.
+                Text hpValue = MakeText(row.transform, "HpValue", string.Empty, font, 12,
+                    new Vector2(.88f, .68f), new Vector2(62, 16));
+                hpValue.alignment = TextAnchor.MiddleRight;
                 Text fallenStatus = MakeText(row.transform, "FallenStatus", string.Empty, font, 10,
                      new Vector2(.5f, .19f), new Vector2(274, 13));
                 fallenStatus.color = focusGold;
@@ -769,6 +801,7 @@ namespace ProjectLimitless.Battle
                     Border = border,
                     Name = name,
                     HpFill = hpFill,
+                    HpValue = hpValue,
                     FallenStatus = fallenStatus,
                     FallenIcon = fallenIcon,
                     StatusBadges = CreateStatusBadgeSlots(row.transform, font)
@@ -985,15 +1018,16 @@ namespace ProjectLimitless.Battle
         }
         private void CreateCommandPanel(Transform parent, Font font)
         {
-            Image commandPanel = MakeImage(parent, "CommandPanel", panel); SetRect(commandPanel.rectTransform, new Vector2(.5f, .105f), new Vector2(1100, 126)); AddOutline(commandPanel.gameObject, gold, 2);
+            Image commandPanel = MakeImage(parent, "CommandPanel", panel); SetRect(commandPanel.rectTransform, new Vector2(.5f, .105f), new Vector2(1228, 136));
+            ListButtonArt.Surface(commandPanel, "SharedBagBankUI/Panel_Outer");
             messageText = MakeText(commandPanel.transform, "Message", "행동을 선택하세요.", font, 16, new Vector2(.5f, .79f), new Vector2(1030, 26)); messageText.fontStyle = FontStyle.Bold;
             // 기존 205×48 버튼에서 가로·세로를 약 17% 줄였습니다. 글자는 18px을 유지하고
             // 네 버튼 간 중심 간격을 다시 맞춰 클릭 영역은 충분하면서 패널이 덜 답답하게 보이게 합니다.
             attackButton = MakeCommandButton(commandPanel.transform, "AttackButton", BattleUiIconCatalog.Attack, "공격", font, new Vector2(.10f, .42f), BeginAttack);
-            skillButton = MakeCommandButton(commandPanel.transform, "SkillButton", BattleUiIconCatalog.Skill, "스킬", font, new Vector2(.29f, .42f), ShowSkillMenu);
-            itemButton = MakeCommandButton(commandPanel.transform, "ItemButton", BattleUiIconCatalog.Item, "아이템", font, new Vector2(.48f, .42f), ShowItemMenu);
-            defendButton = MakeCommandButton(commandPanel.transform, "DefendButton", BattleUiIconCatalog.Defend, "방어", font, new Vector2(.67f, .42f), Defend);
-            fleeButton = MakeCommandButton(commandPanel.transform, "FleeButton", BattleUiIconCatalog.Flee, Main28Encounter ? "화로 사용" : "도망", font, new Vector2(.86f, .42f),
+            skillButton = MakeCommandButton(commandPanel.transform, "SkillButton", BattleUiIconCatalog.Skill, "스킬", font, new Vector2(.30f, .42f), ShowSkillMenu);
+            itemButton = MakeCommandButton(commandPanel.transform, "ItemButton", BattleUiIconCatalog.Item, "아이템", font, new Vector2(.50f, .42f), ShowItemMenu);
+            defendButton = MakeCommandButton(commandPanel.transform, "DefendButton", BattleUiIconCatalog.Defend, "방어", font, new Vector2(.70f, .42f), Defend);
+            fleeButton = MakeCommandButton(commandPanel.transform, "FleeButton", BattleUiIconCatalog.Flee, Main28Encounter ? "화로 사용" : "도망", font, new Vector2(.90f, .42f),
                 Main28Encounter ? (Action)BeginMain28Hearth : Flee);
             cancelButton = MakeAuxiliaryButton(commandPanel.transform, "CancelButton", "취소", font,
                 new Vector2(.92f, .42f), BattleUiIconCatalog.Cancel, CancelCurrentSelection);
@@ -1001,11 +1035,11 @@ namespace ProjectLimitless.Battle
             MakeText(commandPanel.transform, "Help", "마우스/방향키: 이동   캐릭터 Hover/포커스: 상세   Esc/취소: 이전   시간제한 없음", font, 13, new Vector2(.5f, .1f), new Vector2(1030, 20)).color = new Color(.68f, .75f, .84f, 1f);
             skillMenuPanel = MakeImage(commandPanel.transform, "SkillMenu", new Color(.045f, .075f, .12f, 1f));
             SetRect(skillMenuPanel.rectTransform, new Vector2(.5f, .46f), new Vector2(1040, 112));
-            AddOutline(skillMenuPanel.gameObject, gold, 1);
+            ListButtonArt.Surface(skillMenuPanel, "SkillListV2/Panel_Library");
             skillMenuPanel.gameObject.SetActive(false);
             itemMenuPanel = MakeImage(parent, "ItemMenu", new Color(.045f, .075f, .12f, .99f));
             SetRect(itemMenuPanel.rectTransform, new Vector2(.5f, .48f), new Vector2(540, 390));
-            AddOutline(itemMenuPanel.gameObject, gold, 2);
+            ListButtonArt.Surface(itemMenuPanel, "SharedBagBankUI/Panel_Outer");
             itemMenuPanel.gameObject.SetActive(false);
         }
 
@@ -1018,7 +1052,7 @@ namespace ProjectLimitless.Battle
         {
             skillDetailPopup = MakeImage(canvas, "SkillDetailPopup", new Color(.035f, .06f, .1f, .98f));
             SetRect(skillDetailPopup.rectTransform, new Vector2(.5f, .37f), new Vector2(430, 220));
-            AddOutline(skillDetailPopup.gameObject, gold, 2);
+            ListButtonArt.Surface(skillDetailPopup, "SkillListV2/Panel_Detail");
             skillDetailIcon = MakeSpriteIcon(skillDetailPopup.transform, "SkillIcon", null,
                 new Vector2(.08f, .86f), new Vector2(30, 30));
             skillDetailText = MakeText(skillDetailPopup.transform, "SkillDetailText", string.Empty, font, 14,
@@ -2930,7 +2964,7 @@ namespace ProjectLimitless.Battle
                 summoned.Add(combatant);
             }
             dungeonMonsters.EnterPhaseTwo(summoned);
-            CreateHpRoster(hpHudTransform, battleFont, enemies, 6, 3, .74f, .31f, "적군");
+            CreateHpRoster(hpHudTransform, battleFont, enemies, 6, 2, "적군 · HP");
         }
 
         /// <summary>예고 뒤 보스 자신의 다음 행동에서만 생존 아군 전체에 직접 피해를 한 번씩 줍니다.</summary>
@@ -3542,6 +3576,7 @@ namespace ProjectLimitless.Battle
         {
             if (!combatantHpRows.TryGetValue(combatant, out CombatantHpRow row)) return;
             row.Name.text = combatant.DisplayName + (combatant.IsAlive ? string.Empty : " [전투불능]");
+            row.HpValue.text = $"{combatant.CurrentHp}/{combatant.MaxHp}";
             float healthRatio = combatant.MaxHp <= 0 ? 0f : Mathf.Clamp01((float)combatant.CurrentHp / combatant.MaxHp);
             RectTransform hpFillRect = row.HpFill.rectTransform;
             hpFillRect.anchorMin = Vector2.zero;
@@ -3645,9 +3680,20 @@ namespace ProjectLimitless.Battle
 
         private void UpdateTimeline()
         {
-            string upcoming = string.Join("  →  ", turnOrder.Upcoming.Take(7).Select(item => item.DisplayName));
-            if (string.IsNullOrEmpty(upcoming)) upcoming = "다음 라운드 순서 갱신";
-            timelineText.text = $"<color=#FFD66F><b>현재 행동  ◆ {currentActor.DisplayName}</b></color>\n<color=#C7D4E6>다음 순서  {upcoming}</color>";
+            var upcoming = turnOrder.Upcoming.Take(timelineUpcoming.Count).ToArray();
+            timelineText.text = $"<color=#FFD66F><b>현재 행동</b></color>\n{currentActor.DisplayName}";
+            for (int i = 0; i < timelineUpcoming.Count; i++)
+            {
+                Text label = timelineUpcoming[i];
+                label.transform.parent.gameObject.SetActive(i < upcoming.Length);
+                if (i < upcoming.Length) label.text = upcoming[i].DisplayName;
+            }
+            if (upcoming.Length == 0)
+            {
+                Text first = timelineUpcoming[0];
+                first.transform.parent.gameObject.SetActive(true);
+                first.text = "다음 라운드";
+            }
         }
 
         private void SetCommandButtons(bool enabled)
@@ -3657,10 +3703,11 @@ namespace ProjectLimitless.Battle
             if (messageText != null)
             {
                 SetRect(messageText.rectTransform, new Vector2(.5f, choosingSkill && !enabled ? 1f : .79f), new Vector2(1030, 26));
+                messageText.alignment = choosingTarget ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter;
                 messageText.transform.SetAsLastSibling();
             }
             if (enabled) commandMenuHidden = false;
-            else if (choosingSkill || choosingItem) commandMenuHidden = true;
+            else if (choosingSkill || choosingItem || choosingTarget) commandMenuHidden = true;
             foreach (Selectable selectable in commandButtons)
             {
                 // 명령 패널 전체에는 취소·스킬 목록도 있으므로 기본 버튼만 끕니다. 비활성 GameObject는
@@ -3707,10 +3754,11 @@ namespace ProjectLimitless.Battle
 
         private Button MakeCommandButton(Transform parent, string name, string iconId, string label, Font font, Vector2 anchor, Action action)
         {
-            GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, new Vector2(170, 40));
+            GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); SetRect(obj.GetComponent<RectTransform>(), anchor, new Vector2(224, 42));
             Image image = obj.GetComponent<Image>(); image.color = new Color(.12f, .32f, .5f, 1f);
             Button button = obj.GetComponent<Button>(); button.targetGraphic = image; button.onClick.AddListener(() => action()); button.colors = ColorBlock.defaultColorBlock;
-            Outline outline = obj.GetComponent<Outline>(); outline.effectColor = gold; outline.effectDistance = new Vector2(2, -2);
+            obj.GetComponent<Outline>().enabled = false;
+            ListButtonArt.Bind(button, "EquipmentIntegrated/PrimaryAction");
             // 실제 Kenney Sprite를 텍스트보다 작은 18px 보조 요소로 왼쪽에 둡니다. preserveAspect를 켜서
             // 검이나 방패의 원본 비율을 유지하고, 기존 170×40 클릭 영역은 키우지 않습니다.
             MakeSpriteIcon(obj.transform, "Icon", BattleUiIconCatalog.Load(iconId), new Vector2(.22f, .5f), new Vector2(18, 18));

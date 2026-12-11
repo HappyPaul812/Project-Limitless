@@ -31,7 +31,14 @@ namespace ProjectLimitless.UI
         private Transform itemList;
         private ScrollRect equipmentScroll;
         private GameObject lastShownEquipmentItem;
-        private RectMask2D equipmentMask;
+        private Text capacityLabel;
+        private Text equipmentSummary;
+        private RectTransform listFrame, detailFrame, equipmentFrame;
+        private readonly List<Button> equipmentOwners = new();
+        private readonly List<Button> categoryButtons = new();
+        private static readonly ItemCategory[] Categories = { ItemCategory.Consumable, ItemCategory.Equipment, ItemCategory.Material };
+        private ItemCategory? category;
+        private string comparedOwner;
         private bool IsEquipmentShop => shop != null && shop.ShopId.StartsWith("shop_equipment_", System.StringComparison.Ordinal);
         private Button buyButton;
         private Button sellButton;
@@ -113,6 +120,7 @@ namespace ProjectLimitless.UI
             WorldExperienceHud.SetInteractionUiOpen(this, true);
             // 메뉴 방향키가 캐릭터 이동까지 일으키지 않도록 상점이 소유한 잠금을 겁니다.
             PlayerController.SetMovementLocked(this, true);
+            ConfigureLayout();
             SelectTradeMode(true);
         }
 
@@ -158,13 +166,19 @@ namespace ProjectLimitless.UI
                         && (!IsEquipmentShop || item.Category == ItemCategory.Equipment)) displayedItems.Add(item);
             }
 
-            equipmentScroll.enabled = IsEquipmentShop;
-            equipmentMask.enabled = IsEquipmentShop;
+            // 분류는 표시 목록만 거릅니다. 거래 권한·가격·저장은 기존 ShopService가 검사합니다.
+            for (int i = 0; i < categoryButtons.Count; i++)
+            {
+                Button button = categoryButtons[i];
+                button.interactable = displayedItems.Exists(item => item.Category == Categories[i]);
+                button.GetComponent<ListButtonArt>().Mark(category == Categories[i]);
+            }
+            if (!IsEquipmentShop && category.HasValue)
+                displayedItems.RemoveAll(item => item.Category != category.Value);
+            int rowWidth = IsEquipmentShop ? 289 : 476;
             var itemRect = (RectTransform)itemList;
-            itemRect.sizeDelta = new Vector2(430f, Mathf.Max(352f, displayedItems.Count * 92f));
+            itemRect.sizeDelta = new Vector2(rowWidth, Mathf.Max(350f, displayedItems.Count * 62f));
             itemRect.anchoredPosition = Vector2.zero;
-            messageLabel.rectTransform.anchoredPosition = new Vector2(30f, IsEquipmentShop ? -470f : -380f);
-            messageLabel.rectTransform.sizeDelta = new Vector2(430f, IsEquipmentShop ? 48f : 90f);
             for (int i = 0; i < displayedItems.Count; i++)
             {
                 ItemDefinition item = displayedItems[i];
@@ -172,16 +186,17 @@ namespace ProjectLimitless.UI
                 string rowLabel = tradeMode == TradeMode.Sell
                     ? $"{item.DisplayName}  ×{InventoryService.GetItemCount(item.ItemId)}"
                     : item.DisplayName;
-                Button row = CreateButton(itemList, "Item_" + item.ItemId, rowLabel, new Vector2(0f, -index * 92f), new Vector2(430f, 82f));
+                Button row = CreateButton(itemList, "Item_" + item.ItemId, rowLabel, new Vector2(0f, -index * 62f), new Vector2(rowWidth, 54f));
+                ListButtonArt.Bind(row, "EquipmentIntegrated/ItemRow");
                 Sprite itemIcon = item.Icon;
                 Color iconTint = item.IconTint;
-                Image icon = CreateImage(row.transform, "Icon", itemIcon, iconTint, new Vector2(18f, 9f), new Vector2(64f, 64f));
+                Image icon = CreateImage(row.transform, "Icon", itemIcon, iconTint, new Vector2(8f, -5f), new Vector2(44f, 44f));
                 icon.raycastTarget = false;
                 Text label = row.GetComponentInChildren<Text>();
                 RectTransform labelRect = label.rectTransform;
                 labelRect.anchorMin = Vector2.zero;
                 labelRect.anchorMax = Vector2.one;
-                labelRect.offsetMin = new Vector2(96f, 8f);
+                labelRect.offsetMin = new Vector2(64f, 4f);
                 labelRect.offsetMax = new Vector2(-12f, -8f);
                 label.alignment = TextAnchor.MiddleLeft;
                 int captured = index;
@@ -189,6 +204,8 @@ namespace ProjectLimitless.UI
                 itemButtons.Add(row);
                 focusOrder.Add(row);
             }
+            focusOrder.AddRange(categoryButtons);
+            focusOrder.AddRange(equipmentOwners);
             focusOrder.Add(buyModeButton); focusOrder.Add(sellModeButton);
             focusOrder.Add(decreaseButton); focusOrder.Add(increaseButton); focusOrder.Add(maxButton);
             focusOrder.Add(tradeMode == TradeMode.Buy ? buyButton : sellButton);
@@ -212,7 +229,13 @@ namespace ProjectLimitless.UI
         private void Refresh()
         {
             RefreshExpansionTicket();
+            if (IsEquipmentShop) RefreshEquipmentSummary();
             currencyLabel.text = CurrencyPresentation.FormatAmount(EconomyService.GetCurrency());
+            capacityLabel.text = $"공용 가방 {InventoryService.UsedSlots}/{InventoryService.Capacity}칸";
+            for (int i = 0; i < itemButtons.Count; i++)
+                itemButtons[i].GetComponent<ListButtonArt>().Mark(displayedItems[i] == selectedItem);
+            buyModeButton.GetComponent<ListButtonArt>().Mark(tradeMode == TradeMode.Buy);
+            sellModeButton.GetComponent<ListButtonArt>().Mark(tradeMode == TradeMode.Sell);
             bool buying = tradeMode == TradeMode.Buy;
             buyModeButton.GetComponentInChildren<Text>().text = buying ? "[구매]" : "구매";
             sellModeButton.GetComponentInChildren<Text>().text = buying ? "판매" : "[판매]";
@@ -235,8 +258,21 @@ namespace ProjectLimitless.UI
             bool canBuy = tradeQuantity <= maximumBuy;
             bool canSell = tradeQuantity <= maximumSell;
             detailsLabel.text = buying
-                ? $"{selectedItem.DisplayName}\n{selectedItem.Description}{effect}\n\n보유: {count}\n구매 단가: {CurrencyPresentation.FormatAmount(selectedItem.BuyPrice)}\n선택 수량: {tradeQuantity}\n총 구매가:\n{CurrencyPresentation.FormatAmount(totalBuy)} ({(canBuy ? "가능" : "불가")})"
-                : $"{selectedItem.DisplayName}\n{selectedItem.Description}\n\n보유: {count}\n판매 단가: {CurrencyPresentation.FormatAmount(ShopService.SellPrice(selectedItem))}\n선택 수량: {tradeQuantity}\n총 판매가:\n{CurrencyPresentation.FormatAmount(totalSell)} ({(canSell ? "가능" : "불가")})";
+                ? $"{selectedItem.DisplayName}\n{selectedItem.Description}{effect}\n\n보유: {count}\n구매 단가: {CurrencyPresentation.FormatAmount(selectedItem.BuyPrice)}\n총 구매가: {CurrencyPresentation.FormatAmount(totalBuy)} ({(canBuy ? "가능" : "불가")})"
+                : $"{selectedItem.DisplayName}\n{selectedItem.Description}\n\n보유: {count}\n판매 단가: {CurrencyPresentation.FormatAmount(ShopService.SellPrice(selectedItem))}\n총 판매가: {CurrencyPresentation.FormatAmount(totalSell)} ({(canSell ? "가능" : "불가")})";
+            if (IsEquipmentShop && buying)
+            {
+                string id = selectedItem.ItemId;
+                var loadout = EquipmentService.GetLoadout(comparedOwner);
+                string equipped = id.StartsWith("equip_armor_", System.StringComparison.Ordinal) ? loadout?.Armor
+                    : id.StartsWith("equip_core_", System.StringComparison.Ordinal) ? loadout?.Core : loadout?.Weapon;
+                string currentEffect = ItemCatalog.TryGet(equipped, out var current) ? current.EffectPreview : string.Empty;
+                string comparison = string.IsNullOrEmpty(currentEffect) ? selectedItem.EffectPreview
+                    : $"{currentEffect} → {selectedItem.EffectPreview}";
+                string compatibility = EquipmentService.CanUseItem(comparedOwner, id) ? "장착 가능" : "장착 조건 불일치";
+                detailsLabel.text = $"장비 비교 · {compatibility}\n현재: {ItemName(equipped)}\n상품: {selectedItem.DisplayName}"
+                    + $"\n{comparison}\n\n보유: {count} · 총액: {CurrencyPresentation.FormatAmount(totalBuy)}";
+            }
             quantityLabel.text = $"수량: {tradeQuantity}";
             decreaseButton.interactable = tradeQuantity > 1;
             increaseButton.interactable = tradeQuantity < GetCurrentMaximum();
@@ -295,6 +331,7 @@ namespace ProjectLimitless.UI
         public void SelectTradeMode(bool buying)
         {
             tradeMode = buying ? TradeMode.Buy : TradeMode.Sell;
+            category = null;
             tradeQuantity = 1;
             selectedItem = null;
             BuildItemRows();
@@ -356,18 +393,18 @@ namespace ProjectLimitless.UI
 
         private void KeepFocusedEquipmentVisible()
         {
-            if (!IsEquipmentShop || equipmentScroll == null) return;
+            if (equipmentScroll == null) return;
             var selected = EventSystem.current?.currentSelectedGameObject;
             int index = itemButtons.FindIndex(button => button != null && button.gameObject == selected);
             if (index < 0 || selected == lastShownEquipmentItem) return;
             lastShownEquipmentItem = selected;
             // 키보드·패드 포커스가 화면 밖으로 이동해도 해당 품목을 바로 확인할 수 있게 합니다.
-            float top = index * 92f;
+            float top = index * 62f;
             RectTransform content = (RectTransform)itemList;
             float y = content.anchoredPosition.y;
             float viewport = equipmentScroll.viewport.rect.height;
             if (top < y) y = top;
-            if (top + 82f > y + viewport) y = top + 82f - viewport;
+            if (top + 54f > y + viewport) y = top + 54f - viewport;
             content.anchoredPosition = new Vector2(0f, Mathf.Max(0f, y));
         }
 
@@ -396,47 +433,68 @@ namespace ProjectLimitless.UI
             Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             GameObject canvasObject = new GameObject("ShopCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasObject.transform.SetParent(transform, false);
-            Canvas canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 20;
+            Canvas canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 32;
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1280, 720);
-            panel = CreatePanel(canvasObject.transform, "ShopPanel", new Vector2(0.15f, 0.1f), new Vector2(0.85f, 0.9f));
-            titleLabel = CreateText(panel.transform, "Title", font, 32, TextAnchor.MiddleLeft, new Vector2(30f, -72f), new Vector2(430f, 58f));
-            currencyIcon = CreateImage(panel.transform, "CurrencyIcon", null, Color.white, new Vector2(585f, -62f), new Vector2(42f, 42f));
-            currencyLabel = CreateText(panel.transform, "Currency", font, 25, TextAnchor.MiddleLeft, new Vector2(638f, -68f), new Vector2(220f, 52f));
-            var holder = InventoryPresenter.CreateContainer(panel.transform, "ItemListViewport", new Vector2(30f, -115f), new Vector2(430f, 352f));
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            // 승인 조립판의 1040×650 기준을 중앙에 고정해 화면비가 달라져도 거래 영역이 겹치지 않습니다.
+            panel = new GameObject("ShopPanel", typeof(Image));
+            panel.transform.SetParent(canvasObject.transform, false);
+            var panelRect = (RectTransform)panel.transform;
+            panelRect.anchorMin = panelRect.anchorMax = panelRect.pivot = Vector2.one * .5f;
+            panelRect.sizeDelta = new Vector2(1040, 650);
+            ListButtonArt.Surface(panel.GetComponent<Image>(), "SharedBagBankUI/Panel_Outer");
+            titleLabel = CreateText(panel.transform, "Title", font, 30, TextAnchor.MiddleLeft, new Vector2(24, -14), new Vector2(510, 40));
+            currencyIcon = CreateImage(panel.transform, "CurrencyIcon", null, Color.white, new Vector2(796, -18), new Vector2(28, 28));
+            currencyLabel = CreateText(panel.transform, "Currency", font, 22, TextAnchor.MiddleRight, new Vector2(830, -16), new Vector2(184, 32));
+            capacityLabel = CreateText(panel.transform, "Capacity", font, 18, TextAnchor.MiddleLeft, new Vector2(558, -96), new Vector2(455, 42));
+            AddSurface(panel.transform, "SkillListV2/Divider", new Vector2(24, -79), new Vector2(992, 3));
+            listFrame = AddSurface(panel.transform, "SkillListV2/Panel_Library", new Vector2(24, -182), new Vector2(500, 373));
+            detailFrame = AddSurface(panel.transform, "SharedBagBankUI/BagDetailPanel", new Vector2(540, -182), new Vector2(476, 373));
+            equipmentFrame = AddSurface(panel.transform, "SkillListV2/Panel_Library", new Vector2(24, -182), new Vector2(283, 373));
+            equipmentSummary = CreateText(panel.transform, "CurrentEquipment", font, 20, TextAnchor.UpperLeft,
+                new Vector2(40, -200), new Vector2(250, 335));
+            var holder = InventoryPresenter.CreateContainer(panel.transform, "ItemListViewport", new Vector2(36, -194), new Vector2(488, 350));
             holder.gameObject.AddComponent<Image>().color = Color.clear;
-            equipmentMask = holder.gameObject.AddComponent<RectMask2D>();
+            holder.gameObject.AddComponent<RectMask2D>();
             equipmentScroll = holder.gameObject.AddComponent<ScrollRect>();
             equipmentScroll.viewport = (RectTransform)holder;
             equipmentScroll.horizontal = false;
             equipmentScroll.movementType = ScrollRect.MovementType.Clamped;
             equipmentScroll.scrollSensitivity = 48f;
-            itemList = InventoryPresenter.CreateContainer(holder, "ItemList", Vector2.zero, new Vector2(430f, 352f));
+            itemList = InventoryPresenter.CreateContainer(holder, "ItemList", Vector2.zero, new Vector2(476, 350));
             equipmentScroll.content = (RectTransform)itemList;
-            detailsLabel = CreateText(panel.transform, "Details", font, 21, TextAnchor.UpperLeft, new Vector2(490f, -125f), new Vector2(370f, 285f));
-            buyModeButton = CreateButton(panel.transform, "BuyModeButton", "[구매]", new Vector2(490f, -390f), new Vector2(170f, 48f)); buyModeButton.onClick.AddListener(() => SelectTradeMode(true));
-            sellModeButton = CreateButton(panel.transform, "SellModeButton", "판매", new Vector2(680f, -390f), new Vector2(170f, 48f)); sellModeButton.onClick.AddListener(() => SelectTradeMode(false));
-            quantityLabel = CreateText(panel.transform, "Quantity", font, 27, TextAnchor.MiddleCenter, new Vector2(490f, -446f), new Vector2(170f, 54f));
-            decreaseButton = CreateButton(panel.transform, "DecreaseQuantityButton", "−", new Vector2(680f, -446f), new Vector2(54f, 54f)); decreaseButton.onClick.AddListener(() => AdjustQuantity(-1));
-            increaseButton = CreateButton(panel.transform, "IncreaseQuantityButton", "+", new Vector2(744f, -446f), new Vector2(54f, 54f)); increaseButton.onClick.AddListener(() => AdjustQuantity(1));
-            maxButton = CreateButton(panel.transform, "MaxQuantityButton", "최대", new Vector2(808f, -446f), new Vector2(54f, 54f)); maxButton.onClick.AddListener(SetMaximumQuantity);
-            messageLabel = CreateText(panel.transform, "Message", font, 21, TextAnchor.MiddleCenter, new Vector2(30f, -380f), new Vector2(430f, 90f)); messageLabel.color = new Color(1f, .85f, .35f);
-            buyButton = CreateButton(panel.transform, "BuyButton", "구매", new Vector2(220f, -520f), new Vector2(180f, 58f)); buyButton.onClick.AddListener(Buy);
-            sellButton = CreateButton(panel.transform, "SellButton", "판매", new Vector2(220f, -520f), new Vector2(180f, 58f)); sellButton.onClick.AddListener(Sell);
-            closeButton = CreateButton(panel.transform, "CloseButton", "닫기", new Vector2(620f, -520f), new Vector2(180f, 58f)); closeButton.onClick.AddListener(Close);
-            expansionTicket = CreateButton(panel.transform, "BuyBagExpansionTicket", "가방 확장권",
-                new Vector2(407f, -520f), new Vector2(206f, 58f));
-            expansionTicket.onClick.AddListener(BuyExpansionTicket);
-            Image guideStrip = ListButtonArt.Decorate(panel.transform, "Chapter4Shop/GuideStrip");
-            RectTransform strip = guideStrip.rectTransform;
-            strip.anchorMin = new Vector2(0f, 1f);
-            strip.anchorMax = new Vector2(1f, 1f);
-            strip.pivot = new Vector2(.5f, 1f);
-            strip.sizeDelta = new Vector2(-60f, 32f);
-            strip.anchoredPosition = new Vector2(0f, -28f);
-            Text guide = CreateText(strip, "Controls", font, 16, TextAnchor.MiddleCenter, Vector2.zero, Vector2.zero);
-            guide.rectTransform.anchorMax = Vector2.one;
-            guide.rectTransform.offsetMin = guide.rectTransform.offsetMax = Vector2.zero;
-            guide.text = "마우스 클릭 실행 · Tab / Shift+Tab · 방향 / 패드 · Enter / A · Esc / B";
+            ListButtonArt.AddScrollbar(equipmentScroll, "SharedBagBankUI/", -7);
+            detailsLabel = CreateText(panel.transform, "Details", font, 20, TextAnchor.UpperLeft, new Vector2(555, -200), new Vector2(440, 239));
+            detailsLabel.verticalOverflow = VerticalWrapMode.Truncate;
+            buyModeButton = TradeButton("BuyModeButton", "구매", 24, 96, 145, "SharedBagBankUI/CategoryTab", () => SelectTradeMode(true));
+            sellModeButton = TradeButton("SellModeButton", "판매", 178, 96, 145, "SharedBagBankUI/CategoryTab", () => SelectTradeMode(false));
+            quantityLabel = CreateText(panel.transform, "Quantity", font, 19, TextAnchor.MiddleCenter, new Vector2(611, -451), new Vector2(102, 44));
+            decreaseButton = TradeButton("DecreaseQuantityButton", "−", 555, 451, 48, "EquipmentIntegrated/SecondaryAction", () => AdjustQuantity(-1));
+            increaseButton = TradeButton("IncreaseQuantityButton", "+", 721, 451, 48, "EquipmentIntegrated/SecondaryAction", () => AdjustQuantity(1));
+            maxButton = TradeButton("MaxQuantityButton", "최대", 779, 451, 132, "EquipmentIntegrated/SecondaryAction", SetMaximumQuantity);
+            messageLabel = CreateText(panel.transform, "Message", font, 18, TextAnchor.MiddleLeft, new Vector2(555, -504), new Vector2(440, 42));
+            messageLabel.color = new Color(1f, .85f, .35f);
+            buyButton = TradeButton("BuyButton", "구매", 24, 565, 316, "EquipmentIntegrated/PrimaryAction", Buy);
+            sellButton = TradeButton("SellButton", "판매", 24, 565, 316, "EquipmentIntegrated/PrimaryAction", Sell);
+            closeButton = TradeButton("CloseButton", "닫기 / Esc · B", 720, 565, 296, "EquipmentIntegrated/SecondaryAction", Close);
+            expansionTicket = TradeButton("BuyBagExpansionTicket", "가방 확장권", 364, 565, 324, "EquipmentIntegrated/SecondaryAction", BuyExpansionTicket);
+            string[] categoryNames = { "소모품", "장비", "잡템" };
+            for (int i = 0; i < categoryNames.Length; i++)
+            {
+                ItemCategory captured = Categories[i];
+                categoryButtons.Add(TradeButton("Category_" + captured, categoryNames[i], 24 + i * 152, 142, 143,
+                    "SharedBagBankUI/CategoryTab", () =>
+                    {
+                        category = category == captured ? (ItemCategory?)null : captured;
+                        BuildItemRows();
+                        selectedItem = null;
+                        if (displayedItems.Count > 0) SelectItem(0);
+                        else Refresh();
+                    }));
+            }
+            Text guide = CreateText(panel.transform, "Controls", font, 15, TextAnchor.MiddleLeft,
+                new Vector2(24, -620), new Vector2(992, 22));
+            guide.text = "클릭 · 방향키 / 패드 · Tab / Shift+Tab · Enter / A · 휠 · Esc / B";
             guide.raycastTarget = false;
             panel.SetActive(false);
         }
@@ -447,11 +505,76 @@ namespace ProjectLimitless.UI
             InputSystemUIInputModule module = new GameObject("EventSystem", typeof(EventSystem)).AddComponent<InputSystemUIInputModule>(); module.AssignDefaultActions();
         }
 
-        private static GameObject CreatePanel(Transform parent, string name, Vector2 min, Vector2 max)
+        private Button TradeButton(string name, string label, int x, int y, int width, string art, UnityEngine.Events.UnityAction action)
         {
-            GameObject obj = new GameObject(name, typeof(Image)); obj.transform.SetParent(parent, false); obj.GetComponent<Image>().color = new Color(.035f, .055f, .09f, .98f);
-            RectTransform rect = obj.GetComponent<RectTransform>(); rect.anchorMin = min; rect.anchorMax = max; rect.offsetMin = Vector2.zero; rect.offsetMax = Vector2.zero; return obj;
+            Button button = CreateButton(panel.transform, name, label, new Vector2(x, -y), new Vector2(width, 44));
+            ListButtonArt.Bind(button, art);
+            button.onClick.AddListener(action);
+            return button;
         }
+
+        private static RectTransform AddSurface(Transform parent, string art, Vector2 position, Vector2 size)
+        {
+            var image = CreateImage(parent, "Surface", null, Color.white, position, size);
+            ListButtonArt.Surface(image, art);
+            image.preserveAspect = false;
+            image.raycastTarget = false;
+            return image.rectTransform;
+        }
+
+        private void ConfigureLayout()
+        {
+            bool equipment = IsEquipmentShop;
+            equipmentFrame.gameObject.SetActive(equipment);
+            equipmentSummary.gameObject.SetActive(equipment);
+            foreach (Button button in categoryButtons) button.gameObject.SetActive(!equipment);
+            foreach (Button button in equipmentOwners)
+            {
+                button.gameObject.SetActive(false);
+                Destroy(button.gameObject);
+            }
+            equipmentOwners.Clear();
+            comparedOwner = PartyResourceService.PlayerCharacterId;
+            if (equipment)
+            {
+                foreach (string id in EquipmentService.GetOwners())
+                {
+                    string name = id == PartyResourceService.PlayerCharacterId ? "주인공" : CompanionCatalog.Find(id)?.DisplayName;
+                    if (string.IsNullOrEmpty(name)) continue;
+                    var selector = TradeButton("Compare_" + id, name, 24 + 154 * equipmentOwners.Count, 91, 145,
+                        "SharedBagBankUI/CategoryTab", () => { comparedOwner = id; Refresh(); });
+                    equipmentOwners.Add(selector);
+                }
+            }
+            Place(listFrame, equipment ? 322 : 24, 182, equipment ? 310 : 500, 373);
+            Place(detailFrame, equipment ? 647 : 540, 182, equipment ? 369 : 476, 373);
+            Place(equipmentScroll.viewport, equipment ? 334 : 36, 194, equipment ? 301 : 488, 350);
+            Place(detailsLabel.rectTransform, equipment ? 662 : 555, 200, equipment ? 337 : 440, 239);
+            Place(messageLabel.rectTransform, equipment ? 662 : 555, 504, equipment ? 337 : 440, 42);
+            Place((RectTransform)buyModeButton.transform, 24, equipment ? 139 : 96, 145, 40);
+            Place((RectTransform)sellModeButton.transform, 178, equipment ? 139 : 96, 145, 40);
+            Place(capacityLabel.rectTransform, 558, equipment ? 139 : 96, 455, 40);
+            Place((RectTransform)decreaseButton.transform, equipment ? 662 : 555, 451, 48, 44);
+            Place(quantityLabel.rectTransform, equipment ? 716 : 611, 451, 102, 44);
+            Place((RectTransform)increaseButton.transform, equipment ? 826 : 721, 451, 48, 44);
+            Place((RectTransform)maxButton.transform, equipment ? 882 : 779, 451, 132, 44);
+        }
+
+        private static void Place(RectTransform rect, int x, int y, int width, int height)
+        {
+            rect.anchoredPosition = new Vector2(x, -y);
+            rect.sizeDelta = new Vector2(width, height);
+        }
+
+        private void RefreshEquipmentSummary()
+        {
+            foreach (Button button in equipmentOwners)
+                button.GetComponent<ListButtonArt>().Mark(button.name == "Compare_" + comparedOwner);
+            var loadout = EquipmentService.GetLoadout(comparedOwner);
+            equipmentSummary.text = $"현재 장비 · 4슬롯\n\n무기 · {ItemName(loadout?.Weapon)}\n\n방호구 · {ItemName(loadout?.Armor)}\n\n마도핵 · {ItemName(loadout?.Core)}\n\n길 매개체 · {ItemName(EquipmentService.PathItem(comparedOwner))}";
+        }
+
+        private static string ItemName(string id) => ItemCatalog.TryGet(id, out var item) ? item.DisplayName : "빈 슬롯";
 
         private static Text CreateText(Transform parent, string name, Font font, int size, TextAnchor alignment, Vector2 position, Vector2 dimensions)
         {
@@ -461,7 +584,7 @@ namespace ProjectLimitless.UI
 
         private static Button CreateButton(Transform parent, string name, string labelText, Vector2 position, Vector2 dimensions)
         {
-            GameObject obj = new GameObject(name, typeof(Image), typeof(Button), typeof(Outline)); obj.transform.SetParent(parent, false); obj.GetComponent<Image>().color = new Color(.15f, .23f, .34f, 1f); Outline outline = obj.GetComponent<Outline>(); outline.effectColor = new Color(.85f, .68f, .28f, .8f); outline.effectDistance = new Vector2(2f, -2f);
+            GameObject obj = new GameObject(name, typeof(Image), typeof(Button)); obj.transform.SetParent(parent, false); obj.GetComponent<Image>().color = new Color(.15f, .23f, .34f, 1f);
             RectTransform rect = obj.GetComponent<RectTransform>(); rect.anchorMin = new Vector2(0f, 1f); rect.anchorMax = new Vector2(0f, 1f); rect.pivot = new Vector2(0f, 1f); rect.anchoredPosition = position; rect.sizeDelta = dimensions;
             Text label = CreateText(obj.transform, "Label", Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"), 22, TextAnchor.MiddleCenter, Vector2.zero, dimensions); label.text = labelText; RectTransform lr = label.rectTransform; lr.anchorMin = Vector2.zero; lr.anchorMax = Vector2.one; lr.pivot = new Vector2(.5f, .5f); lr.offsetMin = Vector2.zero; lr.offsetMax = Vector2.zero; return obj.GetComponent<Button>();
         }

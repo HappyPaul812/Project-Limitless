@@ -60,7 +60,7 @@ namespace ProjectLimitless.Battle
             if (background.sizeDelta.y < 80)
             {
                 background.sizeDelta = new Vector2(background.sizeDelta.x, 82);
-                foreach (var rect in new[] { row.Name.rectTransform, row.HpFill.transform.parent.GetComponent<RectTransform>() })
+                foreach (var rect in new[] { row.Name.rectTransform, row.HpValue.rectTransform, row.HpFill.transform.parent.GetComponent<RectTransform>() })
                 {
                     rect.anchorMin = new Vector2(rect.anchorMin.x, 1);
                     rect.anchorMax = new Vector2(rect.anchorMax.x, 1);
@@ -106,7 +106,7 @@ namespace ProjectLimitless.Battle
         {
             var hud = (RectTransform)hpHudTransform;
             // 기존 HUD의 상단은 고정합니다. 각 줄은 가장 높은 참가자 행만큼 공간을 확보합니다.
-            float offset = 14;
+            float offset = 21;
             foreach (var group in combatantHpRows.Values.GroupBy(row => row.Background.rectTransform.anchorMin.y)
                          .OrderByDescending(group => group.Key))
             {
@@ -125,7 +125,7 @@ namespace ProjectLimitless.Battle
             }
 
             float oldHeight = hud.rect.height;
-            float updatedHeight = Mathf.Max(116, offset + 4);
+            float updatedHeight = Mathf.Max(125, offset + 4);
             hud.sizeDelta += new Vector2(0, updatedHeight - oldHeight);
             hud.anchoredPosition -= new Vector2(0, (updatedHeight - oldHeight) * .5f);
             foreach (Transform child in hpHudTransform)

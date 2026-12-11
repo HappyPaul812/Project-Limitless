@@ -20,6 +20,8 @@ namespace ProjectLimitless.UI
         private ScrollRect scroll;
         private Text details;
         private Text status;
+        private Text equipped;
+        private Text comparison;
         private Button craft;
         private string owner = PartyResourceService.PlayerCharacterId;
         private WorkshopRecipe selected;
@@ -103,7 +105,7 @@ namespace ProjectLimitless.UI
                 new Vector2(1160f/1280f, 685f/720f)).transform;
             ListButtonArt.Surface(frame.GetComponent<Image>(), Shared + "Panel_Outer");
             Label(frame, title, 33, new Vector2(28, -20), new Vector2(350, 56));
-            Label(frame, "클릭 · 방향키/패드 · Enter/A · Esc/B", 17, new Vector2(562, -34), new Vector2(440, 30));
+            Label(frame, "클릭 · 방향키 / 패드 · Enter / A · Esc / B", 15, new Vector2(24, -623), new Vector2(990, 22));
             var close = Button(frame, "닫기", Shared + "Close", new Vector2(714, -562), new Vector2(298, 54));
             close.onClick.AddListener(Close);
             if (!WorkshopRecipes.IsUnlocked)
@@ -113,10 +115,20 @@ namespace ProjectLimitless.UI
                 return;
             }
 
+            // 세 칸으로 현재 장비, 제작 대상·재료, 결과 비교를 나눠 기존 제작 계약을 읽기 쉽게 표시합니다.
+            CreateColumn("CurrentEquipment", 24, 304);
+            CreateColumn("RecipeColumn", 345, 342);
+            CreateColumn("ComparisonColumn", 704, 312);
+            equipped = Label(frame, string.Empty, 20, new Vector2(42, -210), new Vector2(271, 294));
+            equipped.alignment = TextAnchor.UpperLeft;
+            comparison = Label(frame, string.Empty, 20, new Vector2(720, -210), new Vector2(280, 290));
+            comparison.alignment = TextAnchor.UpperLeft;
+            Label(frame, "현재 장비 · 4슬롯", 23, new Vector2(42, -159), new Vector2(275, 46));
             ownerButtons = InventoryPresenter.CreateContainer(frame, "Characters", new Vector2(24, -100), new Vector2(960, 38));
-            Label(frame, "제작 목록", 23, new Vector2(24, -155), new Vector2(318, 46));
-            Label(frame, "결과와 비용", 23, new Vector2(370, -155), new Vector2(480, 46));
-            details = Label(frame, string.Empty, 22, new Vector2(367, -210), new Vector2(620, 298));
+            Label(frame, "제작 목록", 23, new Vector2(359, -159), new Vector2(318, 46));
+            Label(frame, "결과와 비교", 23, new Vector2(720, -159), new Vector2(276, 46));
+            details = Label(frame, string.Empty, 17, new Vector2(359, -399), new Vector2(311, 105));
+            details.verticalOverflow = VerticalWrapMode.Truncate;
             details.alignment = TextAnchor.UpperLeft;
             status = Label(frame, string.Empty, 18, new Vector2(32, -514), new Vector2(960, 40));
             craft = Button(frame, "제작", Art + "PrimaryAction", new Vector2(32, -562), new Vector2(584, 54));
@@ -147,17 +159,18 @@ namespace ProjectLimitless.UI
 
         private void BuildList()
         {
-            var holder = InventoryPresenter.CreateContainer(frame, "RecipeScroll", new Vector2(24, -207), new Vector2(330, 300));
+            var holder = InventoryPresenter.CreateContainer(frame, "RecipeScroll", new Vector2(355, -208), new Vector2(319, 177));
             scroll = holder.gameObject.AddComponent<ScrollRect>();
-            var viewport = InventoryPresenter.CreateContainer(holder, "Viewport", Vector2.zero, new Vector2(330, 300));
+            var viewport = InventoryPresenter.CreateContainer(holder, "Viewport", Vector2.zero, new Vector2(319, 177));
             viewport.gameObject.AddComponent<RectMask2D>();
             viewport.gameObject.AddComponent<Image>().color = Color.clear;
-            rows = (RectTransform)InventoryPresenter.CreateContainer(viewport, "Rows", Vector2.zero, new Vector2(318, 300));
+            rows = (RectTransform)InventoryPresenter.CreateContainer(viewport, "Rows", Vector2.zero, new Vector2(302, 177));
             scroll.viewport = (RectTransform)viewport;
             scroll.content = rows;
             scroll.horizontal = false;
             scroll.movementType = ScrollRect.MovementType.Clamped;
             scroll.scrollSensitivity = 48;
+            ListButtonArt.AddScrollbar(scroll, Shared, -5);
         }
 
         private void LoadRecipes()
@@ -168,20 +181,20 @@ namespace ProjectLimitless.UI
                 Destroy(child.gameObject);
             }
             var recipes = WorkshopRecipes.ForCharacter(owner).ToArray();
-            rows.sizeDelta = new Vector2(318, Mathf.Max(300, 56 * recipes.Length));
+            rows.sizeDelta = new Vector2(302, Mathf.Max(177, 56 * recipes.Length));
             rows.anchoredPosition = Vector2.zero;
             selected = recipes.FirstOrDefault();
             for (int i = 0; i < recipes.Length; i++)
             {
                 var recipe = recipes[i];
                 int row = i;
-                var button = Button(rows, Title(recipe), Art + "ItemRow", new Vector2(0, -56 * i), new Vector2(318, 48));
+                var button = Button(rows, Title(recipe), Art + "ItemRow", new Vector2(0, -56 * i), new Vector2(302, 48));
                 var art = button.GetComponent<ListButtonArt>();
                 art.Mark(recipe == selected);
                 art.Focused = () =>
                 {
                     float bottom = row * 56 + 48;
-                    float y = Mathf.Clamp(rows.anchoredPosition.y, bottom - 300, row * 56);
+                    float y = Mathf.Clamp(rows.anchoredPosition.y, bottom - 177, row * 56);
                     rows.anchoredPosition = new Vector2(0, Mathf.Max(0, y));
                 };
                 button.onClick.AddListener(() =>
@@ -211,7 +224,9 @@ namespace ProjectLimitless.UI
         {
             craft.GetComponentInChildren<Text>().text = selected?.IsUpgrade == true ? "업그레이드" : "제작";
             craft.interactable = WorkshopRecipes.CanCraft(owner, selected);
-            if (selected == null) { details.text = string.Empty; return; }
+            var loadout = EquipmentService.GetLoadout(owner);
+            equipped.text = $"무기\n{EquipmentName(loadout?.Weapon)}\n\n방호구\n{EquipmentName(loadout?.Armor)}\n\n마도핵\n{EquipmentName(loadout?.Core)}\n\n길 매개체\n{EquipmentName(EquipmentService.PathItem(owner))}";
+            if (selected == null) { details.text = comparison.text = string.Empty; return; }
             string preview = string.Empty;
             if (selected.IsUpgrade)
             {
@@ -223,15 +238,37 @@ namespace ProjectLimitless.UI
                         $"{baseItem.DisplayName} → {upgradedItem.DisplayName}\n{baseItem.EffectPreview} → {upgradedItem.EffectPreview}";
                 if (upgraded) craft.GetComponentInChildren<Text>().text = "업그레이드 완료";
             }
-            else if (ItemCatalog.TryGet(selected.Result, out var result)) preview = result.EffectPreview;
+            else if (ItemCatalog.TryGet(selected.Result, out var result))
+            {
+                bool core = result.ItemId.StartsWith("equip_core_", System.StringComparison.Ordinal);
+                string currentId = core ? loadout?.Core : loadout?.Weapon;
+                string currentEffect = ItemCatalog.TryGet(currentId, out var current) ? current.EffectPreview : string.Empty;
+                string comparisonText = string.IsNullOrEmpty(currentEffect) ? result.EffectPreview
+                    : $"{currentEffect} → {result.EffectPreview}";
+                preview = $"현재 {(core ? "마도핵" : "무기")}: {EquipmentName(currentId)}\n제작 결과: {result.DisplayName}\n{comparisonText}";
+            }
             var materials = selected.Materials.Select(material =>
             {
                 string name = ItemCatalog.TryGet(material.Id, out var def) ? def.DisplayName : material.Id;
                 return $"{name}  {InventoryService.GetItemCount(material.Id)}/{material.Count}";
             });
-            details.text = $"{Title(selected)}\n{preview}\n\n{string.Join("\n", materials)}\n\n" +
-                $"비용 {selected.Price}T · 보유 {EconomyService.GetCurrency()}T · 성공률 100%";
+            details.text = $"필요 재료\n{string.Join("\n", materials)}\n비용 {selected.Price}T · 보유 {EconomyService.GetCurrency()}T";
+            comparison.text = $"{Title(selected)}\n\n{preview}\n\n성공률 100%";
         }
+
+        private void CreateColumn(string name, int x, int width)
+        {
+            var image = ListButtonArt.Decorate(frame, Shared + "Panel_Library");
+            image.name = name;
+            var rect = image.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
+            rect.anchoredPosition = new Vector2(x, -154);
+            rect.sizeDelta = new Vector2(width, 358);
+            ListButtonArt.Surface(image, Shared + "Panel_Library");
+        }
+
+        private static string EquipmentName(string itemId) =>
+            ItemCatalog.TryGet(itemId, out var item) ? item.DisplayName : "빈 슬롯";
 
         private void ExecuteSelected()
         {
