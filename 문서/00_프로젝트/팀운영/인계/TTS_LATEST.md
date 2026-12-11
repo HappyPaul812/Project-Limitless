@@ -1,3 +1,5 @@
+> **2026-12-11 Chapter 4 TTS 178/234개, 잔여 56개.** Quota 중단 기록과 잠금 유지. 추가 API 호출 및 Unity 적용 없음. 신규 청취 승인·Runtime ID 확인 미결. [TTS 담당 원문](https://github.com/HappyPaul812/Project-Limitless/commit/e661184212606f530e253d30f1ffbec67af46e71).
+
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
 ## 2026-11-27 Main26 Stage-only 22/22 제작 완료 — 청취 대기
