@@ -1,3 +1,11 @@
+# 2026-12-11 / 플레이어 전투 모션 Correction10 — 작업 게이트 HOLD
+
+- 기획 0afe545a 및 [Codex RECOVERY50 검수](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7615178555) 확인. 50 확보/미납품0/중복0, PASS0/PARTIAL10/HOLD40/FAIL0. e558c139 원격 조회 422(로컬 미푸시); 로컬 Temp/PlayerCombatMotionRecovery20261211/ 미결 원장 미확보, 나머지8 ID 추정 금지.
+- 명시된 남성 치유사2 실제 기존 PNG 및 공식 main 원화 재확인. 청각 Attack02/03 검 형태, 04 지팡이 형태 불일치 후보; 지적 Attack02 검, 03 무기 형태/소실, 04 고립 조각 후보. 상세 [정식 보고](../../Player_CombatMotion_Correction10_Blockers_20261211.md), commit f8e5c0d82254ad2c5dd9bd1258766f27408eff86.
+- 신규 이미지 생성 기능 사용 불가, 신규 작화0/수정 프레임0/최종 Correction10 ZIP 미제작. 다음: 실제 Codex 10종 ID·프레임 원장 확보 후 지정 범위만 작화 수정. 기존 정상 프레임·수호자 Attack02/03·투사 KO03 수정본·HOLD40·공식50/800·Unity/main 보호, 변경0.
+
+---
+
 # 2026-12-11 / 플레이어 전투 모션 후보50 복구 및 표적 재분리2종 — PARTIAL
 
 - 기획 1ba776ac 및 [Codex Issue135 검수](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7613705093) 확인. 99baae02 로컬 미푸시, 정확한 미납품15/PARTIAL 잔여3 ID 미확정. Codex 기준 35/15, PARTIAL7/HOLD28/FAIL15/PASS0 유지. [실제 복구·보완 보고](../../Player_CombatMotion_Recovery_Correction_PARTIAL_20261211.md), commit 513f79845ef9ef678d7bac795eba30890df9a6e6.
