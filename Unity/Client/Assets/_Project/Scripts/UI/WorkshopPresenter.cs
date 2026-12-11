@@ -20,7 +20,7 @@ namespace ProjectLimitless.UI
         private ScrollRect scroll;
         private Text details;
         private Text status;
-        private Text equipped;
+        private Text[] equipmentCards;
         private Text comparison;
         private Button craft;
         private string owner = PartyResourceService.PlayerCharacterId;
@@ -119,8 +119,10 @@ namespace ProjectLimitless.UI
             CreateColumn("CurrentEquipment", 24, 304);
             CreateColumn("RecipeColumn", 345, 342);
             CreateColumn("ComparisonColumn", 704, 312);
-            equipped = Label(frame, string.Empty, 20, new Vector2(42, -210), new Vector2(271, 294));
-            equipped.alignment = TextAnchor.UpperLeft;
+            Transform equipment = InventoryPresenter.CreateContainer(frame, "EquipmentSlots",
+                new Vector2(42, -206), new Vector2(271, 280));
+            equipmentCards = ShopPresenter.CreateEquipmentCards(equipment,
+                Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"), 271, 0);
             comparison = Label(frame, string.Empty, 20, new Vector2(720, -210), new Vector2(280, 290));
             comparison.alignment = TextAnchor.UpperLeft;
             Label(frame, "현재 장비 · 4슬롯", 23, new Vector2(42, -159), new Vector2(275, 46));
@@ -225,7 +227,7 @@ namespace ProjectLimitless.UI
             craft.GetComponentInChildren<Text>().text = selected?.IsUpgrade == true ? "업그레이드" : "제작";
             craft.interactable = WorkshopRecipes.CanCraft(owner, selected);
             var loadout = EquipmentService.GetLoadout(owner);
-            equipped.text = $"무기\n{EquipmentName(loadout?.Weapon)}\n\n방호구\n{EquipmentName(loadout?.Armor)}\n\n마도핵\n{EquipmentName(loadout?.Core)}\n\n길 매개체\n{EquipmentName(EquipmentService.PathItem(owner))}";
+            ShopPresenter.UpdateEquipmentCards(equipmentCards, owner);
             if (selected == null) { details.text = comparison.text = string.Empty; return; }
             string preview = string.Empty;
             if (selected.IsUpgrade)

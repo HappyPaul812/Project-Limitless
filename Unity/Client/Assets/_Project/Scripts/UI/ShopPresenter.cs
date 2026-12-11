@@ -32,7 +32,8 @@ namespace ProjectLimitless.UI
         private ScrollRect equipmentScroll;
         private GameObject lastShownEquipmentItem;
         private Text capacityLabel;
-        private Text equipmentSummary;
+        private Transform equipmentSummary;
+        private Text[] equipmentCards;
         private RectTransform listFrame, detailFrame, equipmentFrame;
         private readonly List<Button> equipmentOwners = new();
         private readonly List<Button> categoryButtons = new();
@@ -199,6 +200,16 @@ namespace ProjectLimitless.UI
                 labelRect.offsetMin = new Vector2(64f, 4f);
                 labelRect.offsetMax = new Vector2(-12f, -8f);
                 label.alignment = TextAnchor.MiddleLeft;
+                if (!IsEquipmentShop)
+                {
+                    labelRect.offsetMax = new Vector2(-120f, -8f);
+                    int price = tradeMode == TradeMode.Buy ? item.BuyPrice : ShopService.SellPrice(item);
+                    Text rowPrice = CreateText(row.transform, "Price", label.font, 17, TextAnchor.MiddleRight,
+                        new Vector2(rowWidth - 116, -5), new Vector2(101, 42));
+                    rowPrice.text = $"{price:N0} T";
+                    rowPrice.color = new Color(.92f, .81f, .54f);
+                    rowPrice.raycastTarget = false;
+                }
                 int captured = index;
                 row.onClick.AddListener(() => SelectItem(captured));
                 itemButtons.Add(row);
@@ -451,8 +462,11 @@ namespace ProjectLimitless.UI
             listFrame = AddSurface(panel.transform, "SkillListV2/Panel_Library", new Vector2(24, -182), new Vector2(500, 373));
             detailFrame = AddSurface(panel.transform, "SharedBagBankUI/BagDetailPanel", new Vector2(540, -182), new Vector2(476, 373));
             equipmentFrame = AddSurface(panel.transform, "SkillListV2/Panel_Library", new Vector2(24, -182), new Vector2(283, 373));
-            equipmentSummary = CreateText(panel.transform, "CurrentEquipment", font, 20, TextAnchor.UpperLeft,
-                new Vector2(40, -200), new Vector2(250, 335));
+            equipmentSummary = InventoryPresenter.CreateContainer(panel.transform, "CurrentEquipment",
+                new Vector2(40, -198), new Vector2(250, 330));
+            CreateText(equipmentSummary, "Heading", font, 20, TextAnchor.MiddleLeft, Vector2.zero,
+                new Vector2(250, 30)).text = "현재 장비 · 4슬롯";
+            equipmentCards = CreateEquipmentCards(equipmentSummary, font, 250, 42);
             var holder = InventoryPresenter.CreateContainer(panel.transform, "ItemListViewport", new Vector2(36, -194), new Vector2(488, 350));
             holder.gameObject.AddComponent<Image>().color = Color.clear;
             holder.gameObject.AddComponent<RectMask2D>();
@@ -570,8 +584,39 @@ namespace ProjectLimitless.UI
         {
             foreach (Button button in equipmentOwners)
                 button.GetComponent<ListButtonArt>().Mark(button.name == "Compare_" + comparedOwner);
-            var loadout = EquipmentService.GetLoadout(comparedOwner);
-            equipmentSummary.text = $"현재 장비 · 4슬롯\n\n무기 · {ItemName(loadout?.Weapon)}\n\n방호구 · {ItemName(loadout?.Armor)}\n\n마도핵 · {ItemName(loadout?.Core)}\n\n길 매개체 · {ItemName(EquipmentService.PathItem(comparedOwner))}";
+            UpdateEquipmentCards(equipmentCards, comparedOwner);
+        }
+
+        // 장비 상점과 공방의 슬롯 표시는 동일한 순서를 사용하며 장착·구매를 실행하지 않습니다.
+        internal static Text[] CreateEquipmentCards(Transform parent, Font font, int width, int top)
+        {
+            string[] slots = { "무기", "방호구", "마도핵", "길 매개체" };
+            var labels = new Text[slots.Length];
+            for (int index = 0; index < slots.Length; index++)
+            {
+                var card = AddSurface(parent, "EquipmentIntegrated/ItemRow_Normal",
+                    new Vector2(0, -top - index * 62), new Vector2(width, 55));
+                card.name = "EquipmentSlot_" + index;
+                var caption = CreateText(card, "Slot", font, 14, TextAnchor.MiddleLeft,
+                    new Vector2(13, -5), new Vector2(width - 26, 18));
+                caption.text = slots[index];
+                caption.color = new Color(.86f, .76f, .53f);
+                labels[index] = CreateText(card, "Item", font, 18, TextAnchor.MiddleLeft,
+                    new Vector2(13, -23), new Vector2(width - 26, 26));
+                labels[index].resizeTextForBestFit = true;
+                labels[index].resizeTextMinSize = 12;
+                labels[index].resizeTextMaxSize = 18;
+            }
+            return labels;
+        }
+
+        internal static void UpdateEquipmentCards(Text[] cards, string owner)
+        {
+            var loadout = EquipmentService.GetLoadout(owner);
+            cards[0].text = ItemName(loadout?.Weapon);
+            cards[1].text = ItemName(loadout?.Armor);
+            cards[2].text = ItemName(loadout?.Core);
+            cards[3].text = ItemName(EquipmentService.PathItem(owner));
         }
 
         private static string ItemName(string id) => ItemCatalog.TryGet(id, out var item) ? item.DisplayName : "빈 슬롯";
