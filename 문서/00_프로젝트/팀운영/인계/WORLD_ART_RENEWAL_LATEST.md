@@ -1,3 +1,12 @@
+# 2026-12-11 / Correction10 — 실제 분리 픽셀 보완 PARTIAL
+
+- 기획 21c3caeb 및 Codex 원장 3cb30e2a 직접 확인, PARTIAL10 정확 ID 확보. 기존 RECOVERY50 Correction2 ZIP 실물 SHA 일치.
+- 6종 10 PNG의 분리 픽셀 513개 제거, 시트6/GIF7 갱신, 정상 영역 RGBA 및 GIF 디코딩 RGB/시간 동일. [정식 실물 보고](../../Player_CombatMotion_Correction10_PixelCleanup_PARTIAL_20261211.md), commit 99518f6f6a77197ba6d65a0f1a6c37c3f1e0d79d.
+- 실제 납품 LIMITLESS_Player_CombatMotion_Correction10_PIXEL_CLEANUP_PARTIAL_REVIEW_20261211.zip / 1766886 bytes / SHA256 7530bc3736c5caf12a3893309e3eb224ecdb3133a7124ffb77a50a41ae874b75 / 39 entries, CRC/SHA PASS.
+- 신규 이미지 생성 도구 없음 및 공식 원화 바이너리 컨테이너 확보 실패: 무기·머리·휠체어 재작화0, 공식 원화 합성 비교판 미제작, 최종 Correction10 ZIP 미완성. PASS0/PARTIAL10/HOLD40/FAIL0 유지. HOLD40/기존 Correction2/공식50/800/Unity/main 변경0.
+
+---
+
 # 2026-12-11 / 플레이어 전투 모션 Correction10 — 작업 게이트 HOLD
 
 - 기획 0afe545a 및 [Codex RECOVERY50 검수](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7615178555) 확인. 50 확보/미납품0/중복0, PASS0/PARTIAL10/HOLD40/FAIL0. e558c139 원격 조회 422(로컬 미푸시); 로컬 Temp/PlayerCombatMotionRecovery20261211/ 미결 원장 미확보, 나머지8 ID 추정 금지.
