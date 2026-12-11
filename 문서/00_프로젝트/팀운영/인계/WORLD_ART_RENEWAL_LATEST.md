@@ -1,3 +1,13 @@
+# 2026-12-11 / 플레이어 전투 모션 후보50 복구 및 표적 재분리2종 — PARTIAL
+
+- 기획 1ba776ac 및 [Codex Issue135 검수](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-7613705093) 확인. 99baae02 로컬 미푸시, 정확한 미납품15/PARTIAL 잔여3 ID 미확정. Codex 기준 35/15, PARTIAL7/HOLD28/FAIL15/PASS0 유지. [실제 복구·보완 보고](../../Player_CombatMotion_Recovery_Correction_PARTIAL_20261211.md), commit 513f79845ef9ef678d7bac795eba30890df9a6e6.
+- 기존6 ZIP 실물 원본 바이트 그대로 회수, 50종/650 RGBA 후보, 중복0, CRC 검증. ArchiveInventory 및 50행 현황표, 로컬4 ZIP SHA256 대조용 읽기 전용 IdentifyMissing.py 포함. 신규 미납품15 원화 제작 아님. 정확한 로컬 원장 대조 후 누락분만 복구 가능, 기존 HOLD 보호.
+- 공식 원화2 재확인, 기존 생성판에서 Hearing_Guardian_Female Attack02/03, Heartscar_Fighter_Male KO03 재분리. 3 PNG+시트2+GIF2+전후 비교판. 시트 변경 셀 외 픽셀 동일. 외형/키잉 미술 검수 필요, 치유사2 무기 변화 미해결, 공식 원본 PNG/공식 비교판 미동봉. 현재 신규 이미지 생성 불가. 신규 제작0, HOLD28 및 원본6 ZIP 변경0.
+- 실제 대화 ZIP LIMITLESS_Player_CombatMotion_RECOVERY50_Correction2_PARTIAL_REVIEW_20261211.zip / 62618352 bytes / SHA256 c33569e16f5c49cc8fa5cfee56babbe9f2eabd310ec47e7b6bb436d73071e621 / 24 entries CRC/SHA PASS. 최종 Missing15_Correction7 ZIP 미완성. Unity/main/동료/기존50/800 변경0.
+- 다음: 실제 Codex 원장과 복구 후보 해시 대조, 미납품15 및 PARTIAL7 확정, 치유사 무기 및 잔여3 표적 작화 검증. 전체 승인/적용 금지.
+
+---
+
 # 2026-12-09 / 플레이어 전투 모션 1차 10종 제작 초안 — ART HOLD
 
 - 대표 후속 지시로 10종 제작 확대. 공식 PNG 10종 GitHub 실제 시각 확인 및 Git blob/SHA256 10/10. [초안 납품 및 HOLD 보고](../../Player_CombatMotion_PHASE1_10_Draft_20261209.md), commit a492fbe12871d29219be83f9cdd0a85727753a58.
