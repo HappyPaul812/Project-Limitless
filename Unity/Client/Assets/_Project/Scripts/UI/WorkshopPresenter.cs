@@ -19,6 +19,7 @@ namespace ProjectLimitless.UI
         private RectTransform rows;
         private ScrollRect scroll;
         private Text details;
+        private Text recipeCost;
         private Text status;
         private Text[] equipmentCards;
         private Text comparison;
@@ -123,13 +124,15 @@ namespace ProjectLimitless.UI
                 new Vector2(42, -206), new Vector2(271, 280));
             equipmentCards = ShopPresenter.CreateEquipmentCards(equipment,
                 Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"), 271, 0);
-            comparison = Label(frame, string.Empty, 20, new Vector2(720, -210), new Vector2(280, 290));
+            comparison = Label(frame, string.Empty, 20, new Vector2(720, -210), new Vector2(280, 230));
             comparison.alignment = TextAnchor.UpperLeft;
             Label(frame, "현재 장비 · 4슬롯", 23, new Vector2(42, -159), new Vector2(275, 46));
             ownerButtons = InventoryPresenter.CreateContainer(frame, "Characters", new Vector2(24, -100), new Vector2(960, 38));
             Label(frame, "제작 목록", 23, new Vector2(359, -159), new Vector2(318, 46));
             Label(frame, "결과와 비교", 23, new Vector2(720, -159), new Vector2(276, 46));
             details = Label(frame, string.Empty, 17, new Vector2(359, -399), new Vector2(311, 105));
+            recipeCost = Label(frame, string.Empty, 17, new Vector2(720, -450), new Vector2(280, 52));
+            recipeCost.fontStyle = FontStyle.Bold;
             details.verticalOverflow = VerticalWrapMode.Truncate;
             details.alignment = TextAnchor.UpperLeft;
             status = Label(frame, string.Empty, 18, new Vector2(32, -514), new Vector2(960, 40));
@@ -228,7 +231,7 @@ namespace ProjectLimitless.UI
             craft.interactable = WorkshopRecipes.CanCraft(owner, selected);
             var loadout = EquipmentService.GetLoadout(owner);
             ShopPresenter.UpdateEquipmentCards(equipmentCards, owner);
-            if (selected == null) { details.text = comparison.text = string.Empty; return; }
+            if (selected == null) { details.text = comparison.text = recipeCost.text = string.Empty; return; }
             string preview = string.Empty;
             if (selected.IsUpgrade)
             {
@@ -254,7 +257,9 @@ namespace ProjectLimitless.UI
                 string name = ItemCatalog.TryGet(material.Id, out var def) ? def.DisplayName : material.Id;
                 return $"{name}  {InventoryService.GetItemCount(material.Id)}/{material.Count}";
             });
-            details.text = $"필요 재료\n{string.Join("\n", materials)}\n비용 {selected.Price}T · 보유 {EconomyService.GetCurrency()}T";
+            details.text = $"필요 재료\n{string.Join("\n", materials)}";
+            // 결과 비교와 비용을 다른 줄에 두어 긴 효과 설명도 재료·비용을 밀어내지 않습니다.
+            recipeCost.text = $"비용 {selected.Price}T · 보유 {EconomyService.GetCurrency()}T";
             comparison.text = $"{Title(selected)}\n\n{preview}\n\n성공률 100%";
         }
 

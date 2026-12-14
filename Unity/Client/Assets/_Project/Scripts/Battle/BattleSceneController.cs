@@ -134,6 +134,10 @@ namespace ProjectLimitless.Battle
         private Text detailPopupText;
         private Image detailFormation;
         private Image detailPetOwner;
+        private Image detailHpTrack;
+        private Image detailHpFill;
+        private Text detailHpValue;
+        private Text detailMpValue;
         private Image detailMpTrack;
         private Image detailMpFill;
         private Image detailPathIcon;
@@ -762,8 +766,8 @@ namespace ProjectLimitless.Battle
             if (members.Count == 0) return;
 
             bool enemy = formation.Side == BattleSide.Enemies;
-            const float firstRowY = .70f;
-            const float rowStep = .263f;
+            const float firstRowY = .72f;
+            const float rowStep = .245f;
             if (hpHud.Find($"{formation.Side}Title") == null)
             {
                 Text rosterTitle = MakeText(hpHud, $"{formation.Side}Title", title, font, 13,
@@ -782,22 +786,22 @@ namespace ProjectLimitless.Battle
                 float width = enemy ? 272 : 562;
                 float y = firstRowY - rowIndex * rowStep;
                 Image row = MakeImage(hpHud, $"HpRow_{combatant.Id}", new Color(.055f, .08f, .13f, .96f));
-                SetRect(row.rectTransform, new Vector2(x, y), new Vector2(width, 32));
+                SetRect(row.rectTransform, new Vector2(x, y), new Vector2(width, 29));
                 ListButtonArt.Surface(row, "SkillListV2/Slot_Normal");
-                Outline border = AddOutline(row.gameObject, new Color(.2f, .27f, .36f, 1f), 1);
+                Outline border = AddOutline(row.gameObject, new Color(.39f, .44f, .52f, 1f), 1);
                 var art = ApprovedRenewalArt.Instance;
-                var focusArt = MakeSpriteIcon(row.transform, "ApprovedSlotFocus", art?.BattleSlotFocus, Vector2.one * .5f, new Vector2(width, 32));
+                var focusArt = MakeSpriteIcon(row.transform, "ApprovedSlotFocus", art?.BattleSlotFocus, Vector2.one * .5f, new Vector2(width, 29));
                 focusArt.preserveAspect = false;
                 focusArt.color = Color.white;
                 focusArt.enabled = false;
                 var nameTag = MakeSpriteIcon(row.transform, "ApprovedNameTag", art?.BattleNameTag, new Vector2(.27f,.68f), new Vector2(142,17));
                 nameTag.preserveAspect = false;
                 nameTag.color = Color.white;
-                Text name = MakeText(row.transform, "Name", combatant.DisplayName, font, 12,
+                Text name = MakeText(row.transform, "Name", combatant.DisplayName, font, 13,
                     new Vector2(.27f, .68f), new Vector2(140, 17));
                 name.fontStyle = FontStyle.Bold;
                 Image hpBackground = MakeImage(row.transform, "HpBarBackground", new Color(.08f, .1f, .13f, 1f));
-                SetRect(hpBackground.rectTransform, new Vector2(.64f, .68f), new Vector2(enemy ? 78 : 176, 9));
+                SetRect(hpBackground.rectTransform, new Vector2(.64f, .68f), new Vector2(enemy ? 88 : 176, 8));
                 BootstrapLoader.ApplySprite(hpBackground, ApprovedRenewalArt.Instance?.BattleResourceTrack);
                 AddOutline(hpBackground.gameObject, new Color(.25f, .3f, .38f, 1f), 1);
                 Image hpFill = MakeImage(hpBackground.transform, "HpFill", new Color(.25f, .72f, .46f, 1f));
@@ -868,12 +872,13 @@ namespace ProjectLimitless.Battle
             var art = ApprovedRenewalArt.Instance;
             detailFormation = MakeSpriteIcon(detailPopup.transform, "FormationTag", art?.BattleFormationTag, new Vector2(.23f,.88f), new Vector2(94,25));
             detailPetOwner = MakeSpriteIcon(detailPopup.transform, "PetOwnerTag", art?.BattlePetOwnerTag, new Vector2(.47f,.11f), new Vector2(182,23));
-            detailMpTrack = MakeSpriteIcon(detailPopup.transform, "MpTrack", art?.BattleResourceTrack, new Vector2(.68f,.88f), new Vector2(106,8));
-            detailMpFill = MakeSpriteIcon(detailMpTrack.transform, "MpFill", art?.BattleMpFill, Vector2.one * .5f, new Vector2(106,8));
-            detailMpFill.type = Image.Type.Filled;
-            detailMpFill.fillMethod = Image.FillMethod.Horizontal;
-            foreach (var image in new[] { detailFormation, detailPetOwner, detailMpTrack, detailMpFill })
-                image.color = Color.white;
+            (detailHpTrack, detailHpFill, detailHpValue) = CreateDetailResource(font, "Hp",
+                art?.BattleResourceTrack, art?.BattleHpNormal, -56f);
+            (detailMpTrack, detailMpFill, detailMpValue) = CreateDetailResource(font, "Mp",
+                art?.BattleResourceTrack, art?.BattleMpFill, -90f);
+            SetRect(detailFormation.rectTransform, new Vector2(.22f, 1f), new Vector2(94, 25));
+            detailFormation.rectTransform.anchoredPosition = new Vector2(0f, -19f);
+            detailFormation.color = detailPetOwner.color = Color.white;
             MakeText(detailFormation.transform, "FormationText", string.Empty, font, 13, Vector2.one * .5f, new Vector2(94,25));
             MakeText(detailPetOwner.transform, "PetOwnerText", string.Empty, font, 12, Vector2.one * .5f, new Vector2(176,23));
             detailPopupText = MakeText(detailPopup.transform, "DetailText", string.Empty, font, 16,
@@ -969,6 +974,30 @@ namespace ProjectLimitless.Battle
             }
         }
 
+        // 상세창이 상태 설명 길이에 따라 늘어나도 두 자원 줄의 위치는 상단에 고정합니다.
+        private (Image Track, Image Fill, Text Value) CreateDetailResource(Font font, string resource,
+            Sprite trackSprite, Sprite fillSprite, float topOffset)
+        {
+            Image track = MakeImage(detailPopup.transform, resource + "Track", new Color(.08f, .12f, .18f, 1f));
+            SetRect(track.rectTransform, new Vector2(.5f, 1f), new Vector2(234, 7));
+            track.rectTransform.anchoredPosition = new Vector2(0f, topOffset);
+            track.raycastTarget = false;
+            if (trackSprite != null) BootstrapLoader.ApplySprite(track, trackSprite);
+            Image fill = MakeImage(track.transform, resource + "Fill",
+                resource == "Hp" ? new Color(.36f, .82f, .46f) : new Color(.4f, .66f, 1f));
+            if (fillSprite != null) BootstrapLoader.ApplySprite(fill, fillSprite);
+            fill.raycastTarget = false;
+            fill.rectTransform.anchorMin = Vector2.zero;
+            fill.rectTransform.anchorMax = Vector2.one;
+            fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
+            Text value = MakeText(track.transform, resource + "Value", string.Empty, font, 13,
+                new Vector2(0f, .5f), new Vector2(122, 19));
+            value.rectTransform.anchoredPosition = new Vector2(61f, 13f);
+            value.alignment = TextAnchor.MiddleLeft;
+            value.raycastTarget = false;
+            return (track, fill, value);
+        }
+
         private void ShowDetailPopup(Combatant combatant)
         {
             // 실제 공격·회복·Projectile·VFX를 보는 동안에는 정보창이 연출을 덮지 않게 합니다.
@@ -982,14 +1011,18 @@ namespace ProjectLimitless.Battle
                 combatant, job, setup, skillCooldowns, fighterResources, statusEffects, pathTraits);
             detailCombatant = combatant;
             List<string> detailLines = model.DetailText.Split('\n').ToList();
-            // 상단 HUD는 빠른 상태 아이콘만 남기고 정확한 MP는 Hover/Focus 상세 정보에서 확인합니다.
-            // 직업 이름을 비교하지 않고 런타임 자원 여부를 읽으므로 향후 다른 MP 사용자도 자동 표시됩니다.
-            if (combatant.UsesMp) detailLines.Insert(Math.Min(2, detailLines.Count), $"MP {combatant.CurrentMp} / {combatant.MaxMp}");
-            string detailText = string.Join("\n", detailLines);
-            detailPopupText.text = detailText;
+            // HP와 MP는 게이지 옆에 숫자로도 표시하고, MP를 쓰지 않는 전투원은 HP만 표시합니다.
+            detailLines.RemoveAt(1);
+            detailPopupText.text = string.Join("\n", detailLines);
             detailFormation.GetComponentInChildren<Text>(true).text = combatant.Slot.Row == FormationRow.Front ? "전열" : "후열";
-            detailMpTrack.gameObject.SetActive(combatant.UsesMp && detailMpTrack.sprite != null && detailMpFill.sprite != null);
-            detailMpFill.fillAmount = combatant.UsesMp ? Mathf.Clamp01((float)combatant.CurrentMp / combatant.MaxMp) : 0f;
+            detailHpValue.text = $"HP {combatant.CurrentHp}/{combatant.MaxHp}";
+            detailHpFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01((float)combatant.CurrentHp / combatant.MaxHp), 1f);
+            detailMpTrack.gameObject.SetActive(combatant.UsesMp);
+            if (combatant.UsesMp)
+            {
+                detailMpValue.text = $"MP {combatant.CurrentMp}/{combatant.MaxMp}";
+                detailMpFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01((float)combatant.CurrentMp / combatant.MaxMp), 1f);
+            }
             bool hasBeast = combatant.Side == BattleSide.Allies && BeastCompanionService.IsSharpshooter(combatant.Id);
             detailPetOwner.gameObject.SetActive(hasBeast && detailPetOwner.sprite != null);
             if (hasBeast)
@@ -1007,9 +1040,11 @@ namespace ProjectLimitless.Battle
                 detailTraitIcon.color = detailTraitIcon.sprite == null ? Color.clear : Color.white;
             }
             int lineCount = detailLines.Count;
-            detailPopup.rectTransform.sizeDelta = new Vector2(310, Mathf.Max(148, (hasBeast ? 62 : 48) + lineCount * 23));
-            detailPopupText.rectTransform.anchoredPosition = new Vector2(0, hasBeast ? 0 : -9);
-            detailPopupText.rectTransform.sizeDelta = new Vector2(238, detailPopup.rectTransform.sizeDelta.y - 20);
+            float headingSpace = combatant.UsesMp ? 107f : 73f;
+            float footerSpace = hasBeast ? 30f : 12f;
+            detailPopup.rectTransform.sizeDelta = new Vector2(310, headingSpace + footerSpace + lineCount * 23);
+            detailPopupText.rectTransform.anchoredPosition = new Vector2(0, (footerSpace - headingSpace) * .5f);
+            detailPopupText.rectTransform.sizeDelta = new Vector2(238, lineCount * 23);
             detailPopup.gameObject.SetActive(true);
             detailPopup.rectTransform.SetAsLastSibling();
             PositionDetailPopup(view.ActionRoot);
@@ -1052,6 +1087,7 @@ namespace ProjectLimitless.Battle
                 Main28Encounter ? (Action)BeginMain28Hearth : Flee);
             cancelButton = MakeAuxiliaryButton(commandPanel.transform, "CancelButton", "취소", font,
                 new Vector2(.92f, .42f), BattleUiIconCatalog.Cancel, CancelCurrentSelection);
+            ListButtonArt.Bind(cancelButton, "EquipmentIntegrated/PrimaryAction");
             cancelButton.gameObject.SetActive(false);
             MakeText(commandPanel.transform, "Help", "마우스/방향키: 이동   캐릭터 Hover/포커스: 상세   Esc/취소: 이전   시간제한 없음", font, 13, new Vector2(.5f, .1f), new Vector2(1030, 20)).color = new Color(.68f, .75f, .84f, 1f);
             skillMenuPanel = MakeImage(commandPanel.transform, "SkillMenu", new Color(.045f, .075f, .12f, 1f));
@@ -3489,7 +3525,11 @@ namespace ProjectLimitless.Battle
                 MakeText(totals.transform, "Currency", CurrencyPresentation.FormatAmount(appliedReward.Currency),
                     battleFont, 19, new Vector2(.75f, .5f), new Vector2(190, 30));
                 var lootLines = new List<string> { "획득 아이템" };
-                if (appliedReward.Items == null || appliedReward.Items.Length == 0) lootLines.Add("없음");
+                if (appliedReward.Items == null || appliedReward.Items.Length == 0)
+                {
+                    lootLines.Add(appliedReward.Experience == 0 && appliedReward.Currency == 0
+                        ? "이번 전투에서 획득한 보상이 없습니다." : "없음");
+                }
                 else foreach (ItemReward item in appliedReward.Items)
                 {
                     string name = ItemCatalog.TryGet(item.ItemId, out ItemDefinition definition) ? definition.DisplayName : item.ItemId;
@@ -3538,7 +3578,7 @@ namespace ProjectLimitless.Battle
                 if (GameSaveService.CurrentSlotIndex > 0)
                     GameSaveService.SaveCurrentSession(GameSessionData.LastSafeZoneSceneId,
                         GameSessionData.LastSafeZoneSpawnPointId);
-                StartCoroutine(ReturnAfterDefeatDelay());
+                ShowDefeatResult();
             }
             messageText.text = message;
             if (Main28Encounter) RefreshMain28Presentation();
@@ -3561,10 +3601,23 @@ namespace ProjectLimitless.Battle
             BattleSceneFlow.ReturnToField(defeatedEncounteredMonster);
         }
 
-        private IEnumerator ReturnAfterDefeatDelay()
+        // 패배 뒤 기존 체크포인트로 돌아가기 전에 결과를 읽을 시간을 제공합니다.
+        private void ShowDefeatResult()
         {
-            yield return new WaitForSeconds(1.2f);
-            BattleSceneFlow.ReturnAfterDefeat();
+            Image shade = MakeImage(battleCanvasRect, "ResultShade", new Color(.015f, .025f, .045f, .64f));
+            Stretch(shade.rectTransform);
+            Image result = MakeImage(shade.transform, "DefeatResult", panel);
+            ListButtonArt.Surface(result, "SharedBagBankUI/Panel_Outer");
+            SetRect(result.rectTransform, Vector2.one * .5f, new Vector2(650, 265));
+            MakeText(result.transform, "Title", "전투 패배", battleFont, 29,
+                new Vector2(.5f, .81f), new Vector2(600, 38)).color = gold;
+            MakeText(result.transform, "Rewards", "획득 보상 없음", battleFont, 19,
+                new Vector2(.5f, .54f), new Vector2(580, 35));
+            Button returnButton = MakeAuxiliaryButton(result.transform, "DefeatReturn", "돌아가기", battleFont,
+                new Vector2(.5f, .22f), BattleUiIconCatalog.Cancel, BattleSceneFlow.ReturnAfterDefeat);
+            SetRect((RectTransform)returnButton.transform, new Vector2(.5f, .22f), new Vector2(320, 39));
+            ListButtonArt.Bind(returnButton, "EquipmentIntegrated/PrimaryAction");
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(returnButton.gameObject);
         }
 
         private void RefreshCombatantViews(IReadOnlyList<Combatant> attackable)

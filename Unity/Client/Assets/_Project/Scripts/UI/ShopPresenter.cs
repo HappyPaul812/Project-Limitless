@@ -51,6 +51,7 @@ namespace ProjectLimitless.UI
         private Button increaseButton;
         private Button maxButton;
         private Text quantityLabel;
+        private Text tradePriceLabel;
         private ShopDefinition shop;
         private ItemDefinition selectedItem;
         private Transform owner;
@@ -255,6 +256,7 @@ namespace ProjectLimitless.UI
             if (selectedItem == null)
             {
                 detailsLabel.text = buying ? "구매할 상품이 없습니다." : "판매할 수 있는 아이템이 없습니다.";
+                tradePriceLabel.text = string.Empty;
                 quantityLabel.text = "수량: 1";
                 decreaseButton.interactable = increaseButton.interactable = maxButton.interactable = false;
                 buyButton.interactable = sellButton.interactable = false;
@@ -268,9 +270,13 @@ namespace ProjectLimitless.UI
             int maximumSell = ShopService.GetMaximumSellQuantity(selectedItem.ItemId);
             bool canBuy = tradeQuantity <= maximumBuy;
             bool canSell = tradeQuantity <= maximumSell;
-            detailsLabel.text = buying
-                ? $"{selectedItem.DisplayName}\n{selectedItem.Description}{effect}\n\n보유: {count}\n구매 단가: {CurrencyPresentation.FormatAmount(selectedItem.BuyPrice)}\n총 구매가: {CurrencyPresentation.FormatAmount(totalBuy)} ({(canBuy ? "가능" : "불가")})"
-                : $"{selectedItem.DisplayName}\n{selectedItem.Description}\n\n보유: {count}\n판매 단가: {CurrencyPresentation.FormatAmount(ShopService.SellPrice(selectedItem))}\n총 판매가: {CurrencyPresentation.FormatAmount(totalSell)} ({(canSell ? "가능" : "불가")})";
+            // 총액은 설명과 떨어진 고정 위치에 두어 긴 설명에도 결제 금액이 가려지지 않습니다.
+            detailsLabel.text = $"{selectedItem.DisplayName}\n{selectedItem.Description}{(buying ? effect : string.Empty)}";
+            int unitPrice = buying ? selectedItem.BuyPrice : ShopService.SellPrice(selectedItem);
+            int total = buying ? totalBuy : totalSell;
+            bool allowed = buying ? canBuy : canSell;
+            tradePriceLabel.text = $"보유 {count}개 · 단가 {CurrencyPresentation.FormatAmount(unitPrice)}\n"
+                + $"총액 {CurrencyPresentation.FormatAmount(total)} · {(allowed ? "거래 가능" : "거래 불가")}";
             if (IsEquipmentShop && buying)
             {
                 string id = selectedItem.ItemId;
@@ -282,7 +288,7 @@ namespace ProjectLimitless.UI
                     : $"{currentEffect} → {selectedItem.EffectPreview}";
                 string compatibility = EquipmentService.CanUseItem(comparedOwner, id) ? "장착 가능" : "장착 조건 불일치";
                 detailsLabel.text = $"장비 비교 · {compatibility}\n현재: {ItemName(equipped)}\n상품: {selectedItem.DisplayName}"
-                    + $"\n{comparison}\n\n보유: {count} · 총액: {CurrencyPresentation.FormatAmount(totalBuy)}";
+                    + $"\n{comparison}";
             }
             quantityLabel.text = $"수량: {tradeQuantity}";
             decreaseButton.interactable = tradeQuantity > 1;
@@ -480,6 +486,9 @@ namespace ProjectLimitless.UI
             ListButtonArt.AddScrollbar(equipmentScroll, "SharedBagBankUI/", -7);
             detailsLabel = CreateText(panel.transform, "Details", font, 20, TextAnchor.UpperLeft, new Vector2(555, -200), new Vector2(440, 239));
             detailsLabel.verticalOverflow = VerticalWrapMode.Truncate;
+            tradePriceLabel = CreateText(panel.transform, "TradePrice", font, 18, TextAnchor.MiddleLeft,
+                new Vector2(555, -377), new Vector2(440, 65));
+            tradePriceLabel.fontStyle = FontStyle.Bold;
             buyModeButton = TradeButton("BuyModeButton", "구매", 24, 96, 145, "SharedBagBankUI/CategoryTab", () => SelectTradeMode(true));
             sellModeButton = TradeButton("SellModeButton", "판매", 178, 96, 145, "SharedBagBankUI/CategoryTab", () => SelectTradeMode(false));
             quantityLabel = CreateText(panel.transform, "Quantity", font, 19, TextAnchor.MiddleCenter, new Vector2(611, -451), new Vector2(102, 44));
@@ -563,7 +572,8 @@ namespace ProjectLimitless.UI
             Place(listFrame, equipment ? 322 : 24, 182, equipment ? 310 : 500, 373);
             Place(detailFrame, equipment ? 647 : 540, 182, equipment ? 369 : 476, 373);
             Place(equipmentScroll.viewport, equipment ? 334 : 36, 194, equipment ? 301 : 488, 350);
-            Place(detailsLabel.rectTransform, equipment ? 662 : 555, 200, equipment ? 337 : 440, 239);
+            Place(detailsLabel.rectTransform, equipment ? 662 : 555, 200, equipment ? 337 : 440, 168);
+            Place(tradePriceLabel.rectTransform, equipment ? 662 : 555, 377, equipment ? 337 : 440, 65);
             Place(messageLabel.rectTransform, equipment ? 662 : 555, 504, equipment ? 337 : 440, 42);
             Place((RectTransform)buyModeButton.transform, 24, equipment ? 139 : 96, 145, 40);
             Place((RectTransform)sellModeButton.transform, 178, equipment ? 139 : 96, 145, 40);
