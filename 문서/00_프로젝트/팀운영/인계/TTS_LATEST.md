@@ -1,5 +1,12 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-15 KST 오전 Chapter4 v2 40/40 성공 — 218/234 확보, 최종16 잔여
+
+- 사용자 복구 검사 PT2026-12-14, 직전 실패 PT2026-12-11, 이전 PID 부재 READY. 최초 archive 승인문구 끝 콜론으로 CANCELLED/변경0, 이후 check-full에서 기존72 SHA 일치,162 격리, Chapter4 178/234 로컬 검증, 파일럿 및 FULL GATES 통과, PT2026-12-14 attempts0/40, pending56 확인. 잠금 보관본 자체 및 해시는 미제출.
+- 사용자 실제 완료 로그 `[DONE] 218/234 selected STAGING ONLY; 16 pending. 40 attempted; 40 saved. Listen to new WAVs. No Unity.` 오전 40시도/40저장, 218/234(93.16%), 미제작16, 기존234+Chapter4 218=452 보호. 비파일럿214 청취 승인 여부 미보고, 개별 신규 파일/완료 원장 독립 검증 없음. 오류 후 재검토 기능의 실제 성공 근거는 이번 로그에 없음.
+- 한국 12/15 17:00 이후 PT2026-12-15로 전환되면 v2 check-full 및 실제 무료 잔량·과금 차단 확인 후 잔여16 run. 과거 미사용 quota 이월 아님, 로컬 40/10 상한 및 제공자 허용 조건 유지. 성공본 중복 합성 금지. 별도 오류 발생하지 않으면 사고 복구기 재사용하지 않음. 최종 사용자 청취/Runtime ID 매핑 및 기존162/590 감사 확인 전 Unity 금지. 이번 기록 추가 API0/main/Unity 변경0.
+
+
 ## 2026-12-11 Chapter4 v2 quota 계열 중단 — 178/234 확보, 잔여56
 
 - 사용자 check-full 142/234, 기존72 SHA 일치, 기존162 격리, 파일럿 승인 및 FULL GATES 통과, PT2026-12-11 attempts0/40 이후 실제 생성. 사용자 읽기 전용 진단 원장822행 SHA 4ea62f2a99b4b28172d205b83835f1194cde5f5bd80f9abeacdfe603c8997054. event821 PROJECT_1 ch4stage_main37_haren_002 ATTEMPT, event822 429/quota 분류(정확한 HTTP 코드/제한 범위 미확인). attempts 10/9/9/9=37, successes 9/9/9/9=36. 남은 로컬3회는 원격 무료량 보장 아님. PROJECT_2만 문제라는 가설 불성립. 당일 재요청 금지, 잠금 보존.
