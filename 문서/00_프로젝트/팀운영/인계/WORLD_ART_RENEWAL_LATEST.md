@@ -1,3 +1,10 @@
+# 2026-12-15 / Correction10 신규 성구 작화 파일럿 PARTIAL
+
+- 이미지 생성 기능 실제 작동. 청각 남성 치유사 Attack02/03 신규 성구 작화 국소 적용, 기존 몸체·발점 및 정상 프레임 보호. PNG2/시트1/GIF1, 비교판 및 검수 ZIP 제작. [실물 보고](../../Player_CombatMotion_Correction10_StaffArt_PARTIAL_20261215.md) c908039813373c036849c972ad3cfd17c0b38497.
+- ZIP LIMITLESS_Player_CombatMotion_Correction10_STAFF_ART_PARTIAL_REVIEW_20261215.zip / SHA256 636fc0a05ebf3b5fea8fe486c208ab3e0b1fd7d9d5c41a53a9b79c53904cb7a1. 성구 공식 일치 및 연결 검수, 나머지9종 작화 미결. 기존 PASS0/PARTIAL10/HOLD40/FAIL0 유지. Unity/main 변경0.
+
+---
+
 # 2026-12-15 / Correction10 최종 작화 — 작업 게이트 HOLD
 
 - 최신 기획 d7d5cb07 / 픽셀 보완99518f6f / 마감2d95ed48 / 공개 원장3cb30e2a 직접 확인. 기존 RECOVERY50 및 PIXEL_CLEANUP_PARTIAL ZIP 실물 SHA256 정본 일치. 공식 원화10종 GitHub base64 PNG 응답 및 blob SHA 확인, 컨테이너 저장 및 전수 육안 비교 미실시.
