@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using ProjectLimitless.Audio;
 using ProjectLimitless.Core;
 using ProjectLimitless.Monster;
 using ProjectLimitless.UI;
@@ -1653,6 +1654,7 @@ namespace ProjectLimitless.Battle
                 () =>
                 {
                     executed = skillExecutor.Execute(actor, skill, opponents, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                     RefreshCombatantViews(null);
                 },
@@ -1739,6 +1741,7 @@ namespace ProjectLimitless.Battle
                 {
                     executed = skillExecutor.ExecuteSingleAllyCleanse(
                         actor, target, skill, out _, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                 },
                 () => RefreshCombatantViews(null),
@@ -1804,6 +1807,7 @@ namespace ProjectLimitless.Battle
                 () =>
                 {
                     executed = skillExecutor.ExecuteSingleAllyHeal(actor, target, skill, out int recoveredHp, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                     return recoveredHp;
                 },
@@ -1860,6 +1864,7 @@ namespace ProjectLimitless.Battle
                 {
                     executed = skillExecutor.ExecuteAreaAllyHeal(
                         actor, targets, skill, out IReadOnlyList<int> recovered, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                     return recovered;
                 },
@@ -1951,6 +1956,7 @@ namespace ProjectLimitless.Battle
                     {
                         executed = skillExecutor.ExecuteSingleRangedPhysicalAttack(
                             actor, target, skill, out int damage, out string result);
+                        if (executed) PlaySuccessfulSkillSfx(actor, skill);
                         messageText.text = result;
                         return damage;
                     },
@@ -2040,6 +2046,7 @@ namespace ProjectLimitless.Battle
                 {
                     executed = skillExecutor.ExecuteSingleMagicAttackWithBurn(
                         actor, target, skill, out int damage, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                     return damage;
                 },
@@ -2057,7 +2064,9 @@ namespace ProjectLimitless.Battle
                         messageText.text = string.IsNullOrEmpty(failureMessage)
                             ? "파이어 볼을 사용할 수 없습니다." : failureMessage;
                     }
-                }));
+                },
+                () => PlayBasicSkillClip("mage_fireball_cast", .7f),
+                () => PlayBasicSkillClip("mage_fireball_flight", .7f)));
         }
 
         /// <summary>
@@ -2097,6 +2106,7 @@ namespace ProjectLimitless.Battle
                 {
                     executed = skillExecutor.ExecuteSingleBeastPhysicalAttack(
                         actor, target, skill, out int damage, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill, beast);
                     messageText.text = result;
                     return damage;
                 },
@@ -2171,11 +2181,13 @@ namespace ProjectLimitless.Battle
                     {
                         executed = skillExecutor.ExecuteSingleMeleePhysicalAttackWithMomentumGain(
                             actor, target, skill, out damage, out result);
+                        if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     }
                     else if (skill.EffectType == BattleSkillEffectType.SingleMeleePhysicalAttackConsumingMomentum)
                     {
                         executed = skillExecutor.ExecuteSingleMeleePhysicalAttackConsumingMomentum(
                             actor, target, skill, out damage, out _, out result);
+                        if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     }
                     else
                     {
@@ -2282,6 +2294,7 @@ namespace ProjectLimitless.Battle
                 {
                     executed = skillExecutor.ExecuteAreaMeleePhysicalAttackWithMomentumGain(
                         actor, targets, skill, out IReadOnlyList<int> damages, out _, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                     return damages;
                 },
@@ -2349,6 +2362,7 @@ namespace ProjectLimitless.Battle
                     // 각 후열 대상이 화살 개수와 관계없이 정확히 120% 피해를 한 번 받게 합니다.
                     executed = skillExecutor.ExecuteAreaRangedPhysicalAttack(
                         actor, targets, skill, out IReadOnlyList<int> damages, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                     return damages;
                 },
@@ -2416,6 +2430,7 @@ namespace ProjectLimitless.Battle
                     // 모든 대상의 HP와 감전이 같은 콜백에서 바뀌므로 순차 타격처럼 턴 상태가 끼어들지 않습니다.
                     executed = skillExecutor.ExecuteAreaMagicAttackWithShock(
                         actor, targets, skill, out IReadOnlyList<int> damages, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                     return damages;
                 },
@@ -2465,6 +2480,7 @@ namespace ProjectLimitless.Battle
                 () =>
                 {
                     executed = skillExecutor.ExecuteSelfDamageReduction(actor, skill, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                     RefreshCombatantViews(null);
                 },
@@ -2516,6 +2532,7 @@ namespace ProjectLimitless.Battle
                 () =>
                 {
                     executed = skillExecutor.ExecuteGuardianIronWall(actor, skill, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                     RefreshCombatantViews(null);
                 },
@@ -2567,6 +2584,7 @@ namespace ProjectLimitless.Battle
                 () =>
                 {
                     executed = skillExecutor.ExecuteGuardianCover(actor, skill, out string result);
+                    if (executed) PlaySuccessfulSkillSfx(actor, skill);
                     messageText.text = result;
                     RefreshCombatantViews(null);
                 },
@@ -2590,6 +2608,54 @@ namespace ProjectLimitless.Battle
         }
 
         /// <summary>공통 직접 피해 경계가 알려 준 실제 이전에만 짧은 금색 연결 연출을 재생합니다.</summary>
+        private AudioSource basicSkillAudioSource;
+
+        // 연출이 효과를 적용하는 콜백에서 성공한 행동당 한 번 재생합니다.
+        // 광역 스킬은 대상별 HP 갱신과 관계없이 같은 콜백을 한 번만 사용합니다.
+        private void PlaySuccessfulSkillSfx(Combatant actor, BattleSkillDefinition skill,
+            BeastCompanionDefinition beast = null)
+        {
+            switch (skill.Id)
+            {
+                case BattleSkillCatalog.MageFireballId:
+                    PlayBasicSkillClip("mage_fireball_impact", .65f);
+                    return;
+                case BattleSkillCatalog.GuardianTauntId:
+                    string take = actor.Id switch
+                    {
+                        PartyResourceService.PlayerCharacterId =>
+                            GameSessionData.SelectedPlayerVisual == ProjectLimitless.Player.PlayerVisualType.Female
+                                ? "female" : "male",
+                        "companion_serin" => "female",
+                        "companion_taeon" => "male",
+                        _ => null
+                    };
+                    if (take != null) PlayBasicSkillClip(skill.Id + "_" + take, .42f);
+                    return;
+                case BattleSkillCatalog.SharpshooterCompanionAssaultId:
+                    // 이 녹음은 기본 늑대의 발소리이므로 다른 장착 펫에는 공유하지 않습니다.
+                    if (beast?.Id != "wolf") return;
+                    break;
+            }
+
+            PlayBasicSkillClip(skill.Id, .8f);
+        }
+
+        private void PlayBasicSkillClip(string clipId, float gain)
+        {
+            AudioClip clip = Resources.Load<AudioClip>("Audio/BasicSkillSfx/" + clipId);
+            if (clip == null) return;
+            if (basicSkillAudioSource == null)
+            {
+                basicSkillAudioSource = gameObject.AddComponent<AudioSource>();
+                basicSkillAudioSource.playOnAwake = false;
+                basicSkillAudioSource.spatialBlend = 0f;
+            }
+
+            if (AudioSettingsService.Route(basicSkillAudioSource, GameAudioChannel.SFX))
+                basicSkillAudioSource.PlayOneShot(clip, gain);
+        }
+
         private void OnEquipmentResistance(Combatant target)
         {
             OnPathFeedbackOccurred($"{target.DisplayName}의 저항핵이 해로운 상태를 막았습니다.");

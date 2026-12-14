@@ -381,7 +381,7 @@ namespace ProjectLimitless.Battle
         /// </summary>
         public IEnumerator PlayFireballSkill(RectTransform attacker, RectTransform target, Image targetSprite, Font damageFont,
             Sprite[] projectileFrames, Sprite[] chargeFrames, Sprite[] explosionFrames,
-            Func<int> applyImpact, Action<int> onImpact, Action onComplete)
+            Func<int> applyImpact, Action<int> onImpact, Action onComplete, Action onCast = null, Action onFlight = null)
         {
             if (attacker == null || target == null || targetSprite == null)
             {
@@ -391,6 +391,7 @@ namespace ProjectLimitless.Battle
                 yield break;
             }
 
+            onCast?.Invoke();
             Text callout = CreateSkillCallout(attacker, damageFont, "파이어 볼!");
             Image charge = CreateEffectImage(attacker, "FireballCharge", chargeFrames,
                 BattleFireballVisuals.ChargeSize, new Vector2(0f, -2f));
@@ -421,6 +422,7 @@ namespace ProjectLimitless.Battle
             projectile.localScale = direction.x < 0f ? new Vector3(-1f, 1f, 1f) : Vector3.one;
             if (projectileFrames != null && projectileFrames.Length > 0)
                 projectile.localRotation = Quaternion.Euler(0f, 0f, GetDirectionalAngle(direction));
+            onFlight?.Invoke();
             yield return MoveProjectile(projectile, projectileImage, projectileFrames, .06f, .42f, start, destination);
             Destroy(projectileObject);
 
