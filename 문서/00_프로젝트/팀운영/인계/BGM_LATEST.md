@@ -382,3 +382,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_F1_FinalLoopMasters_20261215.zip /12677406bytes /SHA256 f898c6bdd249df07302030532d88539ab6c1934cb98a26b3aa7ad409c7337a66 /CRC·내부 SHA PASS. Chapter4 Master1/8, Ch3 승인7/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_F1_BGM_FinalLoopMasters_QA_20261215.md
 - F2 승인 맵 b71279b8 및 환경 제작 보고04d13910 확인(원화 ZIP 미확보). 기존 실제 MP3 Beneath the Sunken Hall(수중 던전 후보), Iron and Incantation(강적 후보), Morning Over the Ridge(기존 초반 필드) 역할 기준 재배정 비권장. Windows 미기록 전수/재청취 미실시. F2 가제 Where the Mana Flows, 84~94BPM, 65~85s, 흐르는 목관/하프/첼레스타, 5음 제안(실제 F1 음형 미확정). 프롬프트 v1 준비, 무료 수동 1회 대기, 나머지6 생성 HOLD. 상세: 문서/00_프로젝트/Chapter4_F2_ManaCanal_BGM_Production_Brief_20261215.md
 - 직접 Gemini/API/결제/Unity/main0, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지, 실제 게임 믹스 미검증.
+
+
+## 2026-12-15 Chapter4 F2 원곡 승인 및 Loop A/B (#147)
+
+- 사용자 첨부 “좋다..” → Currents of Lumitera 원곡 승인. 73.168917s/1763824bytes/44100 stereo/decode PASS/-11.2LUFS/LRA9.4/-0.1dBTP/overs0. SHA256 51422bb8e445231d9c2ce3733e6357acdd7e56ca338ba939c56184f47d38ffaa 전후 일치. 자동 박동 후보 120.27/176.87/60.14/91.12 BPM 등, 정확한 박자 및 공통5음 미확정.
+- B 389840→2971760 samples @44100Hz / xfade24255 samples / A/B 동일 -1.5dB. 비교 WAV2 decode PASS, 저레벨 A1.84/B0s, true peak -3.4/-1.8dBTP, 가상 Master 경계 클릭 proxy PASS/저레벨0. Intro9.389909297s/Loop57.996938776s 예상.
+- ZIP LIMITLESS_Chapter4_F2_LoopReview_20261215.zip /3820055bytes / SHA256 948f2b42031036976acc43ad0bcd9821b18946286dc02ec86fb79df44866a39e / CRC·내부 SHA PASS.
+- Chapter4 원곡2/8, Master1/8. B 청취 대기, F2 Master0, 다른6 생성 HOLD. Ch3 7곡/WAV14 및 F1 WAV2 KEEP. 유료 API/결제/Unity/main0, 실제 게임 믹스 미검증. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 상세: 문서/00_프로젝트/Chapter4_F2_BGM_LoopReview_QA_20261215.md
