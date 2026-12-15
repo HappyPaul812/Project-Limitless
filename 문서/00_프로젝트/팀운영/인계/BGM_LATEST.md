@@ -442,3 +442,11 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_F3_LoopReview_20261215.zip /3873194bytes /SHA256 dcb3005ca1c1771ff1358b5355da1470657b7904715d4bf033bdcb9bd3e50fd1 /CRC·내부 SHA PASS.
 - Ch4 원곡5/8 Master4/8. B 청취 대기/Master0/나머지3 생성 HOLD. Ch3 7곡/WAV14 및 Ch4 기존 WAV8 KEEP. API/결제/Unity/main0. 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter4_F3_BGM_LoopReview_QA_20261215.md
+
+
+## 2026-12-15 F3 최종 Master (#150) 및 B1 순차 착수
+
+- 사용자 “좋다.” → B/-1.5dB 승인. Where the Brass Turns 원본 SHA 전후 일치. Intro586575 frames/13.301020408s SHA b92d5b146bb660b00153692cbffea928315530decdceadbc8b94b35bad3465b2; Loop4435200 frames/100.571428571s SHA 95e0d0b765347c8614e5b8e6c317b3aa04d93332f348762af8541976abd1cb6e. PCM16/44100/stereo, 2/2 decode PASS, -2.6/-1.5dBTP, -16.2/-13.4LUFS, 승인 B 최대0LSB, 경계 저레벨0/클릭 proxy PASS. 길이 예외 유지.
+- ZIP LIMITLESS_Chapter4_F3_FinalLoopMasters_20261215.zip /19062537bytes/SHA256 a01c66d1247c6417d47f6a2538f6b587800571c953e13e1168b6c9f8e19d24e9 /CRC·내부 SHA PASS. Ch4 Master5/8 WAV10, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_F3_BGM_FinalLoopMasters_QA_20261215.md
+- B1 승인 맵2a0bdbe6 및 Main36~37 수정 정본/환경 보고 확인, 원화 ZIP 미확보. 기존 MP3 5종 실제 해시 및 기존 역할 확인, 적합 미배정곡 미확인(전수 재청취/Windows 미기록 파일 미확인). 가제 The Pulse Beneath Lumitera, 70~80BPM/65~85s, 지하 마력 공급로의 낮은 맥동/불안·미지. 지하 서비스0, B2/보스와 강도 구분. 공통5음 제안/실제 동일성 미확정. 무료 수동1회 대기, 나머지2 생성 HOLD. 상세: 문서/00_프로젝트/Chapter4_B1_ManaSupply_BGM_Production_Brief_20261215.md
+- API/결제/Unity/main0, 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
