@@ -21,3 +21,12 @@
 ## 상태
 POLICY_CONFIRMED / PHOTOCRAFT_INSTALL_NOT_VERIFIED / MCP_DEFAULT_OFF / PILOT_NOT_EXECUTED.
 대표 지시로 운영 정본 기록. 설치·로컬 설정 변경·실행·미술 승인·제품 적용은 수행하지 않음.
+
+## 2026-12-15 추가 대표 지시: VectorCraft 선제 활용
+어려운 작화로 예상되는 경우 실패 5회를 기다리지 않고 VectorCraft를 신규·리뉴얼 아트 담당의 보조 작화 도구로 선택한다. 5회 규칙은 동일 결함 반복의 상한이며 도구 사용의 최소 대기 횟수가 아니다.
+- 기계형 몬스터 장갑·관절, 휠체어, 무기·성구, 문장·정밀 UI 도형 등 기하학적 일관성이 중요한 부위를 벡터 경로와 재사용 가능한 레이어로 제작한다. 기존 승인 원화의 디자인·비례·팔레트·화풍을 보호한다. 전체 캐릭터를 일률적으로 벡터화하지 않는다.
+- 필요시 VectorCraft에서 구조 제작 후 PhotoCraft에서 래스터 질감·명암·합성·모션 정밀 보완. 기존 생성 방식으로 충분한 신규 원화는 기존 방식 유지. 공식 원본 덮어쓰기 및 승인 자산 일괄 재제작 금지.
+- VectorCraft 공식 자료: https://github.com/storytold/vectorcraft ; 배포 https://github.com/storytold/vectorcraft/releases/latest . CLI/MCP와 SVG·PNG·편집 원본 지원 확인, 알파 단계이므로 실제 설치본 기능과 출력 품질은 별도 시험 필요.
+- PhotoCraft와 동일하게 MCP 기본 OFF, 전용 세션에서 필요한 도구만 활성화. 두 MCP 상시 연결 금지. 사용자가 설정을 매번 직접 편집할 필요 없도록 Codex 전용 실행 스크립트를 마련하되 실제 설치 경로 확인 이후 진행. 읽기·쓰기 F:/Downloads 한정, 전용 하위 폴더에서 작업, 기존 파일 덮어쓰기·삭제 금지, 범위 외 접근 거부 및 종료 후 프로세스/설정 확인. CLI 옵션은 설치 버전 도움말로 검증한다.
+- 첫 VectorCraft 파일럿은 1자산 또는 1부위 한정. 실제 편집 원본과 투명 PNG·필요시 GIF, 공식 원화 대조·128/64/40px·Manifest·SHA256·사용량·MCP 호출량을 제출. 미검증 성능이나 효율 절감 단정 금지. 기존 BGM/TTS 통합을 중단시키지 않는다.
+- PhotoCraft는 대표 제공 Codex 보고 기준 0.24.6 설치 및 전용 세션/Downloads 경로 시험 완료, Physical_Healer_Male 파일럿 v3 후보 납품까지 진행. 최종 미술 승인 및 Unity 적용은 별도. 위 초기 상태는 당시 기록으로 보존한다. VectorCraft는 설치·연결·파일럿 미확인.
