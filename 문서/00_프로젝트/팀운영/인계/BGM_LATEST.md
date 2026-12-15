@@ -399,3 +399,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_F2_FinalLoopMasters_20261215.zip /11305989bytes/SHA256 81d7f19799283dcc9d17dfa1d38e557ef2c3a5fcda2fffc604905c191e144ca3 /CRC·내부 SHA PASS. Ch4 Master2/8 WAV4, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_F2_BGM_FinalLoopMasters_QA_20261215.md
 - 도시 승인 기획 5c8a3c8d, Main32~33, 도시 환경 보고 e9df11a0 및 최신 v3 승인 기록 확인. 실제 원화 ZIP 미확보. 기존 마을·F1/F2 역할 보존, 적합 미배정 도시곡 미확인(전수 청취/로컬 미기록 조사 미실시). 가제 Lumitera, City of Living Light, 100~112BPM/70~85s/밝고 품위 있는 도시 대표곡. 5음 공통 선율은 제안/실현 미확정. 프롬프트 v1 준비, 무료 수동1회 대기, 나머지5 생성 HOLD. 상세: 문서/00_프로젝트/Chapter4_Lumitera_City_BGM_Production_Brief_20261215.md
 - 신규 직접 API/결제/Unity/main0, 실제 TTS/SFX 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
+
+
+## 2026-12-15 루미테라 도시 원곡 승인 및 Loop A/B (#148)
+
+- 사용자 첨부 “밝고 좋네..” → Courtyard of the Living Light 원곡 승인. 74.083208s/1785767bytes/44100 stereo/decode PASS/-11.2LUFS/LRA6.7/+0.2dBTP/overs9. 원본 SHA256 6683a1deaa0fa8dbd221d2d7f30331e389be8113f0d1e193e99ca6ed0cbf0ac6 전후 일치. 자동 박동 후보103.68BPM 등, 정확한 박자 및 공통5음 미확정.
+- B 421508→2775522 samples @44100Hz /xfade24255 samples /A/B 동일 -1.5dB. WAV2 decode PASS, 저레벨 A2.70/B0s, true peak -1.3/-1.7dBTP. 가상 Master 경계 클릭 proxy PASS/저레벨0. 예상 Intro10.108004535/Loop52.829002268s.
+- ZIP LIMITLESS_Chapter4_Lumitera_City_LoopReview_20261215.zip /3878264bytes /SHA256 f2646357e1bd4e3f6078b976c7fca93f7fdd765e134d4f16cbf0897dc6684810 /CRC 및 내부 SHA PASS. B 연결5.45s.
+- Ch4 원곡3/8 Master2/8. B 청취 대기/Master0/나머지5 생성 HOLD. Ch3 7곡/WAV14, F1/F2 WAV4 KEEP. API/결제/Unity/main0. 실제 게임 믹스 미검증. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 상세: 문서/00_프로젝트/Chapter4_Lumitera_City_BGM_LoopReview_QA_20261215.md
