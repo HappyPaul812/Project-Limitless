@@ -476,3 +476,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_B1_FinalLoopMasters_20261215.zip /9727231bytes/SHA256 3bee78c282fc98c507ceaa58c01f34cc86bd9fbd8bef5bd627455f9a3e8a7170 /CRC·내부 SHA PASS. Ch4 Master6/8 WAV12, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_B1_BGM_FinalLoopMasters_QA_20261215.md
 - B2 승인 맵 d7d62857/Main36~37/환경 보고 확인, 원화 ZIP 미확보. 기존 MP3 이름·역할 및 후보3 해시 확인, 적합 미배정곡 미확인(전수 재청취/Windows 미기록 조사 미실시). The Heart of the Mana Engine, 88~100BPM/65~85s, 저현·목관·절제된 호른, 중앙 발전설비의 압박, 보스곡 별도. 정수 박/화성·문맥 정합 우선. 무료 수동1회 대기, 마지막 보스 생성 HOLD. 상세: 문서/00_프로젝트/Chapter4_B2_PowerChamber_BGM_Production_Brief_20261215.md
 - API/결제/Unity/main0, 실제 게임 믹스 및 공통5음 미확정, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
+
+
+## 2026-12-15 B2 중앙 동력실 원곡 승인 및 Loop A/B (#152)
+
+- 사용자 첨부 “좋네..” → Warden of the Chamber 원곡 승인. 73.978708s/1783259bytes/44100 stereo/decode PASS/-12.0LUFS/LRA5.8/-0.1dBTP/overs0. SHA256 e973db18df70eebe1e4b99f65119cb9ce21d872cd96561e85a507356999865d0 전후 일치. 주요 박동 후보149.96/74.98BPM, 정확한 박자 및 공통5음 미확정.
+- B1 피드백 반영 정수 박/화성·문맥 정합 우선. S223080/E2775990/X13230 @44100, -1.5dB/0.30s xfade. 예상 Intro236310/Loop2539680 frames(5.358503401/57.589115646s, 약72박 후보). flux corr0.735, crossfade RMS 변화 -1.12dB. WAV2 분석 PASS, 저레벨 A2.31/B0s, peak -1.6/-1.7dBTP, 가상 Master 경계 클릭 proxy PASS. B 연결6s.
+- ZIP LIMITLESS_Chapter4_B2_LoopReview_20261215.zip /4113918bytes/SHA256 f44a36c4d634ff57873f80f862ce96955b40cb25779d56bbace4ac017f886f3f /CRC·내부 SHA PASS.
+- Ch4 원곡7/8 Master6/8, B2 청취 대기/Master0/마지막 보스 생성 HOLD. 기존곡 수정0, API/결제/Unity/main0. 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 상세: 문서/00_프로젝트/Chapter4_B2_BGM_LoopReview_QA_20261215.md
