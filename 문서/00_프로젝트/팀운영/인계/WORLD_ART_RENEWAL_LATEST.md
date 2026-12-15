@@ -1,3 +1,10 @@
+# 2026-12-15 / Correction10 v7 잔여 작화 PARTIAL
+
+- Codex67c49154 원격 조회422, 공개 원장 및 대표 지시 기준. 치유사2종+기존 PARTIAL6 대상 중 7종15 PNG 실제 변경 22,790px/7시트/9GIF. 신규 짧은 머리 사수 KO3컷, 기타 국소 보완. 시각 남성 Skill04 분리 알파 조각 미검출 및 정확 좌표 미확보로 무수정. [정식 보고](../../Player_CombatMotion_Correction10_v7_Targeted_PARTIAL_20261215.md) 68a5e57bf4720bd9fe4d841e44213c3b9d8a9ee6.
+- ZIP LIMITLESS_Player_CombatMotion_Correction10_v7_TARGETED_REVIEW_20261215.zip / 4800531 bytes / SHA256 cc82fef0ebaec29e6a5936a3cb44457c1fd0d1247c89804abdb8d398b8829ee1 / CRC86 SHA85 PASS. 정상115 PNG/97셀/기존 제거513px 및 치유사 Skill·청각 남성/지적 남성 치유사 보호. 공식 온라인 비교, 오프라인 원본 미동봉. 차체·방패·VFX 및 미술 일치 검수 미결. PASS0/PARTIAL10/HOLD40/FAIL0. Unity/main 변경0.
+
+---
+
 # 2026-12-15 / Correction10 v6 Attack 국소 보완 PARTIAL
 
 - Codex58f069f6 조회422, v5 실제 PNG 자체 확대/알파 분석 좌표로 보완(원장 좌표 미확보). 12 PNG 실제 RGBA301px(알파 제거235), 시트4/GIF4, 비대상40 PNG/52셀·Skill 전체·투명화176좌표 보호. 손 접점 국소 음영·분리 잔재 및 좌석 접점 보정; 기존 성구·바퀴·등받이 유지. [실물 보고](../../Player_CombatMotion_Correction10_v6_HealerAttack_PARTIAL_20261215.md) 2d446ec4a44901aa5ec6dd0da1a3a4bc053dd918.
