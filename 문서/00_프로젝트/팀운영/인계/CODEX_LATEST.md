@@ -1,3 +1,5 @@
+> **2026-12-15 융합수호체 v2 / Correction10 v9 · PARTIAL.** 양 ZIP CRC/SHA PASS. 융합수호체 변경 원장 FAIL, 보행·잠금 HOLD, 축적 예고 개별 PASS. 플레이어 7종 18 PNG, 청각 남투사 Attack04 중복 칼날 제거 개별 PASS, 차체·KO 미결. [검수 인계](../../FusionGuardian_v2_Correction10_v9_20261215.md). 대표 승인 대기.
+
 > **2026-12-15 융합수호체 FINAL / Correction10 v8 · PARTIAL.** 두 ZIP 기술 무결성 PASS. 융합수호체 북·동·서/잠금 외형 HOLD, 전류 예고·방출 PARTIAL. 플레이어 6종 15 PNG, 직검 등 식별 개별 PASS 및 차체/접점 미결. [검수 인계](../../FusionGuardian_Correction10_v8_20261215.md). 대표 승인 대기.
 
 > **2026-12-15 뇌철거미 v9·Correction10 v7 표적 검수.** 거미 충전 복귀 표적 PASS, 축소 보행 PARTIAL. 플레이어 7종 15프레임 변경, 시각 마도사 무수정, 기존 513좌표 보존. [프레임별 검수와 비교판](../../ThunderSpider_v9_Correction10_v7_Targeted_20261215.md). 전체 승인 보류.
