@@ -493,3 +493,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_B2_FinalLoopMasters_20261215.zip /10534927bytes/SHA256 e74262f35c9c58c5d08bd38c162eb76e5a4fb8bd8e210d6cf8aad19b194cbb9e /CRC·내부 SHA PASS. Ch4 Master7/8 WAV14, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_B2_BGM_FinalLoopMasters_QA_20261215.md
 - 마도기신 승인 보스 상세 및 Main38~39 직접 확인. 도시 수호 기계, 정상 동력/동력 폭주, 제어판 차단/핵 노출. 기존 보스곡 및 강적 후보 파일 해시/역할 확인, 전수 재청취 및 미기록 파일 미확인. When the Guardian Overloads, 132~144BPM/75~90s, 웅장한 심포니, 한 곡에 두 페이즈 분위기 표현하되 실제 동기화/추가곡 없음. Main39-D BGM 방향 후보 별도 연출 검토. 무료 수동1회 대기. 상세: 문서/00_프로젝트/Chapter4_MadoGuardian_Boss_BGM_Production_Brief_20261215.md
 - API/결제/Unity/main0, 공통5음 및 실제 게임 믹스 미확정, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
+
+
+## 2026-12-15 마도기신 보스곡 원곡 승인 및 Loop A/B (#153)
+
+- 사용자 첨부 “좋구만.” → The Guardian’s Weight 원곡 승인. 85.864417s/2068516bytes/44100 stereo/decode PASS/-12.0LUFS/LRA7.3/+0.4dBTP/overs71. SHA256 4fe1add171e539fa69b4d29882a1f5e3eb65699473524aca4b3298fce8cc110c 전후 일치. 강한 박동 후보136.36BPM, 정확한 박자·공통5음 미확정.
+- S1043406/E3235617/X13230 @44100/-1.5dB/0.30s xfade. 예상 Intro1056636/Loop2178981frames(23.96/49.41s). 약56×0.88269s 박동 후보, flux corr0.95546, 문맥 MSE0.03319. WAV2 분석 PASS, A/B 저레벨2.41/0s, peak -1.3/-1.2dBTP, 가상 Master 경계 클릭 proxy PASS. B 연결6s.
+- ZIP LIMITLESS_Chapter4_MadoGuardian_Boss_LoopReview_20261215.zip /4122532bytes/SHA256 992ffa72cf0c1e554c7d66794a9277f83dc705cee5009c4aacb60c9844e97de5 /CRC·내부 SHA PASS.
+- Ch4 원곡8/8 Master7/8. 마지막 루프 청취 승인 대기/Master0. 기존곡 수정0, API/결제/Unity/main0. 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 상세: 문서/00_프로젝트/Chapter4_MadoGuardian_Boss_BGM_LoopReview_QA_20261215.md
