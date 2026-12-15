@@ -1,3 +1,5 @@
+> **2026-12-15 안전 마감.** 추가 개발 종료. 담당별 승인·미결, 도구 비활성, 오디오 HOLD 및 내일 우선순위를 [마감 인계](../../EOD_20261215_Safe_Closeout.md)에 기록.
+
 > **2026-12-15 VectorCraft 초기 설정.** v0.25.3, 양 MCP 기본 OFF, 전용 단독·동시 실행. Downloads 작업 폴더 및 기존 파일 보호. [실행 안내](../VectorCraft_Setup_20261215.md).
 
 > **2026-12-15 BGM·TTS 통합 검수 HOLD.** Chapter4 BGM 8곡 라이선스 미결, TTS 234개 실물·청취 승인 및 해시 PASS / Runtime ID 0. 제품 반영 0, 기존 실전 3인 전투·대사 믹스와 자동 진행·Intro→Loop 검증. [검수 인계](../../TTS_BGM_Integration_20261215.md). 대표 판단 대기.
