@@ -1,3 +1,5 @@
+> **2026-12-15 신규 아트 집중 검수.** 거미 v5 PNG 31/GIF 6 변경. 동·서 방향 복구, 프레임 세로 틈 FAIL. 치유사 4종 14 PNG·5 GIF 변경, 38 PNG 유지, 기술 PASS·미술 PARTIAL. [대상별 인계](../../ThunderSpider_v5_Correction10_v3_Healer_Targeted_20261215.md). 대표 승인 대기.
+
 > **2026-12-15 아트 표적 검수.** 뇌철거미 v4 PNG 39/GIF 8 변경, 동·서 이동 00–03 방향 FAIL, 전체 PARTIAL. Correction10 v2 이미지 델타 0, 기존 PARTIAL 10 / HOLD 40 유지. [프레임별 검수](../../ThunderSpider_v4_Correction10_v2_Targeted_20261215.md). 대표 승인 대기.
 
 > **2026-12-15 실제 전투 AV 복구 · UI PARTIAL.** Unity 6000.6.5f1 격리 UPM 초기화 후 3인 전투 15스킬/남녀 도발 게임 믹스 녹화. 파이어 볼 동일 VFX 비교, 두 화면비 및 서비스 6화면 확보. 제품 `694af6d3` · `c6fcd846`. 화면 최종 승인 및 Chapter 4 조우 0/11 미결. [실행·검수 인계](../../Battle_AV_Recovery_20261215.md). LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
