@@ -1,0 +1,12 @@
+# LIMITLESS / Chapter4 F3 Where the Brass Turns 원곡 승인 및 Loop A/B — 2026-12-15
+
+- Issue #150. 사용자 MP3 첨부와 “좋아.” → 원곡 청취 채택. 가제 The Rhythm of Brass and Mana 대신 제출 제목 Where the Brass Turns. F3 마도 산업지대 탐험용.
+- 원본 Where_the_Brass_Turns.mp3 /2939334 bytes /SHA256 b6b1763dd123fb05863d613513c1e191fdbe78a093390e4e9cbecf6cdb13bd09 렌더 전후 일치. ffprobe 122.148500s, MP3/44100 stereo, 전체 float32 decode 5386752 frames PASS. EBU R128 -12.2 LUFS, LRA4.4 LU, true peak 0.0dBTP, sample peak -0.007934dBFS, abs(sample)>1 채널 샘플0. 길이 허용45~90초 초과. 사용자 청취 승인 존중하여 재생성 및 임의 단축 없이 예외 채택 유지. 최종 루프도 길이 목표 초과.
+- STFT onset-flux 자기상관 후보26.15/52.75/214.77/69.93/30.07/23.31/41.76/83.52 BPM 등. 기준 박동 94~104BPM 충족 여부, 정확한 박자와 공통5음 실현 미확정. 사용자 원곡 청취 판단과 자동 분석 구분.
+- STFT chroma/대역 에너지/flux 주변 문맥 비교. 후보 19.77506→104.89286s score0.0218, 선택 12.75102→113.87245s score0.0255: 근접 유사도 및 승인곡의 긴 전개 보존 우선. S=562320 E exclusive=5021775 X=24255 samples @44100Hz (12.751020408→113.872448980s, 0.55s linear tail-to-head crossfade). A/B 동일 -1.5dB linear gain. Intro=source[:S+X], Loop=source[S+X:E-X]+crossfade. 예상 Intro13.301020408/Loop100.571428571s. PCM16 round(x*32768) clip. 추가 EQ/압축/재편곡0. Master 실물 미제작.
+- A Where_the_Brass_Turns_A_OriginalBoundary.wav /14s /2469644bytes /SHA256 11b122f1a7e903d9e6612153f416c240b6c3b6fa1a8d06940b731dcaa3757427 /true peak -1.5dBTP /최장 연속 저레벨2.74s /연결8s.
+- B Where_the_Brass_Turns_B_LoopPlan_Review.wav /12s /2116844bytes /SHA256 2e4c824be9455664111a93c7530515ec3b251c22c6c8b050e0134fca67dfb26a /true peak -1.5dBTP /저레벨0s /연결6s.
+- 두 WAV PCM16/44100 stereo 전체 decode PASS. 가상 Master crossfade entry/repeat/Intro handoff 최대 sample delta 0.0020751953125/0.006866455078125/0.006866455078125 < 내부 p99.9 0.05950927734375. 각 경계 주변 ±1초 10ms RMS -50dBFS 미만 연속0초, 클릭 proxy PASS. 실제 음악적 연결은 대표 청취 대기, 최종 Master 전체 peak와 Unity/TTS/SFX 믹스 미검증.
+- ZIP LIMITLESS_Chapter4_F3_LoopReview_20261215.zip /3873194bytes /SHA256 dcb3005ca1c1771ff1358b5355da1470657b7904715d4bf033bdcb9bd3e50fd1 /Manifest SHA256 50c18e06065e6225525c15a7003c13dba08e16bcb49ffb817151d0b80452b86b /CRC 및 내부 SHA PASS. WAV2+MANIFEST+README+SHA256SUMS. ChatGPT 납품, Windows 저장 경로 미확인.
+- Ch4 원곡5/8, Master4/8. Ch3 7곡/WAV14 및 Ch4 F1/F2/도시/실내 WAV8 KEEP. 담당 직접 Gemini/API/결제/Unity/main0. 생성 모델/계정 상세 미확인. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
+- F3_ORIGINAL_USER_APPROVED / LENGTH_EXCEPTION / LOOP_AB_READY / LOOP_USER_APPROVAL_PENDING / MASTER_NOT_BUILT / OTHER_3_GENERATION_HOLD.
