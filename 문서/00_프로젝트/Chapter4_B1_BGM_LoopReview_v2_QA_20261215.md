@@ -1,0 +1,11 @@
+# LIMITLESS / Chapter4 B1 루프 v2 표적 보완 — 2026-12-15
+
+- Issue #151. 사용자 “조금 부자연스럽게 넘어가네?”에 따라 기존 B 청취 불합격/HOLD. 원곡 Beneath the Sunless Arch 청취 승인 유지. B Master 미제작. 기존 5곡 Master/WAV10 및 Ch3 7곡/WAV14 보호.
+- 실제 원본 SHA256 49c77fda8880f7662de6733c67fa99d84c416bcbdb7101d5594873b01ac967d5 전후 일치. 기존 B WAV SHA256 6f0651d71ff677e96463680a3b38c2e012d17b62251fa8c58f4be6ebf9b70841 byte KEEP, 비교용만.
+- 원인 가설: 기존 실제 반복길이50.676757s는 약75BPM 기준63.35박, 정수 박과 불일치. 클릭 proxy PASS만으로 음악적 연결 합격 판단 금지. 고해상도 STFT onset flux 자기상관 0.7982s 주기 전반·중반·후반 모두 후보(전체 상관0.72), 실제 박자/마디 확정 아님. 새 후보는 약0.8s 주기 및 48/64박에 정합. 4/4 가정 시12/16마디 후보. Chroma, bass chroma, 대역별 에너지, onset flux의 3.2초 주변 문맥 비교; 기존 B 문맥 MSE0.08770996/flux corr -0.16778421.
+- C_48Beat: S906385 E exclusive2613175 X13230 @44100, Intro919615 frames/20.852947846s, Loop1693560 frames/38.402721088s. 문맥 MSE0.0276717163, flux corr0.7887703650. crossfade RMS 변화 -1.7474dB, 경계 sample delta0.02215576/0.00109863/0.00109863 < 내부 p99.9 0.05285645. B 대비 문맥 개선. 추천 C(자동 분석 기준).
+- D_64Beat: S924865 E exclusive3196175 X13230 @44100, Intro938095 frames/21.271995465s, Loop2258080 frames/51.203628118s. 문맥 MSE0.0396662604, flux corr0.7743339624. crossfade RMS 변화 -1.8057dB, 경계 sample delta0.01678467/0.00152588/0.00149536 < 내부 p99.9 0.06481934. 긴 전개 보존 대안.
+- C/D 동일 -1.5dB linear gain, 0.30s linear tail-to-head crossfade, Intro=source[:S+X], Loop=source[S+X:E-X]+crossfade. PCM16 round(x*32768) clip. BPM 변경/EQ/압축/재편곡0. 두 비교 WAV 12초/연결6초, PCM16 44100 stereo, FFmpeg 전체 분석 PASS, true peak 각각 -1.6dBTP, 10ms RMS -50dBFS 미만 연속0초. 기계적 클릭 proxy PASS. 실제 음악적 자연스러움 청취 승인 대기.
+- C WAV SHA256 99e03a754f5446abec9c634356076d6340e242015fa512da57650a7a46c2d6ee; D WAV SHA256 989402a5fdb9466f91e11bdcd1fddbed2be1140d90cba2faa3edcb9398f72593.
+- ZIP LIMITLESS_Chapter4_B1_LoopReview_v2_20261215.zip /6034399bytes /SHA256 cd92be14cefb72bf1f1437ffd431b34e86223186bce7fd1f49c10ef0abd77303. WAV3(기존 B 비교용+신규 C/D)+MANIFEST+README+SHA256SUMS. CRC 및 내부 SHA PASS. ChatGPT 납품, Windows 저장 위치 미확인.
+- B1_ORIGINAL_APPROVED / B_LOOP_REJECTED / C_D_REVIEW_READY / LOOP_APPROVAL_PENDING / MASTER_NOT_BUILT. Ch4 원곡6/8, Master5/8. B2/보스 생성 HOLD. 실제 Unity 믹스/정확한 공통5음 미확정. API/결제/Unity/main0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
