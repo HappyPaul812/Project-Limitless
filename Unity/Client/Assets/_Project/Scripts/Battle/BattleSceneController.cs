@@ -999,7 +999,8 @@ namespace ProjectLimitless.Battle
             Sprite trackSprite, Sprite fillSprite, float topOffset)
         {
             Image track = MakeImage(detailPopup.transform, resource + "Track", new Color(.08f, .12f, .18f, 1f));
-            SetRect(track.rectTransform, new Vector2(.5f, 1f), new Vector2(234, 7));
+            // 오른쪽 길·특성 아이콘 열은 자원 막대가 침범하지 않도록 여백을 확보합니다.
+            SetRect(track.rectTransform, new Vector2(.455f, 1f), new Vector2(208, 7));
             track.rectTransform.anchoredPosition = new Vector2(0f, topOffset);
             track.raycastTarget = false;
             if (trackSprite != null) BootstrapLoader.ApplySprite(track, trackSprite);
