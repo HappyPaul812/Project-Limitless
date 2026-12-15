@@ -391,3 +391,11 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_F2_LoopReview_20261215.zip /3820055bytes / SHA256 948f2b42031036976acc43ad0bcd9821b18946286dc02ec86fb79df44866a39e / CRC·내부 SHA PASS.
 - Chapter4 원곡2/8, Master1/8. B 청취 대기, F2 Master0, 다른6 생성 HOLD. Ch3 7곡/WAV14 및 F1 WAV2 KEEP. 유료 API/결제/Unity/main0, 실제 게임 믹스 미검증. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter4_F2_BGM_LoopReview_QA_20261215.md
+
+
+## 2026-12-15 Chapter4 F2 최종 Master (#147) 및 루미테라 도시 순차 착수
+
+- 사용자 “자연스럽구나..” → B/-1.5dB 승인. Currents of Lumitera 원본 SHA 전후 일치. Intro414095 frames/9.389909297s SHA 5ba9d6f3ffec78da7a02e55f173efd771b025d2957d3913dbbdd979c18b80cf4; Loop2557665 frames/57.996938776s SHA 813d0a50e77b38a8eb1fb1b41cf6fb9686576950c77e8e656ec4d8715bad7f34. PCM16/44100/stereo, 2/2 decode PASS, -5.1/-1.6dBTP, -18.5/-12.1LUFS, 승인 B 최대0LSB, 경계 저레벨0/클릭 proxy PASS.
+- ZIP LIMITLESS_Chapter4_F2_FinalLoopMasters_20261215.zip /11305989bytes/SHA256 81d7f19799283dcc9d17dfa1d38e557ef2c3a5fcda2fffc604905c191e144ca3 /CRC·내부 SHA PASS. Ch4 Master2/8 WAV4, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_F2_BGM_FinalLoopMasters_QA_20261215.md
+- 도시 승인 기획 5c8a3c8d, Main32~33, 도시 환경 보고 e9df11a0 및 최신 v3 승인 기록 확인. 실제 원화 ZIP 미확보. 기존 마을·F1/F2 역할 보존, 적합 미배정 도시곡 미확인(전수 청취/로컬 미기록 조사 미실시). 가제 Lumitera, City of Living Light, 100~112BPM/70~85s/밝고 품위 있는 도시 대표곡. 5음 공통 선율은 제안/실현 미확정. 프롬프트 v1 준비, 무료 수동1회 대기, 나머지5 생성 HOLD. 상세: 문서/00_프로젝트/Chapter4_Lumitera_City_BGM_Production_Brief_20261215.md
+- 신규 직접 API/결제/Unity/main0, 실제 TTS/SFX 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
