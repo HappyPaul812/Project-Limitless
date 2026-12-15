@@ -1,5 +1,12 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-15 Chapter4 청취 불합격4 재제작 후보 확보 — 교체 승인 대기
+
+- 사용자 재제작 사전 로그 PT2026-12-15 shared attempts16/40, 그룹별 로컬 잔여6, 기존234 WAV/metadata 보호, 기존72 SHA 일치,162 격리, 표적4 정확 ID/Voice/원문 출력. 사용자 종료 로그 `[DONE] 4/4 repair candidates; originals unchanged. Listen before replacement. No Unity.` 후보4/4 생성 완료, 기존 원본 변경 없음(사용자 실행기 보고 기준).
+- 검수 폴더 F:\Downloads\Voice\Chapter4_ListenRepair4_20261215_REVIEW. 세린/폴/태온/하렌 종결 발화 누락 4건 수정 후보는 아직 사용자 청취 승인 전. 실제 WAV/metadata/receipt 해시 및 완료 원장 독립 검증 없음. 오후 총20회 예상(추가 호출/실패 없음 가정), 실제 원장 및 제공자 무료 잔량 미확인.
+- 원본234/234 제작 완료, 수정 후보4 별도 보존. 사용자 청취 및 명시적 교체 승인 이후에만 원본 보관과 표적4 교체 및 전체 해시 검증 진행. 전체 청취 승인 여부 별도 확인. Runtime ID 미확정, 기존162/590 감사 미완, Unity 금지. 이번 기록 추가 API0/main/Unity 변경0.
+
+
 ## 2026-12-15 KST 오후 Chapter4 234/234 원본 제작 완료 — 청취 불합격4 수정 대기
 
 - 사용자 check-full: 기존72 SHA 일치,162 격리, Chapter4 218/234 로컬 검증, 파일럿 승인 및 FULL GATES 통과, PT2026-12-15 attempts0/40, pending16. 이어 실제 종료 로그 `[DONE] 234/234 selected STAGING ONLY; 0 pending. 16 attempted; 16 saved. Listen to new WAVs. No Unity.` 신규16/16 성공. 원본 제작234/234, 미제작0. 오전40+오후16=56 성공(서로 다른 PT 날짜). 오후 로컬 잔여 예상24회(다른 사용 없음 가정), 실제 무료 잔량 별도 확인.
