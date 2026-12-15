@@ -1,3 +1,5 @@
+> **2026-12-15 PhotoCraft 치유사 파일럿 v3 · 후보 승인 대기.** 기존 Attack01과 v2 02~04 보호. 공식 차체와 연결되는 별도 Attack01 후보로 40px 하단 실루엣 겹침 54.8→99.2%. [검수 인계](../PhotoCraft_PhysicalHealer_Pilot_v3_20261215.md).
+
 > **2026-12-15 PhotoCraft 치유사 파일럿 v2 · PARTIAL.** 가변 레이어 재사용, 분리 성분 제거 및 차체/바퀴 보호 PASS. Attack01→02 실루엣 차이 유지. [납품 인계](../PhotoCraft_PhysicalHealer_Pilot_v2_20261215.md).
 
 > **2026-12-15 PhotoCraft 첫 파일럿 · PARTIAL.** 지체 남성 치유사 Attack02~04 공식 차체 고정 및 레이어·PNG·GIF 검증 PASS. Attack01→02 외관 전환 미결, 대표 승인 대기. [검수 및 납품](../PhotoCraft_PhysicalHealer_Pilot_20261215.md).
