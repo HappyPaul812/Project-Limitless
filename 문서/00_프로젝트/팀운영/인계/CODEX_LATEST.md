@@ -1,3 +1,5 @@
+> **2026-12-15 뇌철거미 v8·치유사 v6 최종 표적 검수.** 거미 펫 02–04 확대 급변 해소, 보행·충전 하강 PARTIAL. 치유사 Attack 12장 국소 정리, 이전 잔재 제거 및 176좌표 보호, 공식 차체 HOLD. [프레임·축소 검수](../../ThunderSpider_v8_Correction10_v6_Healer_Attack_Targeted_20261215.md). 대표 판단 대기.
+
 > **2026-12-15 뇌철거미 v7·치유사 Attack v5 검수.** 거미 방향/외곽·펫 투명 열 PASS, 디딤발·사출 본체·접촉 전환 PARTIAL. 치유사 Attack 11장 변경, 비대상 41장·투명 좌표 176개 보존, 4종 PARTIAL. [프레임별 인계](../../ThunderSpider_v7_Correction10_v5_Healer_Attack_Targeted_20261215.md). 전체 승인 보류.
 
 > **2026-12-15 뇌철거미 v6·치유사 v4 표적 검수.** 거미 방향 유지·이동/전기/충전 세로 단절 해소, 보행·포즈·펫 접촉 PARTIAL. 치유사 Skill 5프레임 변경, Attack·휠체어 무수정, 176좌표 보호. [프레임별 인계](../../ThunderSpider_v6_Correction10_v4_Healer_Targeted_20261215.md). 대표 승인 대기.
