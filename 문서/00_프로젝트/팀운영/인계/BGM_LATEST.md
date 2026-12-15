@@ -485,3 +485,11 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_B2_LoopReview_20261215.zip /4113918bytes/SHA256 f44a36c4d634ff57873f80f862ce96955b40cb25779d56bbace4ac017f886f3f /CRC·내부 SHA PASS.
 - Ch4 원곡7/8 Master6/8, B2 청취 대기/Master0/마지막 보스 생성 HOLD. 기존곡 수정0, API/결제/Unity/main0. 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter4_B2_BGM_LoopReview_QA_20261215.md
+
+
+## 2026-12-15 B2 최종 Master (#152) 및 마도기신 보스곡 순차 착수
+
+- 사용자 “좋아.” → B/-1.5dB 승인. Warden of the Chamber 원본 SHA 전후 일치. Intro236310frames/5.358503401s SHA a624660eb282f5e615d5148a715d99aa0f9e25c69617567cffab57b9ed84e1ba; Loop2539680frames/57.589115646s SHA 61b25dcd401a67c6e5315aea77f5257b0313d66a808917587445bf90c79b62d7. PCM16/44100/stereo, 2/2 decode PASS, -3.6/-1.7dBTP, -15.4/-13.7LUFS, 승인 B 최대0LSB, 경계 저레벨0/클릭 proxy PASS.
+- ZIP LIMITLESS_Chapter4_B2_FinalLoopMasters_20261215.zip /10534927bytes/SHA256 e74262f35c9c58c5d08bd38c162eb76e5a4fb8bd8e210d6cf8aad19b194cbb9e /CRC·내부 SHA PASS. Ch4 Master7/8 WAV14, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_B2_BGM_FinalLoopMasters_QA_20261215.md
+- 마도기신 승인 보스 상세 및 Main38~39 직접 확인. 도시 수호 기계, 정상 동력/동력 폭주, 제어판 차단/핵 노출. 기존 보스곡 및 강적 후보 파일 해시/역할 확인, 전수 재청취 및 미기록 파일 미확인. When the Guardian Overloads, 132~144BPM/75~90s, 웅장한 심포니, 한 곡에 두 페이즈 분위기 표현하되 실제 동기화/추가곡 없음. Main39-D BGM 방향 후보 별도 연출 검토. 무료 수동1회 대기. 상세: 문서/00_프로젝트/Chapter4_MadoGuardian_Boss_BGM_Production_Brief_20261215.md
+- API/결제/Unity/main0, 공통5음 및 실제 게임 믹스 미확정, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
