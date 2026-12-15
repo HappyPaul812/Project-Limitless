@@ -1,3 +1,10 @@
+# 2026-12-15 / Correction10 v5 치유사 Attack 집중 보완 PARTIAL
+
+- a12221b0 원격 조회422, 대표 발주 기준 v3+v4 실물 대조. 치유사4종 지정 Attack11 PNG 실제 수정 46,684 RGBA 픽셀, 시트4/GIF4 갱신. 청각 남녀 고정 성구, 지적 다각형 성구 및 손상된 몸체 복원, 지체 Attack01 휠체어/착석 고정(바퀴 지정 영역 diff0). [실물 보고](../../Player_CombatMotion_Correction10_v5_HealerAttack_PARTIAL_20261215.md) 23d4cffdbc7935bfecec6bbb1dee4b98655967e5.
+- ZIP LIMITLESS_Player_CombatMotion_Correction10_v5_HEALER_ATTACK_REVIEW_20261215.zip / 2897975 bytes / SHA256 59a081b55751d7d2d9562ce30fd17db65a378f732482f4588334b3289c584b7e / CRC59 SHA58 PASS. 비대상41 PNG/53셀 및 v4 Skill 행/GIF 유지, 투명화176좌표 유지. 공식 API 시각 확인4, 오프라인 PNG 미동봉. 미술 검수 및 Skill 미결 유지. 기존 PARTIAL10/HOLD40, Unity/main 변경0.
+
+---
+
 # 2026-12-15 / Correction10 v4 스킬 성구 고정 표적 보완 PARTIAL
 
 - 대표 추가 지적 Hearing 남성 Skill03/04 및 Intellectual 남성 Skill02~04만 실제 게임 PNG 수정. v3 기준 신규 RGBA5,154px/5 PNG/2시트/2GIF. 기존47 PNG, 정상 시트27셀, GIF 비대상 RGB, 제거176좌표 보호. 기존 성구 머리 고정 및 자루 작화, 손 기준 회전·이동. 생성 전체 시안 미채택.
