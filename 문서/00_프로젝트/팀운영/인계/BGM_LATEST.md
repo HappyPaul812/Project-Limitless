@@ -356,3 +356,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Issue31_FrostTyrant_FinalLoopMasters_20261130.zip / 13052941bytes / SHA256 bc31cf3a78e24a58f21af3ff33b9623f1386cda4aade8ac390f1e2fc68db4932 / CRC 및 내부 SHA PASS.
 - Chapter3 신규 BGM 원곡 승인7/7, 최종 Master 제작7/7, WAV14(기존 완료 기록 합산). 기존 승인6곡/WAV12 KEEP. 이번 신규 생성/원본 변경/결제/Unity/main0. Unity 실제 배정·TTS/SFX·2페이즈 동기화는 Codex 별도 검증, 상업권 COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
 - 상세: 문서/00_프로젝트/Chapter3_FrostTyrant_FinalLoopMasters_QA_20261130.md
+
+
+## 2026-12-15 Chapter4 신규 BGM 8곡 계획 / F1만 착수
+
+- 최신 PLANNING_LATEST(331f1a46), 승인 F1 맵(57e9c81b), Main30~39 및 Main30~31, 전체맵(c64af7d4), SPRITE_ART_LATEST 및 F1 배치 v2(95427a40) 확인. 원화 ZIP 직접 미확보, 보고서 근거로만 환경 반영. Chapter3 승인곡7/WAV14 KEEP, main CURRENT_STATUS/11-30 BGM 후속 제품 기록의 24+23 PASS 보존, 출력장치 청취·권리 별도.
+- 기존곡 정본/인계/Issue/main 보고 검토: F1 적합 승인 미배정곡 미확인, Iron and Incantation 미래 강적 후보 유지, The Weight of Crowns Ch2 배정 보호. 로컬 미기록 음원/런타임 전수 확인 불가. 나머지 각 지역 생성 전 재사용 재평가.
+- 신규 8곡 기본 계획, F1→F2→루미테라→집·공방→F3→B1→B2→마도기신. 이번 F1만 가제 Where the Light Leads, 92~100BPM/65~85s, 밝은 목관·현악/하프/첼레스타, 고장 가로등의 짧은 그림자. 루미테라 5음 1–2–3–5–3 신규 제안, 실제 생성/청취 확인 후 후속 변주. 프롬프트 v1 준비, 무료 수동 1회 대기.
+- 상세 정본: 문서/00_프로젝트/Chapter4_BGM_ProductionPlan_F1_LightAvenue_20261215.md
+- 실제 음원0, 직접 Gemini/API/결제0, Unity/main0. 다른7 생성 금지, 대표 청취→A/B→Master 절차 유지. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지, 이번 별도 법률 재확인0.
