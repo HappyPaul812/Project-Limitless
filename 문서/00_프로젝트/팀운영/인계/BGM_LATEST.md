@@ -468,3 +468,11 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_B1_LoopReview_v2_20261215.zip /6034399bytes/SHA256 cd92be14cefb72bf1f1437ffd431b34e86223186bce7fd1f49c10ef0abd77303 /CRC·내부 SHA PASS. 원본 SHA 전후 일치. WAV3(기존 B+C/D).
 - Ch4 원곡6/8 Master5/8, B1 Master0, B2/보스 생성 HOLD. 기존 승인곡 보호. API/결제/Unity/main0, 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter4_B1_BGM_LoopReview_v2_QA_20261215.md
+
+
+## 2026-12-15 B1 C안 최종 Master (#151) 및 B2 순차 착수
+
+- 사용자 “나도 c안” → C 최종 승인, 기존 B 불합격 유지/D 미채택. 원본 SHA 전후 일치. Intro919615 frames/20.852947846s SHA d1d0538843943c310e5629c408c783b25883d922ee443464c0e7d68b6befad95; Loop1693560 frames/38.402721088s SHA 8608a0738973851ba518f590b2ffe3bbc7ae1327fae0556c80cc736c3f932c71. PCM16/44100/stereo, -1.5dB/0.30s xfade, 분석2/2 PASS, -3.6/-1.6dBTP, -18.3/-13.4LUFS, 승인 C 최대0LSB, 경계 저레벨0/클릭 proxy PASS. 초기 검사 슬라이스 오류 수정 후 PASS. 실제 정확 박자 미확정.
+- ZIP LIMITLESS_Chapter4_B1_FinalLoopMasters_20261215.zip /9727231bytes/SHA256 3bee78c282fc98c507ceaa58c01f34cc86bd9fbd8bef5bd627455f9a3e8a7170 /CRC·내부 SHA PASS. Ch4 Master6/8 WAV12, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_B1_BGM_FinalLoopMasters_QA_20261215.md
+- B2 승인 맵 d7d62857/Main36~37/환경 보고 확인, 원화 ZIP 미확보. 기존 MP3 이름·역할 및 후보3 해시 확인, 적합 미배정곡 미확인(전수 재청취/Windows 미기록 조사 미실시). The Heart of the Mana Engine, 88~100BPM/65~85s, 저현·목관·절제된 호른, 중앙 발전설비의 압박, 보스곡 별도. 정수 박/화성·문맥 정합 우선. 무료 수동1회 대기, 마지막 보스 생성 HOLD. 상세: 문서/00_프로젝트/Chapter4_B2_PowerChamber_BGM_Production_Brief_20261215.md
+- API/결제/Unity/main0, 실제 게임 믹스 및 공통5음 미확정, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
