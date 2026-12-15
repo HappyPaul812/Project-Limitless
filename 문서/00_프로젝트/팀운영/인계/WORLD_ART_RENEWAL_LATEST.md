@@ -1,3 +1,10 @@
+# 2026-12-15 / Correction10 v6 Attack 국소 보완 PARTIAL
+
+- Codex58f069f6 조회422, v5 실제 PNG 자체 확대/알파 분석 좌표로 보완(원장 좌표 미확보). 12 PNG 실제 RGBA301px(알파 제거235), 시트4/GIF4, 비대상40 PNG/52셀·Skill 전체·투명화176좌표 보호. 손 접점 국소 음영·분리 잔재 및 좌석 접점 보정; 기존 성구·바퀴·등받이 유지. [실물 보고](../../Player_CombatMotion_Correction10_v6_HealerAttack_PARTIAL_20261215.md) 2d446ec4a44901aa5ec6dd0da1a3a4bc053dd918.
+- ZIP LIMITLESS_Player_CombatMotion_Correction10_v6_HEALER_ATTACK_REVIEW_20261215.zip / 3147934 bytes / SHA256 8ba8370af41190a2268e8b55663125ac352ce51732ee5473d0011b665095981e / CRC66 SHA65 PASS. 공식 온라인 비교 및 실제 전후/접점 확대판. 공식 측면 차체 완전 일치 HOLD, 손·자루 연속성 미술 검수 필요. PASS0/PARTIAL10/HOLD40/FAIL0, Unity/main 변경0.
+
+---
+
 # 2026-12-15 / Correction10 v5 치유사 Attack 집중 보완 PARTIAL
 
 - a12221b0 원격 조회422, 대표 발주 기준 v3+v4 실물 대조. 치유사4종 지정 Attack11 PNG 실제 수정 46,684 RGBA 픽셀, 시트4/GIF4 갱신. 청각 남녀 고정 성구, 지적 다각형 성구 및 손상된 몸체 복원, 지체 Attack01 휠체어/착석 고정(바퀴 지정 영역 diff0). [실물 보고](../../Player_CombatMotion_Correction10_v5_HealerAttack_PARTIAL_20261215.md) 23d4cffdbc7935bfecec6bbb1dee4b98655967e5.
