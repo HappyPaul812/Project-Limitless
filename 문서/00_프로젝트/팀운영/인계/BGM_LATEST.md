@@ -365,3 +365,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - 신규 8곡 기본 계획, F1→F2→루미테라→집·공방→F3→B1→B2→마도기신. 이번 F1만 가제 Where the Light Leads, 92~100BPM/65~85s, 밝은 목관·현악/하프/첼레스타, 고장 가로등의 짧은 그림자. 루미테라 5음 1–2–3–5–3 신규 제안, 실제 생성/청취 확인 후 후속 변주. 프롬프트 v1 준비, 무료 수동 1회 대기.
 - 상세 정본: 문서/00_프로젝트/Chapter4_BGM_ProductionPlan_F1_LightAvenue_20261215.md
 - 실제 음원0, 직접 Gemini/API/결제0, Unity/main0. 다른7 생성 금지, 대표 청취→A/B→Master 절차 유지. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지, 이번 별도 법률 재확인0.
+
+
+## 2026-12-15 Chapter4 F1 원곡 승인 및 Loop A/B (#146)
+
+- 사용자 음원 첨부 “좋구만.” → Morning At The City Gates 원곡 채택. F1 탐험 배정, 도시곡 아님. MP3 81.084042s/1953787bytes/SHA256 4107f6df72ef8d1b93c947a0e3a04e3d6a9ab94c2742a8af698bbeff43916f56 전후 일치. 44100 stereo/decode PASS/-11.1LUFS/LRA6.9/+0.1dBTP/overs4/끝 저레벨2.51s. 자동 onset 주기 약96.56BPM 후보, 5음 공통동기 및 정확한 박자 미확정.
+- B 359920→3329920 samples @44100Hz / xfade24255 samples / A/B 동일 -1.5dB. 비교 WAV2 decode PASS, A/B 저레벨2.63/0s, true peak -1.8/-3.2dBTP. 가상 Master 경계 클릭 proxy PASS/저레벨0초. Intro8.711451s/Loop66.796939s 예상.
+- ZIP LIMITLESS_Chapter4_F1_LoopReview_20261215.zip /3937410bytes / SHA256 794248426d19116d1ff5de007856a852a8f2c00ba2dfe12cbeef7aabdf609a27 / CRC 및 내부 SHA PASS.
+- F1 원곡 승인/B 루프 청취 대기/Master0/다른7곡 생성 HOLD. 기존 Chapter3 승인7/WAV14 KEEP, 직접 Gemini/API/결제/Unity/main0. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING. 실제 게임 믹스 미검증.
+- 상세: 문서/00_프로젝트/Chapter4_F1_BGM_LoopReview_QA_20261215.md
