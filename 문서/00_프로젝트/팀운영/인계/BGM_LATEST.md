@@ -425,3 +425,11 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_Lumitera_Interior_LoopReview_20261215.zip /4038534bytes /SHA256 6ffc9409f8eda5552ad774271428ce9e858de160b730d99a19337ce980e4cace /CRC·내부 SHA PASS.
 - Ch4 원곡4/8 Master3/8. B 청취 대기/Master0/나머지4 생성 HOLD. Ch3 7곡/WAV14 및 Ch4 F1/F2/도시 WAV6 KEEP. API/결제/Unity/main0, 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter4_Lumitera_Interior_BGM_LoopReview_QA_20261215.md
+
+
+## 2026-12-15 실내 공용곡 최종 Master (#149) 및 F3 순차 착수
+
+- 사용자 “좋아.” → B/-1.5dB 승인. The Spare Key 원본 SHA 전후 일치. Intro283855 frames/6.436621315s SHA 591e6c7845e9a09e51de5a1ef5f4ffec92bd832ea0ccaccdb1f4b71d265f56c3; Loop2087360 frames/47.332426304s SHA e6800ecaee9201522c7495c2ab1b1d96de73906e47b0a05d13d1d64060c36ff2. PCM16/44100/stereo, 2/2 decode PASS, true peak 양쪽 -1.6dBTP, -13.2/-12.7LUFS, 승인 B 최대0LSB, 경계 저레벨0/클릭 proxy PASS.
+- ZIP LIMITLESS_Chapter4_Lumitera_Interior_FinalLoopMasters_20261215.zip /9002702bytes/SHA256 dbd377a688e418be8af9b2c0cd9ecbe746fc15e1cbfa6b7081a70ab2f7a7614c /CRC·내부 SHA PASS. Ch4 Master4/8 WAV8, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_Lumitera_Interior_BGM_FinalLoopMasters_QA_20261215.md
+- F3 승인 맵23948052 및 Main34~35/환경 제작 보고ff0a7d51 확인, 원화 ZIP 미확보. 기존 실제 MP3 3곡 및 기존 역할 조사, 적합 미배정곡 미확인(전수 재청취/Windows 미기록 파일 미확인). 가제 The Rhythm of Brass and Mana, 94~104BPM/65~85s, 정상 산업시설의 규칙성/마력 이상을 저현·목관·마림바/절제된 악센트로 표현. 공통5음 제안/실제 동일성 미확정. 무료 수동1회 대기, 나머지3 생성 HOLD. 상세: 문서/00_프로젝트/Chapter4_F3_IndustrialDistrict_BGM_Production_Brief_20261215.md
+- API/결제/Unity/main0, 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
