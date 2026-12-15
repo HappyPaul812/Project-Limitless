@@ -1,3 +1,5 @@
+> **2026-12-15 PhotoCraft 첫 파일럿 · PARTIAL.** 지체 남성 치유사 Attack02~04 공식 차체 고정 및 레이어·PNG·GIF 검증 PASS. Attack01→02 외관 전환 미결, 대표 승인 대기. [검수 및 납품](../PhotoCraft_PhysicalHealer_Pilot_20261215.md).
+
 > **2026-12-15 융합수호체 v2 / Correction10 v9 · PARTIAL.** 양 ZIP CRC/SHA PASS. 융합수호체 변경 원장 FAIL, 보행·잠금 HOLD, 축적 예고 개별 PASS. 플레이어 7종 18 PNG, 청각 남투사 Attack04 중복 칼날 제거 개별 PASS, 차체·KO 미결. [검수 인계](../../FusionGuardian_v2_Correction10_v9_20261215.md). 대표 승인 대기.
 
 > **2026-12-15 융합수호체 FINAL / Correction10 v8 · PARTIAL.** 두 ZIP 기술 무결성 PASS. 융합수호체 북·동·서/잠금 외형 HOLD, 전류 예고·방출 PARTIAL. 플레이어 6종 15 PNG, 직검 등 식별 개별 PASS 및 차체/접점 미결. [검수 인계](../../FusionGuardian_Correction10_v8_20261215.md). 대표 승인 대기.
