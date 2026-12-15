@@ -416,3 +416,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_Lumitera_City_FinalLoopMasters_20261215.zip /10586448bytes/SHA256 2c37fc959b5eb7c293fff4a05db0318c483a641283d2cef9074a1f79407b0da0 /CRC·내부 SHA PASS. Ch4 Master3/8 WAV6, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_Lumitera_City_BGM_FinalLoopMasters_QA_20261215.md
 - Main32~33 및 실내 환경 보고96d615ba 확인, 원화 ZIP 미확보. 기존 마을/도시 역할 보호, 적합 미배정곡 미확인(전수 재청취/미기록 로컬 조사 미실시). 폴 집·엘디온 공방 공용 1곡 A Place to Call Home, 76~86BPM/65~85s, 따뜻한 소편성·가벼운 유쾌함·진지한 대화 수용. 5음 제안/실제 동일성 미확정. 프롬프트 v1 준비, 무료 수동1회 대기, 나머지4 생성 HOLD. 상세: 문서/00_프로젝트/Chapter4_Lumitera_Interior_BGM_Production_Brief_20261215.md
 - API/결제/Unity/main0, 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
+
+
+## 2026-12-15 폴의 집·엘디온 공방 원곡 승인 및 Loop A/B (#149)
+
+- 사용자 첨부 “좋네” → The Spare Key 원곡 승인. 72.855458s/1756301bytes/44100 stereo/decode PASS/-11.7LUFS/LRA7.5/-0.1dBTP/overs0. SHA256 d112c536e6e0d537315b4c3eeb73e4fa514a15063d6a4beae36e97ce00c88170 전후 일치. 자동 박동 후보167.05/83.52BPM 등, 실제 박자 및 공통5음 미확정.
+- B 259600→2371215 samples @44100Hz /xfade24255 samples /A/B 동일 -1.5dB. WAV2 decode PASS, 저레벨 A2.13/B0s, true peak 양쪽 -1.6dBTP. 가상 Master 경계 클릭 proxy PASS/저레벨0. 예상 Intro6.436621315/Loop47.332426304s, B 연결6s.
+- ZIP LIMITLESS_Chapter4_Lumitera_Interior_LoopReview_20261215.zip /4038534bytes /SHA256 6ffc9409f8eda5552ad774271428ce9e858de160b730d99a19337ce980e4cace /CRC·내부 SHA PASS.
+- Ch4 원곡4/8 Master3/8. B 청취 대기/Master0/나머지4 생성 HOLD. Ch3 7곡/WAV14 및 Ch4 F1/F2/도시 WAV6 KEEP. API/결제/Unity/main0, 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 상세: 문서/00_프로젝트/Chapter4_Lumitera_Interior_BGM_LoopReview_QA_20261215.md
