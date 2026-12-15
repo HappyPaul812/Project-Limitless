@@ -1,3 +1,10 @@
+# 2026-12-15 / Correction10 v8 무기 연속성 PARTIAL
+
+- Codex2297a2cc 원격 조회422. 불량 전체 생성판 폐기, v7 기반 고정 무기 국소 작화6종15 PNG/8832px/6시트/7GIF. 청각 투사 Skill02~04 동일 검 및 망토 보완, 지체 수호자 Skill03 검 복원, 지체 투사 Skill02 검/허브, 시각 마도사 Skill04 실제 변경. 정상115 PNG/81셀, 투명화513좌표, 치유사 전체 보존. [정식 보고](../../Player_CombatMotion_Correction10_v8_WeaponContinuity_PARTIAL_20261215.md) fb58e988da7eaabf36387c4170c3ab79579ab87b.
+- ZIP LIMITLESS_Player_CombatMotion_Correction10_v8_TARGETED_REVIEW_20261215.zip / 3764211 bytes / SHA256 cfc4f681bdd35337b6645370f662b6473764d3a8a0f87cd12b2fa00d90cb0b35 / CRC97 SHA96 PASS. 128/64/40px 비교판 포함. 지체 치유사 공식 차체 HOLD, 나머지 미결 원장 참조. PARTIAL10/HOLD40 유지, Unity/main 변경0.
+
+---
+
 # 2026-12-15 / Correction10 v7 잔여 작화 PARTIAL
 
 - Codex67c49154 원격 조회422, 공개 원장 및 대표 지시 기준. 치유사2종+기존 PARTIAL6 대상 중 7종15 PNG 실제 변경 22,790px/7시트/9GIF. 신규 짧은 머리 사수 KO3컷, 기타 국소 보완. 시각 남성 Skill04 분리 알파 조각 미검출 및 정확 좌표 미확보로 무수정. [정식 보고](../../Player_CombatMotion_Correction10_v7_Targeted_PARTIAL_20261215.md) 68a5e57bf4720bd9fe4d841e44213c3b9d8a9ee6.
