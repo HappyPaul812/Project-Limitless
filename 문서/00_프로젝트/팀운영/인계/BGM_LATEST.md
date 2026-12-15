@@ -408,3 +408,11 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_Lumitera_City_LoopReview_20261215.zip /3878264bytes /SHA256 f2646357e1bd4e3f6078b976c7fca93f7fdd765e134d4f16cbf0897dc6684810 /CRC 및 내부 SHA PASS. B 연결5.45s.
 - Ch4 원곡3/8 Master2/8. B 청취 대기/Master0/나머지5 생성 HOLD. Ch3 7곡/WAV14, F1/F2 WAV4 KEEP. API/결제/Unity/main0. 실제 게임 믹스 미검증. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter4_Lumitera_City_BGM_LoopReview_QA_20261215.md
+
+
+## 2026-12-15 루미테라 도시 최종 Master (#148) 및 실내 순차 착수
+
+- 사용자 “좋아” → B/-1.5dB 승인. Courtyard of the Living Light 원본 SHA 전후 일치. Intro445763 frames/10.108004535s SHA 951ba7f612a20f35191417c124a26b290d6e02fe3fdad71940c99e60a9c2cd96; Loop2329759 frames/52.829002268s SHA 075682112961f5f3fa444eb166ead5dd168b6c09d07623b1153f8e6640929ec7. PCM16/44100/stereo, 2/2 decode PASS, -1.3/-1.3dBTP, -12.9/-12.4LUFS, 승인 B 최대0LSB, 경계 저레벨0/클릭 proxy PASS.
+- ZIP LIMITLESS_Chapter4_Lumitera_City_FinalLoopMasters_20261215.zip /10586448bytes/SHA256 2c37fc959b5eb7c293fff4a05db0318c483a641283d2cef9074a1f79407b0da0 /CRC·내부 SHA PASS. Ch4 Master3/8 WAV6, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_Lumitera_City_BGM_FinalLoopMasters_QA_20261215.md
+- Main32~33 및 실내 환경 보고96d615ba 확인, 원화 ZIP 미확보. 기존 마을/도시 역할 보호, 적합 미배정곡 미확인(전수 재청취/미기록 로컬 조사 미실시). 폴 집·엘디온 공방 공용 1곡 A Place to Call Home, 76~86BPM/65~85s, 따뜻한 소편성·가벼운 유쾌함·진지한 대화 수용. 5음 제안/실제 동일성 미확정. 프롬프트 v1 준비, 무료 수동1회 대기, 나머지4 생성 HOLD. 상세: 문서/00_프로젝트/Chapter4_Lumitera_Interior_BGM_Production_Brief_20261215.md
+- API/결제/Unity/main0, 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
