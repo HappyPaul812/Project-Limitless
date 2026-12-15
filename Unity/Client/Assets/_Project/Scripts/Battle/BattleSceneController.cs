@@ -51,6 +51,8 @@ namespace ProjectLimitless.Battle
             public Text Name;
             public Text HpValue;
             public Image HpFill;
+            public Image MpFill;
+            public Text MpValue;
             public Text FallenStatus;
             public Image FallenIcon;
             public List<BattleHudStatusBadge> StatusBadges;
@@ -750,7 +752,7 @@ namespace ProjectLimitless.Battle
             ListButtonArt.Surface(hpHud, "SharedBagBankUI/Panel_Outer");
 
             CreateHpRoster(hpHud.transform, font, enemies, 6, 2, "적군 · HP");
-            CreateHpRoster(hpHud.transform, font, allies, 3, 1, "아군 · HP / MP는 상세에서 확인");
+            CreateHpRoster(hpHud.transform, font, allies, 3, 1, "아군 · HP / MP");
         }
 
         /// <summary>
@@ -794,23 +796,39 @@ namespace ProjectLimitless.Battle
                 focusArt.preserveAspect = false;
                 focusArt.color = Color.white;
                 focusArt.enabled = false;
-                var nameTag = MakeSpriteIcon(row.transform, "ApprovedNameTag", art?.BattleNameTag, new Vector2(.27f,.68f), new Vector2(142,17));
+                bool showMp = !enemy && combatant.UsesMp;
+                float nameX = showMp ? .165f : .27f;
+                var nameTag = MakeSpriteIcon(row.transform, "ApprovedNameTag", art?.BattleNameTag, new Vector2(nameX,.68f), new Vector2(142,17));
                 nameTag.preserveAspect = false;
                 nameTag.color = Color.white;
                 Text name = MakeText(row.transform, "Name", combatant.DisplayName, font, 13,
-                    new Vector2(.27f, .68f), new Vector2(140, 17));
+                    new Vector2(nameX, .68f), new Vector2(140, 17));
                 name.fontStyle = FontStyle.Bold;
                 Image hpBackground = MakeImage(row.transform, "HpBarBackground", new Color(.08f, .1f, .13f, 1f));
-                SetRect(hpBackground.rectTransform, new Vector2(.64f, .68f), new Vector2(enemy ? 88 : 176, 8));
+                SetRect(hpBackground.rectTransform, new Vector2(showMp ? .405f : .64f, .68f), new Vector2(enemy ? 88 : showMp ? 86 : 176, 8));
                 BootstrapLoader.ApplySprite(hpBackground, ApprovedRenewalArt.Instance?.BattleResourceTrack);
                 AddOutline(hpBackground.gameObject, new Color(.25f, .3f, .38f, 1f), 1);
                 Image hpFill = MakeImage(hpBackground.transform, "HpFill", new Color(.25f, .72f, .46f, 1f));
                 BootstrapLoader.ApplySprite(hpFill, ApprovedRenewalArt.Instance?.BattleHpNormal);
                 Stretch(hpFill.rectTransform);
-                // 정확한 HP는 게이지 옆에도 표시합니다. MP와 전체 상태 설명은 기존 상세 창에서 확인합니다.
+                // 자원을 색으로만 구분하지 않도록 두 게이지 옆에 이름과 현재/최대 수치를 표시합니다.
                 Text hpValue = MakeText(row.transform, "HpValue", string.Empty, font, 12,
-                    new Vector2(.88f, .68f), new Vector2(62, 16));
+                    new Vector2(showMp ? .565f : .88f, .68f), new Vector2(showMp ? 84 : 62, 16));
                 hpValue.alignment = TextAnchor.MiddleRight;
+                Image mpFill = null;
+                Text mpValue = null;
+                if (showMp)
+                {
+                    Image mpTrack = MakeImage(row.transform, "MpBarBackground", new Color(.08f, .1f, .13f));
+                    SetRect(mpTrack.rectTransform, new Vector2(.735f, .68f), new Vector2(72, 8));
+                    if (art?.BattleResourceTrack != null) BootstrapLoader.ApplySprite(mpTrack, art.BattleResourceTrack);
+                    mpFill = MakeImage(mpTrack.transform, "MpFill", new Color(.4f, .66f, 1f));
+                    if (art?.BattleMpFill != null) BootstrapLoader.ApplySprite(mpFill, art.BattleMpFill);
+                    Stretch(mpFill.rectTransform);
+                    mpValue = MakeText(row.transform, "MpValue", string.Empty, font, 12,
+                        new Vector2(.897f, .68f), new Vector2(88, 16));
+                    mpValue.alignment = TextAnchor.MiddleRight;
+                }
                 Text fallenStatus = MakeText(row.transform, "FallenStatus", string.Empty, font, 10,
                      new Vector2(.5f, .19f), new Vector2(274, 13));
                 fallenStatus.color = focusGold;
@@ -826,6 +844,8 @@ namespace ProjectLimitless.Battle
                     Border = border,
                     Name = name,
                     HpFill = hpFill,
+                    MpFill = mpFill,
+                    MpValue = mpValue,
                     HpValue = hpValue,
                     FallenStatus = fallenStatus,
                     FallenIcon = fallenIcon,
@@ -3749,7 +3769,15 @@ namespace ProjectLimitless.Battle
         {
             if (!combatantHpRows.TryGetValue(combatant, out CombatantHpRow row)) return;
             row.Name.text = combatant.DisplayName + (combatant.IsAlive ? string.Empty : " [전투불능]");
-            row.HpValue.text = $"{combatant.CurrentHp}/{combatant.MaxHp}";
+            row.HpValue.text = row.MpValue == null
+                ? $"{combatant.CurrentHp}/{combatant.MaxHp}" : $"HP {combatant.CurrentHp}/{combatant.MaxHp}";
+            if (row.MpValue != null)
+            {
+                row.MpValue.text = $"MP {combatant.CurrentMp}/{combatant.MaxMp}";
+                RectTransform mpRect = row.MpFill.rectTransform;
+                mpRect.anchorMax = new Vector2(Mathf.Clamp01((float)combatant.CurrentMp / combatant.MaxMp), 1);
+                mpRect.offsetMin = mpRect.offsetMax = Vector2.zero;
+            }
             float healthRatio = combatant.MaxHp <= 0 ? 0f : Mathf.Clamp01((float)combatant.CurrentHp / combatant.MaxHp);
             RectTransform hpFillRect = row.HpFill.rectTransform;
             hpFillRect.anchorMin = Vector2.zero;
@@ -4023,7 +4051,27 @@ namespace ProjectLimitless.Battle
             return button;
         }
         private static void CreateEventSystem() { if (EventSystem.current != null) return; InputSystemUIInputModule module = new GameObject("EventSystem", typeof(EventSystem)).AddComponent<InputSystemUIInputModule>(); module.AssignDefaultActions(); }
-        private static void CreateCameraIfMissing() { if (Camera.main != null) { Camera.main.backgroundColor = new Color(.018f, .03f, .06f, 1f); return; } GameObject obj = new GameObject("Main Camera"); obj.tag = "MainCamera"; obj.transform.position = new Vector3(0, 0, -10); Camera camera = obj.AddComponent<Camera>(); camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.018f, .03f, .06f, 1f); camera.orthographic = true; }
+        private static void CreateCameraIfMissing()
+        {
+            Camera camera = Camera.main;
+            if (camera == null)
+            {
+                var root = new GameObject("Main Camera");
+                root.tag = "MainCamera";
+                root.transform.position = new Vector3(0, 0, -10);
+                camera = root.AddComponent<Camera>();
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.orthographic = true;
+            }
+            camera.backgroundColor = new Color(.018f, .03f, .06f, 1f);
+            // 전투 씬 또는 예비 카메라에서 활성 리스너가 없을 때만 추가합니다.
+            if (!FindObjectsByType<AudioListener>().Any(listener => listener.isActiveAndEnabled))
+            {
+                AudioListener listener = camera.GetComponent<AudioListener>();
+                if (listener == null) camera.gameObject.AddComponent<AudioListener>();
+                else listener.enabled = true;
+            }
+        }
         private static void AddTrigger(EventTrigger trigger, EventTriggerType type, Action<BaseEventData> action) { EventTrigger.Entry entry = new EventTrigger.Entry { eventID = type }; entry.callback.AddListener(data => action(data)); trigger.triggers.Add(entry); }
         private static Text MakeText(Transform parent, string name, string value, Font font, int size, Vector2 anchor, Vector2 dimensions) { GameObject obj = new GameObject(name, typeof(Text)); obj.transform.SetParent(parent, false); Text text = obj.GetComponent<Text>(); text.font = font; text.fontSize = size; text.color = Color.white; text.alignment = TextAnchor.MiddleCenter; text.text = value; text.raycastTarget = false; SetRect(text.rectTransform, anchor, dimensions); return text; }
         private static Image MakeImage(Transform parent, string name, Color color) { GameObject obj = new GameObject(name, typeof(Image)); obj.transform.SetParent(parent, false); Image image = obj.GetComponent<Image>(); image.color = color; image.raycastTarget = false; return image; }

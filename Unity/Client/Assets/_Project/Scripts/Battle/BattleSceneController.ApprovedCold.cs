@@ -60,8 +60,12 @@ namespace ProjectLimitless.Battle
             if (background.sizeDelta.y < 80)
             {
                 background.sizeDelta = new Vector2(background.sizeDelta.x, 82);
-                foreach (var rect in new[] { row.Name.rectTransform, row.HpValue.rectTransform, row.HpFill.transform.parent.GetComponent<RectTransform>() })
+                var resourceRects = new[] { row.Name.rectTransform, row.HpValue.rectTransform,
+                    row.HpFill.transform.parent.GetComponent<RectTransform>(), row.MpValue?.rectTransform,
+                    row.MpFill?.transform.parent.GetComponent<RectTransform>() };
+                foreach (var rect in resourceRects)
                 {
+                    if (rect == null) continue;
                     rect.anchorMin = new Vector2(rect.anchorMin.x, 1);
                     rect.anchorMax = new Vector2(rect.anchorMax.x, 1);
                     rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -10.24f);
