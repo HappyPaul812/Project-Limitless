@@ -1,3 +1,5 @@
+> **2026-12-15 뇌철거미 v6·치유사 v4 표적 검수.** 거미 방향 유지·이동/전기/충전 세로 단절 해소, 보행·포즈·펫 접촉 PARTIAL. 치유사 Skill 5프레임 변경, Attack·휠체어 무수정, 176좌표 보호. [프레임별 인계](../../ThunderSpider_v6_Correction10_v4_Healer_Targeted_20261215.md). 대표 승인 대기.
+
 > **2026-12-15 신규 아트 집중 검수.** 거미 v5 PNG 31/GIF 6 변경. 동·서 방향 복구, 프레임 세로 틈 FAIL. 치유사 4종 14 PNG·5 GIF 변경, 38 PNG 유지, 기술 PASS·미술 PARTIAL. [대상별 인계](../../ThunderSpider_v5_Correction10_v3_Healer_Targeted_20261215.md). 대표 승인 대기.
 
 > **2026-12-15 아트 표적 검수.** 뇌철거미 v4 PNG 39/GIF 8 변경, 동·서 이동 00–03 방향 FAIL, 전체 PARTIAL. Correction10 v2 이미지 델타 0, 기존 PARTIAL 10 / HOLD 40 유지. [프레임별 검수](../../ThunderSpider_v4_Correction10_v2_Targeted_20261215.md). 대표 승인 대기.
