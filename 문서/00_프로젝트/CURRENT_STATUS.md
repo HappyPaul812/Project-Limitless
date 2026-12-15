@@ -1,3 +1,5 @@
+> **2026-12-15 BGM·TTS 통합 검수 HOLD.** Chapter4 BGM 8곡 라이선스 미결, TTS 234개 실물·청취 승인 및 해시 PASS / Runtime ID 0. 제품 반영 0, 기존 실전 3인 전투·대사 믹스와 자동 진행·Intro→Loop 검증. [검수 인계](TTS_BGM_Integration_20261215.md). 대표 판단 대기.
+
 > **2026-12-15 실제 전투 AV 복구 · UI PARTIAL.** Unity 6000.6.5f1 격리 UPM 초기화 후 3인 전투 15스킬/남녀 도발 게임 믹스 녹화. 파이어 볼 동일 VFX 비교, 두 화면비 및 서비스 6화면 확보. 제품 `694af6d3` · `c6fcd846`. 화면 최종 승인 및 Chapter 4 조우 0/11 미결. [실행·검수 인계](Battle_AV_Recovery_20261215.md). LOCAL_COMMITTED / REMOTE_NOT_PUSHED.
 
 > **2026-12-15 기본 SFX·UI 통합 PARTIAL.** 제품 `491bb3fd` 기본 15스킬 연결, `2dc97c74` 전투 상세·상점·공방 배치 보완. C# 컴파일 및 WAV 무결성 확인. 실제 믹스, 최신 두 화면비 비교, Chapter 4 조우 11건 미결. [검증 및 다음 확인](Basic_Skill_SFX_and_Integration_20261215.md). LOCAL_COMMITTED / REMOTE_NOT_PUSHED.

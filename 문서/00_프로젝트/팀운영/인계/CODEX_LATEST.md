@@ -1,3 +1,5 @@
+> **2026-12-15 BGM·TTS 통합 검수 HOLD.** Chapter4 BGM 8곡 라이선스 미결, TTS 234개 실물·청취 승인 및 해시 PASS / Runtime ID 0. 제품 반영 0, 기존 실전 3인 전투·대사 믹스와 자동 진행·Intro→Loop 검증. [검수 인계](../../TTS_BGM_Integration_20261215.md). 대표 판단 대기.
+
 > **2026-12-15 PhotoCraft 치유사 파일럿 v3 · 후보 승인 대기.** 기존 Attack01과 v2 02~04 보호. 공식 차체와 연결되는 별도 Attack01 후보로 40px 하단 실루엣 겹침 54.8→99.2%. [검수 인계](../PhotoCraft_PhysicalHealer_Pilot_v3_20261215.md).
 
 > **2026-12-15 PhotoCraft 치유사 파일럿 v2 · PARTIAL.** 가변 레이어 재사용, 분리 성분 제거 및 차체/바퀴 보호 PASS. Attack01→02 실루엣 차이 유지. [납품 인계](../PhotoCraft_PhysicalHealer_Pilot_v2_20261215.md).
