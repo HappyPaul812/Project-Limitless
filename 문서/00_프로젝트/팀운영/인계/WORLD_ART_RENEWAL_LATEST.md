@@ -1,3 +1,10 @@
+# 2026-12-15 / Correction10 v9 공식 부품 기반 국소 보완 PARTIAL
+
+- 1f00591d 조회422. 불량 전체 생성판 폐기. 공식 Physical_Healer_Male PNG API 실제 디코딩 및 측면 허브 크롭(팔레트 양자화 파생본), 고정 허브/수작업 포크·차축 지지부 사용. 7종18 PNG 실제 RGBA11,561px/7시트/9GIF. 기존 성구 유지, 청각 투사 Attack04 중복 칼날 제거, 사수 KO03 폭, 수호자 KO03 위치, 기타 그립·망토 국소 보완.
+- [실물 보고](../../Player_CombatMotion_Correction10_v9_OfficialParts_PARTIAL_20261215.md) e9ee0b1c5792a90cd6c1b9a8a134048cf612ca52. ZIP LIMITLESS_Player_CombatMotion_Correction10_v9_TARGETED_REVIEW_20261215.zip / 4743197 bytes / SHA256 bc0cb957f9d600b4f19f923a6f0519d98797d5099b2fbe2f85ece6993380135c / CRC111 SHA110 PASS. 정상94셀, GIF 비대상 RGBA, 기존 투명화 변경 대상 좌표 보호. 128/64/40px 비교 포함. 공식 전체 차체·방패/VFX·의상/장식 최종 미술 미결. PARTIAL10/HOLD40 유지, Unity/main 변경0.
+
+---
+
 # 2026-12-15 / Correction10 v8 무기 연속성 PARTIAL
 
 - Codex2297a2cc 원격 조회422. 불량 전체 생성판 폐기, v7 기반 고정 무기 국소 작화6종15 PNG/8832px/6시트/7GIF. 청각 투사 Skill02~04 동일 검 및 망토 보완, 지체 수호자 Skill03 검 복원, 지체 투사 Skill02 검/허브, 시각 마도사 Skill04 실제 변경. 정상115 PNG/81셀, 투명화513좌표, 치유사 전체 보존. [정식 보고](../../Player_CombatMotion_Correction10_v8_WeaponContinuity_PARTIAL_20261215.md) fb58e988da7eaabf36387c4170c3ab79579ab87b.
