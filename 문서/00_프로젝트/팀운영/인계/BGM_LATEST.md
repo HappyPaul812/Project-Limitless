@@ -459,3 +459,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_B1_LoopReview_20261215.zip /3833745bytes/SHA256 077238a582cf366928e97eda80b27093f867cb942e6c217aa9b466e62a7bf58e /CRC·내부 SHA PASS.
 - Ch4 원곡6/8 Master5/8. B 청취 대기/Master0/나머지2 생성 HOLD. Ch3 7곡/WAV14 및 기존 Ch4 WAV10 KEEP. API/결제/Unity/main0. 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter4_B1_BGM_LoopReview_QA_20261215.md
+
+
+## 2026-12-15 B1 루프 v2 표적 보완 (#151)
+
+- 사용자 “조금 부자연스럽게 넘어가네?” → B 청취 불합격/HOLD, 원곡 승인 유지. 기존 B WAV byte KEEP 비교용만. 클릭 proxy PASS는 음악적 PASS 아님. 실제 반복 50.676757s 약63.35박, 고해상도 onset 약0.7982s 주기 관찰, 박자 확정 아님.
+- C S906385/E2613175/X13230 @44100, Intro919615/Loop1693560 frames(38.402721s/48박 후보), 문맥 MSE0.02767/flux corr0.78877. D S924865/E3196175/X13230, Intro938095/Loop2258080 frames(51.203628s/64박 후보), MSE0.03967/corr0.77433. 기존 B MSE0.08771/corr-0.16778. C 분석상 추천, D 긴 전개 보존. 동일 -1.5dB/0.30s xfade/PCM16 44100 stereo, 비교 각12초/6초 연결, decode 분석·클릭 proxy PASS/저레벨0/peak 양쪽 -1.6dBTP. 음악적 청취 대기.
+- ZIP LIMITLESS_Chapter4_B1_LoopReview_v2_20261215.zip /6034399bytes/SHA256 cd92be14cefb72bf1f1437ffd431b34e86223186bce7fd1f49c10ef0abd77303 /CRC·내부 SHA PASS. 원본 SHA 전후 일치. WAV3(기존 B+C/D).
+- Ch4 원곡6/8 Master5/8, B1 Master0, B2/보스 생성 HOLD. 기존 승인곡 보호. API/결제/Unity/main0, 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 상세: 문서/00_프로젝트/Chapter4_B1_BGM_LoopReview_v2_QA_20261215.md
