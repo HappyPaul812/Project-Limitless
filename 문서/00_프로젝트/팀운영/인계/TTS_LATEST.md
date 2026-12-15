@@ -1,5 +1,11 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-15 Chapter4 234/234 표적 수정 교체 및 기술 검증 완료 — 전체 청취 승인/Unity 통합 대기
+
+- 사용자 실제 실행 종료 로그: `[APPLIED] 4/4 approved pairs replaced; 230 other pairs unchanged; 234/234 verified. API POST 0. No Unity.` 및 `[BACKUP] F:\Downloads\Voice\Chapter4_ListenRepair4_20261215_BACKUP`. 사용자 승인된 세린 Main34_002, 폴 Main36_002, 태온 Main36_002, 하렌 Main37_001의 수정 후보 WAV/metadata 4쌍 교체 완료. 나머지230쌍 불변, 최종234/234 기술 검증 PASS(사용자 실행기 보고 기준). 이전 챕터234 및 Chapter4 최종234, 총468 음성 보호. 백업/개별 SHA 및 APPLIED.json 실물 독립 확인 없음.
+- 파일럿4와 수정4 청취 승인 기록 유지. 전체234 최종 청취 승인은 아직 명시적으로 보고되지 않음. 원본 불합격4 및 수정 후보 보관. 추가 합성 금지(새 불합격 별도 승인 제외). Unity 적용은 전체 청취 승인, 실제 Runtime ID 매핑, 기존162/590 중복 감사 확인 및 별도 통합 지시 후 진행. 현재 STAGING ONLY. 이번 문서 작업 API0/main/Unity 변경0.
+
+
 ## 2026-12-15 Chapter4 재제작 후보4 사용자 청취 승인 — 로컬 교체 대기
 
 - 사용자 직접 보고 `다 들어봤는데 일단 승인`: 직전 재제작 후보4(세린 Main34_002, 폴 Main36_002, 태온 Main36_002, 하렌 Main37_001) 청취 승인으로 기록. 전체234 청취 최종 승인으로 확대 해석하지 않음. 실제 WAV/개별 해시 독립 청취·검증 없음. 원본234 및 후보4 유지, 아직 교체 미실행.
