@@ -502,3 +502,10 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_MadoGuardian_Boss_LoopReview_20261215.zip /4122532bytes/SHA256 992ffa72cf0c1e554c7d66794a9277f83dc705cee5009c4aacb60c9844e97de5 /CRC·내부 SHA PASS.
 - Ch4 원곡8/8 Master7/8. 마지막 루프 청취 승인 대기/Master0. 기존곡 수정0, API/결제/Unity/main0. 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
 - 상세: 문서/00_프로젝트/Chapter4_MadoGuardian_Boss_BGM_LoopReview_QA_20261215.md
+
+
+## 2026-12-15 Chapter4 BGM 최종 승인 및 통합 납품 완료
+- 마도기신 B안 최종 사용자 승인 “좋아.” 기록. Intro/Loop 2종 제작 및 승인 비교 max 0 LSB. Chapter4 총 8/8곡, WAV16/16, 통합 FFmpeg full decode 16/16 PASS.
+- 통합 ZIP `LIMITLESS_Chapter4_BGM_COMPLETE_FinalMasters_20261215.zip` 95,113,449 bytes SHA256 `8956824e162b0e2277321c93bb64588e58bc843e5f98432984c82833fed4198c`. CRC 및 SHA43/43 PASS. 기존 14 WAV byte 동일, B1 C안만 유지.
+- [마도기신 최종 QA](../../Chapter4_MadoGuardian_Boss_BGM_FinalLoopMasters_QA_20261215.md) / [통합 납품 및 Codex 인계](../../Chapter4_BGM_COMPLETE_Handoff_20261215.md).
+- 음원 제작 완료, Unity 적용 및 실제 게임 믹스 확인은 Codex 인계. Runtime ID 미확인. 별도 페이즈 동기화·추가곡 없음. COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING. 기존 Ch1~3 및 TTS/SFX 보호. API/결제/main 변경0.
