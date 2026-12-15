@@ -1,5 +1,13 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-15 KST 오후 사용자 청취 불합격 4건 — 종결 발화 누락, 표적 재제작 분리
+
+- 사용자 직접 청취 결과: ch4stage_main34_serin_002 (Erinome) `미엘 씨?` → `미엘`; ch4stage_main36_paul_002 (Achird) `짐작하시는 게 있으십니까?` → `짐작하시는 게 있으십`; ch4stage_main36_taeon_002 (Algieba) `혹시 서쪽에서요?` → `혹시 서쪽에서`; ch4stage_main37_haren_001 (Alnilam) `기계를 멈출 수는 없나?` → `기계를 멈출 수는 없`. 정본 후보 blob 01b5924949619fc2b66eab17baf3984969615290 직접 대조, 세린 정본 띄어쓰기 `미엘 씨?` 유지. 4건 USER_LISTEN_REJECTED, 실제 WAV 미첨부로 독립 청취/절단 원인 확인 없음. 다른 비파일럿의 전량 청취 합격으로 추정하지 않음.
+- 현재 기존 생성 218/234, 미생성16, 별도 청취 불합격4. 최종16 우선 생성 후 표적4 후보 별도 생성: 총20 POST 예상(실제 무료 잔량 내, 실패/오류 시 중단). v2 기존 승인 정본, Voice, 모델, ID 불변. 기존 정상 음성 및 불합격 원본도 삭제/덮어쓰기 금지.
+- 대화 납품 Chapter4_ListenRepair4_20261215.py SHA256 c570739761e752d2589d8ad2b20e6a3c68f83c2a4fddf821f9b9660e8d3f7afe. 기존 v2/adapter/transient/engine 해시 검증, 234 기존 WAV/sidecar 검증 및 전체 해시 보호, 파일럿/대사 승인 게이트, 정확4 ID만 분리. 완전한 발화·종결음·짧은 후행 무음 연기 지시 추가, 원문/Voice 변경0. F:\Downloads\Voice에 설치 후 234/234 완료 시 check → run → 실제 확인된 네 프로젝트 무료 잔량 → RUN_CH4_LISTEN_REPAIR4. 동일 공유 원장/잠금/40·10 상한, strict stop, 자동 retry/failover 없음. 후보는 Chapter4_ListenRepair4_20261215_REVIEW에 저장, 원본 해시 receipt. 재제작은 사용자 청취 승인 후 별도 교체 작업 필요; 현재 자동 교체 기능 없음.
+- Python compile 및 모의 실행7/7 PASS(4건 완주, 원본 보존/재실행 skip, check0, 취소0, 분할, 실패 잠금, 원문/voice 유지, 미완료 차단). 실제 Windows/API/재제작 음질 미검증. 이번 문서 작업 API0/Unity/main 변경0. 기존162/590 감사 및 Runtime ID 미완, Unity 금지.
+
+
 ## 2026-12-15 KST 오전 Chapter4 v2 40/40 성공 — 218/234 확보, 최종16 잔여
 
 - 사용자 복구 검사 PT2026-12-14, 직전 실패 PT2026-12-11, 이전 PID 부재 READY. 최초 archive 승인문구 끝 콜론으로 CANCELLED/변경0, 이후 check-full에서 기존72 SHA 일치,162 격리, Chapter4 178/234 로컬 검증, 파일럿 및 FULL GATES 통과, PT2026-12-14 attempts0/40, pending56 확인. 잠금 보관본 자체 및 해시는 미제출.
