@@ -450,3 +450,12 @@ Issue #31: F1 북풍·서릿길 마을 2곡 샘플.
 - ZIP LIMITLESS_Chapter4_F3_FinalLoopMasters_20261215.zip /19062537bytes/SHA256 a01c66d1247c6417d47f6a2538f6b587800571c953e13e1168b6c9f8e19d24e9 /CRC·내부 SHA PASS. Ch4 Master5/8 WAV10, Ch3 7곡/WAV14 KEEP. 상세: 문서/00_프로젝트/Chapter4_F3_BGM_FinalLoopMasters_QA_20261215.md
 - B1 승인 맵2a0bdbe6 및 Main36~37 수정 정본/환경 보고 확인, 원화 ZIP 미확보. 기존 MP3 5종 실제 해시 및 기존 역할 확인, 적합 미배정곡 미확인(전수 재청취/Windows 미기록 파일 미확인). 가제 The Pulse Beneath Lumitera, 70~80BPM/65~85s, 지하 마력 공급로의 낮은 맥동/불안·미지. 지하 서비스0, B2/보스와 강도 구분. 공통5음 제안/실제 동일성 미확정. 무료 수동1회 대기, 나머지2 생성 HOLD. 상세: 문서/00_프로젝트/Chapter4_B1_ManaSupply_BGM_Production_Brief_20261215.md
 - API/결제/Unity/main0, 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING 유지.
+
+
+## 2026-12-15 B1 지하 마력 공급로 원곡 승인 및 Loop A/B (#151)
+
+- 사용자 첨부 “좋네.” → Beneath the Sunless Arch 원곡 승인. 79.307708s/1911155bytes/44100 stereo/decode PASS/-11.6LUFS/LRA11.8/-0.1dBTP/overs0. SHA256 49c77fda8880f7662de6733c67fa99d84c416bcbdb7101d5594873b01ac967d5 전후 일치. 자동 최고 박동 후보75.03BPM, 실제 박자 및 공통5음 미확정.
+- B 877192→3136292 samples @44100Hz /xfade24255 /A/B 동일 -1.5dB. WAV2 분석 PASS, 저레벨 A2.67/B0s, peak 양쪽 -1.6dBTP. 가상 Master 경계 클릭 proxy PASS. 예상 Intro901447/Loop2234845 frames, B 연결6s.
+- ZIP LIMITLESS_Chapter4_B1_LoopReview_20261215.zip /3833745bytes/SHA256 077238a582cf366928e97eda80b27093f867cb942e6c217aa9b466e62a7bf58e /CRC·내부 SHA PASS.
+- Ch4 원곡6/8 Master5/8. B 청취 대기/Master0/나머지2 생성 HOLD. Ch3 7곡/WAV14 및 기존 Ch4 WAV10 KEEP. API/결제/Unity/main0. 실제 게임 믹스 미검증, COMMERCIAL_USE_EXPLICIT_LICENSE_PENDING.
+- 상세: 문서/00_프로젝트/Chapter4_B1_BGM_LoopReview_QA_20261215.md
