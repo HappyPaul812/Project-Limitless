@@ -1,5 +1,11 @@
 # LIMITLESS / TTS 담당 최신 인계 — 2026-10-20
 
+## 2026-12-15 Chapter4 재제작 후보4 사용자 청취 승인 — 로컬 교체 대기
+
+- 사용자 직접 보고 `다 들어봤는데 일단 승인`: 직전 재제작 후보4(세린 Main34_002, 폴 Main36_002, 태온 Main36_002, 하렌 Main37_001) 청취 승인으로 기록. 전체234 청취 최종 승인으로 확대 해석하지 않음. 실제 WAV/개별 해시 독립 청취·검증 없음. 원본234 및 후보4 유지, 아직 교체 미실행.
+- 전용 교체기 Chapter4_ApplyRepair4_20261215.py SHA256 67855911a9ffe5be3cecbfca736736b4aa69bc0782b8a07c41a36d44aa019020 대화 납품. 기존 재제작기 및 v2 모듈/공용 엔진 해시 고정, 기존72 보호, 234 원본 및 후보4 PCM/metadata 검사, 원본 receipt 대조. 다른 TTS 모두 종료, check → apply → APPLY_CH4_APPROVED_REPAIR4 명시 확인. 원본4 WAV/sidecar 및 승인후보4 쌍을 Chapter4_ListenRepair4_20261215_BACKUP 내 별도 보관, PLAN.json 기록, 표적4 쌍만 교체, 나머지230 쌍 SHA 동일 및 234 기술 검증, APPLIED.json 해시 영수증. 공유 원장 무변경, 두 잠금으로 보호, 중간 실패 시 잠금 및 백업 보존. 후보 원본도 유지. 모의 파일 거래 테스트6/6(정상+재실행, 원본 변조, 후보 누락, 기존 잠금, 원장 변경, 중간 오류) 및 Python compile PASS; 실제 Windows 실행 미검증. API0, Unity/main 변경0. 실제 교체 결과와 전체 청취/Runtime ID 매핑 및 기존162/590 감사 확인 전 Unity 금지.
+
+
 ## 2026-12-15 Chapter4 청취 불합격4 재제작 후보 확보 — 교체 승인 대기
 
 - 사용자 재제작 사전 로그 PT2026-12-15 shared attempts16/40, 그룹별 로컬 잔여6, 기존234 WAV/metadata 보호, 기존72 SHA 일치,162 격리, 표적4 정확 ID/Voice/원문 출력. 사용자 종료 로그 `[DONE] 4/4 repair candidates; originals unchanged. Listen before replacement. No Unity.` 후보4/4 생성 완료, 기존 원본 변경 없음(사용자 실행기 보고 기준).
