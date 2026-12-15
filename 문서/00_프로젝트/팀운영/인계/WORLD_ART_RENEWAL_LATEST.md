@@ -1,3 +1,10 @@
+# 2026-12-15 / Correction10 v3 치유사4종 실제 신규 작화 PARTIAL
+
+- 04f311ab 원격 조회422, 대표 제공 지적 기준 v2/12-11 실물 대조. 공식 4종 API 시각 확인, 오프라인 다운로드 불가. 신규 작화5 실제 활용, 14 PNG RGBA 변경69,684px, 38 PNG 바이트 동일, 4시트 비대상50셀 동일, 5 GIF 갱신/11 유지/정상 RGB diff0. 지체 Skill02–04 성구 국소 신규 작화, 휠체어/몸체 기존 유지. [실물 보고](../../Player_CombatMotion_Correction10_v3_Healer_PARTIAL_20261215.md) b0e94298e1ef4d028630e20bd1ccae30106a7ba1.
+- 실제 ZIP LIMITLESS_Player_CombatMotion_Correction10_v3_HEALER_REVIEW_20261215.zip / 11407094 bytes / SHA256 73299344776f9fe2c622607f85a3aba01dbdca69732fdc1211da67a215b9edfe / CRC119 SHA118 PASS. 공식 온라인 비교 HTML, 실제 전후 비교8, 변경원장. 기존 제거176좌표 재등장0/범위 외337 보호. 미술 승인/정확 성구·외형/프레임 연속성 검수 남음, PASS0/PARTIAL10/HOLD40/FAIL0 유지. Unity/main 변경0.
+
+---
+
 # 2026-12-15 / Correction10 신규 성구 작화 파일럿 PARTIAL
 
 - 이미지 생성 기능 실제 작동. 청각 남성 치유사 Attack02/03 신규 성구 작화 국소 적용, 기존 몸체·발점 및 정상 프레임 보호. PNG2/시트1/GIF1, 비교판 및 검수 ZIP 제작. [실물 보고](../../Player_CombatMotion_Correction10_StaffArt_PARTIAL_20261215.md) c908039813373c036849c972ad3cfd17c0b38497.
