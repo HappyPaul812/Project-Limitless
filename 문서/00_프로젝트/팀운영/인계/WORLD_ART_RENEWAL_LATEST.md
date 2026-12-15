@@ -1,3 +1,10 @@
+# 2026-12-15 / Correction10 v4 스킬 성구 고정 표적 보완 PARTIAL
+
+- 대표 추가 지적 Hearing 남성 Skill03/04 및 Intellectual 남성 Skill02~04만 실제 게임 PNG 수정. v3 기준 신규 RGBA5,154px/5 PNG/2시트/2GIF. 기존47 PNG, 정상 시트27셀, GIF 비대상 RGB, 제거176좌표 보호. 기존 성구 머리 고정 및 자루 작화, 손 기준 회전·이동. 생성 전체 시안 미채택.
+- [정식 보고](../../Player_CombatMotion_Correction10_v4_SkillFix_PARTIAL_20261215.md) d48e90346420d4b8f0345d65fc9ab1af47e38bee. 실제 델타 ZIP LIMITLESS_Player_CombatMotion_Correction10_v4_HEALER_SKILL_FIX_PARTIAL_REVIEW_20261215.zip SHA256 e2ef7d3d5bd4d560d0f7f281d6f5b0a3246445db599056df46bb964d2bc285e0. v4 기존14프레임 세부 보완 및 미술 승인 미결. PASS0/PARTIAL10/HOLD40/FAIL0, Unity/main 변경0.
+
+---
+
 # 2026-12-15 / Correction10 v3 치유사4종 실제 신규 작화 PARTIAL
 
 - 04f311ab 원격 조회422, 대표 제공 지적 기준 v2/12-11 실물 대조. 공식 4종 API 시각 확인, 오프라인 다운로드 불가. 신규 작화5 실제 활용, 14 PNG RGBA 변경69,684px, 38 PNG 바이트 동일, 4시트 비대상50셀 동일, 5 GIF 갱신/11 유지/정상 RGB diff0. 지체 Skill02–04 성구 국소 신규 작화, 휠체어/몸체 기존 유지. [실물 보고](../../Player_CombatMotion_Correction10_v3_Healer_PARTIAL_20261215.md) b0e94298e1ef4d028630e20bd1ccae30106a7ba1.
