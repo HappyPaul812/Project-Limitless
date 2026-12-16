@@ -1,3 +1,5 @@
+> **12월 16일 후속.** Main35 네 대화·목표 저장 배치 Play Mode 통과. 리뉴얼·융합수호체 v3 표적 판정 PARTIAL. 제품 78c677ea. [실행·아트 인계](../../Chapter4_Art_Followup_Main35_20261216.md).
+
 > **2026-12-16 Chapter 4 비공개 제품 통합.** 승인 BGM 8곡과 TTS 234개 연결, Main30 일부·Main32·Main33 대사 및 상인/전투 UI·스킬음 반영. 실제 Unity 녹화·공방 검증과 남은 본편은 [통합 보고](../../Chapter4_Private_Product_20261216.md). 마지막 제품 `4680db44`. 로컬 커밋·원격 미푸시.
 
 > **2026-12-16 오디오 권리와 통합 점검 PARTIAL.** 생성 당시 약관 및 파일별 근거 검토, BGM WAV16·TTS234쌍 격리 백업 확인. Runtime ID 0/234, Chapter4 실제 동시 출력 미검증. [검수 및 재개 지점](../../Chapter1_4_Audio_Rights_Integration_20261216.md).
