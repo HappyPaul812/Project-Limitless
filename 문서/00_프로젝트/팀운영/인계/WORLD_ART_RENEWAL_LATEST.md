@@ -1,3 +1,11 @@
+# 2026-12-16 / Correction10 후속 표적 작화 · PARTIAL
+
+- Codex 7356325d 및 PhotoCraft 7554c314 실물 확인. PhotoCraft v3 ZIP CRC21/SHA20/Manifest19 PASS, 승인01=기존 v9 RGBA, 후보01→v2 02의 40px 하단 IoU 54.8→99.2%, 전체 54.3→88.2% 재현. 기존01 및 비공격 셀 보호, 미승인 후보와 v2 진행 컷 별도 보관. 대표 승인 전 교체 금지.
+- 신규 ImageGen 실제 작화 6종29 프레임(캐릭터별 1회), 전부 검수 전용으로 분리. 지체 여투사/지적 여마도사/시각 남마도사/지적 남사수 PARTIAL 후보, 지체 남수호자/청각 남투사 반려. 동일 결함 반복 상한에 따라 추가 반복 중단. 제품 Delta0. 기존 PARTIAL10/HOLD40, 실측 513좌표 재점유0. 비교판51+PhotoCraft3, GIF17+PhotoCraft1, CRC209/SHA208/Manifest207. Unity/main 변경0.
+- [실물 후속 보고](../Correction10_Followup_PARTIAL_20261216.md) `845e60266e6c6b866fb1e12fbda1b915823eb313` · ZIP `LIMITLESS_Player_CombatMotion_Correction10_FOLLOWUP_PARTIAL_REVIEW_20261216.zip` (18542298 bytes, SHA256 `dd99482403a468676acda30b08074a5f8ed2201cf3fc73afd6cfa832a24a9eeb`). 대표 승인 대기.
+
+---
+
 # 2026-12-15 / Correction10 v9 공식 부품 기반 국소 보완 PARTIAL
 
 - 1f00591d 조회422. 불량 전체 생성판 폐기. 공식 Physical_Healer_Male PNG API 실제 디코딩 및 측면 허브 크롭(팔레트 양자화 파생본), 고정 허브/수작업 포크·차축 지지부 사용. 7종18 PNG 실제 RGBA11,561px/7시트/9GIF. 기존 성구 유지, 청각 투사 Attack04 중복 칼날 제거, 사수 KO03 폭, 수호자 KO03 위치, 기타 그립·망토 국소 보완.
