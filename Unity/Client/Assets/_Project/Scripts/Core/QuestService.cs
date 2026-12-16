@@ -423,11 +423,19 @@ namespace ProjectLimitless.Core
             int level = GameSessionData.Level;
             int experience = GameSessionData.CurrentExperience;
             var resources = report ? PartyResourceService.ExportSaveData() : null;
-            var inventory = report ? InventoryService.ExportSaveData() : null;
+            string supply = (questId, targetId) switch
+            {
+                ("main_31_chapter4", "ch4_soda_supplied") => "item_shock_insulation_potion",
+                ("main_34_chapter4", "ch4_stabilizer_supplied") => "item_current_stabilizer",
+                ("main_37_chapter4", "ch4_capsule_supplied") => "item_insulation_capsule",
+                _ => null
+            };
+            var inventory = report || supply != null ? InventoryService.ExportSaveData() : null;
             delivering = true;
             try
             {
-                if ((!report || Complete(active[questId], publish: false)) && GameSaveService.SaveCurrentSession())
+                if ((supply == null || InventoryService.TryAddItem(supply, 2))
+                    && (!report || Complete(active[questId], publish: false)) && GameSaveService.SaveCurrentSession())
                 {
                     Changed?.Invoke();
                     return true;
@@ -437,8 +445,8 @@ namespace ProjectLimitless.Core
                     EconomyService.Import(currency);
                     GameSessionData.ConfigureProgress(level, experience);
                     PartyResourceService.ImportSaveData(resources);
-                    InventoryService.ImportSaveData(inventory);
                 }
+                if (report || supply != null) InventoryService.ImportSaveData(inventory);
                 ImportSaveData(before);
                 return false;
             }

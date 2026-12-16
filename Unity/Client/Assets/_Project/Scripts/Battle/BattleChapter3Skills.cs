@@ -46,12 +46,20 @@ namespace ProjectLimitless.Battle
         }
 
         // 단일 직접 피해에서만 균열과 표식을 판정하며, 함께 소비될 때는 큰 증가율만 적용합니다.
-        internal int ApplyChapter3DirectModifiers(Combatant actor, Combatant target, int damage, bool area, bool assault = false)
+        internal int ApplyChapter3DirectModifiers(Combatant actor, Combatant target, int damage, bool area, bool assault = false, bool suppressWebBonus = false)
         {
-            if (damage <= 0 || !target.IsAlive || area) return damage;
-            bool marked = assault && huntingMarks.Remove((actor, target));
-            bool fractured = fractures.Remove(target);
-            return marked ? Scale(damage, 130) : fractured ? Scale(damage, 115) : damage;
+            if (damage <= 0 || !target.IsAlive) return damage;
+            bool marked = !area && assault && huntingMarks.Remove((actor, target));
+            bool fractured = !area && fractures.Remove(target);
+            bool web = actor != null && actor.Side != target.Side && conductiveWebs.Remove(target);
+            int scaled = marked ? Scale(damage, 130) : fractured ? Scale(damage, 115) : web && !suppressWebBonus ? Scale(damage, 110) : damage;
+            if (actor?.Side == BattleSide.Allies && exposedCores.TryGetValue(target, out int remaining))
+            {
+                if (remaining == 1) exposedCores.Remove(target);
+                else exposedCores[target] = remaining - 1;
+                scaled = Scale(scaled, 125);
+            }
+            return scaled;
         }
 
         internal void ClearChapter3DefeatState(Combatant target)
@@ -74,6 +82,10 @@ namespace ProjectLimitless.Battle
 
         internal void AddChapter3StatusMarkers(Combatant target, List<BattleStatusMarker> markers)
         {
+            if (GetAdvancedElectricTurns(target) > 0)
+                markers.Add(new BattleStatusMarker("shock", HasManaShortCircuit(target) ? "마력 단락" : "전류 교란", GetAdvancedElectricTurns(target)));
+            if (conductiveWebs.Contains(target)) markers.Add(new BattleStatusMarker("chapter4.web", "전도성 거미줄"));
+            if (exposedCores.TryGetValue(target, out int hits)) markers.Add(new BattleStatusMarker("chapter4.exposed", "마력핵 노출", hits));
             if (shieldBashes.ContainsKey(target)) markers.Add(new BattleStatusMarker("chapter3.shield_bash", "방패 강타 약화"));
             if (emergencyCovers.Contains(target)) markers.Add(new BattleStatusMarker("chapter3.emergency_cover", "긴급 엄호"));
             if (fractures.Contains(target)) markers.Add(new BattleStatusMarker("chapter3.fracture", "균열"));

@@ -92,8 +92,11 @@ namespace ProjectLimitless.Battle
         {
             if (statusEffects == null) throw new ArgumentNullException(nameof(statusEffects));
             if (source == null || target == null) return 0;
-            int modified = statusEffects.ApplyChapter3DirectModifiers(source, target, rawDamage, areaAttack, assault);
             TraitState sourceState = Find(source);
+            // 잔향이 적용되는 직접타에서는 거미 표식도 소비하되 피해 증폭은 한 번만 계산합니다.
+            bool echoApplies = sourceState?.PathId == HearingPathId && sourceState.Echoes.Contains(target);
+            int modified = statusEffects.ApplyChapter3DirectModifiers(source, target, rawDamage, areaAttack, assault,
+                suppressWebBonus: echoApplies);
             bool consumeEcho = false;
             if (sourceState != null)
             {

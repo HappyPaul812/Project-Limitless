@@ -1,0 +1,1573 @@
+{
+  "scenes": [
+    {
+      "id": "30-A",
+      "pages": [
+        {
+          "runtimeId": "main30_paul_001",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "잠깐만요…… 이 문양은?"
+        },
+        {
+          "runtimeId": "main30_miel_001",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "아는 문양이에요?"
+        },
+        {
+          "runtimeId": "main30_paul_002",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "제 스승님이 만든 물건에 새기는 문양입니다. 이 화로를 만드신 분이 스승님이셨군요."
+        },
+        {
+          "runtimeId": "main30_serin_001",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "그분이라면 지금까지 우리가 발견한 이상 현상도 설명해 주실 수 있겠네요."
+        },
+        {
+          "runtimeId": "main30_paul_003",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "확실하지는 않지만, 적어도 어디서부터 조사해야 할지는 알려 주실 겁니다."
+        }
+      ]
+    },
+    {
+      "id": "30-B",
+      "pages": [
+        {
+          "runtimeId": "main30_taeon_001",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "형, 바이저가 또 이상해?"
+        },
+        {
+          "runtimeId": "main30_haren_001",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "조금 불안정해. 아직 쓸 만해."
+        },
+        {
+          "runtimeId": "main30_paul_004",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "마침 잘됐네요. 제 고향에는 마법 장치를 전문적으로 다루는 공방이 있습니다. 함께 가시죠."
+        },
+        {
+          "runtimeId": "main30_haren_002",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "……부탁하지."
+        }
+      ]
+    },
+    {
+      "id": "30-C",
+      "pages": [
+        {
+          "runtimeId": "main30_miel_002",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "폴 씨는 고향에 돌아가는 게 기대되시겠어요."
+        },
+        {
+          "runtimeId": "main30_paul_005",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그렇긴 한데…… 어머니 잔소리가 조금 걱정되네요."
+        },
+        {
+          "runtimeId": "main30_miel_003",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "(미소) 어떤 분인지 궁금하네요."
+        },
+        {
+          "runtimeId": "main30_paul_006",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "직접 만나 보시면 제 마음을 이해하실 겁니다."
+        }
+      ]
+    },
+    {
+      "id": "31-A",
+      "pages": [
+        {
+          "runtimeId": "main31_paul_001",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "루미테라로 가려면 동쪽 길을 따라가면 됩니다. 제 스승님, 엘디온 님도 그곳에 계세요."
+        },
+        {
+          "runtimeId": "main31_taeon_001",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "이번에는 우리가 가는 곳을 잘 아는 사람이 있어서 든든하네요."
+        },
+        {
+          "runtimeId": "main31_paul_002",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "길 안내라면 맡겨 주세요. 꽤 오랫동안 살던 곳이니까요."
+        }
+      ]
+    },
+    {
+      "id": "31-B",
+      "pages": [
+        {
+          "runtimeId": "main31_miel_001",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "가로등에 불을 켜는 사람이 따로 없네요?"
+        },
+        {
+          "runtimeId": "main31_paul_003",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "마력을 공급받아 작동하는 가로등입니다. 고향에 가까워질수록 이런 시설이 많아질 거예요."
+        },
+        {
+          "runtimeId": "main31_taeon_002",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "잠깐만요. 저쪽 토끼…… 다리가 기계로 되어 있는데요?"
+        },
+        {
+          "runtimeId": "main31_paul_004",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "저런 모습은 저도 처음 봅니다. 움직임도 어딘가 이상하네요."
+        },
+        {
+          "runtimeId": "main31_serin_001",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "전기가 모이고 있어요. 조심하세요."
+        }
+      ]
+    },
+    {
+      "id": "31-C",
+      "pages": [
+        {
+          "runtimeId": "main31_miel_002",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "동물의 몸에 왜 이런 장치가 붙어 있는 걸까요?"
+        },
+        {
+          "runtimeId": "main31_paul_005",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "모르겠습니다. 스승님이라면 장치를 보고 무엇인지 알아내실지도 몰라요."
+        },
+        {
+          "runtimeId": "main31_serin_002",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "이상한 건 저 토끼만이 아니네요. 수로 쪽 설비도 작동이 일정하지 않아요."
+        },
+        {
+          "runtimeId": "main31_taeon_003",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "저쪽 통로로 가면 도시까지 이어질 것 같아요."
+        },
+        {
+          "runtimeId": "main31_haren_001",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "그래. 길부터 확인하고 가자."
+        }
+      ]
+    },
+    {
+      "id": "31-D",
+      "pages": [
+        {
+          "runtimeId": "main31_paul_006",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "저기 보이는 도시가 루미테라입니다. ……제 고향이에요."
+        },
+        {
+          "runtimeId": "main31_miel_003",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "정말 아름다운 도시네요."
+        },
+        {
+          "runtimeId": "main31_paul_007",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그렇죠? 자, 이제 가 볼까요?"
+        }
+      ]
+    },
+    {
+      "id": "32-A",
+      "pages": [
+        {
+          "runtimeId": "main32_paul_mother_001",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "폴! 우리 아들 왔구나!"
+        },
+        {
+          "runtimeId": "main32_paul_001",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "엄마! 잘 지내셨어요?"
+        },
+        {
+          "runtimeId": "main32_paul_mother_002",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "아니, 너 왜 이렇게 말랐어? 밥은 제대로 먹고 다니는 거야?"
+        },
+        {
+          "runtimeId": "main32_paul_002",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "잘 먹고 다녀요. 여기 제 동료들이에요."
+        },
+        {
+          "runtimeId": "main32_miel_001",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "안녕하세요. 미엘이라고 합니다."
+        },
+        {
+          "runtimeId": "main32_paul_mother_003",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "그래요, 우리 폴이 잘 부탁해요. 얘가 밖에만 나가면 자기 몸 챙기는 걸 잊어버려서……."
+        },
+        {
+          "runtimeId": "main32_paul_003",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "엄마…… 저 이제 스물여덟이에요."
+        },
+        {
+          "runtimeId": "main32_paul_mother_004",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "스물여덟이면 내 아들 아닌가?"
+        },
+        {
+          "runtimeId": "main32_serin_001",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "폴 씨가 마차에서 하신 말씀이 이제 이해되네요."
+        },
+        {
+          "runtimeId": "main32_paul_004",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "거봐요. 제가 뭐랬어요……."
+        }
+      ]
+    },
+    {
+      "id": "32-B",
+      "pages": [
+        {
+          "runtimeId": "main32_paul_005",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "스승님! 저 왔습니다."
+        },
+        {
+          "runtimeId": "main32_eldion_001",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "오! 폴이 아니냐!"
+        },
+        {
+          "runtimeId": "main32_eldion_002",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "그동안 마법 실력은 많이 늘었느냐? 회피마법은 안 늘었구나, 세월을 정통으로 맞았어!"
+        },
+        {
+          "runtimeId": "main32_paul_006",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "스승님은 여전히 농담 실력만 늘고 계시는군요."
+        },
+        {
+          "runtimeId": "main32_eldion_003",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "허허! 그것도 엄연한 수련의 결과란다."
+        },
+        {
+          "runtimeId": "main32_serin_002",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "두 분이 사제지간이라는 게 확실히 느껴지네요."
+        },
+        {
+          "runtimeId": "main32_paul_007",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그게 무슨 뜻이죠……?"
+        },
+        {
+          "runtimeId": "main32_eldion_004",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "그래, 먼 길을 온 것 같은데 무슨 일이냐?"
+        },
+        {
+          "runtimeId": "main32_paul_008",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "스승님께 꼭 여쭤보고 싶은 것이 있습니다. 북부에 있는 온기의 화로에 관한 이야기입니다."
+        },
+        {
+          "runtimeId": "main32_eldion_005",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "온기의 화로라고……?"
+        }
+      ]
+    },
+    {
+      "id": "33-A",
+      "pages": [
+        {
+          "runtimeId": "main33_paul_001",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "화로의 온기가 막혀 북부 전체가 얼어붙고 있었습니다. 지금은 흐름을 되돌려 놓았습니다."
+        },
+        {
+          "runtimeId": "main33_eldion_001",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "내가 만든 화로는 온기를 끝없이 만들어 내는 물건이 아니야. 땅을 흐르는 마력을 모아 필요한 곳으로 보내는 장치지."
+        },
+        {
+          "runtimeId": "main33_paul_002",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그렇다면 화로가 막혔을 때 북부의 온맥이 끊어진 것도 설명되겠군요."
+        },
+        {
+          "runtimeId": "main33_eldion_002",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "흠…… 이 반복되는 문양. 내가 화로의 회로를 설계할 때 참고했던 원리와 닮았군."
+        },
+        {
+          "runtimeId": "main33_taeon_001",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "그럼 이 석판을 만든 사람도 아시는 건가요?"
+        },
+        {
+          "runtimeId": "main33_eldion_003",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "아니. 원리가 닮았다는 것과 누가 만들었는지 아는 것은 전혀 다른 얘기란다."
+        },
+        {
+          "runtimeId": "main33_serin_001",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "서쪽에서도 이상한 진동이 계속됐어요. 열맥 거신이 쓰러진 뒤에도 완전히 사라지지 않았고요."
+        },
+        {
+          "runtimeId": "main33_eldion_004",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "북부는 온기가 막혔고, 서부는 열기와 진동이 남았다……."
+        },
+        {
+          "runtimeId": "main33_paul_003",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "오는 길에 동쪽의 설비도 불규칙하게 작동하고 있었습니다."
+        },
+        {
+          "runtimeId": "main33_eldion_005",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "같은 마력 흐름에서 비롯된 현상일 수도 있겠군. 아직은 짐작일 뿐이니, 직접 확인해야겠다."
+        }
+      ]
+    },
+    {
+      "id": "33-B",
+      "pages": [
+        {
+          "runtimeId": "main33_paul_004",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그리고 스승님, 하렌 씨의 바이저도 한번 봐 주실 수 있을까요?"
+        },
+        {
+          "runtimeId": "main33_eldion_006",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "당사자가 괜찮다면 살펴보지. 어떤 문제가 있느냐?"
+        },
+        {
+          "runtimeId": "main33_haren_001",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "가끔 신호가 불안정해집니다. 조절해도 다시 그러더군요."
+        },
+        {
+          "runtimeId": "main33_eldion_007",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "마력 공급부부터 점검하자꾸나. 무작정 출력을 높이는 건 좋은 수리가 아니야."
+        },
+        {
+          "runtimeId": "main33_haren_002",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "부탁드립니다."
+        },
+        {
+          "runtimeId": "main33_eldion_008",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "마력 공급부가 불안정했구나. 잠시만 기다리게."
+        },
+        {
+          "runtimeId": "main33_eldion_009",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "자, 이제 됐네. 어떤가?"
+        },
+        {
+          "runtimeId": "main33_haren_003",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "좋습니다. 신호가 안정적이군요. 감사합니다."
+        },
+        {
+          "runtimeId": "main33_taeon_002",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "다행이다, 형."
+        },
+        {
+          "runtimeId": "main33_eldion_010",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "수리비는 폴에게 청구하겠네."
+        },
+        {
+          "runtimeId": "main33_paul_005",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "스승님?!"
+        },
+        {
+          "runtimeId": "main33_eldion_011",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "농담일세!"
+        }
+      ]
+    },
+    {
+      "id": "33-C",
+      "pages": [
+        {
+          "runtimeId": "main33_eldion_012",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "말로만 설명하면 재미없지. 저기 있는 작은 마력 회로를 직접 작동시켜 보겠느냐?"
+        },
+        {
+          "runtimeId": "main33_eldion_013",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "마력원에서 등불까지 흐름이 이어지도록 전환 장치를 돌려 보거라."
+        },
+        {
+          "runtimeId": "main33_eldion_014",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "그렇지! 마력의 양만큼 중요한 것이 어디로 흐르게 하느냐란다."
+        },
+        {
+          "runtimeId": "main33_paul_006",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "산업지대의 시설에도 같은 원리가 적용되겠군요."
+        }
+      ]
+    },
+    {
+      "id": "33-D",
+      "pages": [
+        {
+          "runtimeId": "main33_eldion_015",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "그런데 아가씨, 귀에 착용한 장치도 마력으로 작동하는 모양이구나. 잠깐 살펴봐도 되겠느냐?"
+        },
+        {
+          "runtimeId": "main33_serin_002",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "네. 다만 분해하지는 말아 주세요."
+        },
+        {
+          "runtimeId": "main33_eldion_016",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "물론이지. 소리와 진동을 다른 신호로 바꾸는 구조구나. 꽤 정교하게 만들어졌어."
+        },
+        {
+          "runtimeId": "main33_eldion_017",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "누가 만들어 준 물건이냐?"
+        },
+        {
+          "runtimeId": "main33_serin_003",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "……제게 소중한 사람이요."
+        },
+        {
+          "runtimeId": "main33_eldion_018",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "그렇구나. 잘 관리한 흔적이 보이는군."
+        },
+        {
+          "runtimeId": "main33_serin_004",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "(미소) 고맙습니다."
+        }
+      ]
+    },
+    {
+      "id": "33-E",
+      "pages": [
+        {
+          "runtimeId": "main33_eldion_019",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "동쪽 산업지대의 마력 공급 설비를 살펴봐 주겠느냐? 이상이 어디서 시작되는지 확인할 필요가 있겠어."
+        },
+        {
+          "runtimeId": "main33_paul_007",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "알겠습니다. 먼저 설비의 상태부터 확인하죠."
+        },
+        {
+          "runtimeId": "main33_eldion_020",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "준비는 하고 가거라. 급하게 움직인다고 일이 빨리 해결되는 건 아니니까."
+        }
+      ]
+    },
+    {
+      "id": "34-A",
+      "pages": [
+        {
+          "runtimeId": "main34_eldion_001",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "산업지대의 기계들은 원래 사람들의 일을 도와주기 위해 만들어졌단다. 그런데 요즘은 사람들의 일거리를 만들어 주고 있지."
+        },
+        {
+          "runtimeId": "main34_paul_001",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "고장 난 기계들을 말씀하시는 거죠?"
+        },
+        {
+          "runtimeId": "main34_eldion_002",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "그래. 수리하는 사람들만 아주 바빠졌어."
+        },
+        {
+          "runtimeId": "main34_serin_001",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "스승님을 닮아서 폴 씨가 농담을 잘하시는 거군요."
+        }
+      ]
+    },
+    {
+      "id": "34-B",
+      "pages": [
+        {
+          "runtimeId": "main34_miel_001",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "괜찮으세요? 움직이지 마세요. 제가 살펴볼게요."
+        },
+        {
+          "runtimeId": "main34_miel_002",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "다른 분들은 저희 동료들이 확인하고 있어요. 지금은 자신의 몸부터 생각하세요."
+        },
+        {
+          "runtimeId": "main34_serin_002",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "미엘 씨?"
+        },
+        {
+          "runtimeId": "main34_miel_003",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "아, 아무것도 아니에요."
+        }
+      ]
+    },
+    {
+      "id": "34-C",
+      "pages": [
+        {
+          "runtimeId": "main34_taeon_001",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "마력이 공급되는 방향을 바꾸면 되는 거죠?"
+        },
+        {
+          "runtimeId": "main34_paul_002",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "맞아요. 힘을 무조건 없애는 게 아니라 필요한 곳으로 보내는 거예요."
+        },
+        {
+          "runtimeId": "main34_serin_003",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "그런데…… 이 설비에 들어오는 마력의 흐름 자체가 불규칙해요."
+        },
+        {
+          "runtimeId": "main34_haren_001",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "더 깊은 곳에 원인이 있는 모양이군."
+        }
+      ]
+    },
+    {
+      "id": "35-A",
+      "pages": [
+        {
+          "runtimeId": "main35_paul_mother_001",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "폴아, 어디 갔다 이제 오는 거야?"
+        },
+        {
+          "runtimeId": "main35_paul_001",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "스승님 부탁으로 산업지대에 좀 다녀왔어요."
+        },
+        {
+          "runtimeId": "main35_paul_mother_002",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "거기 위험하다고 사람들이 난리인데! 네가 꼭 그런 곳까지 가야겠니?"
+        },
+        {
+          "runtimeId": "main35_paul_002",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "엄마, 저 혼자 간 것도 아니고 동료들도 있잖아요."
+        },
+        {
+          "runtimeId": "main35_paul_mother_003",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "그리고 밥 먹고 바로 눕지 말고, 찬물도 너무 많이 마시지 말고. 돈은 좀 아껴 쓰고 다니는 거니?"
+        },
+        {
+          "runtimeId": "main35_paul_003",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "엄마! 저도 알아서 좀 할게요!"
+        },
+        {
+          "runtimeId": "main35_paul_mother_004",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "……그래. 알았다."
+        }
+      ]
+    },
+    {
+      "id": "35-B",
+      "pages": [
+        {
+          "runtimeId": "main35_paul_004",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "하렌 씨, 잠깐 이야기 좀 할 수 있을까요?"
+        },
+        {
+          "runtimeId": "main35_haren_001",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "그래. 무슨 일이지?"
+        },
+        {
+          "runtimeId": "main35_paul_005",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "저희 어머니는 혼자서 저와 형을 키우셨어요."
+        },
+        {
+          "runtimeId": "main35_paul_006",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "어렸을 때는 금방이라도 무너질 것 같은 집에서 살았는데…… 그게 고생인 줄도 모르고 살았어요."
+        },
+        {
+          "runtimeId": "main35_paul_007",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "저는 세상에서 저희 어머니를 가장 존경해요. 저랑 형을 버리지 않고 끝까지 키워 주셨으니까요."
+        },
+        {
+          "runtimeId": "main35_paul_008",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그런데…… 자꾸 잔소리를 들으면 답답하고, 짜증을 내고 나면 또 미안하고……."
+        },
+        {
+          "runtimeId": "main35_haren_002",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "태온이 녀석도 나 때문에 많이 답답했겠군."
+        },
+        {
+          "runtimeId": "main35_paul_009",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "네?"
+        },
+        {
+          "runtimeId": "main35_haren_003",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "내가 이 눈을 다친 것도 태온이를 지키려다가 생긴 일이었지."
+        },
+        {
+          "runtimeId": "main35_haren_004",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "그 뒤로는 그 녀석이 위험한 일을 겪지 않게 하려고 내가 모든 걸 결정하려 했어."
+        },
+        {
+          "runtimeId": "main35_haren_005",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "그게 태온이를 위한 일이라고 생각했으니까."
+        },
+        {
+          "runtimeId": "main35_haren_006",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "하지만 지켜 주는 것과 대신 살아 주는 것은 다르더군."
+        },
+        {
+          "runtimeId": "main35_haren_007",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "어머니를 사랑하는 마음과 네 삶을 스스로 결정하고 싶은 마음. 둘 중 하나를 버릴 필요는 없어."
+        },
+        {
+          "runtimeId": "main35_paul_010",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그렇군요……."
+        },
+        {
+          "runtimeId": "main35_haren_008",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "내가 어머니를 설득해 줄 수는 없지만, 네 마음은 네가 직접 말씀드려야 하지 않겠나?"
+        },
+        {
+          "runtimeId": "main35_paul_011",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "고맙습니다, 하렌 씨."
+        }
+      ]
+    },
+    {
+      "id": "35-C",
+      "pages": [
+        {
+          "runtimeId": "main35_paul_012",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "엄마, 아까 짜증 내서 미안해요."
+        },
+        {
+          "runtimeId": "main35_paul_mother_005",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "됐다. 엄마가 또 잔소리를 많이 했지."
+        },
+        {
+          "runtimeId": "main35_paul_013",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "엄마가 왜 그러시는지 알아요. 저 걱정돼서 그러시는 거잖아요."
+        },
+        {
+          "runtimeId": "main35_paul_014",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그런데 저도 이제 제가 선택한 일을 하면서 살아가고 싶어요."
+        },
+        {
+          "runtimeId": "main35_paul_mother_006",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "……엄마는 네가 다치지 않았으면 좋겠다."
+        },
+        {
+          "runtimeId": "main35_paul_015",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "알아요, 엄마. 저도 조심할게요. 그러니까 조금만 저를 믿어 주세요."
+        }
+      ]
+    },
+    {
+      "id": "35-D",
+      "pages": [
+        {
+          "runtimeId": "main35_miel_001",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "폴씨는 주변 사람들한테 항상 웃어주고 괜찮다고만 하는데... 정말 괜... 찮아요?"
+        },
+        {
+          "runtimeId": "main35_paul_016",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "저라고 늘 괜찮겠어요...? 힘들고 외롭고... 그래도 웃어요, 저 때문에 주변이 우울해지면 안되잖아요..."
+        },
+        {
+          "runtimeId": "main35_miel_002",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "……제 앞에서는 꼭 웃지 않아도 돼요."
+        },
+        {
+          "runtimeId": "main35_miel_003",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "힘들면 힘들다고, 외로우면 외롭다고 말해도 괜찮아요. 저는 폴 씨가 웃을 때만 좋은 게 아니니까요."
+        },
+        {
+          "runtimeId": "main35_paul_017",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "미엘 씨도요."
+        },
+        {
+          "runtimeId": "main35_miel_004",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "……네?"
+        },
+        {
+          "runtimeId": "main35_paul_018",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "미엘 씨도 항상 다른 사람부터 챙기잖아요. 정작 본인은 괜찮은지 모르면서."
+        },
+        {
+          "runtimeId": "main35_miel_005",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "……우리 둘 다 참 어렵게 사네요."
+        },
+        {
+          "runtimeId": "main35_paul_019",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그러게요."
+        }
+      ]
+    },
+    {
+      "id": "36-A",
+      "pages": [
+        {
+          "runtimeId": "main36_paul_001",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "스승님, 산업지대의 설비를 조사해 봤는데 공급되는 마력 자체가 불규칙했습니다."
+        },
+        {
+          "runtimeId": "main36_eldion_001",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "역시 설비 하나의 문제가 아니었구나."
+        },
+        {
+          "runtimeId": "main36_paul_002",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "짐작하시는 게 있으십니까?"
+        },
+        {
+          "runtimeId": "main36_eldion_002",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "도시 지하에는 여러 시설에 마력을 공급하는 거대한 장치가 있단다. 그곳부터 조사해야겠어."
+        },
+        {
+          "runtimeId": "main36_taeon_001",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "스승님께서 만드신 장치인가요?"
+        },
+        {
+          "runtimeId": "main36_eldion_003",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "내가 설계에 참여했지. 젊었을 때는 꽤나 대단한 사람이었거든."
+        },
+        {
+          "runtimeId": "main36_paul_003",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "지금도 대단하시잖아요."
+        },
+        {
+          "runtimeId": "main36_eldion_004",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "그렇지! 나이를 먹어도 보는 눈은 정확하구나!"
+        },
+        {
+          "runtimeId": "main36_eldion_005",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "다만 조심하거라. 그곳의 경비 기계들까지 오작동하고 있다면 상당히 위험할 거야."
+        }
+      ]
+    },
+    {
+      "id": "36-C",
+      "pages": [
+        {
+          "runtimeId": "main36_serin_001",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "잠깐만요……."
+        },
+        {
+          "runtimeId": "main36_paul_004",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "뭔가 발견하셨어요?"
+        },
+        {
+          "runtimeId": "main36_serin_002",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "이 진동…… 어디선가 느껴 본 적이 있어요."
+        },
+        {
+          "runtimeId": "main36_taeon_002",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "혹시 서쪽에서요?"
+        },
+        {
+          "runtimeId": "main36_serin_003",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "네. 열맥 거신을 쓰러뜨리고도 남아 있었던 그 진동과 비슷해요."
+        },
+        {
+          "runtimeId": "main36_haren_001",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "확실한가?"
+        },
+        {
+          "runtimeId": "main36_serin_004",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "확실하다고 말씀드리기는 어려워요. 하지만 그냥 지나치기에는 너무 비슷해요."
+        },
+        {
+          "runtimeId": "main36_paul_005",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그럼 이곳의 측정 장치를 이용해 확인해 보죠."
+        },
+        {
+          "runtimeId": "main36_paul_006",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "마력 공급량이 일정하지 않네요. 외부에서 들어오는 흐름에 맞춰 변하고 있어요."
+        },
+        {
+          "runtimeId": "main36_haren_002",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "이곳의 기계가 원인을 만들어 내는 것이 아닐 수도 있겠군."
+        },
+        {
+          "runtimeId": "main36_taeon_003",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "다른 곳에서 시작된 문제가 여기까지 이어진다는 건가요?"
+        },
+        {
+          "runtimeId": "main36_paul_007",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "아직은 가능성 중 하나예요."
+        }
+      ]
+    },
+    {
+      "id": "36-D",
+      "pages": [
+        {
+          "runtimeId": "main36_miel_001",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "세린 씨는 그 헤드폰을 정말 소중하게 생각하시는 것 같아요."
+        },
+        {
+          "runtimeId": "main36_serin_005",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "네. 저에게는 단순한 물건이 아니니까요."
+        },
+        {
+          "runtimeId": "main36_miel_002",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "그렇군요."
+        },
+        {
+          "runtimeId": "main36_serin_006",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "사실 저도 이번 여행에서 꼭 알아내고 싶은 것이 있어요."
+        },
+        {
+          "runtimeId": "main36_miel_003",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "어떤 것인데요?"
+        },
+        {
+          "runtimeId": "main36_serin_007",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "……언젠가 말씀드릴게요."
+        },
+        {
+          "runtimeId": "main36_miel_004",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "네. 기다릴게요."
+        }
+      ]
+    },
+    {
+      "id": "37-A",
+      "pages": [
+        {
+          "runtimeId": "main37_paul_001",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "스승님께서 말씀하셨던 장치가 이건가 봐요."
+        },
+        {
+          "runtimeId": "main37_taeon_001",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "그런데 저 계기판은 왜 계속 움직이는 거죠?"
+        },
+        {
+          "runtimeId": "main37_serin_001",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "공급되는 마력이 계속 달라지고 있어요."
+        },
+        {
+          "runtimeId": "main37_haren_001",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "기계를 멈출 수는 없나?"
+        },
+        {
+          "runtimeId": "main37_paul_002",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "안전 정지 장치가 있는데…… 작동하지 않아요."
+        },
+        {
+          "runtimeId": "main37_taeon_002",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "고장 난 건가요?"
+        },
+        {
+          "runtimeId": "main37_paul_003",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "아무래도 외부에서 들어오는 불규칙한 마력 때문에 정상적으로 정지하지 못하는 것 같아요."
+        },
+        {
+          "runtimeId": "main37_miel_001",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "그렇다면 마력을 공급하는 곳부터 차단해야겠네요."
+        },
+        {
+          "runtimeId": "main37_paul_004",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "맞아요. 다만 도시 전체의 마력 공급까지 끊어 버리면 안 돼요."
+        }
+      ]
+    },
+    {
+      "id": "37-D",
+      "pages": [
+        {
+          "runtimeId": "main37_taeon_003",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "저게…… 뭐죠?"
+        },
+        {
+          "runtimeId": "main37_paul_005",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "마도기신……."
+        },
+        {
+          "runtimeId": "main37_miel_002",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "아시는 건가요?"
+        },
+        {
+          "runtimeId": "main37_paul_006",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "도시의 마력 시설을 보호하기 위해 만들어진 거대한 수호 기계예요."
+        },
+        {
+          "runtimeId": "main37_serin_002",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "그런데 지금은 도시를 위험에 빠뜨리고 있네요."
+        },
+        {
+          "runtimeId": "main37_paul_007",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "원래부터 사람들을 해치기 위해 만들어진 기계는 아니에요."
+        },
+        {
+          "runtimeId": "main37_haren_002",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "그렇다면 부수는 것보다 멈추는 것이 목적이겠군."
+        },
+        {
+          "runtimeId": "main37_paul_008",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "네. 동력부를 정지시키면 더 이상의 폭주는 막을 수 있을 거예요."
+        }
+      ]
+    },
+    {
+      "id": "37-E",
+      "pages": [
+        {
+          "runtimeId": "main37_paul_009",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "저 기계의 마력 공격은 지금까지 상대했던 적들보다 훨씬 강할 거예요."
+        },
+        {
+          "runtimeId": "main37_serin_003",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "과부하가 시작되면 아까 연결한 제어판으로 동력을 차단할 수 있겠군요."
+        },
+        {
+          "runtimeId": "main37_taeon_004",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "공격할 때와 멈출 때를 잘 판단해야겠네요."
+        },
+        {
+          "runtimeId": "main37_miel_003",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "모두 무사히 돌아가요."
+        },
+        {
+          "runtimeId": "main37_haren_003",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "그래. 준비가 되면 들어가지."
+        }
+      ]
+    },
+    {
+      "id": "38-A",
+      "pages": [
+        {
+          "runtimeId": "main38_serin_001",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "마력의 흐름이 점점 강해지고 있어요!"
+        },
+        {
+          "runtimeId": "main38_paul_001",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "마도기신의 동력부를 멈춰야 합니다. 더 늦으면 도시의 다른 시설까지 위험해질 거예요."
+        },
+        {
+          "runtimeId": "main38_taeon_001",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "제어판은 준비됐죠?"
+        },
+        {
+          "runtimeId": "main38_paul_002",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "네. 과부하가 시작되면 동력을 차단하세요. 그때 마력핵이 드러날 겁니다."
+        },
+        {
+          "runtimeId": "main38_haren_001",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "좋아. 각자 준비한 대로 움직이자."
+        },
+        {
+          "runtimeId": "main38_miel_001",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "끝까지 서로를 살펴요."
+        }
+      ]
+    },
+    {
+      "id": "38-D",
+      "pages": [
+        {
+          "runtimeId": "main38_taeon_002",
+          "speakerId": "companion_taeon",
+          "speakerName": "태온",
+          "text": "멈춘 건가요?"
+        },
+        {
+          "runtimeId": "main38_paul_003",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "네. 마도기신의 동력부가 완전히 정지했습니다."
+        },
+        {
+          "runtimeId": "main38_serin_002",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "그런데…… 아직 진동이 남아 있어요."
+        },
+        {
+          "runtimeId": "main38_haren_002",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "열맥 거신을 쓰러뜨렸을 때와 같은 상황이군."
+        },
+        {
+          "runtimeId": "main38_paul_004",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "마도기신은 원인이 아니라 영향을 받고 있었던 것 같습니다."
+        },
+        {
+          "runtimeId": "main38_miel_002",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "일단 돌아가요. 도시 사람들도 기다리고 있을 테니까요."
+        },
+        {
+          "runtimeId": "main38_paul_005",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "네. 스승님께도 조사 결과를 알려 드려야겠습니다."
+        }
+      ]
+    },
+    {
+      "id": "39-A",
+      "pages": [
+        {
+          "runtimeId": "main39_eldion_001",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "정말 큰일을 해냈구나. 덕분에 도시의 마력 공급도 안정을 되찾았어."
+        },
+        {
+          "runtimeId": "main39_paul_001",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그런데 스승님, 마도기신을 멈췄는데도 지하의 진동은 사라지지 않았습니다."
+        },
+        {
+          "runtimeId": "main39_eldion_002",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "흠……."
+        },
+        {
+          "runtimeId": "main39_eldion_003",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "지하묘지의 푸른빛, 열맥 거신이 증폭시켰던 열기, 설빙의 폭군이 막고 있었던 온기의 흐름. 그리고 이번 마력 이상까지……."
+        },
+        {
+          "runtimeId": "main39_serin_001",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "모두 연결되어 있을 가능성이 있다는 말씀이시군요."
+        },
+        {
+          "runtimeId": "main39_eldion_004",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "그래. 하지만 가능성이 있다는 것과 사실이라는 것은 다르단다."
+        },
+        {
+          "runtimeId": "main39_paul_002",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "아직 알아내야 할 것이 많겠군요."
+        },
+        {
+          "runtimeId": "main39_eldion_005",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "이 기록은 내가 계속 연구해 보마. 너희도 새로운 단서를 발견하면 알려 다오."
+        }
+      ]
+    },
+    {
+      "id": "39-B",
+      "pages": [
+        {
+          "runtimeId": "main39_haren_001",
+          "speakerId": "story_haren",
+          "speakerName": "하렌",
+          "text": "엘디온 님, 덕분에 바이저도 잘 쓰고 있습니다. 감사합니다."
+        },
+        {
+          "runtimeId": "main39_eldion_006",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "잘 작동한다니 다행이군. 사용하다 또 문제가 생기면 찾아오게."
+        },
+        {
+          "runtimeId": "main39_paul_003",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "스승님, 건강 조심하세요."
+        },
+        {
+          "runtimeId": "main39_eldion_007",
+          "speakerId": "candidate_eldion",
+          "speakerName": "엘디온",
+          "text": "그래, 너도 조심해서 다니거라."
+        }
+      ]
+    },
+    {
+      "id": "39-C",
+      "pages": [
+        {
+          "runtimeId": "main39_serin_002",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "이제 또 다른 곳으로 떠나게 되겠네요."
+        },
+        {
+          "runtimeId": "main39_miel_001",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "세린 씨도 찾고 싶은 것을 꼭 찾으셨으면 좋겠어요."
+        },
+        {
+          "runtimeId": "main39_serin_003",
+          "speakerId": "companion_serin",
+          "speakerName": "세린",
+          "text": "고마워요, 미엘 씨."
+        },
+        {
+          "runtimeId": "main39_paul_004",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "미엘 씨, 다음에 또 차 한잔하실래요?"
+        },
+        {
+          "runtimeId": "main39_miel_002",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "네. 다음에는 폴 씨 이야기도 더 듣고 싶어요."
+        },
+        {
+          "runtimeId": "main39_paul_005",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그럼 미엘 씨 이야기도 들려주시는 겁니다?"
+        },
+        {
+          "runtimeId": "main39_miel_003",
+          "speakerId": "companion_miel",
+          "speakerName": "미엘",
+          "text": "……조금씩요."
+        }
+      ]
+    },
+    {
+      "id": "39-D",
+      "pages": [
+        {
+          "runtimeId": "main39_paul_mother_001",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "또 떠나는 거니?"
+        },
+        {
+          "runtimeId": "main39_paul_006",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "네, 엄마. 아직 해야 할 일이 남았어요."
+        },
+        {
+          "runtimeId": "main39_paul_mother_002",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "……그래."
+        },
+        {
+          "runtimeId": "main39_paul_mother_003",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "엄마가 너희 어렸을 때 해 준 것도 별로 없는데……."
+        },
+        {
+          "runtimeId": "main39_paul_007",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "엄마……."
+        },
+        {
+          "runtimeId": "main39_paul_mother_004",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "남들처럼 좋은 집에서 살게 해 주지도 못하고, 먹고 싶은 것도 마음껏 못 사 주고……."
+        },
+        {
+          "runtimeId": "main39_paul_mother_005",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "그게 엄마는 아직도 마음에 걸린다."
+        },
+        {
+          "runtimeId": "main39_paul_008",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "엄마, 저는 어렸을 때 우리가 불행하다고 생각한 적이 없어요."
+        },
+        {
+          "runtimeId": "main39_paul_009",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "형도 저도 엄마가 얼마나 고생하셨는지 이제는 알아요."
+        },
+        {
+          "runtimeId": "main39_paul_010",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "저희를 끝까지 키워 주셨잖아요. 그거면 충분해요."
+        },
+        {
+          "runtimeId": "main39_paul_011",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "엄마, 저는 다시 태어나도 엄마 아들로 태어나고 싶어요."
+        },
+        {
+          "runtimeId": "main39_paul_mother_006",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "……폴아."
+        },
+        {
+          "runtimeId": "main39_paul_012",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "그러니까 이제 그만 미안해하세요. 그리고 저 좀 믿어 주세요."
+        },
+        {
+          "runtimeId": "main39_paul_mother_007",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "그래…… 우리 아들, 이제 엄마가 믿어 줄게."
+        },
+        {
+          "runtimeId": "main39_paul_013",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "고마워요, 엄마."
+        },
+        {
+          "runtimeId": "main39_paul_mother_008",
+          "speakerId": "candidate_paul_mother",
+          "speakerName": "폴의 어머니",
+          "text": "……그래. 대신 찬물은 먹지 마."
+        },
+        {
+          "runtimeId": "main39_paul_014",
+          "speakerId": "companion_paul",
+          "speakerName": "폴",
+          "text": "아이고, 엄마아~~!"
+        }
+      ]
+    }
+  ]
+}

@@ -444,6 +444,8 @@ namespace ProjectLimitless.Battle
         Poison,
         Burn,
         Shock,
+        CurrentDisruption,
+        ManaShortCircuit,
         Silence
     }
 
@@ -586,7 +588,7 @@ namespace ProjectLimitless.Battle
         /// </summary>
         public void ApplyOrRefreshShock(Combatant target)
         {
-            if (target != null && target.IsAlive && !ResistWithEquipment(target)) shockedTargets.Add(target);
+            if (target != null && target.IsAlive && GetAdvancedElectricTurns(target) == 0 && !ResistWithEquipment(target)) shockedTargets.Add(target);
         }
 
         // 유효한 일반 상태 시도에만 기존 펫 면역 뒤 저항핵 판정을 한 번 적용합니다.
@@ -793,7 +795,9 @@ namespace ProjectLimitless.Battle
         {
             if (rawDamage <= 0) return rawDamage;
             // 원시값에서 한 번만 반올림합니다. 방패 강타가 있으면 감전보다 큰 20%만 적용합니다.
-            int retained = singleDirect && source != null && shieldBashes.Remove(source) ? 80 : HasShock(source) ? 85 : 100;
+            int retained = HasShock(source) ? 85 : 100;
+            if (GetAdvancedElectricTurns(source) > 0) retained = HasManaShortCircuit(source) ? 50 : 70;
+            if (singleDirect && source != null && shieldBashes.Remove(source)) retained = Math.Min(retained, 80);
             return (int)Math.Max(1L, ((long)rawDamage * retained + 99L) / 100L);
         }
 
@@ -806,6 +810,7 @@ namespace ProjectLimitless.Battle
         {
             if (actor == null) return;
             shockedTargets.Remove(actor);
+            conductiveWebs.Remove(actor);
             CompleteChapter3Action(actor);
             silencedTargets.Remove(actor);
 
@@ -857,6 +862,9 @@ namespace ProjectLimitless.Battle
             {
                 burns.Remove(dead);
                 shockedTargets.Remove(dead);
+                advancedElectric.Remove(dead);
+                conductiveWebs.Remove(dead);
+                exposedCores.Remove(dead);
                 silencedTargets.Remove(dead);
                 overheatStacks.Remove(dead);
                 gaiaWalls.Remove(dead);
@@ -952,13 +960,15 @@ namespace ProjectLimitless.Battle
         /// 거대한 새 저장소로 옮기지 않는 이유는, 이미 검증된 독 틱·화상 저장 피해·감전 행동 종료 규칙을
         /// 그대로 보호하기 위해서입니다. 이 메서드는 저장 방식을 바꾸지 않고 정화가 읽을 공통 창구만 제공합니다.
         /// </summary>
-        public IReadOnlyList<HarmfulStatusType> GetHarmfulStatuses(Combatant target)
+        public IReadOnlyList<HarmfulStatusType> GetHarmfulStatuses(Combatant target, bool includeAdvancedElectric = true)
         {
             if (target == null || !target.IsAlive) return Array.Empty<HarmfulStatusType>();
             List<HarmfulStatusType> results = new List<HarmfulStatusType>(4);
             if (HasActivePoison(target)) results.Add(HarmfulStatusType.Poison);
             if (HasActiveBurn(target)) results.Add(HarmfulStatusType.Burn);
             if (HasShock(target)) results.Add(HarmfulStatusType.Shock);
+            if (includeAdvancedElectric && GetAdvancedElectricTurns(target) > 0)
+                results.Add(HasManaShortCircuit(target) ? HarmfulStatusType.ManaShortCircuit : HarmfulStatusType.CurrentDisruption);
             if (HasSilence(target)) results.Add(HarmfulStatusType.Silence);
             return results;
         }
@@ -976,6 +986,10 @@ namespace ProjectLimitless.Battle
                     return poisons.Remove(target);
                 case HarmfulStatusType.Burn:
                     return burns.Remove(target);
+                case HarmfulStatusType.CurrentDisruption:
+                    return GetAdvancedElectricTurns(target) > 0 && !HasManaShortCircuit(target) && advancedElectric.Remove(target);
+                case HarmfulStatusType.ManaShortCircuit:
+                    return HasManaShortCircuit(target) && advancedElectric.Remove(target);
                 case HarmfulStatusType.Shock:
                     return shockedTargets.Remove(target);
                 case HarmfulStatusType.Silence:
@@ -986,9 +1000,9 @@ namespace ProjectLimitless.Battle
         }
 
         /// <summary>현재 등록된 해로운 상태를 모두 제거하고 실제로 없앤 종류 수를 반환합니다.</summary>
-        public int RemoveAllHarmfulStatuses(Combatant target)
+        public int RemoveAllHarmfulStatuses(Combatant target, bool includeAdvancedElectric = true)
         {
-            HarmfulStatusType[] active = GetHarmfulStatuses(target).ToArray();
+            HarmfulStatusType[] active = GetHarmfulStatuses(target, includeAdvancedElectric).ToArray();
             int removed = 0;
             foreach (HarmfulStatusType statusType in active)
                 if (RemoveHarmfulStatus(target, statusType)) removed++;
@@ -1185,14 +1199,14 @@ namespace ProjectLimitless.Battle
                 message = "살아 있는 아군만 정화할 수 있습니다.";
                 return false;
             }
-            if (statusEffects.GetHarmfulStatuses(target).Count == 0 &&
+            if (statusEffects.GetHarmfulStatuses(target, skill.Strength >= 2).Count == 0 &&
                 (skill.Strength == 0 || !statusEffects.HasChapter3Cleansable(target)))
             {
                 message = "정화할 해로운 상태가 없습니다.";
                 return false;
             }
 
-            removedCount = statusEffects.RemoveAllHarmfulStatuses(target);
+            removedCount = statusEffects.RemoveAllHarmfulStatuses(target, skill.Strength >= 2);
             if (skill.Strength > 0)
             {
                 if (statusEffects.RemoveOverheat(target)) removedCount++;
@@ -1319,6 +1333,18 @@ namespace ProjectLimitless.Battle
             {
                 statusEffects.ApplyOrRefreshBurn(target, CalculateOutgoingAttackDamage(actor, 30, singleDirect: false), 2);
                 message += " 화상을 적용했다.";
+            }
+            if (damage > 0 && target.IsAlive && BeastCompanionService.IsSharpshooter(actor.Id))
+            {
+                switch (BeastCompanionService.GetEquippedId(actor.Id))
+                {
+                    case "ch4_current_lynx":
+                        statusEffects.ApplyOrRefreshShock(target);
+                        break;
+                    case "ch4_current_spider":
+                        statusEffects.MarkConductiveWeb(target);
+                        break;
+                }
             }
             return true;
         }

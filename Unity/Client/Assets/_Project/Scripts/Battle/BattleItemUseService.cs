@@ -33,6 +33,10 @@ namespace ProjectLimitless.Battle
                     applied = statuses.RemoveHarmfulStatus(target, HarmfulStatusType.Burn) ? 1 : 0; break;
                 case ItemEffectType.RemoveShock:
                     applied = statuses.RemoveHarmfulStatus(target, HarmfulStatusType.Shock) ? 1 : 0; break;
+                case ItemEffectType.RemoveCurrentDisruption:
+                    applied = statuses.RemoveHarmfulStatus(target, HarmfulStatusType.CurrentDisruption) ? 1 : 0; break;
+                case ItemEffectType.RemoveManaShortCircuit:
+                    applied = statuses.RemoveHarmfulStatus(target, HarmfulStatusType.ManaShortCircuit) ? 1 : 0; break;
                 case ItemEffectType.RemoveSilence:
                     applied = statuses.RemoveHarmfulStatus(target, HarmfulStatusType.Silence) ? 1 : 0; break;
                 case ItemEffectType.RemoveOverheat:

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 11bfa9e4e73d4ce5978021aa82a74fa2, type: 3}
+  m_Name: Chapter4ArcaneDeity
+  monsterId: ch4_arcane_deity
+  displayName: 마도기신
+  monsterLevel: 27
+  baseExperience: 420
+  currencyReward: 90
+  lootEntries:
+  - itemId: material_arcane_power_crystal
+    dropChance: 1
+    minCount: 1
+    maxCount: 1
+  maxHp: 2200
+  battleAttackPercent: 500
+  battleAgility: 12
+  useDefinitionBattleAgility: 1

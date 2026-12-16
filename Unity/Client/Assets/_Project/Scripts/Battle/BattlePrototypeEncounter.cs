@@ -106,6 +106,24 @@ namespace ProjectLimitless.Battle
             });
         }
 
+        internal static BattleEncounterSetup CreateChapter4Encounter(string name, string job, string path,
+            int hp, int attack, int agility, MonsterDefinition primary, MonsterDefinition secondary)
+        {
+            var party = CreateThreeVsThree(name, job, path, hp, attack, agility, null, null, primary);
+            var enemies = new List<BattleParticipantSetup>();
+            void Append(MonsterDefinition monster)
+            {
+                if (monster == null) return;
+                var row = monster.MonsterId is "ch4_current_spider" or "ch4_mana_watcher"
+                    ? FormationRow.Rear : FormationRow.Front;
+                int column = enemies.Count(enemy => enemy.Slot.Row == row);
+                enemies.Add(CreateMonster(monster, monster.MonsterId, monster.DisplayName, row, column, monster.BattleAgility));
+            }
+            Append(primary);
+            Append(secondary);
+            return new BattleEncounterSetup(party.Allies, enemies.ToArray());
+        }
+
         internal static BattleEncounterSetup CreateMain28(string name, string job, string path,
             int hp, int attack, int agility, MonsterDefinition boss)
         {

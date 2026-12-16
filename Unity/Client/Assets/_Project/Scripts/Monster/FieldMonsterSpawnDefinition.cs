@@ -31,6 +31,17 @@ namespace ProjectLimitless.Monster
         public string RequiredCompletedQuestId => requiredCompletedQuestId;
         public bool UseSpawnFormation => useSpawnFormation;
         public MonsterDefinition FormationCompanion => formationCompanion;
+
+        // Quest 전용 배치는 월드 앵커에서 생성하며 자동 리스폰 목록에 들어가지 않습니다.
+        internal static FieldMonsterSpawnDefinition CreateStoryReturn(string scene, string encounterId, MonsterDefinition definition, Vector2 position)
+        {
+            var spawn = CreateInstance<FieldMonsterSpawnDefinition>();
+            spawn.sceneName = scene;
+            spawn.spawnId = encounterId;
+            spawn.monster = definition;
+            spawn.position = position;
+            return spawn;
+        }
         public string SceneName => sceneName;
         public string SpawnId => spawnId;
         public MonsterDefinition Monster => monster;

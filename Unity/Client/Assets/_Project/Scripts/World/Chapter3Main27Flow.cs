@@ -96,7 +96,7 @@ namespace ProjectLimitless.World
             Main23Site.Kind.F5Light => Step(QuestId) == 3,
             Main23Site.Kind.F5Rest => Step(QuestId) == 4,
             Main23Site.Kind.F5Tyrant => PassageCleared && !TyrantDefeated,
-            Main23Site.Kind.F5Ending => TyrantDefeated && !EndingComplete,
+            Main23Site.Kind.F5Ending => TyrantDefeated && (!EndingComplete || Chapter4OpeningFlow.CanInspectHearth),
             _ => true
         };
 
