@@ -1,3 +1,5 @@
+> **2026-12-16 오디오 권리와 통합 점검 PARTIAL.** 생성 당시 약관 및 파일별 근거 검토, BGM WAV16·TTS234쌍 격리 백업 확인. Runtime ID 0/234, Chapter4 실제 동시 출력 미검증. [검수 및 재개 지점](../../Chapter1_4_Audio_Rights_Integration_20261216.md).
+
 > **2026-12-15 안전 마감.** 추가 개발 종료. 승인·미결 및 내일 순서는 [안전 마감 인계](../../EOD_20261215_Safe_Closeout.md)에 정리했습니다.
 
 > **2026-12-11 일일 마감.** Correction10 6종·10프레임·513픽셀 기술 검수 통과. 모션 PARTIAL 10/HOLD 40, 상인·전투 UI 제품 승인 대기, Chapter 4 전용 상태 4종 및 #85 HOLD. TTS 178/234, 잔여 56개, quota 잠금 유지. [마감·다음 작업일 인계](../../EOD_20261211_Safe_Closeout.md).
