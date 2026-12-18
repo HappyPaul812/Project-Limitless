@@ -1,3 +1,11 @@
+# 2026-12-18 / Correction10 잔여 2종 5회차 표적 검수
+
+- 시각 남성 마도사: Skill03 원본 장식 픽셀을 Skill04에 등록, Skill01~03 및 비대상 모션 보존. 신규 생성 장식은 연속성 미충족으로 반려/분리. 지적 남성 치유사: 단일 공식 참조 29×71px 성구 원형을 Attack01~04에서 동일 강체 회전/이동·고정 그립 기준(36px/19px) 사용, 기존 손 비투명 픽셀 보호. 기존 Skill 보존(Attack↔Skill 장식 및 정확한 공식 디테일은 검수 필요).
+- 2종×1회, 각각 5/5 상한 도달. 실제 후보 5 PNG/4,625 RGBA픽셀/4,063 alpha 변동(무기 ROI 내부). 비대상 27셀·하단4행·그립 기존 비투명 픽셀·513 보호좌표 변경0. PhotoCraft 전환 대상8종 편집0, HOLD40 원본 보존. 대상2 및 문맥2 비교판12/GIF4. 검수 후보이며 제품 적용 Delta0; Unity/main 변경0. 동일 결함 6회째 금지.
+- [실물 검수 보고](../Correction10_Final2_v5_20261218.md) `904f7ef453c48069f66e14540bdbd5e983458824`. ZIP `LIMITLESS_Player_CombatMotion_Correction10_FINAL2_v5_TARGETED_REVIEW_20261218.zip` 4,990,774 bytes, SHA256 `f7da5b923ce32cd44c54e86b4e68d28a97a5ecfb22104ef4a41d967c68dc7303`; CRC64/SHA63/Manifest62 검증 완료. 대표/Codex 검수 대기.
+
+---
+
 # 2026-12-18 / Correction10 표적 9종 국소 작화 · PARTIAL
 
 - 최신 기획 발주 `480e0fb3` 확인. 대상별 단일 국소 생성 1회, 총 9종. 30프레임 실제 변경 후보/19,848 RGBA픽셀(반려3 포함), 알파 변화0, 하단4행 변화0, 513 보호좌표 재점유0. 기존 비대상 셀 보존. 지체 남성 치유사 제외(0회). HOLD40 및 기존 원본 변경0; PhotoCraft 미승인 후보 별도 보존.
