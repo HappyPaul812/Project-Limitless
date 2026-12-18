@@ -1,3 +1,11 @@
+# 2026-12-18 / Correction10 표적 9종 국소 작화 · PARTIAL
+
+- 최신 기획 발주 `480e0fb3` 확인. 대상별 단일 국소 생성 1회, 총 9종. 30프레임 실제 변경 후보/19,848 RGBA픽셀(반려3 포함), 알파 변화0, 하단4행 변화0, 513 보호좌표 재점유0. 기존 비대상 셀 보존. 지체 남성 치유사 제외(0회). HOLD40 및 기존 원본 변경0; PhotoCraft 미승인 후보 별도 보존.
+- 8종 PARTIAL 미승인 후보: 지체 여투사(허브), 지체 남수호자(방패 문장), 지적 여마도사(장식), 청각 남투사(망토 문장), 청각 여/남 치유사(성구 장식), 시각 남마도사(Skill04 장식), 지적 남치유사(성구). 지적 남사수 KO 의상/실루엣은 반려, 별도 저장. 기존 PARTIAL10/HOLD40 유지, 제품 Delta0. 5회 상한 7종 동일 결함 추가 발주 금지, 4회 2종 별도 발주 없이는 추가 작업 금지.
+- [실물 검수 보고](../Correction10_Targeted9_20261218.md) `1643ec93ae4fbc61b536b08e555865d87f8bcb65`; ZIP `LIMITLESS_Player_CombatMotion_Correction10_TARGETED9_PARTIAL_REVIEW_20261218.zip` 18,150,528 bytes, SHA256 `8772518cfee93fb8e65c5720609e5b754f435ad91416784f8fe73fbadca53e31`. PNG 비교판39, GIF13, ZIP CRC179/SHA178/Manifest177 검증. 대표 및 Codex 검수 대기. Unity/main 적용 금지.
+
+---
+
 # 2026-12-16 / Correction10 후속 표적 작화 · PARTIAL
 
 - Codex 7356325d 및 PhotoCraft 7554c314 실물 확인. PhotoCraft v3 ZIP CRC21/SHA20/Manifest19 PASS, 승인01=기존 v9 RGBA, 후보01→v2 02의 40px 하단 IoU 54.8→99.2%, 전체 54.3→88.2% 재현. 기존01 및 비공격 셀 보호, 미승인 후보와 v2 진행 컷 별도 보관. 대표 승인 전 교체 금지.
