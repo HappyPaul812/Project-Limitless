@@ -1,3 +1,5 @@
+> **2026-12-21 무기·구조·마도기신 v2 표적 검수.** 플레이어 실물6종 5 PARTIAL/1 HOLD(청각 여성 치유사 보호 정리픽셀7 재점유), 구조 미납품3종 별도. v5 보호5/5, 승인 치유사/HOLD40 원본 보호. 마도기신 두 미결 40px 조준 및 P2 패배 PASS, 기존 PASS25모션 보호, 대표 승인 대기. ZIP7 CRC 및 SHA, GIF92 디코딩. Unity/main 변경 없음. [상세 기록](../../Weapon_Structural_ArcaneWarMachine_v2_Review_20261221.md) 5f6f8e1b.
+
 > **2026-12-21 R10 실물 통합 검수.** R9 커밋 70fa578b 원격 브랜치 조상 확인. R10 9종 8 PARTIAL/1 HOLD(지적 남성 사수 KO). 시각 남성 마도사 및 지적 남성 치유사 5프레임 v5 완전 복원, 추가 개선 0. 기존 6종 구조 미결. ZIP147/147 풀린 파일 일치, pcraft/PNG30/30, GIF30 디코딩. 승인 치유사·HOLD40 보호, Unity/main 변경 없음. [검수 문서](../../Player_R10_Integrated_Review_20261221.md) 89a02c83.
 
 > **2026-12-21 R9 및 마도기신 실물 통합 검수.** R9 9종 6 PARTIAL/3 HOLD(사수 반려본 및 시각 남성 마도사·지적 남성 치유사 최신 v5 퇴행). 마도기신 PARTIAL(40px 조준 예고·2페이즈 패배 외곽); 두 페이즈/핵 개폐/공격/4방향 PASS. 승인 치유사 SHA 및 보호70/70, HOLD40 포함 PHASE SHA956/956, 승인 몬스터7 SHA 일치. Unity 적용 및 main 변경 없음. 검수 70fa578b. [실물·SHA 기록](../../Player_R9_ArcaneWarMachine_Review_20261221.md).
