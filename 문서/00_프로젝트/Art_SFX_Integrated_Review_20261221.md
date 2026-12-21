@@ -73,3 +73,8 @@ WAV 23/23 manifest SHA 및 PCM 헤더 48kHz·16bit·모노 일치. 길이 0.26~1
 - 검수 증빙 `SfxFileQA.json`, `RuntimeAudit.tsv`, `CaptureTimeline.tsv`, `WaveformCorrelation.json`, `BasicSfxProtected.json`, `UnityFollowupAuditFinal.log`, `BattlePreviewContactSheet.jpg`를 같은 로컬 증빙 폴더에 보관.
 
 기존 승인 및 미승인 원화·사용자 Save·실제 main 변경 0, main 병합 0. 원격 Push 없이 GitHub 검수 문서를 작업브랜치에서 갱신합니다.
+
+
+## 후속 2026-12-21 실물 검수
+
+대표 승인 치유사 및 동력파괴자 승인 승계. [R9 9종 및 마도기신 통합 검수](Player_R9_ArcaneWarMachine_Review_20261221.md) — 플레이어 6 PARTIAL/3 HOLD, 보스 PARTIAL. 기존 승인 치유사 및 HOLD40, 몬스터 승인7종 SHA 보호. Unity 적용 없음.
