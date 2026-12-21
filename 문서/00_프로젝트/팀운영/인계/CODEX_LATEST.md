@@ -1,3 +1,5 @@
+> **2026-12-21 구조 재작화 3종 및 마도기신 대표 승인.** 이전 미납품3개 실제 검수, 3 PARTIAL(사수 HOLD 해소, 전체 모션 외형 연결 미결). 수호자 방패/차체 개선, 그립·KO·Skill 가독성 미결. 여성 투사 차체·착석 개선, 전 모션 크기 미결. ZIP3 CRC 및 내부 SHA105/105, PNG22/22, GIF18, 비대상26셀·정리153픽셀 보존. 승인 치유사/HOLD40 보호. **마도기신 v2 대표 미술 승인, Chapter4 몬스터 8/8 승인 완료.** Unity 적용/main 병합 없음. [검수 상세](../../Player_Structural3_Review_20261221.md) adaaab35.
+
 > **2026-12-21 무기·구조·마도기신 v2 표적 검수.** 플레이어 실물6종 5 PARTIAL/1 HOLD(청각 여성 치유사 보호 정리픽셀7 재점유), 구조 미납품3종 별도. v5 보호5/5, 승인 치유사/HOLD40 원본 보호. 마도기신 두 미결 40px 조준 및 P2 패배 PASS, 기존 PASS25모션 보호, 대표 승인 대기. ZIP7 CRC 및 SHA, GIF92 디코딩. Unity/main 변경 없음. [상세 기록](../../Weapon_Structural_ArcaneWarMachine_v2_Review_20261221.md) 5f6f8e1b.
 
 > **2026-12-21 R10 실물 통합 검수.** R9 커밋 70fa578b 원격 브랜치 조상 확인. R10 9종 8 PARTIAL/1 HOLD(지적 남성 사수 KO). 시각 남성 마도사 및 지적 남성 치유사 5프레임 v5 완전 복원, 추가 개선 0. 기존 6종 구조 미결. ZIP147/147 풀린 파일 일치, pcraft/PNG30/30, GIF30 디코딩. 승인 치유사·HOLD40 보호, Unity/main 변경 없음. [검수 문서](../../Player_R10_Integrated_Review_20261221.md) 89a02c83.
