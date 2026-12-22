@@ -1,3 +1,5 @@
+> **2026-12-22 TTS 후속 PARTIAL.** 기존 e92f5d3e 계승, 신규 199대사 목표 연결(227/234), 제품806ac42e·로컬 인계a4d2e122. Unity 6000.6.5f1 신규 음성234 참조·화자 표적 PASS, 독립 C# 오류0. 보급 연계7·실제 각 대사 재생 및 본편 연속 진행 미결. BGM HOLD8 및 main 보호. [상세 인계](../../Chapter4_TTS_Resume_Target_QA_20261222.md) 7d616fc6.
+
 > **2026-12-22 음향 통합 안전 마감(5h 잔량5%).** 이전 Unity 스모크38 PASS. 승인 TTS234 원본 및 Runtime 대사 데이터 등록, 28개 대사 기존 5개 진입점 연결, 206개 실제 장면 연결 미결. 신규 독립 C# 오류0, Unity 음향 재생 미검증. BGM 8곡 상업권 HOLD 유지/0 연결, 일반 전투곡 미확정. 로컬 커밋 e92f5d3e, main 및 API 변경0. [상세 인계](../../Chapter4_Audio_Runtime_Partial_20261222.md) 9c01225f.
 
 > **2026-12-22 Chapter4 본편·SFX 구현 중간 인계 PARTIAL.** 기존 통합 b76f0238 계승. 격리 codex/chapter4-full-integration-20261222, 제품 b4d4d878→df9677a0→e2a970ae→4881e181, 로컬 보고4451c7e0. 원화583/583·SFX23/23 바이트 및 cue23/23, 지정조우11·몬스터8·펫3·전기상태·신규5스킬·마도기신2페이즈 기본 연결. 최종 독립 C# 오류0, 실제 Unity 스모크 Import 진행, 본편 실전·보상/재도전·BGM/TTS·영상 미결. 미승인 플레이어 보호, main 미병합, 제품 LOCAL_COMMITTED / REMOTE_NOT_PUSHED. [상세 안전 인계](../../Chapter4_Full_Integration_Handoff_20261222.md) 10e8ed3e.
