@@ -96,13 +96,13 @@ namespace ProjectLimitless.World
             Main23Site.Kind.F5Light => Step(QuestId) == 3,
             Main23Site.Kind.F5Rest => Step(QuestId) == 4,
             Main23Site.Kind.F5Tyrant => PassageCleared && !TyrantDefeated,
-            Main23Site.Kind.F5Ending => TyrantDefeated && !EndingComplete,
+            Main23Site.Kind.F5Ending => TyrantDefeated && (!EndingComplete || IsChapter4HearthObjective()),
             _ => true
         };
 
         internal static Main23Site CurrentSite()
         {
-            var kind = EndingComplete ? Main23Site.Kind.F5South
+            var kind = EndingComplete ? (IsChapter4HearthObjective() ? Main23Site.Kind.F5Ending : Main23Site.Kind.F5South)
                 : TyrantDefeated ? Main23Site.Kind.F5Ending
                 : PassageCleared ? Main23Site.Kind.F5Tyrant
                 : Step(QuestId) switch
@@ -193,11 +193,28 @@ namespace ProjectLimitless.World
                 case Main23Site.Kind.F5Tyrant:
                     return Chapter3Main28Flow.TryInteract(Resources.Load<FieldMonsterSpawnDefinition>("Main27F5/FrostTyrant"),HearthSpawn);
                 case Main23Site.Kind.F5Ending:
+                    if (EndingComplete && IsChapter4HearthObjective())
+                    {
+                        var progress = QuestService.ActiveMainQuest;
+                        var objective = progress.CurrentObjective;
+                        string key = objective.TargetId == "ch4_hearth_mark" ? "30-A" : "30-B";
+                        return Chapter4StoryVoice.TryShow(key, () =>
+                            QuestService.TryCommitChapter4Action(progress.Definition.QuestId,
+                                objective.ObjectiveType, objective.TargetId));
+                    }
                     ShowEnding(site);
                     return true;
                 default:
                     return false;
             }
+        }
+
+        private static bool IsChapter4HearthObjective()
+        {
+            var quest = QuestService.ActiveMainQuest;
+            return quest?.Definition.QuestId == "main_30_chapter4" &&
+                (quest.CurrentObjective?.TargetId == "ch4_hearth_mark" ||
+                 quest.CurrentObjective?.TargetId == "ch4_haren_visor");
         }
 
         static void ShowEnding(Main23Site site)

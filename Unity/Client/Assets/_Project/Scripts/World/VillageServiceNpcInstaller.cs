@@ -128,6 +128,7 @@ namespace ProjectLimitless.World
                 "World_StarterVillage" => "ShopDefinitions/StarterVillageEquipmentShop",
                 "Arbel" => "ShopDefinitions/ArbelEquipmentShop",
                 "World_FrostwayVillage" => "ShopDefinitions/FrostwayEquipmentShop",
+                "World_Chapter4_Lumiterra" => "ShopDefinitions/LumiterraEquipmentShop",
                 _ => null
             };
             return resourcePath != null;

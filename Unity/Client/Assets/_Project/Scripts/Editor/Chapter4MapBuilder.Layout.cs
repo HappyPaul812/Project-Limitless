@@ -100,7 +100,10 @@ namespace ProjectLimitless.EditorTools
             foreach (var mark in layout.markers)
             {
                 Vector2 point = layout.Point(mark.x, mark.y);
-                Marker(mark.name, point.x, point.y);
+                var marker = Marker(mark.name, point.x, point.y);
+                // 승인 배치의 스킬 상인 위치에 기존 스킬 상점 입력을 연결합니다.
+                if (region == "Lumiterra" && mark.name == "스킬 상인")
+                    marker.gameObject.AddComponent<Chapter3SkillShop>();
             }
 
             var bounds = new GameObject("World Bounds", typeof(WorldBounds2D)).GetComponent<WorldBounds2D>();

@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bfa9e4e73d4ce5978021aa82a74fa2, type: 3}
+  m_Name: Chapter4_clockwork_soldier
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Monster.MonsterDefinition
+  monsterId: clockwork_soldier
+  displayName: 태엽전투병
+  monsterLevel: 25
+  baseExperience: 160
+  currencyReward: 30
+  lootEntries:
+  - itemId: material_precision_clockwork
+    dropChance: 0.45
+    minCount: 1
+    maxCount: 1
+  maxHp: 420
+  encounterSupportMonster: {fileID: 0}
+  fieldMoveSpeed: 0.8
+  minimumIdleTime: 0.8
+  maximumIdleTime: 2
+  fieldSprite: {fileID: 21300000, guid: 4e0e04d7368b45b5b59f1cebc1657f2a, type: 3}
+  fieldAnimatorController: {fileID: 0}
+  placeholderColor: {r: 0.35, g: 0.8, b: 0.35, a: 1}
+  visualSize: {x: 1, y: 1}
+  idleSpriteSheet: {fileID: 0}
+  idleFrameSize: {x: 0, y: 0}
+  idleColumns: 1
+  idleFrameCount: 1
+  attackSpriteSheet: {fileID: 0}
+  attackFrameSize: {x: 0, y: 0}
+  attackColumns: 1
+  attackFrameCount: 1
+  animationFramesPerSecond: 10
+  visualScale: 1
+  sourceFacesRight: 1
+  explicitIdleFrames:
+  - {fileID: 21300000, guid: 4e0e04d7368b45b5b59f1cebc1657f2a, type: 3}
+  - {fileID: 21300000, guid: 17a51321eea5424f9e11c15d23e01baf, type: 3}
+  - {fileID: 21300000, guid: d7c823d5050543059e85d337180bd60c, type: 3}
+  - {fileID: 21300000, guid: 27e03b7ca9ee4211a54a32d39fa47726, type: 3}
+  explicitWalkFrames:
+  - {fileID: 21300000, guid: 5ff2f001d53f45408110245fc3958ccf, type: 3}
+  - {fileID: 21300000, guid: ecc640bd6a8642d295973b3d5679da21, type: 3}
+  - {fileID: 21300000, guid: 87982223a2d3490c988e700bab582406, type: 3}
+  - {fileID: 21300000, guid: f931b99bf66d45f886f7c05df4f2e533, type: 3}
+  explicitAttackFrames:
+  - {fileID: 21300000, guid: 238780572cd3458483ddc9b9c2ac4a3f, type: 3}
+  - {fileID: 21300000, guid: 130e731068eb4403ac4f4b4909073511, type: 3}
+  - {fileID: 21300000, guid: 758ab071bc34425694003322168c4a4c, type: 3}
+  - {fileID: 21300000, guid: bd89d3024ff14aceae1c27e96dd30491, type: 3}
+  explicitHitFrames:
+  - {fileID: 21300000, guid: 9fb9691a1dd94524b10bed3112f10867, type: 3}
+  - {fileID: 21300000, guid: 6f2c20cdcff14d85a935fa0f8b48aaaf, type: 3}
+  - {fileID: 21300000, guid: d448ff793251407e8efa53aca8da5b8f, type: 3}
+  - {fileID: 21300000, guid: b5a346f2c1d24ac2aba160da2e976eb8, type: 3}
+  explicitDefeatFrames:
+  - {fileID: 21300000, guid: ecf7cf4bea474f2dbcbb4eda53026cd3, type: 3}
+  - {fileID: 21300000, guid: ffc14d3f39144e79a5040033e6841a79, type: 3}
+  - {fileID: 21300000, guid: c3a6760c2244400ea1ee416ba5544c9a, type: 3}
+  - {fileID: 21300000, guid: 16cbc9991ad343b695fd8ecf31c71a68, type: 3}
+  idleFrameResourcePath: 
+  walkFrameResourcePath: 
+  attackFrameResourcePath: 
+  shootFrameResourcePath: 
+  battleAttackPercent: 440
+  battleAgility: 13
+  useDefinitionBattleAgility: 1
+  basicAttackPoisonActions: 0
+  basicAttackPoisonCooldownActions: 0
+  basicAttackPoison:
+    id: poison
+    displayName: "\uB3C5"
+    damageMode: 0
+    power: 5
+    strength: 5
+  directAreaAttackName: 
+  directAreaAttackDamage: 0

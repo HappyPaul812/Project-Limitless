@@ -49,6 +49,13 @@ namespace ProjectLimitless.Battle
             bool generated = beast.Monster == null;
             Sprite[] runFrames = beast.Monster == null ? SliceBeastRunSheet(runSheet, beast)
                 : BeastCompanionCatalog.GetMonsterFrames(beast.Monster, out generated);
+            if (beast.Monster != null && (beast.Id == "cyber_rabbit" || beast.Id == "current_wildcat" || beast.Id == "lightning_spider"))
+            {
+                string clip = beast.Id == "cyber_rabbit" ? "Pet_Assault_Approved" : "Pet_Assault";
+                Sprite[] approved = Resources.LoadAll<Sprite>("Chapter4Monsters/" + beast.Id + "/" + clip);
+                Array.Sort(approved, (left, right) => string.CompareOrdinal(left.name, right.name));
+                if (approved.Length > 0) runFrames = approved;
+            }
             if (runFrames.Length == 0)
             {
                 int fallbackDamage = applyImpact == null ? 0 : applyImpact();
@@ -322,7 +329,9 @@ namespace ProjectLimitless.Battle
         public IEnumerator PlayProjectileAttack(RectTransform attacker, RectTransform target, Image targetSprite, Font damageFont,
             Sprite[] projectileFrames, float frameDuration, float travelDuration, Vector2 projectileSize, bool directional,
             Color projectileColor, BattleProjectileStyle projectileStyle, float preparationDuration,
-            Func<int> applyImpact, Action<int> onImpact, Action onComplete, bool addArrowContrast = false, bool holdLastProjectileFrame = false)
+            Func<int> applyImpact, Action<int> onImpact, Action onComplete, bool addArrowContrast = false,
+            bool holdLastProjectileFrame = false, RectTransform rearTarget = null, Image rearSprite = null,
+            Func<int> applyRearImpact = null)
         {
             if (attacker == null || target == null || targetSprite == null)
             {
@@ -365,13 +374,33 @@ namespace ProjectLimitless.Battle
                 : Quaternion.identity;
 
             yield return MoveProjectile(projectile, projectileImage, projectileFrames, frameDuration, travelDuration, start, destination, holdLastProjectileFrame);
-            Destroy(projectileObject);
-
             Color targetOriginalColor = targetSprite.color;
             int damage = applyImpact == null ? 0 : applyImpact();
             onImpact?.Invoke(damage);
             if (damage > 0) StartCoroutine(ShowDamageNumber(target, damageFont, damage));
-            yield return PlayHitReaction(target, targetSprite, destination, targetOriginalColor);
+            if (rearTarget != null && rearSprite != null && applyRearImpact != null)
+            {
+                // 전열에서 화살을 새로 만들지 않고 같은 오브젝트를 후열로 연장합니다.
+                StartCoroutine(PlayHitReaction(target, targetSprite, destination, targetOriginalColor));
+                Vector3 rearPosition = rearTarget.localPosition;
+                float rearTravel = Mathf.Clamp(travelDuration * Vector3.Distance(destination, rearPosition) /
+                    Mathf.Max(1f, Vector3.Distance(start, destination)), .14f, .34f);
+                projectile.localRotation = Quaternion.Euler(0f, 0f, GetDirectionalAngle(rearPosition - destination));
+                yield return MoveProjectile(projectile, projectileImage, projectileFrames, frameDuration, rearTravel,
+                    destination, rearPosition, holdLastProjectileFrame);
+                projectileImage.enabled = false;
+                Color rearColor = rearSprite.color;
+                int rearDamage = applyRearImpact();
+                onImpact?.Invoke(rearDamage);
+                if (rearDamage > 0) StartCoroutine(ShowDamageNumber(rearTarget, damageFont, rearDamage));
+                yield return PlayHitReaction(rearTarget, rearSprite, rearPosition, rearColor);
+            }
+            else
+            {
+                projectileImage.enabled = false;
+                yield return PlayHitReaction(target, targetSprite, destination, targetOriginalColor);
+            }
+            Destroy(projectileObject);
             onComplete?.Invoke();
         }
 
@@ -381,7 +410,7 @@ namespace ProjectLimitless.Battle
         /// </summary>
         public IEnumerator PlayFireballSkill(RectTransform attacker, RectTransform target, Image targetSprite, Font damageFont,
             Sprite[] projectileFrames, Sprite[] chargeFrames, Sprite[] explosionFrames,
-            Func<int> applyImpact, Action<int> onImpact, Action onComplete)
+            Func<int> applyImpact, Action<int> onImpact, Action onComplete, Action onCast = null, Action onFlight = null)
         {
             if (attacker == null || target == null || targetSprite == null)
             {
@@ -391,6 +420,7 @@ namespace ProjectLimitless.Battle
                 yield break;
             }
 
+            onCast?.Invoke();
             Text callout = CreateSkillCallout(attacker, damageFont, "파이어 볼!");
             Image charge = CreateEffectImage(attacker, "FireballCharge", chargeFrames,
                 BattleFireballVisuals.ChargeSize, new Vector2(0f, -2f));
@@ -421,6 +451,7 @@ namespace ProjectLimitless.Battle
             projectile.localScale = direction.x < 0f ? new Vector3(-1f, 1f, 1f) : Vector3.one;
             if (projectileFrames != null && projectileFrames.Length > 0)
                 projectile.localRotation = Quaternion.Euler(0f, 0f, GetDirectionalAngle(direction));
+            onFlight?.Invoke();
             yield return MoveProjectile(projectile, projectileImage, projectileFrames, .06f, .42f, start, destination);
             Destroy(projectileObject);
 
@@ -507,7 +538,8 @@ namespace ProjectLimitless.Battle
         /// 중간 프레임에서 피해 숫자와 피격 반응을 시작하고, 모두 예약한 뒤 다음 상태 처리로 넘깁니다.
         /// </summary>
         public IEnumerator PlayPoisonTick(RectTransform target, Image targetSprite, Font damageFont,
-            Sprite[] acidFrames, Func<int> applyTick, Action<int> onImpact, Action onComplete)
+            Sprite[] acidFrames, Func<int> applyTick, Action<int> onImpact, Action onComplete,
+            float frameDuration = BattlePoisonVisuals.TickFrameDuration, Vector2? effectSize = null)
         {
             if (target == null || targetSprite == null)
             {
@@ -518,7 +550,7 @@ namespace ProjectLimitless.Battle
             }
 
             Image acid = CreateEffectImage(target, "PoisonTickAcid", acidFrames,
-                BattlePoisonVisuals.TickEffectSize, new Vector2(0f, 8f));
+                effectSize ?? BattlePoisonVisuals.TickEffectSize, new Vector2(0f, 8f));
             Color originalColor = targetSprite.color;
             bool applied = false;
             int count = acidFrames?.Length ?? 0;
@@ -536,7 +568,7 @@ namespace ProjectLimitless.Battle
                         StartCoroutine(PlayHitReaction(target, targetSprite, target.localPosition, originalColor));
                     }
                 }
-                yield return new WaitForSeconds(BattlePoisonVisuals.TickFrameDuration);
+                yield return new WaitForSeconds(frameDuration);
             }
             if (!applied)
             {

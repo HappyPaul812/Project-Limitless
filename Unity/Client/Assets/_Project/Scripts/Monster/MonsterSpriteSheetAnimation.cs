@@ -91,6 +91,7 @@ namespace ProjectLimitless.Monster
         /// </summary>
         public void PlayAttack(bool useBattleTime = false)
         {
+            approvedPatternFrames = null;
             if (defeated || attackFrames.Length == 0) return;
             // 피격 직후 자기 턴이 시작되면 Hit 상태를 끝내고 공격 프레임이 우선하게 합니다.
             // 이미 쓰러진 몬스터는 뒤늦은 공격 호출로 마지막 사망 자세가 바뀌지 않도록 위에서 차단합니다.
@@ -101,6 +102,25 @@ namespace ProjectLimitless.Monster
             usingSkill = false;
             elapsed = 0f;
             ShowFrame(attackFrames, 0);
+        }
+
+        private Sprite[] approvedPatternFrames;
+
+        // 지정 공격마다 승인된 독립 모션을 선택합니다. 기존 시트의 공격 배열은 변경하지 않습니다.
+        public void PlayApprovedPattern(Sprite[] frames)
+        {
+            if (defeated || frames == null || frames.Length == 0) return;
+            approvedPatternFrames = frames;
+            reacting = false; shooting = false; usingSkill = false; attacking = true;
+            attackUsesBattleTime = true;
+            elapsed = 0f;
+            ShowFrame(frames, 0);
+        }
+
+        public void SetApprovedPhase(Sprite[] idle, Sprite[] defeat)
+        {
+            if (idle != null && idle.Length > 0) idleFrames = idle;
+            if (defeat != null && defeat.Length > 0) defeatFrames = defeat;
         }
 
         /// <summary>4×4 시트의 세 번째 행을 강한 행동과 피격이 공유합니다. 원본에 없는 Walk 프레임은 만들지 않습니다.</summary>
@@ -144,6 +164,7 @@ namespace ProjectLimitless.Monster
             // 치명타나 유지 시간이 지정된 피격 중의 늦은 공격 완료 콜백은 현재 모션을 덮을 수 없습니다.
             if (defeated || IsTimedHitPlaying) return;
             attacking = false;
+            approvedPatternFrames = null;
             shooting = false;
             usingSkill = false;
             elapsed = 0f;
@@ -153,7 +174,7 @@ namespace ProjectLimitless.Monster
         private void Update()
         {
             if (definition == null) return;
-            Sprite[] frames = defeated ? defeatFrames : reacting || usingSkill ? hitFrames : attacking ? attackFrames : shooting ? shootFrames
+            Sprite[] frames = defeated ? defeatFrames : reacting || usingSkill ? hitFrames : attacking ? approvedPatternFrames ?? attackFrames : shooting ? shootFrames
                 : fieldMoving && walkFrames.Length > 0 ? walkFrames : idleFrames;
             if (frames.Length == 0) return;
 

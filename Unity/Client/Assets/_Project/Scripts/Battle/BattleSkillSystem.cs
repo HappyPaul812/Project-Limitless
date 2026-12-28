@@ -24,7 +24,8 @@ namespace ProjectLimitless.Battle
         GuardianIronWall,
         GuardianCoverAllies,
         RemoveAllHarmfulStatuses,
-        ShieldBash, EmergencyCover, Revive, LifeSeed, FinisherShot, CoordinationShot, FractureSlash, Onslaught, Warmth, ElementalResonance
+        ShieldBash, EmergencyCover, Revive, LifeSeed, FinisherShot, CoordinationShot, FractureSlash, Onslaught, Warmth, ElementalResonance,
+        FrontlineBarrier, EmergencyHeal, PiercingShot, PoisonBlade, Discharge
     }
 
     /// <summary>
@@ -586,7 +587,7 @@ namespace ProjectLimitless.Battle
         /// </summary>
         public void ApplyOrRefreshShock(Combatant target)
         {
-            if (target != null && target.IsAlive && !ResistWithEquipment(target)) shockedTargets.Add(target);
+            if (target != null && target.IsAlive && GetElectricStatus(target) == Chapter4ElectricStatus.None && !ResistWithEquipment(target)) shockedTargets.Add(target);
         }
 
         // 유효한 일반 상태 시도에만 기존 펫 면역 뒤 저항핵 판정을 한 번 적용합니다.
@@ -689,6 +690,8 @@ namespace ProjectLimitless.Battle
         public void BeginActorAction(Combatant actor)
         {
             if (actor == null) return;
+            ExpireFrontlineBarriers(actor);
+            ExpireArmorLock(actor);
             TickLifeSeed(actor);
             if (guardianCovers.TryGetValue(actor.Side, out GuardianCoverState state) && state.Guardian == actor)
                 guardianCovers.Remove(actor.Side);
@@ -717,6 +720,8 @@ namespace ProjectLimitless.Battle
             // 지하묘지 장막은 직접 피해에만 한 번 적용됩니다. 기존 수호의 맹세·개인 방어보다 앞에서
             // 처리해 DoT가 장막을 지나지 않고, 보스와 수호체 장막이 겹치지 않게 런타임이 판정합니다.
             int damageAfterCover = Math.Max(1, DungeonBarrier?.ModifyIncomingDamage(target, rawDamage, origin) ?? rawDamage);
+            if (origin == BattleDamageOrigin.DirectCombatAction && ConsumeArmorLock(target))
+                damageAfterCover = (int)Math.Max(1L, ((long)damageAfterCover * 60 + 99) / 100);
             if (origin == BattleDamageOrigin.DirectCombatAction && target.Side == BattleSide.Allies
                 && BeastCompanionService.IsSharpshooter(target.Id))
             {
@@ -757,9 +762,15 @@ namespace ProjectLimitless.Battle
                 }
             }
 
-            if (origin == BattleDamageOrigin.DirectCombatAction && !interception.HasValue && CanEmergencyCover(target) && emergencyCovers.Remove(target))
-                damageAfterCover = (int)(((long)damageAfterCover * 60 + 99) / 100);
+            int emergencyReduction = 0;
+            bool emergencyApplied = origin == BattleDamageOrigin.DirectCombatAction && !interception.HasValue &&
+                CanEmergencyCover(target) && emergencyCovers.Remove(target, out emergencyReduction);
+            if (emergencyApplied) damageAfterCover = (int)(((long)damageAfterCover * (100 - emergencyReduction) + 99) / 100);
             bool coveredByIceShell = origin == BattleDamageOrigin.DirectCombatAction && iceShellOwner == target;
+            // 전열 방벽은 기존 보호가 적용되지 않은 직접 피격에만 1회 소비합니다.
+            if (origin == BattleDamageOrigin.DirectCombatAction && !interception.HasValue && !emergencyApplied &&
+                !coveredByIceShell && !target.IsDefending && !HasStrongerSelfDefense(target) && ConsumeFrontlineBarrier(target))
+                damageAfterCover = (int)Math.Max(1L, ((long)damageAfterCover * 65 + 99) / 100);
             if (coveredByIceShell) damageAfterCover = damageAfterCover / 2 + damageAfterCover % 2;
             int appliedDamage = ApplyPersonalDefense(target, damageAfterCover);
             if (coveredByIceShell && appliedDamage > 0) iceShellOwner = null;
@@ -792,8 +803,10 @@ namespace ProjectLimitless.Battle
         public int ModifyOutgoingDamage(Combatant source, int rawDamage, bool singleDirect = false)
         {
             if (rawDamage <= 0) return rawDamage;
-            // 원시값에서 한 번만 반올림합니다. 방패 강타가 있으면 감전보다 큰 20%만 적용합니다.
-            int retained = singleDirect && source != null && shieldBashes.Remove(source) ? 80 : HasShock(source) ? 85 : 100;
+            // 원시값에서 한 번만 반올림합니다. 방패 강타와 전기 약화 중 더 큰 피해 감소율 하나만 적용합니다.
+            int retained = ElectricDamageRetainedPercent(source);
+            if (singleDirect && source != null && shieldBashes.Remove(source, out var bash))
+                retained = Math.Min(retained, 100 - bash.Reduction);
             return (int)Math.Max(1L, ((long)rawDamage * retained + 99L) / 100L);
         }
 
@@ -807,6 +820,7 @@ namespace ProjectLimitless.Battle
             if (actor == null) return;
             shockedTargets.Remove(actor);
             CompleteChapter3Action(actor);
+            ExpireConductiveMark(actor);
             silencedTargets.Remove(actor);
 
             CompleteOpportunityDurations(actor, true);
@@ -855,6 +869,7 @@ namespace ProjectLimitless.Battle
             RemoveInvalidTaunts(members);
             foreach (Combatant dead in members.Where(combatant => !combatant.IsAlive))
             {
+                ClearChapter4DefeatState(dead);
                 burns.Remove(dead);
                 shockedTargets.Remove(dead);
                 silencedTargets.Remove(dead);
@@ -1186,7 +1201,8 @@ namespace ProjectLimitless.Battle
                 return false;
             }
             if (statusEffects.GetHarmfulStatuses(target).Count == 0 &&
-                (skill.Strength == 0 || !statusEffects.HasChapter3Cleansable(target)))
+                !(skill.Strength > 0 && statusEffects.HasChapter3Cleansable(target)) &&
+                !(skill.Strength >= 2 && statusEffects.GetElectricStatus(target) != Chapter4ElectricStatus.None))
             {
                 message = "정화할 해로운 상태가 없습니다.";
                 return false;
@@ -1198,6 +1214,7 @@ namespace ProjectLimitless.Battle
                 if (statusEffects.RemoveOverheat(target)) removedCount++;
                 if (statusEffects.RemoveChill(target)) removedCount++;
                 if (statusEffects.RemoveFrostbite(target)) removedCount++;
+                if (skill.Strength >= 2 && statusEffects.ClearElectricStatus(target, true)) removedCount++;
             }
             if (removedCount <= 0)
             {
@@ -1319,6 +1336,12 @@ namespace ProjectLimitless.Battle
             {
                 statusEffects.ApplyOrRefreshBurn(target, CalculateOutgoingAttackDamage(actor, 30, singleDirect: false), 2);
                 message += " 화상을 적용했다.";
+            }
+            if (damage > 0 && target.IsAlive && BeastCompanionService.IsSharpshooter(actor.Id))
+            {
+                string pet = BeastCompanionService.GetEquippedId(actor.Id);
+                if (pet == "current_wildcat") statusEffects.ApplyOrRefreshShock(target);
+                if (pet == "lightning_spider") statusEffects.ApplyConductiveMark(target);
             }
             return true;
         }

@@ -380,7 +380,9 @@ namespace ProjectLimitless.Core
             if (data == null) { error = "저장 내용이 비어 있습니다."; return false; }
             // Version은 옛 JSON을 잘못 해석하지 않고 향후 명시적인 형식 변환을 할 기준입니다.
             if (data.Version != CurrentVersion && data.Version != PaidVersion) { error = $"지원하지 않는 저장 버전입니다. 파일 {data.Version}, 현재 {CurrentVersion}"; return false; }
-            if (data.Version == PaidVersion && !ProjectLimitless.Battle.SkillLoadoutService.ValidatePaidState(data.SkillState))
+            // Before restoring session state, use the quest history carried by this slot.
+            bool chapter4SkillsUnlocked = data.QuestProgress?.CompletedQuestIds?.Contains("main_33_chapter4") == true;
+            if (data.Version == PaidVersion && !ProjectLimitless.Battle.SkillLoadoutService.ValidatePaidState(data.SkillState, chapter4SkillsUnlocked))
             { error = "유료 스킬 저장의 보유권 또는 장착 상태가 올바르지 않습니다."; return false; }
             if (string.IsNullOrWhiteSpace(data.PlayerName)) { error = "캐릭터 이름이 없습니다."; return false; }
             if (!Enum.TryParse(data.PlayerVisualId, true, out PlayerVisualType visual) || !Enum.IsDefined(typeof(PlayerVisualType), visual)) { error = $"알 수 없는 Player Visual ID입니다: {data.PlayerVisualId}"; return false; }

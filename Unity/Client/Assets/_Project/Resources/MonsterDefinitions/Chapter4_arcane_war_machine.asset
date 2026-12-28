@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bfa9e4e73d4ce5978021aa82a74fa2, type: 3}
+  m_Name: Chapter4_arcane_war_machine
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Monster.MonsterDefinition
+  monsterId: arcane_war_machine
+  displayName: 마도기신
+  monsterLevel: 27
+  baseExperience: 420
+  currencyReward: 90
+  lootEntries:
+  - itemId: material_arcane_power_crystal
+    dropChance: 1
+    minCount: 1
+    maxCount: 1
+  maxHp: 2200
+  encounterSupportMonster: {fileID: 0}
+  fieldMoveSpeed: 0.8
+  minimumIdleTime: 0.8
+  maximumIdleTime: 2
+  fieldSprite: {fileID: 21300000, guid: d7c0212158cc41ab8de4a47f76023706, type: 3}
+  fieldAnimatorController: {fileID: 0}
+  placeholderColor: {r: 0.35, g: 0.8, b: 0.35, a: 1}
+  visualSize: {x: 1, y: 1}
+  idleSpriteSheet: {fileID: 0}
+  idleFrameSize: {x: 0, y: 0}
+  idleColumns: 1
+  idleFrameCount: 1
+  attackSpriteSheet: {fileID: 0}
+  attackFrameSize: {x: 0, y: 0}
+  attackColumns: 1
+  attackFrameCount: 1
+  animationFramesPerSecond: 10
+  visualScale: 1
+  sourceFacesRight: 1
+  explicitIdleFrames:
+  - {fileID: 21300000, guid: d7c0212158cc41ab8de4a47f76023706, type: 3}
+  - {fileID: 21300000, guid: e8673562336443d486a9dcf9d2263405, type: 3}
+  - {fileID: 21300000, guid: 4d88b7f16fdc41b09615de8717543e84, type: 3}
+  - {fileID: 21300000, guid: edc259f702e74077baf5bfded5906840, type: 3}
+  explicitWalkFrames:
+  - {fileID: 21300000, guid: 2cb3bab10ca3453a841cdc3b145cd9c2, type: 3}
+  - {fileID: 21300000, guid: 5b3c67cc901a447c925c57135c2aff78, type: 3}
+  - {fileID: 21300000, guid: 878a7b3a11f44ff29df30a4d1f482757, type: 3}
+  - {fileID: 21300000, guid: c40b032faf7d41c58ea5219b95b12427, type: 3}
+  explicitAttackFrames:
+  - {fileID: 21300000, guid: 0314df5a5814415d9b17dc53224f9e7d, type: 3}
+  - {fileID: 21300000, guid: d22c8d8108e14b209453f6f44491613a, type: 3}
+  - {fileID: 21300000, guid: cb9e3f946efa4544aab4c0c2040fdb34, type: 3}
+  - {fileID: 21300000, guid: da1b0ed6451c4a3fb4acad80bf0cc8ea, type: 3}
+  - {fileID: 21300000, guid: b313d8cc23204cc9bbd895feceaf976c, type: 3}
+  explicitHitFrames:
+  - {fileID: 21300000, guid: 75f94518c9d64a6790a4395fa830aef8, type: 3}
+  - {fileID: 21300000, guid: 97ca8a4b07c54fdd81fd3b70a0b38f3f, type: 3}
+  - {fileID: 21300000, guid: 02681647dd744d8696e786bca5e6e3b5, type: 3}
+  - {fileID: 21300000, guid: aa29121a7e8747cfa918d19270e95a75, type: 3}
+  explicitDefeatFrames:
+  - {fileID: 21300000, guid: 8ad16e41e412455085ecf99de2066d44, type: 3}
+  - {fileID: 21300000, guid: 3b216ae581f34837890216acc1fca86a, type: 3}
+  - {fileID: 21300000, guid: ba62edd1fe71454b8d968264c3811b87, type: 3}
+  - {fileID: 21300000, guid: d7facc20bc6946579da36f4b85657a43, type: 3}
+  idleFrameResourcePath: 
+  walkFrameResourcePath: 
+  attackFrameResourcePath: 
+  shootFrameResourcePath: 
+  battleAttackPercent: 500
+  battleAgility: 12
+  useDefinitionBattleAgility: 1
+  basicAttackPoisonActions: 0
+  basicAttackPoisonCooldownActions: 0
+  basicAttackPoison:
+    id: poison
+    displayName: "\uB3C5"
+    damageMode: 0
+    power: 5
+    strength: 5
+  directAreaAttackName: 
+  directAreaAttackDamage: 0

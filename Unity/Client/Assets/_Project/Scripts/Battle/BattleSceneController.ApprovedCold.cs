@@ -60,8 +60,12 @@ namespace ProjectLimitless.Battle
             if (background.sizeDelta.y < 80)
             {
                 background.sizeDelta = new Vector2(background.sizeDelta.x, 82);
-                foreach (var rect in new[] { row.Name.rectTransform, row.HpFill.transform.parent.GetComponent<RectTransform>() })
+                var resourceRects = new[] { row.Name.rectTransform, row.HpValue.rectTransform,
+                    row.HpFill.transform.parent.GetComponent<RectTransform>(), row.MpValue?.rectTransform,
+                    row.MpFill?.transform.parent.GetComponent<RectTransform>() };
+                foreach (var rect in resourceRects)
                 {
+                    if (rect == null) continue;
                     rect.anchorMin = new Vector2(rect.anchorMin.x, 1);
                     rect.anchorMax = new Vector2(rect.anchorMax.x, 1);
                     rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -10.24f);
@@ -84,14 +88,17 @@ namespace ProjectLimitless.Battle
                 var icon = badge.Icon.rectTransform;
                 icon.anchorMin = icon.anchorMax = new Vector2(0, .5f);
                 icon.pivot = Vector2.one * .5f;
-                icon.anchoredPosition = new Vector2(8, 0);
-                icon.sizeDelta = new Vector2(14, 14);
+                bool electric = badge.Icon.sprite != null && badge.Icon.sprite.name.StartsWith("Status_") &&
+                    (badge.Icon.sprite.name.Contains("Disruption") || badge.Icon.sprite.name.Contains("ShortCircuit") ||
+                     badge.Icon.sprite.name.Contains("ConductiveMark"));
+                icon.anchoredPosition = new Vector2(electric ? 11 : 8, 0);
+                icon.sizeDelta = new Vector2(electric ? 20 : 14, electric ? 20 : 14);
 
                 var label = badge.Label;
                 var text = label.rectTransform;
                 text.anchorMin = text.anchorMax = new Vector2(0, .5f);
                 text.pivot = new Vector2(0, .5f);
-                float left = badge.Icon.sprite == null ? 2f : 17f;
+                float left = badge.Icon.sprite == null ? 2f : electric ? 24f : 17f;
                 text.anchoredPosition = new Vector2(left, 0);
                 text.sizeDelta = new Vector2(width - left - 2f, 22);
                 label.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -106,7 +113,7 @@ namespace ProjectLimitless.Battle
         {
             var hud = (RectTransform)hpHudTransform;
             // 기존 HUD의 상단은 고정합니다. 각 줄은 가장 높은 참가자 행만큼 공간을 확보합니다.
-            float offset = 14;
+            float offset = 21;
             foreach (var group in combatantHpRows.Values.GroupBy(row => row.Background.rectTransform.anchorMin.y)
                          .OrderByDescending(group => group.Key))
             {
@@ -125,7 +132,7 @@ namespace ProjectLimitless.Battle
             }
 
             float oldHeight = hud.rect.height;
-            float updatedHeight = Mathf.Max(116, offset + 4);
+            float updatedHeight = Mathf.Max(125, offset + 4);
             hud.sizeDelta += new Vector2(0, updatedHeight - oldHeight);
             hud.anchoredPosition -= new Vector2(0, (updatedHeight - oldHeight) * .5f);
             foreach (Transform child in hpHudTransform)

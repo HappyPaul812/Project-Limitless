@@ -202,11 +202,13 @@ namespace ProjectLimitless.EditorTools
         private static void Exit(string name, Vector2 center, Vector2 size, string target, string spawn) =>
             Box(name, center, size).AddComponent<SceneTransitionTrigger>().Configure(target, spawn);
 
-        private static void Marker(string name, float x, float y)
+        private static Transform Marker(string name, float x, float y)
         {
             var go = new GameObject(name);
             go.transform.SetParent(markers, false);
             go.transform.position = new Vector2(x, y);
+            return go.transform;
+            return go.transform;
         }
 
         private static void Validate(Scene scene, PlayerController player)

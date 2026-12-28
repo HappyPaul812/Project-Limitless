@@ -45,6 +45,9 @@ namespace ProjectLimitless.Battle
         public const string Burn = "status.burn";
         public const string MageThunderboltSkill = "skill.mage.thunderbolt";
         public const string Shock = "status.shock";
+        public const string CurrentDisruption = "status.current_disruption";
+        public const string ManaShortCircuit = "status.mana_short_circuit";
+        public const string ConductiveMark = "status.conductive_mark";
         public const string MageGaiaWallSkill = "skill.mage.gaia_wall";
         public const string GaiaWall = "status.gaia_wall";
         public const string Poison = "status.poison";
@@ -99,6 +102,9 @@ namespace ProjectLimitless.Battle
             { Burn, FireballIconPath },
             { MageThunderboltSkill, "BattleItemIcons/Mage_Thunderbolt_v2_128_RGBA" },
             { Shock, "BattleStatusIcons/Status_Shock_Original_128_RGBA" },
+            { CurrentDisruption, "BattleStatusIcons/Status_CurrentDisruption_128_RGBA" },
+            { ManaShortCircuit, "BattleStatusIcons/Status_ManaShortCircuit_128_RGBA" },
+            { ConductiveMark, "BattleStatusIcons/Status_ThunderSpiderConductiveMark_128_RGBA" },
             { MageGaiaWallSkill, GaiaWallIconPath },
             { GaiaWall, GaiaWallIconPath },
             { Poison, "BattleStatusIcons/Status_Poison_v2_128_RGBA" }

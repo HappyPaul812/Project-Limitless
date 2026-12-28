@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bfa9e4e73d4ce5978021aa82a74fa2, type: 3}
+  m_Name: Chapter4_fusion_guardian
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Monster.MonsterDefinition
+  monsterId: fusion_guardian
+  displayName: 융합수호체
+  monsterLevel: 24
+  baseExperience: 145
+  currencyReward: 28
+  lootEntries:
+  - itemId: material_fusion_armor_plate
+    dropChance: 0.45
+    minCount: 1
+    maxCount: 1
+  maxHp: 460
+  encounterSupportMonster: {fileID: 0}
+  fieldMoveSpeed: 0.8
+  minimumIdleTime: 0.8
+  maximumIdleTime: 2
+  fieldSprite: {fileID: 21300000, guid: 13e0cddfe8a44299b22e2d5d037634c7, type: 3}
+  fieldAnimatorController: {fileID: 0}
+  placeholderColor: {r: 0.35, g: 0.8, b: 0.35, a: 1}
+  visualSize: {x: 1, y: 1}
+  idleSpriteSheet: {fileID: 0}
+  idleFrameSize: {x: 0, y: 0}
+  idleColumns: 1
+  idleFrameCount: 1
+  attackSpriteSheet: {fileID: 0}
+  attackFrameSize: {x: 0, y: 0}
+  attackColumns: 1
+  attackFrameCount: 1
+  animationFramesPerSecond: 10
+  visualScale: 1
+  sourceFacesRight: 1
+  explicitIdleFrames:
+  - {fileID: 21300000, guid: 13e0cddfe8a44299b22e2d5d037634c7, type: 3}
+  - {fileID: 21300000, guid: 9c5da0c6c9334fedbb5ca0cb9d8eded0, type: 3}
+  - {fileID: 21300000, guid: 7c20a46d90504a69bcfa8e9724ab46c0, type: 3}
+  - {fileID: 21300000, guid: 838fc81aed6f4f3c92a6ea0b6e273e90, type: 3}
+  explicitWalkFrames:
+  - {fileID: 21300000, guid: 0b605b97e1bc4a1c99a4d3ad5579161b, type: 3}
+  - {fileID: 21300000, guid: 3377e3f8f7a540eeabb0d6e9e7599664, type: 3}
+  - {fileID: 21300000, guid: aa624f3ad1794d1698f183c3f25ebe46, type: 3}
+  - {fileID: 21300000, guid: 4bca2a173b4e4fd8a05dba43c2853799, type: 3}
+  explicitAttackFrames:
+  - {fileID: 21300000, guid: 5340236292c744928ae403670b24fc06, type: 3}
+  - {fileID: 21300000, guid: 72fef32be8eb4a0097d4ce3afd20500d, type: 3}
+  - {fileID: 21300000, guid: af4ec02769dd474195b5569631eec90c, type: 3}
+  - {fileID: 21300000, guid: 703772b42e85438b9734c3425e774e46, type: 3}
+  explicitHitFrames:
+  - {fileID: 21300000, guid: 94133ee8d2ea4635b017b56d856be3ba, type: 3}
+  - {fileID: 21300000, guid: f65f268cdbbe4dabbc23afec66ff85bf, type: 3}
+  - {fileID: 21300000, guid: 517bb1ddef5345a08070bc2078de77f7, type: 3}
+  - {fileID: 21300000, guid: a40fc28164fe47a49b84937010c2ba99, type: 3}
+  explicitDefeatFrames:
+  - {fileID: 21300000, guid: 802e72c666594feba161177d7248e58c, type: 3}
+  - {fileID: 21300000, guid: 09abaff9421e4da3bd68cbbfe87a461f, type: 3}
+  - {fileID: 21300000, guid: dcabf2f1c43949d286d1561b4ec14866, type: 3}
+  - {fileID: 21300000, guid: 08cb485c85914dafa47828af7781d442, type: 3}
+  idleFrameResourcePath: 
+  walkFrameResourcePath: 
+  attackFrameResourcePath: 
+  shootFrameResourcePath: 
+  battleAttackPercent: 420
+  battleAgility: 10
+  useDefinitionBattleAgility: 1
+  basicAttackPoisonActions: 0
+  basicAttackPoisonCooldownActions: 0
+  basicAttackPoison:
+    id: poison
+    displayName: "\uB3C5"
+    damageMode: 0
+    power: 5
+    strength: 5
+  directAreaAttackName: 
+  directAreaAttackDamage: 0

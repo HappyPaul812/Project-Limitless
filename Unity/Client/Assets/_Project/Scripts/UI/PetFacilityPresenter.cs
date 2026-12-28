@@ -23,6 +23,7 @@ namespace ProjectLimitless.UI
         private GameObject panel;
         private Transform owner;
         private Transform rows;
+        private Transform characterTabs;
         private ScrollRect petListScroll;
         private Text title;
         private Text details;
@@ -125,31 +126,36 @@ namespace ProjectLimitless.UI
             portraitFrame.enabled = false;
             Button first = null;
             int index = 0;
-            if (!adoption && selectedCharacterId == null)
+            // 펫을 보는 동안 사수 탭을 유지합니다. 교체는 선택한 사수 ID에만 적용합니다.
+            foreach (Transform child in characterTabs)
             {
-                foreach (string characterId in BeastCompanionService.GetSharpshooterCharacterIds())
-                {
-                    string captured = characterId;
-                    string label = captured == PartyResourceService.PlayerCharacterId
-                        ? GameSessionData.PlayerName : CompanionCatalog.Find(captured)?.DisplayName ?? captured;
-                    Button row = AddRow(index++, label, () => { selectedCharacterId = captured; RebuildRows(); });
-                    if (first == null) first = row;
-                }
-                details.text = "장착을 변경할 사수 캐릭터를 선택하세요.";
-                // 사수 선택 단계에는 아직 야수 상세가 없습니다. 이전 선택의 초상화나 빈 Image의 흰 면을 숨깁니다.
-                portrait.enabled = false;
-                actionButton.gameObject.SetActive(false);
-                if (index == 0) message.text = "현재 관리할 사수가 없습니다.";
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
             }
-            else
+            string[] archers = BeastCompanionService.GetSharpshooterCharacterIds();
+            characterTabs.gameObject.SetActive(!adoption);
+            if (!adoption)
             {
-                if (!adoption)
+                if (Array.IndexOf(archers, selectedCharacterId) < 0)
+                    selectedCharacterId = archers.Length > 0 ? archers[0] : null;
+                for (int i = 0; i < archers.Length; i++)
                 {
-                    Button back = AddRow(index++, "← 사수 다시 선택", () =>
-                    { selectedCharacterId = null; selectedBeastId = null; RebuildRows(); });
-                    ApprovedPartView.Add(back.transform, "Back", new Vector2(0,.5f), new Vector2(24,24), new Vector2(30,0));
-                    first = back;
+                    string captured = archers[i];
+                    string label = captured == PartyResourceService.PlayerCharacterId ? GameSessionData.PlayerName
+                        : CompanionCatalog.Find(captured)?.DisplayName ?? captured;
+                    Button tab = AddButton("Archer_" + captured, characterTabs, new Vector2(i * 159, 0),
+                        new Vector2(150, 40), label, () =>
+                        {
+                            selectedCharacterId = captured;
+                            selectedBeastId = BeastCompanionService.GetEquippedId(captured);
+                            RebuildRows();
+                        });
+                    ListButtonArt.Bind(tab, "SharedBagBankUI/CategoryTab").Mark(captured == selectedCharacterId);
+                    if (captured == selectedCharacterId) first = tab;
                 }
+            }
+            if (adoption || selectedCharacterId != null)
+            {
                 string[] ids = adoption ? BeastCompanionService.GetDiscoveredMonsterPets()
                     : BeastCompanionService.GetAvailableBeasts();
                 foreach (string id in ids)
@@ -168,7 +174,13 @@ namespace ProjectLimitless.UI
                     selectedBeastId = ids.Length > 0 ? ids[0] : null;
                 ShowDetails();
             }
-            ((RectTransform)rows).sizeDelta = new Vector2(425, Mathf.Max(340, index * 53));
+            else
+            {
+                selectedBeastId = null;
+                ShowDetails();
+                message.text = "현재 관리할 사수가 없습니다.";
+            }
+            ((RectTransform)rows).sizeDelta = new Vector2(425, Mathf.Max(351, index * 53));
             petListScroll.verticalNormalizedPosition = 1f;
             if (first != null) first.Select();
         }
@@ -258,20 +270,21 @@ namespace ProjectLimitless.UI
             panel.GetComponent<Image>().color = new Color(.035f, .055f, .09f, .98f);
             SharedBagBankStyle.ApplyPanel(panel.GetComponent<Image>());
             RectTransform rect = (RectTransform)panel.transform;
-            rect.anchorMin = new Vector2(.15f, .1f); rect.anchorMax = new Vector2(.85f, .9f);
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
+            rect.sizeDelta = new Vector2(1040, 650);
+            characterTabs = InventoryPresenter.CreateContainer(panel.transform, "Sharpshooters", new Vector2(30, -90), new Vector2(978, 40));
             title = AddText("Title", panel.transform, new Vector2(30, -30), new Vector2(500, 50), 30);
-            balance = AddText("Balance", panel.transform, new Vector2(550, -30), new Vector2(310, 50), 22);
+            balance = AddText("Balance", panel.transform, new Vector2(750, -30), new Vector2(260, 50), 22);
             var topLeft = new Vector2(0,1);
-            ApprovedPartView.Add(panel.transform, "PetViewport", topLeft, new Vector2(425,340), new Vector2(237.5f,-270));
-            ApprovedPartView.Add(panel.transform, "PetCard", topLeft, new Vector2(406,320), new Vector2(682,-252));
-            ApprovedPartView.Add(panel.transform, "InfoPanel", topLeft, new Vector2(380,202), new Vector2(682,-316));
-            ApprovedPartView.Add(panel.transform, "Info", topLeft, new Vector2(30,30), new Vector2(654,-165));
-            ApprovedPartView.Add(panel.transform, "Divider", topLeft, new Vector2(330,8), new Vector2(680,-221));
-            portraitFrame = ApprovedPartView.Add(panel.transform, "PetFrame", topLeft, new Vector2(124,124), new Vector2(565,-165));
+            var divider = ListButtonArt.Decorate(panel.transform, "SkillListV2/Divider");
+            SetTopLeft(divider.rectTransform, new Vector2(30, -76), new Vector2(980, 3));
+            ApprovedPartView.Add(panel.transform, "PetCard", topLeft, new Vector2(520, 421), new Vector2(741, -351.5f));
+            portraitFrame = ApprovedPartView.Add(panel.transform, "PetFrame", topLeft,
+                new Vector2(124, 124), new Vector2(554, -225));
             GameObject listViewport = new GameObject("PetListViewport", typeof(Image), typeof(Mask), typeof(ScrollRect));
             listViewport.transform.SetParent(panel.transform, false);
-            SetTopLeft((RectTransform)listViewport.transform, new Vector2(25, -100), new Vector2(425, 340));
+            SetTopLeft((RectTransform)listViewport.transform, new Vector2(30, -145), new Vector2(425, 351));
             listViewport.GetComponent<Image>().color = new Color(1f, 1f, 1f, .01f);
             listViewport.GetComponent<Mask>().showMaskGraphic = false;
             petListScroll = listViewport.GetComponent<ScrollRect>();
@@ -285,17 +298,18 @@ namespace ProjectLimitless.UI
             list.anchorMin = list.anchorMax = new Vector2(0, 1); list.pivot = new Vector2(0, 1);
             list.anchoredPosition = Vector2.zero; list.sizeDelta = new Vector2(425, 340);
             petListScroll.content = list;
+            ListButtonArt.AddScrollbar(petListScroll, "SharedBagBankUI/", 0);
             portrait = new GameObject("PetPortrait", typeof(Image)).GetComponent<Image>();
             portrait.transform.SetParent(panel.transform, false);
             portrait.preserveAspect = true; portrait.raycastTarget = false;
-            SetTopLeft(portrait.rectTransform, new Vector2(510, -110), new Vector2(110, 110));
-            details = AddText("Details", panel.transform, new Vector2(510, -235), new Vector2(350, 170), 21);
-            actionButton = AddButton("Action", panel.transform, new Vector2(525, -430), new Vector2(150, 52), "선택", ApplySelection);
+            SetTopLeft(portrait.rectTransform, new Vector2(499, -170), new Vector2(110, 110));
+            details = AddText("Details", panel.transform, new Vector2(500, -304), new Vector2(472, 160), 21);
+            actionButton = AddButton("Action", panel.transform, new Vector2(500, -491), new Vector2(249, 48), "선택", ApplySelection);
             adoptionLock = ApprovedPartView.Add(actionButton.transform, "Lock", new Vector2(0,.5f), new Vector2(22,22), new Vector2(24,0));
-            Button close = AddButton("Close", panel.transform, new Vector2(710, -430), new Vector2(140, 52), "닫기", Close);
+            Button close = AddButton("Close", panel.transform, new Vector2(807, -491), new Vector2(171, 48), "닫기", Close);
             SharedBagBankStyle.ApplyButton(actionButton, "PrimaryButton");
             SharedBagBankStyle.ApplyButton(close, "PrimaryButton", "CloseButton_Normal");
-            message = AddText("Message", panel.transform, new Vector2(25, -455), new Vector2(480, 58), 20);
+            message = AddText("Message", panel.transform, new Vector2(30, -577), new Vector2(978, 36), 20);
             panel.SetActive(false);
         }
 

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9aff533e0f0c4e91a17a57cb14010833, type: 3}
+  m_Name: ch4_power_destroyer
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Monster.FieldMonsterSpawnDefinition
+  sceneName: World_Chapter4_B2
+  spawnId: ch4_power_destroyer
+  monster: {fileID: 11400000, guid: 9339a5927cf34b16a1be4889d72eb374, type: 2}
+  position: {x: 0, y: 0}
+  activityRadius: 1.25
+  respawnSeconds: 0
+  nonRespawningBoss: 1
+  requiredCompletedQuestId: 
+  useSpawnFormation: 1
+  formationCompanion: {fileID: 0}

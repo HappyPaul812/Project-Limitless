@@ -1,6 +1,10 @@
 using System;
 using System.Collections.Generic;
 using ProjectLimitless.Core;
+using ProjectLimitless.Battle;
+using ProjectLimitless.Monster;
+using ProjectLimitless.NPC;
+using ProjectLimitless.Player;
 using ProjectLimitless.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -43,12 +47,55 @@ namespace ProjectLimitless.World
             foreach (var root in scene.GetRootGameObjects())
                 if (root.name == "연결 예정 위치") { markers = root.transform; break; }
             if (markers == null) return;
+
+            // Chapter4 맵은 대화 프리팹을 직접 배치하지 않습니다. 씬 전환에서 이전 대화 UI가 제거된 뒤
+            // 현장 조사, 보급, 지정 조우가 사용할 출력 창을 이 씬에 한 번 설치합니다.
+            if (DialoguePresenter.Instance == null)
+            {
+                var dialogue = new GameObject("DialogueSystem");
+                SceneManager.MoveGameObjectToScene(dialogue, scene);
+                dialogue.AddComponent<DialoguePresenter>();
+            }
             RegisterEncounterAnchors(scene.name, markers);
             BindAdditionalSideSites(scene.name, markers);
+            BindMainVoiceSites(scene.name, markers);
+            if (scene.name == "World_Chapter4_F1")
+                foreach (var root in scene.GetRootGameObjects())
+                    if (root.TryGetComponent<SceneSpawnPoint>(out var spawn) &&
+                        spawn.SpawnPointId == "Spawn_FromStarterVillage")
+                    {
+                        RegisterSite(root.transform, "찌릿찌릿 소다 보급", "main_31_chapter4",
+                            "ch4_soda_supplied", QuestObjectiveType.GenericSignal);
+                        break;
+                    }
             if (scene.name == "World_Chapter4_Workshop")
                 Add(markers, "trainer", "main_33_chapter4", "ch4_lamp_circuit", QuestObjectiveType.GenericSignal);
             if (scene.name == "World_Chapter4_F3")
+            {
+                BindExistingService(scene, "OGA06_Healer_Original_Approved", "ch4-shelter-healer",
+                    "정비 쉼터 치유사", VillageNpcRoleType.Healer);
+                BindExistingService(scene, "OGA10_PartyManager_HandFix_v2_Approved", "ch4-shelter-party",
+                    "정비 쉼터 파티 관리인", VillageNpcRoleType.PartyManager);
+                var shelter = markers.Find("shelter");
+                if (shelter != null)
+                {
+                    shelter.gameObject.AddComponent<SceneSpawnPoint>().Configure("Spawn_Chapter4_MaintenanceShelter");
+                    var area = shelter.gameObject.AddComponent<CircleCollider2D>();
+                    area.isTrigger = true;
+                    area.radius = Radius;
+                    shelter.gameObject.AddComponent<Chapter4ShelterCheckpoint>();
+                }
+
+                Add(markers, "supply", "main_34_chapter4", "ch4_stabilizer_supplied", QuestObjectiveType.GenericSignal);
                 Add(markers, "circuit", "main_34_chapter4", "ch4_industrial_circuit", QuestObjectiveType.GenericSignal);
+            }
+            if (scene.name == "World_Chapter4_Lumiterra")
+            {
+                BindExistingService(scene, "OGA06_Healer_Original_Approved", "ch4-city-healer",
+                    "루미테라 치유사", VillageNpcRoleType.Healer);
+                BindExistingService(scene, "OGA17_EquipmentShop_Original_Approved", "ch4-city-equipment-shop",
+                    "루미테라 장비 상인", VillageNpcRoleType.EquipmentShop);
+            }
             if (scene.name == "World_Chapter4_F2")
             {
                 Add(markers, "CANAL_KEEPER_DIALOGUE", Canal, "ch4_canal_keeper", QuestObjectiveType.TalkToNpc);
@@ -60,10 +107,93 @@ namespace ProjectLimitless.World
             {
                 Add(markers, "guide", Auxiliary, "ch4_aux_guide", QuestObjectiveType.TalkToNpc);
                 Add(markers, "aux", Auxiliary, CircuitTarget, QuestObjectiveType.GenericSignal);
+                Add(markers, "supply", "main_37_chapter4", "ch4_capsule_supplied", QuestObjectiveType.GenericSignal);
                 Add(markers, "supply_gauge", "main_37_chapter4", "ch4_supply_gauge", QuestObjectiveType.Interact);
                 Add(markers, "boss_gate", "main_37_chapter4", "ch4_boss_ready", QuestObjectiveType.Interact);
                 Add(markers, "A", "main_37_chapter4", "ch4_control_circuit", QuestObjectiveType.GenericSignal);
                 Add(markers, "B", "main_37_chapter4", "ch4_control_circuit", QuestObjectiveType.GenericSignal);
+            }
+        }
+
+        // 승인 씬에 이미 배치된 NPC 렌더러에 기능만 부착합니다. 원화·정렬·충돌 배치는 그대로 사용합니다.
+        private static void BindExistingService(Scene scene, string objectName, string id, string label,
+            VillageNpcRoleType roleType)
+        {
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var renderer in root.GetComponentsInChildren<SpriteRenderer>())
+                {
+                    if (renderer.name != objectName) continue;
+                    var existing = renderer.GetComponent<NpcController>();
+                    var npc = existing != null ? existing : renderer.gameObject.AddComponent<NpcController>();
+                    if (existing == null) npc.Configure(label, string.Empty);
+                    var role = renderer.GetComponent<VillageNpcRole>();
+                    if (role == null) renderer.gameObject.AddComponent<VillageNpcRole>().Configure(id, roleType);
+                    return;
+                }
+        }
+
+        // 승인 맵의 기존 조사·NPC·대화 위치와 퀘스트 정의의 실제 목표 ID를 연결합니다.
+        // 보급이나 마차처럼 별도 기능이 먼저 필요할 때는 대사만으로 목표를 완료하지 않습니다.
+        private static void BindMainVoiceSites(string scene, Transform markers)
+        {
+            void Arrival(string spawnId, int main, string target, string label)
+            {
+                // 관문 Collider 위에서 대화를 열면 뒤쪽 씬으로 되돌아갑니다. 도시 안쪽 실제 하차 지점을 사용합니다.
+                foreach (var root in markers.gameObject.scene.GetRootGameObjects())
+                    if (root.TryGetComponent<SceneSpawnPoint>(out var spawn) && spawn.SpawnPointId == spawnId)
+                    {
+                        RegisterSite(root.transform, label, $"main_{main}_chapter4", target, QuestObjectiveType.ReachLocation);
+                        return;
+                    }
+            }
+
+            void Site(string marker, int main, string id, QuestObjectiveType type) =>
+                Add(markers, marker, $"main_{main}_chapter4", id, type);
+            const QuestObjectiveType talk = QuestObjectiveType.TalkToNpc;
+            const QuestObjectiveType inspect = QuestObjectiveType.Interact;
+            switch (scene)
+            {
+                case "World_Chapter4_F1":
+                    Site("Main31 · 정상 가로등 조사", 31, "ch4_normal_lamp", inspect);
+                    break;
+                case "World_Chapter4_F2":
+                    Site("MAIN", 31, "ch4_canal_pump", inspect);
+                    break;
+                case "World_Chapter4_Lumiterra":
+                    Arrival("Spawn_FromF2", 31, "ch4_city_arrival", "루미테라 도착");
+                    Site("고요한 정원", 35, "ch4_haren_garden", talk);
+                    Site("별빛 찻자리", 35, "ch4_miel_tea", talk);
+                    Site("별빛 찻자리", 39, "ch4_party_farewell", talk);
+                    Arrival("Spawn_FromF3", 34, "ch4_industrial_return", "루미테라 귀환");
+                    break;
+                case "World_Chapter4_PaulHome":
+                    Site("family_reunion", 32, "ch4_mother_reunion", talk);
+                    Site("family_table", 35, "ch4_mother_conflict", talk);
+                    Site("family_table", 35, "ch4_mother_reconcile", talk);
+                    Site("family_reunion", 39, "ch4_mother_farewell", talk);
+                    break;
+                case "World_Chapter4_Workshop":
+                    Site("research_dialogue", 32, "ch4_eldion_hearth", talk);
+                    Site("tablet", 33, "ch4_hearth_tablet", inspect);
+                    Site("tablet", 33, "ch4_tablet_vibration", inspect);
+                    Site("visor_repair", 33, "ch4_visor_repaired", talk);
+                    Site("research_dialogue", 33, "ch4_headphone_consent", talk);
+                    Site("research_dialogue", 33, "ch4_industrial_request", talk);
+                    Site("research_dialogue", 36, "ch4_eldion_underground", talk);
+                    Site("research_dialogue", 39, "ch4_eldion_farewell", talk);
+                    break;
+                case "World_Chapter4_F3":
+                    Site("worker", 34, "ch4_injured_worker", talk);
+                    Site("shelter", 36, "ch4_maintenance_shelter", QuestObjectiveType.ReachLocation);
+                    break;
+                case "World_Chapter4_B1":
+                    Site("measurement", 36, "ch4_mana_measurement", inspect);
+                    Site("story", 36, "ch4_underground_party", talk);
+                    break;
+                case "World_Chapter4_B2":
+                    Site("boss_gate", 37, "ch4_boss_revealed", talk);
+                    Site("arena", 38, "ch4_boss_victory", talk);
+                    break;
             }
         }
 
@@ -134,6 +264,12 @@ namespace ProjectLimitless.World
         {
             var marker = markers.Find(markerName);
             if (marker == null) return;
+            RegisterSite(marker, markerName, questId, target, type);
+        }
+
+        private static void RegisterSite(Transform marker, string markerName, string questId, string target,
+            QuestObjectiveType type)
+        {
             Sites.Add(new Site { Marker = marker, QuestId = questId, Target = target, Type = type });
             QuestNavigationTarget.Attach(marker.gameObject, target, markerName);
         }
@@ -150,24 +286,72 @@ namespace ProjectLimitless.World
                 {
                     if (activeQuest.CurrentObjective?.ObjectiveType != QuestObjectiveType.DefeatEncounter ||
                         activeQuest.CurrentObjective.TargetId != encounter.Id) continue;
-                    DialoguePresenter.Instance.Show(activeQuest.Definition.DisplayName, "지정 전투를 아직 시작할 수 없습니다.");
+                    var spawn = Resources.Load<FieldMonsterSpawnDefinition>("Chapter4Encounters/" + encounter.Id);
+                    if (encounter.Id == "ch4_arcane_deity" && spawn != null &&
+                        Chapter4StoryVoice.TryShow("38-A", () => BattleSceneFlow.EnterStoryBattle(encounter.Id,
+                            spawn.Monster, spawn, encounter.Marker.position)))
+                        return true;
+                    if (spawn != null && BattleSceneFlow.EnterStoryBattle(encounter.Id, spawn.Monster, spawn, encounter.Marker.position))
+                        return true;
+                    DialoguePresenter.Instance.Show(activeQuest.Definition.DisplayName, "지정 전투 데이터를 불러오지 못했습니다.");
+                    return true;
+                }
+
+                // Main38 완료 기록이 있는 슬롯에서만 같은 전투장으로 다시 들어갈 수 있습니다.
+                // 최초 대사·퀘스트 완료 경로와 달리 재도전은 현재 편성으로 보스전만 시작합니다.
+                if (encounter.Id == "ch4_arcane_deity" && QuestService.GetState("main_38_chapter4") == QuestState.Completed &&
+                    QuestService.ActiveMainQuest?.CurrentObjective?.TargetId != "ch4_boss_victory")
+                {
+                    var spawn = Resources.Load<FieldMonsterSpawnDefinition>("Chapter4Encounters/" + encounter.Id);
+                    if (spawn == null || spawn.Monster == null)
+                    {
+                        DialoguePresenter.Instance.Show("마도기신", "재도전 전투 데이터를 불러오지 못했습니다.");
+                        return true;
+                    }
+                    Main21ChoicePanel.Show("마도기신 재도전", new[] { "전투 시작", "돌아가기" }, choice =>
+                    {
+                        if (choice == 0 && !BattleSceneFlow.EnterStoryBattle(encounter.Id, spawn.Monster, spawn, encounter.Marker.position))
+                            DialoguePresenter.Instance?.Show("마도기신", "재도전 전투를 시작하지 못했습니다.");
+                    });
                     return true;
                 }
             }
             Site nearest = null;
             float distance = Radius * Radius;
+            var currentMain = QuestService.ActiveMainQuest;
+            bool nearestIsMain = false;
             foreach (var site in Sites)
             {
                 if (!site.Marker || site.Marker.gameObject.scene != player.gameObject.scene) continue;
                 float candidate = ((Vector2)(site.Marker.position - player.position)).sqrMagnitude;
+                if (candidate > Radius * Radius) continue;
+                bool isMain = site.QuestId.StartsWith("main_", StringComparison.Ordinal);
+                bool activeMain = isMain && currentMain?.Definition.QuestId == site.QuestId &&
+                    currentMain.CurrentObjective?.TargetId == site.Target;
+                if (isMain && !activeMain) continue;
+                if (nearestIsMain && !activeMain) continue;
+                if (activeMain && !nearestIsMain) distance = Radius * Radius;
                 if (candidate > distance) continue;
                 nearest = site;
                 distance = candidate;
+                nearestIsMain = activeMain;
             }
             if (nearest == null || DialoguePresenter.Instance == null) return false;
 
             if (nearest.QuestId.StartsWith("main_", StringComparison.Ordinal))
             {
+                switch (nearest.Target)
+                {
+                    case "ch4_soda_supplied":
+                        InteractSupply(nearest, "31-A", "찌릿찌릿 소다", "감전");
+                        return true;
+                    case "ch4_stabilizer_supplied":
+                        InteractSupply(nearest, "34-A", "전류 안정제", "전류 교란");
+                        return true;
+                    case "ch4_capsule_supplied":
+                        InteractSupply(nearest, null, "절연 캡슐", "마력 단락");
+                        return true;
+                }
                 if (nearest.Type == QuestObjectiveType.GenericSignal) InteractMainCircuit(nearest);
                 else InspectMainObjective(nearest);
                 return true;
@@ -201,12 +385,57 @@ namespace ProjectLimitless.World
             return true;
         }
 
+        // 승인 대화가 끝나면 실제 보급을 시도합니다. 실패하면 같은 지점에서 재시도할 수 있습니다.
+        private static void InteractSupply(Site site, string segment, string itemName, string statusName)
+        {
+            void CommitSupply()
+            {
+                bool saved = QuestService.TryCommitChapter4Action(site.QuestId, site.Type, site.Target);
+                DialoguePresenter.Instance.Show("보급", saved
+                    ? $"{itemName} 2개를 받았습니다. {statusName}만 해제합니다."
+                    : "보급을 기록하지 못했습니다. 가방 공간과 저장 슬롯을 확인해 주세요.");
+            }
+
+            if (segment == null || !Chapter4StoryVoice.TryShow(segment, CommitSupply)) CommitSupply();
+        }
+
         private static void InspectMainObjective(Site site)
         {
             var quest = QuestService.ActiveMainQuest;
             bool active = quest?.Definition.QuestId == site.QuestId && quest.CurrentObjective?.TargetId == site.Target;
             if (active)
             {
+                string segment = site.Target switch
+                {
+                    "ch4_normal_lamp" => "31-B",
+                    "ch4_canal_pump" => "31-C",
+                    "ch4_city_arrival" => "31-D",
+                    "ch4_mother_reunion" => "32-A",
+                    "ch4_eldion_hearth" => "32-B",
+                    "ch4_hearth_tablet" => "33-A",
+                    "ch4_visor_repaired" => "33-B",
+                    "ch4_headphone_consent" => "33-D",
+                    "ch4_industrial_request" => "33-E",
+                    "ch4_injured_worker" => "34-B",
+                    "ch4_mother_conflict" => "35-A",
+                    "ch4_haren_garden" => "35-B",
+                    "ch4_mother_reconcile" => "35-C",
+                    "ch4_miel_tea" => "35-D",
+                    "ch4_eldion_underground" => "36-A",
+                    "ch4_mana_measurement" => "36-C",
+                    "ch4_underground_party" => "36-D",
+                    "ch4_supply_gauge" => "37-A",
+                    "ch4_boss_revealed" => "37-D",
+                    "ch4_boss_ready" => "37-E",
+                    "ch4_boss_victory" => "38-D",
+                    "ch4_eldion_farewell" => "39-A|39-B",
+                    "ch4_party_farewell" => "39-C",
+                    "ch4_mother_farewell" => "39-D",
+                    _ => null
+                };
+                if (segment != null && Chapter4StoryVoice.TryShow(segment,
+                    () => QuestService.TryCommitChapter4Action(site.QuestId, site.Type, site.Target)))
+                    return;
                 bool saved = QuestService.TryCommitChapter4Action(site.QuestId, site.Type, site.Target);
                 DialoguePresenter.Instance.Show(quest.Definition.DisplayName, saved
                     ? "확인한 내용을 기록했습니다." : "기록을 저장하지 못했습니다. 다시 확인해 주세요.");
@@ -225,6 +454,8 @@ namespace ProjectLimitless.World
                 progress.CurrentObjective?.TargetId == site.Target)
             {
                 if (site.Target == "ch4_control_circuit") ShowMainControl(site, false, false);
+                else if (site.Target == "ch4_lamp_circuit" &&
+                    Chapter4StoryVoice.TryShow("33-C", () => ShowMainSwitch(site), 0, 2)) return;
                 else ShowMainSwitch(site);
                 return;
             }
@@ -276,6 +507,8 @@ namespace ProjectLimitless.World
         private static void ResolveMainCircuit(Site site, string status)
         {
             bool saved = QuestService.TryCommitChapter4Action(site.QuestId, site.Type, site.Target);
+            if (saved && site.Target == "ch4_lamp_circuit" && Chapter4StoryVoice.TryShow("33-C", skip: 2)) return;
+            if (saved && site.Target == "ch4_industrial_circuit" && Chapter4StoryVoice.TryShow("34-C")) return;
             DialoguePresenter.Instance.Show("마력 회로", saved ? status : "연결을 저장하지 못했습니다. 다시 시도해 주세요.");
         }
 
@@ -334,6 +567,22 @@ namespace ProjectLimitless.World
                 if (choice == 1) DialoguePresenter.Instance.Show("보조 안전 회로", "전환 장치를 보조 안전장치 쪽으로 연결하세요.");
                 if (choice == 2) ShowCircuit(site);
             });
+        }
+    }
+
+    // 지하 전멸은 실제로 밟은 지상 정비 쉼터로 돌아옵니다. 던전 내부에 안전지대를 추가하지 않습니다.
+    internal sealed class Chapter4ShelterCheckpoint : MonoBehaviour
+    {
+        private const string Id = "safezone_ch4_maintenance_shelter";
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (!other.TryGetComponent<PlayerController>(out var player) ||
+                !string.IsNullOrEmpty(GameSessionData.PendingSpawnPointId) ||
+                GameSessionData.LastSafeZoneId == Id) return;
+            GameSessionData.ActivateSafeZone(Id, gameObject.scene.name, "Spawn_Chapter4_MaintenanceShelter");
+            if (GameSaveService.CurrentSlotIndex > 0)
+                GameSaveService.SaveCurrentWorldPosition(player.transform.position, gameObject.scene.name);
         }
     }
 }
