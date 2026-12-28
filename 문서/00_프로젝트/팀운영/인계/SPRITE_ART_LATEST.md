@@ -1,5 +1,11 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-29 / Chapter5 환경 전체 7종 — COMPLETE REVIEW / 대표 승인 대기
+
+- 기획 `c584d66a`, Issue #154 확인. F1/F2/바람나루 외부/바람나루 실내(여관·기록실)/F3/F4/고대 바람의 신전: 지도 후보 8장, 독립 PNG 83(신규45/기존38), 배치 426개, 접근 73/73, 회전 24/24, 출입구 13/13, 보호영역 충돌 0px. PPU128, 본선 보호 448px, 최소 표본 여유 지름 454.76px, F4 지상 안전쉼터 896×560px. 38 재사용 ZIP 바이트 일치, main 30/승인 이력 6/ZIP만 2(기본 잔디·올리브). Unity 실제 씬/충돌/카메라/포탈 검증 전.
+- ZIP `LIMITLESS_Chapter5_Environment7_COMPLETE_REVIEW_20261229.zip`, SHA256 `b8e4cb0f96a35b657a2563f7d4eec30686cd44c3ed7b0e37981e5dd921964ad4`, CRC211/Manifest209/SHA210 검증. 전체 지도 PNG 및 ZIP 대표 파일 라이브러리 저장 완료.
+- [상세 검수 기록](../../Chapter5_Environment7_Complete_Review_20261229.md) `10dbf596`. 신규 NPC/몬스터/아이템 제외; 기존 원화 보호. Unity 적용/main 병합 0. 대표 미술 승인 후 Codex 실제 런타임 검수.
+
 ## 2026-12-09 / Chapter4 뇌철거미 개별 모션 — PARTIAL
 
 - 기획3959044c/Codex af4186ba 확인. 보관 ZIP2 및 Spider v3 d7ad4062 SHA 일치, 보관 문양형/Chapter4 청색 원형 핵 별개 디자인 유지, 보관 계열 미술 승인 HOLD. 기존 기본20/보관파생20/전리품8 포함68 byte KEEP. 신규 방향12, 북향 대기4·국소 교대 발 보행6 후보, 전하응집6/전기거미줄5 원본 변형+VFX, 일반거미줄/피격/쓰러짐 기존 재사용, 펫 원본 재사용 및 경로 후보. 관절 보행/외형 정합/공격 연결/펫 독립 습격 HOLD. 후보63 PNG/14 GIF+경로1. ZIP SHA256 893bda6340d11f625586e3e0788f17029aabc7e9b4e408895ba1ff907f0a5768 CRC169 Manifest167 SHA168. [상세](../../Chapter4_ThunderSpider_Final_Review_20261209.md) 2a38b33c. Unity/main/Save 변경0.
