@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bfa9e4e73d4ce5978021aa82a74fa2, type: 3}
+  m_Name: Chapter4_mana_watcher
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Monster.MonsterDefinition
+  monsterId: mana_watcher
+  displayName: 마력감시기
+  monsterLevel: 24
+  baseExperience: 145
+  currencyReward: 26
+  lootEntries:
+  - itemId: material_mana_lens
+    dropChance: 0.5
+    minCount: 1
+    maxCount: 1
+  maxHp: 320
+  encounterSupportMonster: {fileID: 0}
+  fieldMoveSpeed: 0.8
+  minimumIdleTime: 0.8
+  maximumIdleTime: 2
+  fieldSprite: {fileID: 21300000, guid: 7e4d76590445461f855a44e6b5f1753d, type: 3}
+  fieldAnimatorController: {fileID: 0}
+  placeholderColor: {r: 0.35, g: 0.8, b: 0.35, a: 1}
+  visualSize: {x: 1, y: 1}
+  idleSpriteSheet: {fileID: 0}
+  idleFrameSize: {x: 0, y: 0}
+  idleColumns: 1
+  idleFrameCount: 1
+  attackSpriteSheet: {fileID: 0}
+  attackFrameSize: {x: 0, y: 0}
+  attackColumns: 1
+  attackFrameCount: 1
+  animationFramesPerSecond: 10
+  visualScale: 1
+  sourceFacesRight: 1
+  explicitIdleFrames:
+  - {fileID: 21300000, guid: 7e4d76590445461f855a44e6b5f1753d, type: 3}
+  - {fileID: 21300000, guid: 2ad21d92b118450ebd8d394f9833b08e, type: 3}
+  - {fileID: 21300000, guid: 584d698c0d844964b0c7cf240c5198e1, type: 3}
+  - {fileID: 21300000, guid: 7483cb53ab484205808c09f49c679e3a, type: 3}
+  explicitWalkFrames:
+  - {fileID: 21300000, guid: 01e10d9afc0e43ce9fe0bf60e3456d94, type: 3}
+  - {fileID: 21300000, guid: 6400ef1cecf94a969ba45ab43f8931d6, type: 3}
+  - {fileID: 21300000, guid: f595689f8c74401187bbd125afd1aedc, type: 3}
+  - {fileID: 21300000, guid: 619af6979a7a48c289940b5bd5ecce2a, type: 3}
+  explicitAttackFrames:
+  - {fileID: 21300000, guid: bd91d6aad65f493b94236bbd2021f68e, type: 3}
+  - {fileID: 21300000, guid: ce44d92c7cb04693810f4ea0baf5e0b5, type: 3}
+  - {fileID: 21300000, guid: 8a2abd4b6c214ac0a26a303aeba3cbf7, type: 3}
+  - {fileID: 21300000, guid: 6d5feabcf27345d2a9d6db6cf6a4d5b9, type: 3}
+  explicitHitFrames:
+  - {fileID: 21300000, guid: 1cc0de00905b421a88ac83c30499d3f3, type: 3}
+  - {fileID: 21300000, guid: 4cbb219866e4401d958901969c75b7eb, type: 3}
+  - {fileID: 21300000, guid: b0cd0fbfde6d4225ae76feef261274fb, type: 3}
+  - {fileID: 21300000, guid: 23522e54b81f4f278f629f7685a5ab70, type: 3}
+  explicitDefeatFrames:
+  - {fileID: 21300000, guid: bc0d7fb65adc4073b05ebd7354af5ce0, type: 3}
+  - {fileID: 21300000, guid: 9d8e6c60c80f46ef8aff7d720c2d3070, type: 3}
+  - {fileID: 21300000, guid: 2177a2071337442d83794dc9d306360b, type: 3}
+  - {fileID: 21300000, guid: 56a6eaac0c0a4e118999d80bd19f572b, type: 3}
+  idleFrameResourcePath: 
+  walkFrameResourcePath: 
+  attackFrameResourcePath: 
+  shootFrameResourcePath: 
+  battleAttackPercent: 400
+  battleAgility: 19
+  useDefinitionBattleAgility: 1
+  basicAttackPoisonActions: 0
+  basicAttackPoisonCooldownActions: 0
+  basicAttackPoison:
+    id: poison
+    displayName: "\uB3C5"
+    damageMode: 0
+    power: 5
+    strength: 5
+  directAreaAttackName: 
+  directAreaAttackDamage: 0

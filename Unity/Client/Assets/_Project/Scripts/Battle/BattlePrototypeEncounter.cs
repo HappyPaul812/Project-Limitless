@@ -91,6 +91,27 @@ namespace ProjectLimitless.Battle
                 monster.DisplayName,(monster.MonsterId == "frost_owl" || monster.MonsterId == "blizzard_wisp") ? FormationRow.Rear : FormationRow.Front,0,monster.BattleAgility)});
         }
         // 일반 북부 조우는 필드 개체 하나가 가진 명시 편성을 읽습니다. 혼합전 참가자도 원래 정의를 사용합니다.
+        internal static BattleEncounterSetup CreateChapter4Formation(string name, string job, string path,
+            int hp, int attack, int agility, FieldMonsterSpawnDefinition spawn)
+        {
+            var party = CreateThreeVsThree(name, job, path, hp, attack, agility, null, null, spawn.Monster);
+            var enemies = new List<BattleParticipantSetup>();
+            foreach (var monster in new[] { spawn.Monster, spawn.FormationCompanion })
+            {
+                if (monster == null) continue;
+                var row = monster.MonsterId == "lightning_spider" || monster.MonsterId == "mana_watcher"
+                    ? FormationRow.Rear : FormationRow.Front;
+                int column = enemies.Count(enemy => enemy.Slot.Row == row);
+                var range = row == FormationRow.Rear ? TargetRangeType.RangedPhysical : TargetRangeType.MeleePhysical;
+                enemies.Add(new BattleParticipantSetup(monster.MonsterId, monster.DisplayName, string.Empty,
+                    BattleSide.Enemies, new FormationSlot(row, column), monster.MaxHp,
+                    monster.BattleAttackPercent / 10, monster.BattleAgility, 0, range, false,
+                    BattleParticipantVisualType.EncounterMonster, monsterDefinition: monster,
+                    isBoss: monster.MonsterId == "arcane_war_machine"));
+            }
+            return new BattleEncounterSetup(party.Allies, enemies);
+        }
+
         internal static BattleEncounterSetup CreateSpawnFormation(string name, string job, string path,
             int hp, int attack, int agility, FieldMonsterSpawnDefinition spawn)
         {

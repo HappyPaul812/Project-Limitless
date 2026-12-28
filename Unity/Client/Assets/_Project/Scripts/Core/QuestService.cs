@@ -384,6 +384,7 @@ namespace ProjectLimitless.Core
             if (state.Definition.QuestId == "main_15_burning_traces")
                 CompanionRosterService.UnlockSerin();
             if (trackedQuestId == state.Definition.QuestId) trackedQuestId = string.Empty;
+            StartAvailableChapter4Main();
             if (publish)
             {
                 if (GameSaveService.CurrentSlotIndex > 0) GameSaveService.SaveCurrentSession();
@@ -400,6 +401,16 @@ namespace ProjectLimitless.Core
                 || !QuestCatalog.TryGet(questId, out var definition)
                 || delivering || GameSaveService.CurrentSlotIndex <= 0) return false;
 
+            // 보급과 목표를 같은 슬롯에 저장해야 재시도나 이어하기로 중복 지급되지 않습니다.
+            string supplyItemId = (questId, targetId) switch
+            {
+                ("main_31_chapter4", "ch4_soda_supplied") => "item_shock_insulation_potion",
+                ("main_34_chapter4", "ch4_stabilizer_supplied") => "item_current_stabilizer",
+                ("main_37_chapter4", "ch4_capsule_supplied") => "item_insulation_capsule",
+                _ => null
+            };
+            const int supplyCount = 2;
+            bool hasSupply = supplyItemId != null;
             var before = ExportSaveData();
             var state = GetState(questId);
             bool report = false;
@@ -423,11 +434,12 @@ namespace ProjectLimitless.Core
             int level = GameSessionData.Level;
             int experience = GameSessionData.CurrentExperience;
             var resources = report ? PartyResourceService.ExportSaveData() : null;
-            var inventory = report ? InventoryService.ExportSaveData() : null;
+            var inventory = report || hasSupply ? InventoryService.ExportSaveData() : null;
             delivering = true;
             try
             {
-                if ((!report || Complete(active[questId], publish: false)) && GameSaveService.SaveCurrentSession())
+                if ((!hasSupply || InventoryService.TryAddItem(supplyItemId, supplyCount)) &&
+                    (!report || Complete(active[questId], publish: false)) && GameSaveService.SaveCurrentSession())
                 {
                     Changed?.Invoke();
                     return true;
@@ -437,12 +449,25 @@ namespace ProjectLimitless.Core
                     EconomyService.Import(currency);
                     GameSessionData.ConfigureProgress(level, experience);
                     PartyResourceService.ImportSaveData(resources);
-                    InventoryService.ImportSaveData(inventory);
                 }
+                if (report || hasSupply) InventoryService.ImportSaveData(inventory);
                 ImportSaveData(before);
                 return false;
             }
             finally { delivering = false; }
+        }
+
+        // 선행 퀘스트 완료와 다음 Chapter4 목표의 개시를 같은 저장 기록에 넣습니다.
+        // 구버전 슬롯도 이전 완료 기록만 있으면 같은 순서로 이어집니다.
+        private static void StartAvailableChapter4Main()
+        {
+            if (ActiveMainQuest != null || !completed.Contains(World.Chapter3Main27Flow.EndingQuest)) return;
+            var next = QuestCatalog.All.FirstOrDefault(quest => quest.QuestType == QuestType.Main &&
+                quest.QuestId.EndsWith("_chapter4", StringComparison.Ordinal) && quest.Objectives.Count > 0 &&
+                GetState(quest.QuestId) == QuestState.Available);
+            if (next == null) return;
+            active.Add(next.QuestId, new QuestRuntimeState(next));
+            trackedQuestId = next.QuestId;
         }
 
         public static QuestProgressSaveData ExportSaveData()
@@ -499,6 +524,7 @@ namespace ProjectLimitless.Core
                     active[definition.QuestId] = new QuestRuntimeState(definition, counts);
                 }
             }
+            StartAvailableChapter4Main();
             if (!string.IsNullOrEmpty(data.TrackedQuestId) && active.ContainsKey(data.TrackedQuestId)) trackedQuestId = data.TrackedQuestId;
             Changed?.Invoke();
         }

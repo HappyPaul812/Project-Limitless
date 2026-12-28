@@ -45,6 +45,14 @@ namespace ProjectLimitless.Battle
                 case ItemEffectType.RemoveChill:
                     message = "제거할 한기가 없습니다.";
                     applied = statuses.RemoveChill(target) ? 1 : 0; break;
+                case ItemEffectType.RemoveCurrentDisruption:
+                    applied = statuses.GetElectricStatus(target) == Chapter4ElectricStatus.CurrentDisruption &&
+                        statuses.ClearElectricStatus(target, false) ? 1 : 0;
+                    break;
+                case ItemEffectType.RemoveManaShortCircuit:
+                    applied = statuses.GetElectricStatus(target) == Chapter4ElectricStatus.ManaShortCircuit &&
+                        statuses.ClearElectricStatus(target, true) ? 1 : 0;
+                    break;
                 default:
                     message = "사용할 수 없는 아이템 효과입니다."; break;
             }

@@ -131,6 +131,15 @@ namespace ProjectLimitless.World
                         Show(new[] { "서린 가지 사이로 눈 덮인 흔적이 이어집니다." }, "main24_first_snow_inspected", null);
                     return true;
                 case Main23Site.Kind.Guide:
+                    if (Chapter4VillageConnection.TryOfferCarriage()) return true;
+                    var chapter4 = QuestService.ActiveMainQuest;
+                    if (chapter4?.Definition.QuestId == "main_30_chapter4" &&
+                        chapter4.CurrentObjective?.TargetId == "ch4_orna_report")
+                    {
+                        return Chapter4StoryVoice.TryShow("30-C", () =>
+                            QuestService.TryCommitChapter4Action(chapter4.Definition.QuestId,
+                                QuestObjectiveType.TalkToNpc, "ch4_orna_report"));
+                    }
                     Show(new[] { "남동쪽 스킬상점에서 무료 기본 스킬과 장착법을, 남서쪽 보급 안내에서 한기 대비를 확인하세요. 첫눈의 숲 방향은 중앙 길을 따라 북쪽입니다." },
                         "main24_candidate_guide", null);
                     return true;

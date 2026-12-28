@@ -34,7 +34,8 @@ namespace ProjectLimitless.Core
         {
             "venom_bee", "forest_spider", "venom_snake",
             "monster_moss_beetle", "monster_shade_bat",
-            "soot_hound", "heatwind_hawk", "fissure_lizard", "ember_beetle", "snow_stoat"
+            "soot_hound", "heatwind_hawk", "fissure_lizard", "ember_beetle", "snow_stoat",
+            "cyber_rabbit", "current_wildcat", "lightning_spider"
         };
         private static readonly HashSet<string> Defeated = new HashSet<string>(StringComparer.Ordinal);
         private static readonly HashSet<string> Unlocked = new HashSet<string>(StringComparer.Ordinal);

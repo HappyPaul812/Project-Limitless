@@ -1165,3 +1165,705 @@ MonoBehaviour:
   - id: main29_haren_002
     clip: {fileID: 8300000, guid: 7a02a1b73e5c45638f17ad4ac1aaf9b0, type: 3}
     speakerId: story_haren
+  - id: main30_paul_001
+    clip: {fileID: 8300000, guid: 134cbd6e0b0640d2ab40b8c8079e4545, type: 3}
+    speakerId: companion_paul
+  - id: main30_miel_001
+    clip: {fileID: 8300000, guid: 2e69304aeb6c464cba7ce762e89dfa7f, type: 3}
+    speakerId: companion_miel
+  - id: main30_paul_002
+    clip: {fileID: 8300000, guid: 4bd74bc5250d45a9acf86636dc2f434f, type: 3}
+    speakerId: companion_paul
+  - id: main30_serin_001
+    clip: {fileID: 8300000, guid: fbaf8bc8a0d842a08ef5e96deb5861db, type: 3}
+    speakerId: companion_serin
+  - id: main30_paul_003
+    clip: {fileID: 8300000, guid: 36f8a50615774251a9544874b854fdbe, type: 3}
+    speakerId: companion_paul
+  - id: main30_taeon_001
+    clip: {fileID: 8300000, guid: d4a157d64af3483b9465eb018a146787, type: 3}
+    speakerId: companion_taeon
+  - id: main30_haren_001
+    clip: {fileID: 8300000, guid: d5d5018ab7a6476496db9e0df6792084, type: 3}
+    speakerId: story_haren
+  - id: main30_paul_004
+    clip: {fileID: 8300000, guid: 9924a2234f6647fca015644c85cffc62, type: 3}
+    speakerId: companion_paul
+  - id: main30_haren_002
+    clip: {fileID: 8300000, guid: 8165e87de6e14518b821be85e2bac504, type: 3}
+    speakerId: story_haren
+  - id: main30_miel_002
+    clip: {fileID: 8300000, guid: 7f33d6a9486c4fc995bad2adaf94ee5c, type: 3}
+    speakerId: companion_miel
+  - id: main30_paul_005
+    clip: {fileID: 8300000, guid: 51c594b424b1493e87d28f71c12b25cd, type: 3}
+    speakerId: companion_paul
+  - id: main30_miel_003
+    clip: {fileID: 8300000, guid: 5ff976f339994f81a3a63c711d1f291c, type: 3}
+    speakerId: companion_miel
+  - id: main30_paul_006
+    clip: {fileID: 8300000, guid: f6b1f77dfc994f219bc322e98216c442, type: 3}
+    speakerId: companion_paul
+  - id: main31_paul_001
+    clip: {fileID: 8300000, guid: 2ceb9f6b0521425ea9c4369fb765ce05, type: 3}
+    speakerId: companion_paul
+  - id: main31_taeon_001
+    clip: {fileID: 8300000, guid: f894d097b29746749c3a8cf487c8ebfa, type: 3}
+    speakerId: companion_taeon
+  - id: main31_paul_002
+    clip: {fileID: 8300000, guid: 02f69fba633845918488a09d57f4297f, type: 3}
+    speakerId: companion_paul
+  - id: main31_miel_001
+    clip: {fileID: 8300000, guid: cd628832bd7d4837bd4b225f306a6eb0, type: 3}
+    speakerId: companion_miel
+  - id: main31_paul_003
+    clip: {fileID: 8300000, guid: 1f473dab4cc84159b79b09e74def5b6a, type: 3}
+    speakerId: companion_paul
+  - id: main31_taeon_002
+    clip: {fileID: 8300000, guid: 33247c74fdc94e3c9034a2f849f8c8de, type: 3}
+    speakerId: companion_taeon
+  - id: main31_paul_004
+    clip: {fileID: 8300000, guid: 1b5971c2142146b2893404b09b9e6536, type: 3}
+    speakerId: companion_paul
+  - id: main31_serin_001
+    clip: {fileID: 8300000, guid: d8d702d7d2884e18b74fdff97fbba7f5, type: 3}
+    speakerId: companion_serin
+  - id: main31_miel_002
+    clip: {fileID: 8300000, guid: c7f59a2bef6347da89f651e4c9400bda, type: 3}
+    speakerId: companion_miel
+  - id: main31_paul_005
+    clip: {fileID: 8300000, guid: 597903ca4da340e3b45b1ed60648f5e9, type: 3}
+    speakerId: companion_paul
+  - id: main31_serin_002
+    clip: {fileID: 8300000, guid: 8a9036b364524313b371fd41f41a4b46, type: 3}
+    speakerId: companion_serin
+  - id: main31_taeon_003
+    clip: {fileID: 8300000, guid: 755bdf25c8e34248af93ada81800d909, type: 3}
+    speakerId: companion_taeon
+  - id: main31_haren_001
+    clip: {fileID: 8300000, guid: 332365aa6f664a658dc5361a91039dbe, type: 3}
+    speakerId: story_haren
+  - id: main31_paul_006
+    clip: {fileID: 8300000, guid: 7b6d16c9209b4334888409f342a4f5b4, type: 3}
+    speakerId: companion_paul
+  - id: main31_miel_003
+    clip: {fileID: 8300000, guid: b0b2b204bb774f88b0d15607eabf3d31, type: 3}
+    speakerId: companion_miel
+  - id: main31_paul_007
+    clip: {fileID: 8300000, guid: c5241cdea90d4479b97a451ad19e5764, type: 3}
+    speakerId: companion_paul
+  - id: main32_paul_mother_001
+    clip: {fileID: 8300000, guid: 2da4d106535f47099d0cc82ac7557924, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main32_paul_001
+    clip: {fileID: 8300000, guid: a98ab7c802d94f36a6e35740c6d20a35, type: 3}
+    speakerId: companion_paul
+  - id: main32_paul_mother_002
+    clip: {fileID: 8300000, guid: 6587fabadd544bfabb24713b2d325902, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main32_paul_002
+    clip: {fileID: 8300000, guid: 85507862f7f647f688bda46f5a7944a3, type: 3}
+    speakerId: companion_paul
+  - id: main32_miel_001
+    clip: {fileID: 8300000, guid: 936770b5001f474f90aae2f5c0e9bbe8, type: 3}
+    speakerId: companion_miel
+  - id: main32_paul_mother_003
+    clip: {fileID: 8300000, guid: 80c2790f83a34e5c8da4acb4cb0b9e80, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main32_paul_003
+    clip: {fileID: 8300000, guid: 2fbca9c869a14bb89f3a0740d847b7d6, type: 3}
+    speakerId: companion_paul
+  - id: main32_paul_mother_004
+    clip: {fileID: 8300000, guid: 1afb6424169a4639a32fb8301c82dee0, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main32_serin_001
+    clip: {fileID: 8300000, guid: ca639ec2834c454085065388a4df9dad, type: 3}
+    speakerId: companion_serin
+  - id: main32_paul_004
+    clip: {fileID: 8300000, guid: ac8c2884cb5a49d89631d7f43ced3e42, type: 3}
+    speakerId: companion_paul
+  - id: main32_paul_005
+    clip: {fileID: 8300000, guid: b3718dec8ca74bada0f549cacdd3e24b, type: 3}
+    speakerId: companion_paul
+  - id: main32_eldion_001
+    clip: {fileID: 8300000, guid: d4353b313a8641668720b7b64b2cea91, type: 3}
+    speakerId: candidate_eldion
+  - id: main32_eldion_002
+    clip: {fileID: 8300000, guid: 94160fa957c14442860e1fc1736a9a75, type: 3}
+    speakerId: candidate_eldion
+  - id: main32_paul_006
+    clip: {fileID: 8300000, guid: 2596f91433ea4bd4be81ccda95965711, type: 3}
+    speakerId: companion_paul
+  - id: main32_eldion_003
+    clip: {fileID: 8300000, guid: ca90495d4da245be926dbd6049db45c5, type: 3}
+    speakerId: candidate_eldion
+  - id: main32_serin_002
+    clip: {fileID: 8300000, guid: 3283a9da5aff48a58768eb2a9a00e29c, type: 3}
+    speakerId: companion_serin
+  - id: main32_paul_007
+    clip: {fileID: 8300000, guid: 9c80c609759e489da7f3eed3859fee30, type: 3}
+    speakerId: companion_paul
+  - id: main32_eldion_004
+    clip: {fileID: 8300000, guid: 5dae60b367594221a56a2b064b7e0250, type: 3}
+    speakerId: candidate_eldion
+  - id: main32_paul_008
+    clip: {fileID: 8300000, guid: d2687a30910847fcacdcbf17f2d0f7c5, type: 3}
+    speakerId: companion_paul
+  - id: main32_eldion_005
+    clip: {fileID: 8300000, guid: 2fcb7b8a9ed54683af6ce165d7890486, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_paul_001
+    clip: {fileID: 8300000, guid: 1e7e3c28a65a44198ddb69a44cc143da, type: 3}
+    speakerId: companion_paul
+  - id: main33_eldion_001
+    clip: {fileID: 8300000, guid: 9e8e0809d0344467987159f0d650e885, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_paul_002
+    clip: {fileID: 8300000, guid: f5f9a99458ef4d8eadd28004d325cd4c, type: 3}
+    speakerId: companion_paul
+  - id: main33_eldion_002
+    clip: {fileID: 8300000, guid: adad2da019064c57a048237497099130, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_taeon_001
+    clip: {fileID: 8300000, guid: bf985e7e6d144ccd9290a130409fb210, type: 3}
+    speakerId: companion_taeon
+  - id: main33_eldion_003
+    clip: {fileID: 8300000, guid: 7840d863d91e40b4ba9bf6a61e1c61bb, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_serin_001
+    clip: {fileID: 8300000, guid: 5c58063a72054e1f96ae53435665484b, type: 3}
+    speakerId: companion_serin
+  - id: main33_eldion_004
+    clip: {fileID: 8300000, guid: b12bf9605bdc4463ad679c8cee00f07c, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_paul_003
+    clip: {fileID: 8300000, guid: 1f39689905764bf1a938c83f2cc7ed37, type: 3}
+    speakerId: companion_paul
+  - id: main33_eldion_005
+    clip: {fileID: 8300000, guid: 6ebe3ad75fbe49979167ba7ded1f870b, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_paul_004
+    clip: {fileID: 8300000, guid: 269fa6052a4f4bb691b7f635adc0b2ac, type: 3}
+    speakerId: companion_paul
+  - id: main33_eldion_006
+    clip: {fileID: 8300000, guid: c784aa1297bb42c385065381b9c96241, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_haren_001
+    clip: {fileID: 8300000, guid: b5705536b2914efd9ad2b236fa2a528c, type: 3}
+    speakerId: story_haren
+  - id: main33_eldion_007
+    clip: {fileID: 8300000, guid: ec1a600450354709a8105585023beb7f, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_haren_002
+    clip: {fileID: 8300000, guid: 6c6492fa6dbe4af1882084095fec22e6, type: 3}
+    speakerId: story_haren
+  - id: main33_eldion_008
+    clip: {fileID: 8300000, guid: 3f6c3468530349e9918e0ef74e963938, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_eldion_009
+    clip: {fileID: 8300000, guid: 728be321d2a2439e9c17eababf29b7a9, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_haren_003
+    clip: {fileID: 8300000, guid: df5c2cbc85da4e8187d857cd386e2580, type: 3}
+    speakerId: story_haren
+  - id: main33_taeon_002
+    clip: {fileID: 8300000, guid: 2ed3eeb8f1b14fd69647c9980ab76b13, type: 3}
+    speakerId: companion_taeon
+  - id: main33_eldion_010
+    clip: {fileID: 8300000, guid: 8b3162a71f29403fb4685d1f3f3696ad, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_paul_005
+    clip: {fileID: 8300000, guid: b8ea604b4e0349bebefda33f996d1d17, type: 3}
+    speakerId: companion_paul
+  - id: main33_eldion_011
+    clip: {fileID: 8300000, guid: ed07ca3aeea24fbdb5cc153f502764c1, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_eldion_012
+    clip: {fileID: 8300000, guid: 34dc9cbb47a344bfa49811ddc0b1940a, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_eldion_013
+    clip: {fileID: 8300000, guid: 397e893eaed7487890c4975c4707d1d3, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_eldion_014
+    clip: {fileID: 8300000, guid: 40bffe684bb1469285a2d41eaca96d2d, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_paul_006
+    clip: {fileID: 8300000, guid: 3044239f045347678cca7a3a8c44f608, type: 3}
+    speakerId: companion_paul
+  - id: main33_eldion_015
+    clip: {fileID: 8300000, guid: 65926c63caf24205bfcce3a2cf5ae8a8, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_serin_002
+    clip: {fileID: 8300000, guid: 42e8bc9658624ce28b295eb895ab5e7e, type: 3}
+    speakerId: companion_serin
+  - id: main33_eldion_016
+    clip: {fileID: 8300000, guid: e4b96e39e97d4b8ca0e949c298115cd4, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_eldion_017
+    clip: {fileID: 8300000, guid: ee8809f0cbb843d09fa1ae4804cb2f3c, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_serin_003
+    clip: {fileID: 8300000, guid: c22863dafab64f5083fe6a30248a7311, type: 3}
+    speakerId: companion_serin
+  - id: main33_eldion_018
+    clip: {fileID: 8300000, guid: a51cd640dc1246e1b3335388d38e6186, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_serin_004
+    clip: {fileID: 8300000, guid: 2346fa5e9b18462cbb7bdf00b29c1edd, type: 3}
+    speakerId: companion_serin
+  - id: main33_eldion_019
+    clip: {fileID: 8300000, guid: 2589f06b08034d9f874ec92211c88217, type: 3}
+    speakerId: candidate_eldion
+  - id: main33_paul_007
+    clip: {fileID: 8300000, guid: 996532a1d842430cb85f05707b59e15b, type: 3}
+    speakerId: companion_paul
+  - id: main33_eldion_020
+    clip: {fileID: 8300000, guid: d590678bafa1487690f2f9adb2a38ad7, type: 3}
+    speakerId: candidate_eldion
+  - id: main34_eldion_001
+    clip: {fileID: 8300000, guid: 1b6ac988eb2a4e8fb5bea2e84f5bec01, type: 3}
+    speakerId: candidate_eldion
+  - id: main34_paul_001
+    clip: {fileID: 8300000, guid: 22c6eb1a03594f8cad075d558d92726a, type: 3}
+    speakerId: companion_paul
+  - id: main34_eldion_002
+    clip: {fileID: 8300000, guid: 4b72524b2bae4e3d8d10b07259c36460, type: 3}
+    speakerId: candidate_eldion
+  - id: main34_serin_001
+    clip: {fileID: 8300000, guid: c62d6fee0c274a55bc78530456a00759, type: 3}
+    speakerId: companion_serin
+  - id: main34_miel_001
+    clip: {fileID: 8300000, guid: 2d245e5d06ba489f887ff2f85a924fb8, type: 3}
+    speakerId: companion_miel
+  - id: main34_miel_002
+    clip: {fileID: 8300000, guid: 961e8c248eb040f39ca5a8533b528f88, type: 3}
+    speakerId: companion_miel
+  - id: main34_serin_002
+    clip: {fileID: 8300000, guid: 047c9ae0994641699cef6d2fb918a24e, type: 3}
+    speakerId: companion_serin
+  - id: main34_miel_003
+    clip: {fileID: 8300000, guid: 0fcacef99ba1448e8223647962bff905, type: 3}
+    speakerId: companion_miel
+  - id: main34_taeon_001
+    clip: {fileID: 8300000, guid: b2357c2a707246b0a08aed06ebad2577, type: 3}
+    speakerId: companion_taeon
+  - id: main34_paul_002
+    clip: {fileID: 8300000, guid: c30bf12e3ddd46d88094878c670d7309, type: 3}
+    speakerId: companion_paul
+  - id: main34_serin_003
+    clip: {fileID: 8300000, guid: 458fad2670704377ab8a1f9b20ccfada, type: 3}
+    speakerId: companion_serin
+  - id: main34_haren_001
+    clip: {fileID: 8300000, guid: 627bc40c5a3c484fb1357c5301353f6c, type: 3}
+    speakerId: story_haren
+  - id: main35_paul_mother_001
+    clip: {fileID: 8300000, guid: 6ce8ec027d9c4fbf93381bee7b905359, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main35_paul_001
+    clip: {fileID: 8300000, guid: 24cb90b712494a2fa9576aa2d0181314, type: 3}
+    speakerId: companion_paul
+  - id: main35_paul_mother_002
+    clip: {fileID: 8300000, guid: bedccdbb717344dc87f1a75891ca1972, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main35_paul_002
+    clip: {fileID: 8300000, guid: 2f750a6b298e45139682543a4e228a45, type: 3}
+    speakerId: companion_paul
+  - id: main35_paul_mother_003
+    clip: {fileID: 8300000, guid: 3cd3778d86644da6b4b6711ebb7de76d, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main35_paul_003
+    clip: {fileID: 8300000, guid: e17a297c774e478fbb73d1a2c40048f1, type: 3}
+    speakerId: companion_paul
+  - id: main35_paul_mother_004
+    clip: {fileID: 8300000, guid: a98fe9c535434d51ad7bd1e0b7e1430b, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main35_paul_004
+    clip: {fileID: 8300000, guid: edbed8ecbe32410bbc278d469d39c172, type: 3}
+    speakerId: companion_paul
+  - id: main35_haren_001
+    clip: {fileID: 8300000, guid: 0bdc5b09c4f94365be953574c771c732, type: 3}
+    speakerId: story_haren
+  - id: main35_paul_005
+    clip: {fileID: 8300000, guid: 9830afbd801e4dc1967c83e63b2da9a5, type: 3}
+    speakerId: companion_paul
+  - id: main35_paul_006
+    clip: {fileID: 8300000, guid: cb52f2ab135e43b3b521493ef5d97031, type: 3}
+    speakerId: companion_paul
+  - id: main35_paul_007
+    clip: {fileID: 8300000, guid: 08b4e776a05f4c139dfa63abed32b145, type: 3}
+    speakerId: companion_paul
+  - id: main35_paul_008
+    clip: {fileID: 8300000, guid: 4051c2f50f3944f094973f270b1b4e60, type: 3}
+    speakerId: companion_paul
+  - id: main35_haren_002
+    clip: {fileID: 8300000, guid: 94908a8827c247f896399e3e00b227a1, type: 3}
+    speakerId: story_haren
+  - id: main35_paul_009
+    clip: {fileID: 8300000, guid: a9800a6adaf547f68d804f65dea56cd5, type: 3}
+    speakerId: companion_paul
+  - id: main35_haren_003
+    clip: {fileID: 8300000, guid: 7d1621bbeae14ee89482ae4836b961db, type: 3}
+    speakerId: story_haren
+  - id: main35_haren_004
+    clip: {fileID: 8300000, guid: d064541d01a247d9ae971c55f5372be7, type: 3}
+    speakerId: story_haren
+  - id: main35_haren_005
+    clip: {fileID: 8300000, guid: c1df75a997a942a08d0008e3adcd4fbd, type: 3}
+    speakerId: story_haren
+  - id: main35_haren_006
+    clip: {fileID: 8300000, guid: 814fe6c8f72f409587f692d9e5ee01e2, type: 3}
+    speakerId: story_haren
+  - id: main35_haren_007
+    clip: {fileID: 8300000, guid: 8b7fb430c7bf4908a45f95680af3db49, type: 3}
+    speakerId: story_haren
+  - id: main35_paul_010
+    clip: {fileID: 8300000, guid: 12fd2b2c217045ffb968ce76a159df4c, type: 3}
+    speakerId: companion_paul
+  - id: main35_haren_008
+    clip: {fileID: 8300000, guid: ac7c361a830d44deaadc986c71f23eca, type: 3}
+    speakerId: story_haren
+  - id: main35_paul_011
+    clip: {fileID: 8300000, guid: b179233e1d164149aebbdb2ac33b5de3, type: 3}
+    speakerId: companion_paul
+  - id: main35_paul_012
+    clip: {fileID: 8300000, guid: e8590a20f1ee4d1189af6b8c092635c0, type: 3}
+    speakerId: companion_paul
+  - id: main35_paul_mother_005
+    clip: {fileID: 8300000, guid: 2f599efd104e429499cf13ef0bb9acca, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main35_paul_013
+    clip: {fileID: 8300000, guid: 6a9ef17af7f140bba931bbffdde593ed, type: 3}
+    speakerId: companion_paul
+  - id: main35_paul_014
+    clip: {fileID: 8300000, guid: 75950692df6d40f8bddf801832773b6d, type: 3}
+    speakerId: companion_paul
+  - id: main35_paul_mother_006
+    clip: {fileID: 8300000, guid: 39b1055a89604c8ca2460ab88612e660, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main35_paul_015
+    clip: {fileID: 8300000, guid: e940ebb2505941a9b08fb060c57addc0, type: 3}
+    speakerId: companion_paul
+  - id: main35_miel_001
+    clip: {fileID: 8300000, guid: e738b6fad213414f9bc992794ee9fbf8, type: 3}
+    speakerId: companion_miel
+  - id: main35_paul_016
+    clip: {fileID: 8300000, guid: f1de6e5d1cb4406cb8c83bf04d26b100, type: 3}
+    speakerId: companion_paul
+  - id: main35_miel_002
+    clip: {fileID: 8300000, guid: a603229b5a7947b88e78c03fbe69ff8e, type: 3}
+    speakerId: companion_miel
+  - id: main35_miel_003
+    clip: {fileID: 8300000, guid: 4a3aa2b445e44de682df559a504b4b0e, type: 3}
+    speakerId: companion_miel
+  - id: main35_paul_017
+    clip: {fileID: 8300000, guid: 67f6f945877f47e3aeb78e37ff9a6ccd, type: 3}
+    speakerId: companion_paul
+  - id: main35_miel_004
+    clip: {fileID: 8300000, guid: e559bcf5d9cd4538a7194532325479ca, type: 3}
+    speakerId: companion_miel
+  - id: main35_paul_018
+    clip: {fileID: 8300000, guid: 9be4a991f26340d1aff5081cbfbc4bad, type: 3}
+    speakerId: companion_paul
+  - id: main35_miel_005
+    clip: {fileID: 8300000, guid: c7072279807247caaa2636c2b114eb83, type: 3}
+    speakerId: companion_miel
+  - id: main35_paul_019
+    clip: {fileID: 8300000, guid: 3d4c908174c546cf8e474b6d08580e65, type: 3}
+    speakerId: companion_paul
+  - id: main36_paul_001
+    clip: {fileID: 8300000, guid: 0578625a74a0477bb569ed5ecc2a77b2, type: 3}
+    speakerId: companion_paul
+  - id: main36_eldion_001
+    clip: {fileID: 8300000, guid: 4e5850202ace40c497b3f75f41ec0713, type: 3}
+    speakerId: candidate_eldion
+  - id: main36_paul_002
+    clip: {fileID: 8300000, guid: 8cf5ff120393401dba170577b1b3475e, type: 3}
+    speakerId: companion_paul
+  - id: main36_eldion_002
+    clip: {fileID: 8300000, guid: ccb29ee0985d4ec8a5fb68c459fa3ca6, type: 3}
+    speakerId: candidate_eldion
+  - id: main36_taeon_001
+    clip: {fileID: 8300000, guid: 6f1c6b0281184cfbbe46220c4f581373, type: 3}
+    speakerId: companion_taeon
+  - id: main36_eldion_003
+    clip: {fileID: 8300000, guid: 438255052a5149e8b2e852ed94ac3c29, type: 3}
+    speakerId: candidate_eldion
+  - id: main36_paul_003
+    clip: {fileID: 8300000, guid: 842599b51cfb4e18a5df62cd6ae49004, type: 3}
+    speakerId: companion_paul
+  - id: main36_eldion_004
+    clip: {fileID: 8300000, guid: 71d83a7d489644158f35dcfe168e797a, type: 3}
+    speakerId: candidate_eldion
+  - id: main36_eldion_005
+    clip: {fileID: 8300000, guid: 8b5a6aee3cc54a689d21d9e941e9dc88, type: 3}
+    speakerId: candidate_eldion
+  - id: main36_serin_001
+    clip: {fileID: 8300000, guid: b88c9dfc17b143ed8f4cd71cc26a40bd, type: 3}
+    speakerId: companion_serin
+  - id: main36_paul_004
+    clip: {fileID: 8300000, guid: b64834c2b087494f8610255ba9b6a6f3, type: 3}
+    speakerId: companion_paul
+  - id: main36_serin_002
+    clip: {fileID: 8300000, guid: d2aa887edf974fa4874b41894fcdc61b, type: 3}
+    speakerId: companion_serin
+  - id: main36_taeon_002
+    clip: {fileID: 8300000, guid: cea07c4d17204aafb64ebd7a0abf3548, type: 3}
+    speakerId: companion_taeon
+  - id: main36_serin_003
+    clip: {fileID: 8300000, guid: a71dded3fc7a41e68fda3249171cb455, type: 3}
+    speakerId: companion_serin
+  - id: main36_haren_001
+    clip: {fileID: 8300000, guid: b073e15662834c93a86e7848d11bde87, type: 3}
+    speakerId: story_haren
+  - id: main36_serin_004
+    clip: {fileID: 8300000, guid: dbfeeff4f9324b2e9abff136a14fa389, type: 3}
+    speakerId: companion_serin
+  - id: main36_paul_005
+    clip: {fileID: 8300000, guid: 6f00dfa6f771448f923a94cba7df870d, type: 3}
+    speakerId: companion_paul
+  - id: main36_paul_006
+    clip: {fileID: 8300000, guid: 62d7e4e0d8c94a978f8766fb5f35abd0, type: 3}
+    speakerId: companion_paul
+  - id: main36_haren_002
+    clip: {fileID: 8300000, guid: 27bff8abcc4c41348b00d253c10952d6, type: 3}
+    speakerId: story_haren
+  - id: main36_taeon_003
+    clip: {fileID: 8300000, guid: 8389363916c54538abcd4e3d742b9968, type: 3}
+    speakerId: companion_taeon
+  - id: main36_paul_007
+    clip: {fileID: 8300000, guid: 2121dcf73a304ef28b43da9bca2c5450, type: 3}
+    speakerId: companion_paul
+  - id: main36_miel_001
+    clip: {fileID: 8300000, guid: 60ab662e36af4dd4b31d5e2181889883, type: 3}
+    speakerId: companion_miel
+  - id: main36_serin_005
+    clip: {fileID: 8300000, guid: 9facffd8024543779127c78278e9f5d7, type: 3}
+    speakerId: companion_serin
+  - id: main36_miel_002
+    clip: {fileID: 8300000, guid: 3eb6cc8992e4469dbda6669bf645a19a, type: 3}
+    speakerId: companion_miel
+  - id: main36_serin_006
+    clip: {fileID: 8300000, guid: 352fa3313de2458bac778e39d886c6b3, type: 3}
+    speakerId: companion_serin
+  - id: main36_miel_003
+    clip: {fileID: 8300000, guid: 99599551041c459895d24566ce5d6d5e, type: 3}
+    speakerId: companion_miel
+  - id: main36_serin_007
+    clip: {fileID: 8300000, guid: c41028b4949349b2bcc98d16acd4dda6, type: 3}
+    speakerId: companion_serin
+  - id: main36_miel_004
+    clip: {fileID: 8300000, guid: 784cde073b1a441ba8a0d2ae527ff31e, type: 3}
+    speakerId: companion_miel
+  - id: main37_paul_001
+    clip: {fileID: 8300000, guid: ef3ec511e757450781f6725f741aa2ff, type: 3}
+    speakerId: companion_paul
+  - id: main37_taeon_001
+    clip: {fileID: 8300000, guid: fa9eca0eb0794ebba1939003d16d80a9, type: 3}
+    speakerId: companion_taeon
+  - id: main37_serin_001
+    clip: {fileID: 8300000, guid: 971075ce55c3420fbdb4f39e03d268b2, type: 3}
+    speakerId: companion_serin
+  - id: main37_haren_001
+    clip: {fileID: 8300000, guid: 36950b055a3a4d6489e9024e94edc68e, type: 3}
+    speakerId: story_haren
+  - id: main37_paul_002
+    clip: {fileID: 8300000, guid: c196ef296d9a42ab8eea0e14b2673984, type: 3}
+    speakerId: companion_paul
+  - id: main37_taeon_002
+    clip: {fileID: 8300000, guid: 7828356afef34bcdb28cbf62e4b9ba35, type: 3}
+    speakerId: companion_taeon
+  - id: main37_paul_003
+    clip: {fileID: 8300000, guid: fd72ef6801ca4ec7b1205be4061f104d, type: 3}
+    speakerId: companion_paul
+  - id: main37_miel_001
+    clip: {fileID: 8300000, guid: cc16e1389c7840d79b9639ee5b346161, type: 3}
+    speakerId: companion_miel
+  - id: main37_paul_004
+    clip: {fileID: 8300000, guid: c901ca2f651f430793ad37fe4d209693, type: 3}
+    speakerId: companion_paul
+  - id: main37_taeon_003
+    clip: {fileID: 8300000, guid: 51eebe1736fb47598cdcbb8d0bc6fb73, type: 3}
+    speakerId: companion_taeon
+  - id: main37_paul_005
+    clip: {fileID: 8300000, guid: 70f5abf6697444469927ce0360f38e5c, type: 3}
+    speakerId: companion_paul
+  - id: main37_miel_002
+    clip: {fileID: 8300000, guid: a0f7500abc364da1af37eb2c1edf4d66, type: 3}
+    speakerId: companion_miel
+  - id: main37_paul_006
+    clip: {fileID: 8300000, guid: e4dc2876f493424fbc1558cf16271a46, type: 3}
+    speakerId: companion_paul
+  - id: main37_serin_002
+    clip: {fileID: 8300000, guid: fd68acffee1d470da4b7cbbe7b0d20d9, type: 3}
+    speakerId: companion_serin
+  - id: main37_paul_007
+    clip: {fileID: 8300000, guid: 5349f818f7bf407aad2a3749032942d4, type: 3}
+    speakerId: companion_paul
+  - id: main37_haren_002
+    clip: {fileID: 8300000, guid: d47cf0e931284845899b5cd35e85184a, type: 3}
+    speakerId: story_haren
+  - id: main37_paul_008
+    clip: {fileID: 8300000, guid: 8d704230cdba465b9fca6ba80357bfeb, type: 3}
+    speakerId: companion_paul
+  - id: main37_paul_009
+    clip: {fileID: 8300000, guid: e22605ca5d9b48778c713ef89525bca3, type: 3}
+    speakerId: companion_paul
+  - id: main37_serin_003
+    clip: {fileID: 8300000, guid: c12bcbea260d4f3e958b5f1285580d63, type: 3}
+    speakerId: companion_serin
+  - id: main37_taeon_004
+    clip: {fileID: 8300000, guid: 7ac92c13ab43483e858443e78cf359dd, type: 3}
+    speakerId: companion_taeon
+  - id: main37_miel_003
+    clip: {fileID: 8300000, guid: b277d38a24744665bd52f938a0ee2d45, type: 3}
+    speakerId: companion_miel
+  - id: main37_haren_003
+    clip: {fileID: 8300000, guid: 7b8a5f7613234f849f540308522bbfe2, type: 3}
+    speakerId: story_haren
+  - id: main38_serin_001
+    clip: {fileID: 8300000, guid: 3e844069278346e3b97a80d4fd591b86, type: 3}
+    speakerId: companion_serin
+  - id: main38_paul_001
+    clip: {fileID: 8300000, guid: 998fb847e47b488bbe7e8974ed77649a, type: 3}
+    speakerId: companion_paul
+  - id: main38_taeon_001
+    clip: {fileID: 8300000, guid: b8ac0ab4bc2c4b4f82838c190e237327, type: 3}
+    speakerId: companion_taeon
+  - id: main38_paul_002
+    clip: {fileID: 8300000, guid: c1aeb91fba7e4aa3bd9295665577044e, type: 3}
+    speakerId: companion_paul
+  - id: main38_haren_001
+    clip: {fileID: 8300000, guid: 207ed659a07e44b18e3732f9a150bbdd, type: 3}
+    speakerId: story_haren
+  - id: main38_miel_001
+    clip: {fileID: 8300000, guid: aed0ed9758594484b4b5641d11b1364d, type: 3}
+    speakerId: companion_miel
+  - id: main38_taeon_002
+    clip: {fileID: 8300000, guid: 3e7ef56e90f8447f99655b87b1149611, type: 3}
+    speakerId: companion_taeon
+  - id: main38_paul_003
+    clip: {fileID: 8300000, guid: 2ac7f8b091db4f9b8152e85b88b077fe, type: 3}
+    speakerId: companion_paul
+  - id: main38_serin_002
+    clip: {fileID: 8300000, guid: ad72c84ba8fe49b4915ca18539593961, type: 3}
+    speakerId: companion_serin
+  - id: main38_haren_002
+    clip: {fileID: 8300000, guid: 8b49ab471a1d4e0c8b71561bc7259819, type: 3}
+    speakerId: story_haren
+  - id: main38_paul_004
+    clip: {fileID: 8300000, guid: 538c65233d264fa7b46aa06b26798b3b, type: 3}
+    speakerId: companion_paul
+  - id: main38_miel_002
+    clip: {fileID: 8300000, guid: 983530eff0784ea89bb4187a3d4d60ee, type: 3}
+    speakerId: companion_miel
+  - id: main38_paul_005
+    clip: {fileID: 8300000, guid: 4b19d74a6c704a498bff24b9ab0ea3c9, type: 3}
+    speakerId: companion_paul
+  - id: main39_eldion_001
+    clip: {fileID: 8300000, guid: 839a291a5e7e49a6a139a386b1cff521, type: 3}
+    speakerId: candidate_eldion
+  - id: main39_paul_001
+    clip: {fileID: 8300000, guid: a4d3c50bedb84b229fe62de337fbfd9e, type: 3}
+    speakerId: companion_paul
+  - id: main39_eldion_002
+    clip: {fileID: 8300000, guid: 07413182a5c14859926edda2187650f7, type: 3}
+    speakerId: candidate_eldion
+  - id: main39_eldion_003
+    clip: {fileID: 8300000, guid: 55c6ab918b7249d9b9c5c9d5f1120172, type: 3}
+    speakerId: candidate_eldion
+  - id: main39_serin_001
+    clip: {fileID: 8300000, guid: 64b7458ffecf4f3bb345700fbe33513a, type: 3}
+    speakerId: companion_serin
+  - id: main39_eldion_004
+    clip: {fileID: 8300000, guid: 7af501661539492d9367b6e7c0ca9db3, type: 3}
+    speakerId: candidate_eldion
+  - id: main39_paul_002
+    clip: {fileID: 8300000, guid: 53c3f06faa944ccb903f5180486f08bf, type: 3}
+    speakerId: companion_paul
+  - id: main39_eldion_005
+    clip: {fileID: 8300000, guid: 44c5f592df894665b1548fcabb078d95, type: 3}
+    speakerId: candidate_eldion
+  - id: main39_haren_001
+    clip: {fileID: 8300000, guid: b350361502c44d48bfa04eea7358e50d, type: 3}
+    speakerId: story_haren
+  - id: main39_eldion_006
+    clip: {fileID: 8300000, guid: 21b0f91208a5475f84566866ca0346c8, type: 3}
+    speakerId: candidate_eldion
+  - id: main39_paul_003
+    clip: {fileID: 8300000, guid: 9b4b9af3103e4fc595e141ae43344cbe, type: 3}
+    speakerId: companion_paul
+  - id: main39_eldion_007
+    clip: {fileID: 8300000, guid: 3dd9baa808cc466398ef9f7e306d4c5d, type: 3}
+    speakerId: candidate_eldion
+  - id: main39_serin_002
+    clip: {fileID: 8300000, guid: 190c493f131e4cb4aa5e008790ad5ae7, type: 3}
+    speakerId: companion_serin
+  - id: main39_miel_001
+    clip: {fileID: 8300000, guid: 2f83af1ba9f74e9fa906e465831db522, type: 3}
+    speakerId: companion_miel
+  - id: main39_serin_003
+    clip: {fileID: 8300000, guid: 9395b12817fd463fa374743f8cb8f846, type: 3}
+    speakerId: companion_serin
+  - id: main39_paul_004
+    clip: {fileID: 8300000, guid: 896895fbe744415ab7d8d2f6ef508c57, type: 3}
+    speakerId: companion_paul
+  - id: main39_miel_002
+    clip: {fileID: 8300000, guid: bdccb193966c499d80a8036c32e00e2d, type: 3}
+    speakerId: companion_miel
+  - id: main39_paul_005
+    clip: {fileID: 8300000, guid: ada91330bcf8487eb23471afecadbcd6, type: 3}
+    speakerId: companion_paul
+  - id: main39_miel_003
+    clip: {fileID: 8300000, guid: 220e1f2d785c407a839038e43f828344, type: 3}
+    speakerId: companion_miel
+  - id: main39_paul_mother_001
+    clip: {fileID: 8300000, guid: b98c0e277cf642618cbb4857a54f87cb, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main39_paul_006
+    clip: {fileID: 8300000, guid: f2c04ae8d2384b2ea657aea4609fd6f5, type: 3}
+    speakerId: companion_paul
+  - id: main39_paul_mother_002
+    clip: {fileID: 8300000, guid: e85e209cba8e47018baacdf51bb26329, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main39_paul_mother_003
+    clip: {fileID: 8300000, guid: 92c7fa96b7564225a1e503dd447d68f7, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main39_paul_007
+    clip: {fileID: 8300000, guid: c6dab5684bae45438b2929d9db801ba4, type: 3}
+    speakerId: companion_paul
+  - id: main39_paul_mother_004
+    clip: {fileID: 8300000, guid: 21ef025515c64ba88bbcf3f9fb79533b, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main39_paul_mother_005
+    clip: {fileID: 8300000, guid: 5ba30592e5c74beab2b3e5e87984a939, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main39_paul_008
+    clip: {fileID: 8300000, guid: b3749b8b192c48698cb39866ed963960, type: 3}
+    speakerId: companion_paul
+  - id: main39_paul_009
+    clip: {fileID: 8300000, guid: ff63df84aaa94b4bb149250d8f32e8f9, type: 3}
+    speakerId: companion_paul
+  - id: main39_paul_010
+    clip: {fileID: 8300000, guid: 68f9321b6f434790b08ad7eef89f252c, type: 3}
+    speakerId: companion_paul
+  - id: main39_paul_011
+    clip: {fileID: 8300000, guid: d8f2ac292e864718b1b158fd22334bf2, type: 3}
+    speakerId: companion_paul
+  - id: main39_paul_mother_006
+    clip: {fileID: 8300000, guid: a87c23e2ec594683a8034096bfe6ca3a, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main39_paul_012
+    clip: {fileID: 8300000, guid: 385a294ae00a4a74b0c0262cd6495b89, type: 3}
+    speakerId: companion_paul
+  - id: main39_paul_mother_007
+    clip: {fileID: 8300000, guid: d9221552aa21482c993e64ca27ded0e4, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main39_paul_013
+    clip: {fileID: 8300000, guid: d038b27b112a432dad195b955df6792f, type: 3}
+    speakerId: companion_paul
+  - id: main39_paul_mother_008
+    clip: {fileID: 8300000, guid: b7d0d6386fa74ffebdef136b0dda0dfc, type: 3}
+    speakerId: candidate_paul_mother
+  - id: main39_paul_014
+    clip: {fileID: 8300000, guid: 5b9d283d275e4266b1c3ecf9871b8eb5, type: 3}
+    speakerId: companion_paul

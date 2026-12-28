@@ -108,7 +108,7 @@ namespace ProjectLimitless.Battle
                 if (!seen.Add(row.CharacterId + ":" + row.JobId)) continue;
                 State state = Resolve(row.CharacterId, job);
                 // 구매 ID는 해당 직업의 승인 상품과 일치할 때만 복원합니다. 옛 Save의 누락 필드는 무료 기본 상태입니다.
-                foreach (var offer in Chapter3SkillCatalog.ForJob(job))
+                foreach (var offer in Chapter3SkillCatalog.ForJob(job, includeChapter4: true))
                     if (row.PurchasedSkillIds?.Contains(offer.Skill.Id) == true)
                         ApplyOffer(state, offer);
                 var owned = new HashSet<string>(state.Library.Where(s => s.IsImplemented).Select(s => s.Id), StringComparer.Ordinal);
@@ -131,10 +131,12 @@ namespace ProjectLimitless.Battle
                 (!CompanionRosterService.IsUnlocked(characterId) || CompanionCatalog.Find(characterId)?.JobId != job.JobId))
                 return SkillPurchaseResult.Unavailable;
 
-            var offer = Chapter3SkillCatalog.ForJob(job).FirstOrDefault(x => x.Skill.Id == skillId);
+            var offer = Chapter3SkillCatalog.ForJob(job, Chapter3SkillCatalog.Chapter4OffersUnlocked).FirstOrDefault(x => x.Skill.Id == skillId);
             var state = Resolve(characterId, job);
             if (offer == null || state == null) return SkillPurchaseResult.Unavailable;
             if (state.Purchases.Contains(skillId)) return SkillPurchaseResult.Owned;
+            if (offer.Replaces != null && !state.Library.Any(skill => skill.Id == offer.Replaces))
+                return SkillPurchaseResult.Unavailable;
             if (!EconomyService.CanAfford(offer.Price)) return SkillPurchaseResult.InsufficientFunds;
 
             // 메모리의 지갑·보관함은 변경하지 않고, 독립된 스냅샷 전체를 먼저 확정합니다.
@@ -168,7 +170,7 @@ namespace ProjectLimitless.Battle
         }
 
         // 유료 파일이 손상되어도 빠진 소유권을 정상 구매로 간주하지 않습니다.
-        internal static bool ValidatePaidState(SkillLoadoutSaveData data)
+        internal static bool ValidatePaidState(SkillLoadoutSaveData data, bool includeChapter4 = false)
         {
             if (data?.SchemaVersion != 1 || data.Characters == null) return false;
             var jobs = UnityEngine.Resources.LoadAll<JobDefinition>("JobDefinitions");
@@ -180,13 +182,18 @@ namespace ProjectLimitless.Battle
                 var job = jobs.FirstOrDefault(x => x.JobId == row.JobId);
                 if (job == null || row.CharacterId != PartyResourceService.PlayerCharacterId &&
                     CompanionCatalog.Find(row.CharacterId)?.JobId != row.JobId) return false;
-                var approved = Chapter3SkillCatalog.ForJob(job);
+                var approved = Chapter3SkillCatalog.ForJob(job, includeChapter4);
                 var bought = row.PurchasedSkillIds ?? Array.Empty<string>();
                 if (bought.Distinct().Count() != bought.Length || bought.Any(id => !approved.Any(x => x.Skill.Id == id)))
                     return false;
                 var applicable = approved.Where(x => bought.Contains(x.Skill.Id)).ToArray();
-                var expected = BattleSkillCatalog.GetSkills(job).Select(x => x.Id)
-                    .Where(id => !applicable.Any(x => x.Replaces == id)).Concat(bought).ToHashSet();
+                // 구버전 단일 강화와 III 연쇄 강화를 같은 순서로 재현합니다. 이전 단계가 없는 소유권은 거부합니다.
+                var expected = BattleSkillCatalog.GetSkills(job).Select(x => x.Id).ToHashSet();
+                foreach (var offer in applicable)
+                {
+                    if (offer.Replaces != null && !expected.Remove(offer.Replaces)) return false;
+                    if (!expected.Add(offer.Skill.Id)) return false;
+                }
                 if (row.OwnedSkillIds?.Length != expected.Count || !expected.SetEquals(row.OwnedSkillIds) ||
                     row.EquippedSlots?.Length != SlotCount) return false;
                 var equipped = row.EquippedSlots.Where(id => !string.IsNullOrEmpty(id)).ToArray();

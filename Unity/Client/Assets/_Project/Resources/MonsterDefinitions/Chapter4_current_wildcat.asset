@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11bfa9e4e73d4ce5978021aa82a74fa2, type: 3}
+  m_Name: Chapter4_current_wildcat
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectLimitless.Monster.MonsterDefinition
+  monsterId: current_wildcat
+  displayName: 전류살쾡이
+  monsterLevel: 22
+  baseExperience: 125
+  currencyReward: 24
+  lootEntries:
+  - itemId: material_conductive_claw
+    dropChance: 0.5
+    minCount: 1
+    maxCount: 1
+  maxHp: 310
+  encounterSupportMonster: {fileID: 0}
+  fieldMoveSpeed: 0.8
+  minimumIdleTime: 0.8
+  maximumIdleTime: 2
+  fieldSprite: {fileID: 21300000, guid: 16343e126c4740efa42cf48866ad9081, type: 3}
+  fieldAnimatorController: {fileID: 0}
+  placeholderColor: {r: 0.35, g: 0.8, b: 0.35, a: 1}
+  visualSize: {x: 1, y: 1}
+  idleSpriteSheet: {fileID: 0}
+  idleFrameSize: {x: 0, y: 0}
+  idleColumns: 1
+  idleFrameCount: 1
+  attackSpriteSheet: {fileID: 0}
+  attackFrameSize: {x: 0, y: 0}
+  attackColumns: 1
+  attackFrameCount: 1
+  animationFramesPerSecond: 10
+  visualScale: 1
+  sourceFacesRight: 1
+  explicitIdleFrames:
+  - {fileID: 21300000, guid: 16343e126c4740efa42cf48866ad9081, type: 3}
+  - {fileID: 21300000, guid: a28963bcff5e43d388812b15abd1ed32, type: 3}
+  - {fileID: 21300000, guid: 07d5715247a7497184809557a00bf894, type: 3}
+  - {fileID: 21300000, guid: 7d7efb33d8084e1cb9233a6498619b86, type: 3}
+  explicitWalkFrames:
+  - {fileID: 21300000, guid: 42997916df224213a0d679be847e1ccb, type: 3}
+  - {fileID: 21300000, guid: f0c3de2ea1b54f4092e8f060b85a41ea, type: 3}
+  - {fileID: 21300000, guid: 0a86f98a2b8e4caaa3dee6cbc867eb3c, type: 3}
+  - {fileID: 21300000, guid: f9a5d03e737b4ce781a399587bc2524e, type: 3}
+  - {fileID: 21300000, guid: b67a8f782888457782dcabc1b43b3ecf, type: 3}
+  - {fileID: 21300000, guid: 9d781098cc8f4ca987824845d7e6969a, type: 3}
+  explicitAttackFrames:
+  - {fileID: 21300000, guid: 3c9dba044a0c4bb7b93ae6ccc1b8b17d, type: 3}
+  - {fileID: 21300000, guid: 9fb5681cdd894112aeefc272183b28ca, type: 3}
+  - {fileID: 21300000, guid: 78df9e11be144a97b2a0635c4e1d35eb, type: 3}
+  - {fileID: 21300000, guid: d2797bf275b34a9aaf72b38bb3916782, type: 3}
+  - {fileID: 21300000, guid: 345fb53f9b134332baee8080065489de, type: 3}
+  - {fileID: 21300000, guid: f34c7f9ad8d04b12b44bf1f65900bf7c, type: 3}
+  explicitHitFrames:
+  - {fileID: 21300000, guid: aaab5cf2cdea41d18a2c60910b3db550, type: 3}
+  - {fileID: 21300000, guid: 63abcc3d6fa746559ce2d3b75342cb45, type: 3}
+  - {fileID: 21300000, guid: 3f5d2d1400e547a1ad60269fba85f05d, type: 3}
+  - {fileID: 21300000, guid: 45cd2e4e33594c8588da09bf3abc0166, type: 3}
+  explicitDefeatFrames:
+  - {fileID: 21300000, guid: 5226a463f679415b8fb77f7c8f16b150, type: 3}
+  - {fileID: 21300000, guid: 7fa455f7a1914bde932d5ef7d3bf6960, type: 3}
+  - {fileID: 21300000, guid: b1fbfff4aafd43e19820186b88f29bde, type: 3}
+  - {fileID: 21300000, guid: c64590ed91484578bcea08356ec75046, type: 3}
+  idleFrameResourcePath: 
+  walkFrameResourcePath: 
+  attackFrameResourcePath: 
+  shootFrameResourcePath: 
+  battleAttackPercent: 400
+  battleAgility: 23
+  useDefinitionBattleAgility: 1
+  basicAttackPoisonActions: 0
+  basicAttackPoisonCooldownActions: 0
+  basicAttackPoison:
+    id: poison
+    displayName: "\uB3C5"
+    damageMode: 0
+    power: 5
+    strength: 5
+  directAreaAttackName: 
+  directAreaAttackDamage: 0
