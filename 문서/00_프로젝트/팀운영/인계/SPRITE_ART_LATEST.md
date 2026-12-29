@@ -1,5 +1,11 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-29 / Chapter5 환경 v2 표적 보완 — TARGETED REVIEW
+
+- Issue #154 Codex 검수 comment 8169901382 확인. 기존 PASS F1/F2/고대 바람신전 전체 파일42 byte KEEP, 독립 PNG83(재사용38) 및 source atlas4 유지. 원본 보호 129개. 미결 5장만 변경. 외부 3건 무충돌 독립 진입·서비스 trigger/접근·복귀, 여관·기록관 양방향 논리 포탈 2쌍. 실내 1792→2304px 확장·가구 유지·4.5WU 카메라 16:9/16:10 clamp 모델20/20 노출0. 실제 Unity clamp/포탈 TBD. F3 기존 표지 2개/북서 돌 화살표3/갈래 대비 조정. F4 기존 896×560 SAFE 포켓 유지 및 연결 no-spawn annex, 차양 전체 포함·휴식·회전 충돌0. 128PPU, 접근81/81, 회전28/28, 개구13/13, 보호·충돌0px, 본선 표본 최소452.11px.
+- `LIMITLESS_Chapter5_Environment7_v2_TARGETED_REVIEW_20261229.zip`, SHA256 `756c4604556ea1389fa5cd34c51c12cb84317436b70d1bf2ab2610c5d5674dce`. CRC240/Manifest238/SHA239 검증. 납품 ZIP/전후 비교판 대표 라이브러리 저장. [검수 기록](../../Chapter5_Environment7_v2_Targeted_Review_20261229.md) `6f43e903`.
+- 대표 미술 및 Codex 재검수 대기. 실제 포탈·카메라·휠체어 이동·휴식 이벤트 검증 전. Unity/main 변경 없음, 신규 NPC/몬스터/아이템 없음.
+
 ## 2026-12-29 / Chapter5 환경 전체 7종 — COMPLETE REVIEW / 대표 승인 대기
 
 - 기획 `c584d66a`, Issue #154 확인. F1/F2/바람나루 외부/바람나루 실내(여관·기록실)/F3/F4/고대 바람의 신전: 지도 후보 8장, 독립 PNG 83(신규45/기존38), 배치 426개, 접근 73/73, 회전 24/24, 출입구 13/13, 보호영역 충돌 0px. PPU128, 본선 보호 448px, 최소 표본 여유 지름 454.76px, F4 지상 안전쉼터 896×560px. 38 재사용 ZIP 바이트 일치, main 30/승인 이력 6/ZIP만 2(기본 잔디·올리브). Unity 실제 씬/충돌/카메라/포탈 검증 전.
