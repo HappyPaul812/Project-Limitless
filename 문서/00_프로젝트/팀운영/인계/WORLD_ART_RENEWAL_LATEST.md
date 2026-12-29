@@ -1,3 +1,17 @@
+## 청각 남성 투사 최종 부분 재작화 독립 검수 · PARTIAL
+
+Issue #135의 [대표 승인 9종 및 잔여 재작화 지시](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-8184257343), 기획 인계 `351478ba` 및 [최신 납품](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-8184629647) 기준입니다.
+
+- **체형·채색·장비 PARTIAL.** 재작화 Attack 4프레임의 머리와 몸통 비율, 은발·붉은 헤드폰·적금 장비가 보호 Skill에 가까워졌고 40px에서도 같은 인물과 동작을 식별할 수 있습니다. 옆으로 내딛는 자세, 굽힌 무릎, 검의 투영 길이·베기 잔광은 정상 동작 표현으로 판정했습니다. 128·64px 전환에서는 Attack의 굵고 매끈한 흉갑·망토 금장과 어두운 외곽이 Skill의 세분된 금장·자홍색 외곽과 여전히 다르게 읽힙니다.
+- **검날과 그립.** Attack 네 장의 검날·가드·장갑 접점은 연결돼 보입니다. Attack02의 검 손잡이 일부가 머리와 어깨 뒤에 가리는 것은 자세에 따른 정상 가림입니다. Attack03의 붉은 베기 궤적은 검날과 구분됩니다. 검의 흰 중심과 붉은 날은 이어지지만, 밝은 자홍색 외곽이 더 강한 보호 Skill과의 경계 표현 차이는 남습니다.
+- **128·64·40px 실제 재생 PASS.** 격리 Edge에서 납품 GIF 12개(기존 Attack·후보 Attack·보호 Skill·연속 비교)를 무창으로 재생해 약 5.58초 동안 45회 캡처했습니다. 모든 배율에서 4프레임 및 연속 비교 8프레임의 반복을 확인했습니다. 각 120ms, 4프레임 480ms·8프레임 960ms, 무한 반복입니다.
+- **보호·발점 PASS.** 동봉 PhotoCraft 기준 ZIP은 로컬 기준 ZIP과 바이트 동일합니다. Skill·Hit·KO 9/9 PNG 동일. 재작화 4장의 바닥 118–127행 5,120픽셀 RGBA 및 알파 최하단 y124 유지. 20,864 변경 RGBA 픽셀과 마스크 4/4, OpenRaster 합성본 4/4가 일치합니다. 납품에 피벗 메타데이터가 없고 제품 임포트를 수행하지 않아 후보의 Unity 피벗과 실제 전투 타이밍은 미검증입니다.
+- **무결성 PASS.** ZIP SHA-256 `e3e5dcb95bdaf7a49c7395cd5055d5e9687261c9bc0af589b4b9f8c8257b9f00`, CRC 62개 오류 0, Manifest 60/60, SHA 목록 61/61.
+
+대표 승인 9종과 별도 HOLD 40종은 기존 판정을 승계했고 재검수하지 않았습니다. 보완 대상 10종 중 **대표 승인 9종, 청각 남성 투사 PARTIAL 1종**입니다. 대표 최종 미술 승인 대기. 원화 수정·Unity 적용·main 병합 없음.
+
+로컬 증거 `Temp/HearingFighterRedrawReview20261229/Review.md`, `Audit.json`, `Closeup.png`, `PlaybackProof_Independent.json`, `PlaybackSample.png`.
+
 # 2026-12-29 / 청각 남성 투사 최종 부분 재작화 — 검수 후보
 
 - Issue #135 최신 PhotoCraft 검수 b409142d 및 대표 결정·기획 인계 351478ba 확인. **대표 승인 9종/HOLD40 보호, 청각 남성 투사 PARTIAL 1종만** 신규 Attack01~04 1회 ImageGen 재작화. 정상 Skill·Hit·KO 9/9 PNG 바이트 동일, Attack 하단 118–127행 총 5,120RGBA 동일, 차분 20,864픽셀/마스크 4/4 일치. 기존 원본 변경 없음.
