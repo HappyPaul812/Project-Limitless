@@ -1,5 +1,11 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-29 / Chapter5 로웬 대화 초상화·스탠딩 — ART REVIEW
+
+- 기획 `ae2516d1` / Issue #154 승인 댓글 8171965539 확인. 남성28, 사수 출신 유적 조사원, 비전투 NPC. 밝은 갈색 머리·녹색 망토·능청스러운 미소. 신규 독립 1254×1254 RGBA 대화 초상화 및 512×512 RGBA 전신 스탠딩 2종. 기존 공식 참조7개 Git blob/SHA 대조, 세린·헤드폰·기존 환경 변경0. 스탠딩 가시 높이410px, y468 발점, 128PPU 제안. 초상화 잔머리 상단 프레임 접촉/의상 크롭 및 나침반 브로치 등 미술 해석 대표 검수 대상. 실제 Unity 대화창·월드 접지 미검증.
+- `LIMITLESS_Chapter5_Rowen_PORTRAIT_STANDING_REVIEW_20261229.zip` SHA256 `36091827e134c342c747265f8573f4c8ab8a76ce3b2c2285d949d0fdc269564f`. CRC12/Manifest10/SHA11 대조. ZIP 및 비교판 Library 저장. [검수 기록](../../Chapter5_Rowen_Portrait_Standing_Review_20261229.md) `f4d682ae`. 대표 미술 및 Codex 검수 대기. Unity/main 변경0.
+
+
 ## 2026-12-29 / Chapter5 환경 v2 표적 보완 — TARGETED REVIEW
 
 - Issue #154 Codex 검수 comment 8169901382 확인. 기존 PASS F1/F2/고대 바람신전 전체 파일42 byte KEEP, 독립 PNG83(재사용38) 및 source atlas4 유지. 원본 보호 129개. 미결 5장만 변경. 외부 3건 무충돌 독립 진입·서비스 trigger/접근·복귀, 여관·기록관 양방향 논리 포탈 2쌍. 실내 1792→2304px 확장·가구 유지·4.5WU 카메라 16:9/16:10 clamp 모델20/20 노출0. 실제 Unity clamp/포탈 TBD. F3 기존 표지 2개/북서 돌 화살표3/갈래 대비 조정. F4 기존 896×560 SAFE 포켓 유지 및 연결 no-spawn annex, 차양 전체 포함·휴식·회전 충돌0. 128PPU, 접근81/81, 회전28/28, 개구13/13, 보호·충돌0px, 본선 표본 최소452.11px.
