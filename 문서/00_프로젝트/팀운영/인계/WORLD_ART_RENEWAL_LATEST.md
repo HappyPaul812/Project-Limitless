@@ -1,3 +1,12 @@
+# 2026-12-29 / 청각 남성 투사 최종 부분 재작화 — 검수 후보
+
+- Issue #135 최신 PhotoCraft 검수 b409142d 및 대표 결정·기획 인계 351478ba 확인. **대표 승인 9종/HOLD40 보호, 청각 남성 투사 PARTIAL 1종만** 신규 Attack01~04 1회 ImageGen 재작화. 정상 Skill·Hit·KO 9/9 PNG 바이트 동일, Attack 하단 118–127행 총 5,120RGBA 동일, 차분 20,864픽셀/마스크 4/4 일치. 기존 원본 변경 없음.
+- 납품: [LIMITLESS_Hearing_Fighter_Male_FINAL_REDRAW_REVIEW.zip](https://chatgpt.com/library?file_id=libfile_1933990e8c3c819191fe90fe141daa4a&account_id=personal) · 4277207 bytes · SHA256 `e3e5dcb95bdaf7a49c7395cd5055d5e9687261c9bc0af589b4b9f8c8257b9f00`. 기준 ZIP SHA `40e99f9667118b26673a0f0c42a1d8cc07e65285068bf212f755fdedbae2c2da` 일치. 비교판 128/64/40px 3장·GIF12·OpenRaster 편집본4·원시 아틀라스/기준 원본 ZIP·Manifest/SHA·보존표 포함.
+- FFmpeg 실물 GIF 12/12 반복 디코딩(120ms, 단일 6주기/연결 3주기). Chromium 브라우저 실재생 미검증, Unity runtime/pivot metadata 미검증. 신규 얼굴 방향·금장 및 검격 발광 차이 남아 최종 미술 판정 대기. 원본 덮어쓰기, 승인 9종·HOLD40 수정, Unity 적용 및 main 병합 없음.
+- 최신 상세 [후임 인계](Hearing_Fighter_Male_FinalRedraw_20261229.md) 커밋 `03f41573eea7f89483e1ee24e2677ca00fc3e97e`. 다음은 대표/Codex 독립 검수 후 승인이면 별도 적용 발주; 현재 PARTIAL 유지. 기존 이력은 아래 그대로 보존.
+
+---
+
 # 2026-12-18 / Correction10 잔여 2종 5회차 표적 검수
 
 - 시각 남성 마도사: Skill03 원본 장식 픽셀을 Skill04에 등록, Skill01~03 및 비대상 모션 보존. 신규 생성 장식은 연속성 미충족으로 반려/분리. 지적 남성 치유사: 단일 공식 참조 29×71px 성구 원형을 Attack01~04에서 동일 강체 회전/이동·고정 그립 기준(36px/19px) 사용, 기존 손 비투명 픽셀 보호. 기존 Skill 보존(Attack↔Skill 장식 및 정확한 공식 디테일은 검수 필요).
