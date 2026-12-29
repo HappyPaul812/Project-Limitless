@@ -10,3 +10,33 @@
 
 - `F:/Downloads/LIMITLESS_Player_CombatMotion/VectorCraft/LIMITLESS_Hearing_Fighter_Male_VectorCraft_FINAL_REVIEW.zip` · `5127cc05e7653eec0262dd3f9529406f4a0d7982509fea0476c998762e5b5b54`
 - `F:/Downloads/LIMITLESS_Player_CombatMotion/VectorCraft/LIMITLESS_Hearing_Healer_Female_VectorCraft_FINAL_REVIEW.zip` · `e7aebc2fa5c9118df705bcfce5284cb99fc6723d0c17d98f91c85354d3fde145`
+
+## 독립 최종 검수 · 2026-12-29
+
+| 대상 | 판정 | 근거 |
+|---|---|---|
+| 청각 남성 투사 | PARTIAL | Attack01–04의 머리·몸통과 망토 폭, 검·갑옷 명암이 이전보다 Skill에 가까워졌습니다. 옆으로 베고 정면에 가깝게 시전하는 방향 변화, 공격 잔광은 정상 동작 표현입니다. 두 시퀀스에서 머리가 몸통을 차지하는 비율과 망토 조직·갑옷 대비는 128·64px에서도 다르게 읽힙니다. 시점이나 조명 변화만으로 설명하기 어려운 외형 연속성 문제입니다. 40px에서는 동작 방향과 붉은 검·망토가 식별됩니다. Skill·Hit·KO PNG 9/9 및 Attack 바닥 118–127행 보호. |
+| 청각 여성 치유사 | HOLD 유지 | 기존 큰 금색 원호와 주된 겹자루가 제거됐고, 붉은 핵과 금색 장식이 일관됩니다. 8프레임 성구-그립 양 끝이 불투명하며, 투영 자루 길이는 22.85–27.02px 범위입니다. 40px 손 세부 약화는 정상입니다. 다만 원본 128px 확대에서 Attack01의 자루 옆 금색 조각(예: x41, y66–67)과 Skill03 자루 주변 분리 픽셀이 남습니다. 보호 픽셀 문제는 해소됐으나 성구 잔상까지 마감되기 전에는 HOLD 해제를 권하지 않습니다. |
+
+**보호 좌표** — Pixel Cleanup Before/Delta에서 독립 계산한 청각 여성 치유사 보호 전 좌표는 Attack03의 7개입니다. WeaponConsistency에서 7/7이 알파 247–252로 재점유됐으며 FINAL_TARGET과 이번 후보에서 7/7 모두 RGBA (0,0,0,0)으로 정리본과 일치했습니다. 두 ZIP의 모든 변경 마스크는 기준 PNG와의 실제 RGBA 차이와 일치합니다. 기존 기준/보호 ZIP 66/66을 파일럿 해시 목록과 재대조했고, 완료 후보 7/7 및 별도 승인 지체 남성 치유사 Connector ZIP도 기존 SHA와 일치했습니다.
+
+**실제 재생·무결성** — 격리 Edge에서 128·64·40px 전후 GIF 36개(투사 24, 치유사 12)를 반복 재생했습니다. 각 38회 캡처로 투사 약 11.5초, 치유사 약 7.2초를 기록했으며 모든 GIF에서 반복 포즈를 관측했습니다. ZIP CRC 95개 오류 0, Manifest 91/91, SHA 목록 93/93. ZIP SHA는 납품 기록과 일치합니다.
+
+### 최초 보완 10종 최종 현황
+
+| 대상 | 현황 |
+|---|---|
+| 지체 남성 치유사 | 대표 미술 승인 PASS 승계 |
+| 시각 남성 마도사 | v2 파일럿 PASS 승계 |
+| 지적 여성 마도사 | 후속 1차 PASS 승계 |
+| 지적 남성 치유사 | Skill04 접점 정상 가림 확인, 완료 상태 승계 |
+| 청각 남성 치유사 | 후속 1차 PASS 승계 |
+| 지체 남성 수호자 | 구조 보완 PASS 승계 |
+| 지적 남성 사수 | 구조 v2 PASS 승계 |
+| 지체 여성 투사 | 구조 v2 PASS 승계 |
+| 청각 남성 투사 | PARTIAL |
+| 청각 여성 치유사 | HOLD 유지 |
+
+집계 **완료 8 / PARTIAL 1 / HOLD 1**. 완료 8종은 대표 승인 1종과 기존 검수 통과 7종입니다. 이번 두 납품은 대표 최종 미술 승인 대기입니다. 원화 수정·Unity 제품 적용·main 병합 없음.
+
+로컬 증거 `Temp/CombatMotionFinal2Review20261229/Audit.json`, `SourceProtection.json`, `Staff_Closeup.png`, 후보별 `PlaybackProof_Independent.json`.
