@@ -1,0 +1,12 @@
+# VectorCraft 플레이어 잔여 2종 최종 검수 후보 및 인계
+
+2026-12-29 · 바울 대표 검수 대기. [Issue #135 최신 독립 검수](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-8177945719) 및 [이전 안전 인계](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-8177796579) 확인.
+
+- **청각 남성 투사.** 구조 v2를 기준으로 Attack01–04 머리 폭과 몸통 비율을 국소 보완했습니다. 망토 끝을 최대 3px 좁히고, 공식 Validated50과 보호 Skill에서 참고한 색으로 검·망토·갑옷의 명암을 보정했습니다. v2의 칼날 길이와 Attack03 베기 궤적을 유지했습니다. 118–127행과 기존 포즈·발점 유지, Skill·Hit·KO PNG 9/9 바이트 일치. 보호 Skill과 Attack의 시점·명암 차이는 일부 남아 미술 추가 판정이 필요합니다.
+- **청각 여성 치유사.** 기존 FINAL_TARGET 원본 외부에 별도 후보를 작성했습니다. 분리된 원호와 겹자루를 제거하고 기존 붉은 핵·금장 성구 머리를 사용했습니다. 새 자루를 기존 손 위치로 연결했고 Skill02–04 성구 머리를 위·왼쪽으로 옮겨 시전 길이 편차를 줄였습니다. 상단 자루 투영 길이는 약 22.8–27.0px. 40px에서 손가락과 손잡이 세부는 제한적입니다. 대표 검토까지 HOLD 승계.
+- **보호 픽셀.** Pixel Cleanup Before/Delta 비교에서 Attack03 (18,60), (18,61), (19,61), (18,62), (19,62), (18,63), (19,63)의 7개 전 좌표를 찾았습니다. WeaponConsistency의 재점유 알파 247–252를 확인했습니다. FINAL_TARGET에서 이미 복원돼 있었고 이번 별도 후보에서도 7/7 RGBA (0,0,0,0)입니다. Protected_Pixels.csv에 전체 좌표와 원화·정리본·재점유본·후보의 각 RGBA를 수록했습니다.
+- **검증.** VectorCraft MCP 편집 원본과 변경 마스크, 128·64·40px 비교판, Manifest와 SHA256을 납품했습니다. 격리 Edge에서 6.25초씩 실제 재생해 투사 24개 GIF/34회 화면 캡처, 치유사 12개 GIF/37회 화면 캡처를 확보했습니다. 36개 모두 기존 포즈 수와 반복을 확인했습니다. Attack/Skill 120ms, Hit 160ms, KO 250ms 및 무한 반복 보존. ZIP CRC, Manifest, 내부 및 납품 위치 SHA256 일치.
+- **보호 및 후임.** 기존 완료 7종 ZIP과 승인 치유사/HOLD40을 포함한 기존 원본 ZIP 66개의 SHA256이 기록과 일치했습니다. Unity 적용 및 main 병합 없음. 후임은 청각 남성 투사의 남은 채색·시점 차이와 청각 여성 치유사 HOLD 해제 여부를 개별 재검수하세요. 두 ZIP의 HANDOFF, PlaybackProof 및 대조표 참조.
+
+- `F:/Downloads/LIMITLESS_Player_CombatMotion/VectorCraft/LIMITLESS_Hearing_Fighter_Male_VectorCraft_FINAL_REVIEW.zip` · `5127cc05e7653eec0262dd3f9529406f4a0d7982509fea0476c998762e5b5b54`
+- `F:/Downloads/LIMITLESS_Player_CombatMotion/VectorCraft/LIMITLESS_Hearing_Healer_Female_VectorCraft_FINAL_REVIEW.zip` · `e7aebc2fa5c9118df705bcfce5284cb99fc6723d0c17d98f91c85354d3fde145`
