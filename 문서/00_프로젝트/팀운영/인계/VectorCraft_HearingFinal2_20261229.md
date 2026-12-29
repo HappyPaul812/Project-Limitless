@@ -69,3 +69,18 @@ ZIP CRC 90개 오류 0, Manifest 86/86, SHA 목록 88/88. 두 납품 SHA는 Issu
 **보완 대상 10종 집계 — 완료 8 / PARTIAL 1 / HOLD 1.** 기존 완료 승계 8종은 지체 남성 치유사(대표 미술 승인), 시각 남성 마도사, 지적 여성 마도사, 지적 남성 치유사, 청각 남성 치유사, 지체 남성 수호자, 지적 남성 사수, 지체 여성 투사입니다. 이번 두 후보는 대표 최종 미술 승인 대기입니다. 원화 수정·Unity 적용·main 병합 없음.
 
 로컬 인계 `Temp/CombatMotionFinalV2Review20261229/Review.md`, `Audit.json`, `Isolation.json`, `Focused.png`, 후보별 `PlaybackProof_Independent.json`.
+
+## PhotoCraft 잔여 2종 독립 최종 검수
+
+[최신 제작 기록](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-8183981738)과 직전 VectorCraft FINAL TARGET V2 두 ZIP을 기준으로 판정했습니다.
+
+| 대상 | 최종 판정 | 근거 |
+|---|---|---|
+| 청각 여성 치유사 | **PASS · HOLD 해제 권고** | Attack01의 자루 옆 금색 잔상에서 정확히 16 RGBA 픽셀이 투명화되어 128px 재생에서 이중 자루처럼 읽히던 금색 선이 사라졌습니다. 성구의 붉은 핵·금장 외형·자루와 손 접점은 유지됐습니다. 확대 시 x42, y71–72의 2px와 x48, y77의 1px 점이 남지만 연속된 자루 윤곽을 만들지 않습니다. Attack03 보호 7/7은 Pixel Cleanup 정리본과 RGBA (0,0,0,0) 동일합니다. 최종 해제 및 미술 승인은 대표 판단 대기입니다. |
+| 청각 남성 투사 | **PARTIAL** | Attack 4프레임의 머리·목과 장비 명암이 개선됐습니다. 옆으로 내딛는 공격과 정면에 가까운 시전의 자세 차이, 검의 원근 및 붉은 검격은 정상 표현으로 제외했습니다. 128·64px 재생에서 보호 Skill의 머리·몸통 비례와 밝은 금장·자홍색 외곽이 Attack의 어두운 테두리와 여전히 다르게 읽힙니다. 검 자체는 세 배율에서 이어지지만 검 가장자리의 발광·외곽 처리도 시퀀스 간 차이가 남습니다. |
+
+- **보호 및 무결성 PASS.** 비대상 PNG **16/16** 바이트 동일(투사 9, 치유사 7). 투사 Attack 4장 하단 118–127행은 RGBA 동일. 수정 5장의 차이는 동봉 흑백 마스크와 일치합니다. 치유사 `Removed_Isolated_Pixels.csv`는 직전 VectorCraft의 13좌표를 담고 있으므로 이번 16좌표는 실물 차분으로 확인했습니다. CRC 59개 오류 0, Manifest 55/55, SHA 목록 57/57. 투사 ZIP SHA-256 `40e99f9667118b26673a0f0c42a1d8cc07e65285068bf212f755fdedbae2c2da`, 치유사 `30eefc3999b426cf13a7b0bb3eed77e40d4bce3335b26b0e8481f440f055ca7b`.
+- **실재생 PASS.** 격리 Edge에서 ZIP에 포함된 Attack 전후 GIF 12개와 직전부터 보호된 Skill 참조 GIF 6개를 128·64·40px로 동시 반복 재생했습니다. 캐릭터별 38회 캡처에서 네 자세가 반복됐습니다.
+- **최초 보완 대상 10종 집계.** 검수 기준 **완료·PASS 9 / PARTIAL 1**. 기존 완료 승계 8종은 지체 남성 치유사(대표 승인), 시각 남성 마도사, 지적 여성 마도사, 지적 남성 치유사, 청각 남성 치유사, 지체 남성 수호자, 지적 남성 사수, 지체 여성 투사입니다. 청각 여성 치유사는 이번 검수 PASS이며 HOLD 해제 권고 단계입니다. 청각 남성 투사는 PARTIAL입니다. 기존 완료 8종과 별도 HOLD 40종은 재검수하지 않았습니다.
+
+로컬 검수 자료 `Temp/PhotoCraftFinalTwoReview20261229/Review.md`, `Audit.json`, `Evidence.json` 및 캐릭터별 재생 캡처. 원화 수정·Unity 적용·main 병합 없음.
