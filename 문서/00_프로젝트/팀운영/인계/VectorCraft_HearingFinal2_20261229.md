@@ -40,3 +40,15 @@
 집계 **완료 8 / PARTIAL 1 / HOLD 1**. 완료 8종은 대표 승인 1종과 기존 검수 통과 7종입니다. 이번 두 납품은 대표 최종 미술 승인 대기입니다. 원화 수정·Unity 제품 적용·main 병합 없음.
 
 로컬 증거 `Temp/CombatMotionFinal2Review20261229/Audit.json`, `SourceProtection.json`, `Staff_Closeup.png`, 후보별 `PlaybackProof_Independent.json`.
+
+## 2026-12-29 최종 표적 보완 후보
+
+[Issue #135 독립 최종 검수](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-8183423414)의 미결 2종에 한정했습니다. 직전 FINAL_REVIEW 2개 ZIP 전체 SHA 일치. 기존 PASS 7종, 승인 치유사 및 HOLD40 포함 원본 ZIP 66개 SHA 일치.
+
+- **청각 남성 투사.** Attack01–04만 편집. 정상 Skill 팔레트를 참고해 목깃·앞가슴 갑옷의 경계와 명암을 국소 보정하고 망토와 은발 중간톤을 가까이 맞췄습니다. 목깃과 흉갑 앞면의 일부 픽셀은 기존 원화에서 옮겨 구조를 보완했습니다. 포즈 방향과 검격, 발점 및 Attack 118–127행 유지. Skill·Hit·KO 9/9 PNG 바이트 동일. 옆모습과 정면에 가까운 Skill의 실루엣 차이가 남아 독립 미술 판정 대기.
+- **청각 여성 치유사.** Attack01 5픽셀과 Skill03 8픽셀, 총 13개의 분리 픽셀만 제거했습니다. 전부 성구·손·본체에서 분리된 알파 연결 성분이었습니다. Attack03 보호 좌표 7/7은 RGBA (0,0,0,0). 다른 6개 프레임 및 기존 성구 길이·장식·그립은 유지했습니다. 기존 HOLD는 대표 검수 전 유지.
+- **검증.** VectorCraft MCP 경로, 마스크, 128·64·40px 전후 비교판, Manifest, SHA256 동봉. 격리 Edge 실제 재생 투사 24종/23회 화면 캡처(6.187초), 치유사 12종/31회(6.282초). 네 모션의 기존 표시 프레임 수와 각 GIF 두 차례 이상 반복을 관측했습니다. 비대상 15개 PNG 바이트 일치. CRC·Manifest·내부 SHA 및 납품 경로 SHA 일치.
+- **후임.** 새 ZIP을 기존 후보와 대조해 표적 독립 미술 판정을 기록하세요. 치유사의 Removed_Isolated_Pixels 및 Protected_Pixels, 투사의 128·64px 전후판과 각 PlaybackProof를 확인하세요. Unity 적용·main 병합 없음.
+
+- `F:/Downloads/LIMITLESS_Player_CombatMotion/VectorCraft/LIMITLESS_Hearing_Fighter_Male_VectorCraft_FINAL_TARGET_V2_REVIEW.zip` · `6820bd97f773cb61d70afea64e440c3c7ed148a6fe264155ffc23c91f478b416`
+- `F:/Downloads/LIMITLESS_Player_CombatMotion/VectorCraft/LIMITLESS_Hearing_Healer_Female_VectorCraft_FINAL_TARGET_V2_REVIEW.zip` · `f07e01075d2662fe6e3b5c42ffbfc71a2155f4337ab79dbea5cb28148cce89bf`
