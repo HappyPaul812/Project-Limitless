@@ -1,3 +1,10 @@
+## 2026-12-30 플레이어 50종 최종 통합 및 복구 완료
+
+- 바울 대표 최종 승인에 따라 [PR #156](https://github.com/HappyPaul812/Project-Limitless/pull/156)을 병합했습니다. 후보 `7a1a8f4d`, 제품 원본 `20ad414e`, 원격 main `8ad9f115bc1bb5c2cf0e8e99a5c32fd02045673c`.
+- `backup/2026-12-30-safe-checkpoint`를 원격 Push하고 재수신했습니다. 원격 main·복구 브랜치·원본 로컬 main의 커밋된 Unity 트리는 `658722602225c49ea86c80a97fb6a518e449fc04`로 일치합니다.
+- 원본 로컬 제품 동기화 `f3cc5ed9`, 로컬 최종 문서 `af198ecf`. 기존 사용자 수정 599개와 미추적 파일 624개(디렉터리 펼침)는 상태와 SHA-256이 일치했습니다. 로컬 도구와 이력 보존. 개인 저장과 원본 Unity를 실행·변경하지 않았습니다.
+- 50종 모션·전투/파티 고정 배치·사수 펫·승인 도망음·Chapter4 승인 BGM 8곡 개발용 재생 근거 승계. HOLD40 미술, 미승인 SFX15 및 전 챕터 BGM 상업 출시 HOLD 유지. 실물 입력 미검증, Chapter1~4 추가 연속 완주 종료, Chapter5 구현 혼입 없음. main 직접 Push·Force Push 없음.
+
 ## 2026-10-12 Field03 Rock B v2 자료 대기
 
 - ART_FIX_PENDING. 지정경로와 F:/Downloads·사용자Downloads 재귀 ZIP 검색에서 Rock B v2 미발견. 발견된 Field03 v1은 수정본으로 사용하지 않았습니다.
