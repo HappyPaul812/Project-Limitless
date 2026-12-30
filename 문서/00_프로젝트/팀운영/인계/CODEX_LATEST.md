@@ -1,3 +1,12 @@
+## 2026-12-30 플레이어 50종 최종 통합 준비 · PARTIAL
+
+- 기존 모션·배치·파티·펫 PASS를 승계했습니다. Chapter1~4 연속 완주 재검증 중단, 이 분기 실물 입력 미검증.
+- 제품 `6cca6fde`, 검증·PR 초안 `a89cb182`. Unity 6000.6.5f1 실제 도망 버튼에서 승인 음원이 같은 캡처 프레임에 시작하고 정상 필드 복귀를 확인했습니다. 전달 ZIP CRC/Manifest/SHA256/PCM 16개 확인. 나머지 15개 승인 대기 및 공격·타격 동기 미검증.
+- 청취 WAV `F:/study/codex/Project-Limitless/Temp/PlayerCombatMotion50Product/BattleSfxCloseoutEvidence/Flee_UnityMix.wav`, SHA-256 `9A6814FA677489F87B5CFE55735A833D8F32DA634E05E696BD7706E547D7BCAB`. 프레임 CSV·검증 소스·해시 목록은 같은 폴더에 있습니다.
+- Chapter4 승인 8곡 개발용 납품/별도 비공개 재생 기록 확인. 본 분기 미연결이며 Chapter4 일반전 전용곡 미확정. 상업 출시 권리 HOLD 유지.
+- 원격 main `1b947c2d`를 부모로 로컬 PR 후보 `codex/player-combat-motion50-pr-ready-20261230` / `2206f758` 준비. 제품 브랜치 Push·PR 개설·main 병합은 대표 확인 대기.
+- Chapter5 환경7종·지도8장, NPC13, 메인10/서브6, 몬스터8/펫4, 장비·제작, 독4 및 스킬35 승인 명세를 대조했습니다. 후속 구현 자료와 실제 미결은 로컬 `문서/00_프로젝트/PlayerCombat50_Closeout_20261230.md`. 제품에 Chapter5 변경 없음.
+
 ## 2026-12-30 Issue #135 Main11 재개
 
 Main11 재개 검증 **PARTIAL** · 로컬 `8bc494ca`. 기존 서쪽 안치실 완료 슬롯에서 이어하기로 일반 Battle 진입을 확인했습니다. 검증 코드가 이전 씬 참조를 폐기하도록 수정했고, 이 진입에서 이전 예외는 재현되지 않았습니다. 5시간 잔량 17%에서 안전 종료했습니다. 승리·던전 복귀 및 Main11 동쪽 무너진 묘실부터 Main39는 미검증입니다. 제품 변경 및 원격 Push 없음.
