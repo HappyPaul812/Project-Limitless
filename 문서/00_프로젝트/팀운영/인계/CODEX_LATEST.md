@@ -1,3 +1,11 @@
+## 2026-12-30 Issue #135 플레이어 전투 모션 50종 격리 제품 연결
+
+- **LOCAL_COMMITTED / REMOTE_NOT_PUSHED.** 격리 브랜치 `codex/player-combat-motion50-20261230`, 제품 `0b15be5e4122b1c0dcad0dd6f84aa92ab0b206e4`, 결과표·인계 `4ada7bd296b3a15707fe355a40d6b53c48713356`. 바울 대표 통합 확인 대기입니다.
+- 승인 10종과 기존 미술 HOLD 후보 40종을 연결했습니다. 청각 남성 투사는 PhotoCraft FINAL_COLOR_REVIEW SHA-256 `a2f7c546e87d29860330ee1ac2894899538f4aa3abb9b1cba670489b229a0586`입니다. 50 ID, Sprite 650, 클립 200, 누락·중복 ID 0. 기존 미술 HOLD와 청각 남성 투사 검수 이력을 승계합니다.
+- Unity 6000.6.5f1 실제 Battle에서 50종 Attack·직업 스킬·Hit·KO·부활 후 Idle 및 전열 25·후열 25를 확인했습니다. Chapter1 Main03, Chapter2 Main20, Chapter3 Main22, Chapter4 기갑토끼 기본 공격과 Chapter4 스모크 38항목을 통과했습니다.
+- 16:9·16:10에서 Sprite 식별 및 배치를 확인했습니다. 기존 HUD 표기 겹침, 실제 SFX 청감 동기, Chapter1~4 전편 완주는 미검증 또는 PARTIAL입니다. 공식 Idle·필드 이동과 전투 수치·Save·BGM 권리 HOLD를 보호했습니다.
+- 로컬 `Temp/PlayerCombatMotion50Product/문서/00_프로젝트/PlayerCombatMotion50_Product_20261230.md`에 50종별 결과와 650개 원천 해시 원장을 연결했습니다. `MotionEvidence/LIMITLESS_PlayerCombatMotion_Representative.mp4`는 실제 Battle 캡처 기반 1280×720 무음 영상 6.44초이며 SHA-256은 `62208afe1beba927914cd2658ab3ecae7004936484f76b38bcae8300abb08d19`입니다.
+
 ## Issue #135 청각 남성 투사 최종 색상 검수
 
 - **PARTIAL · 바울 대표 최종 미술 승인 대기.** 보완 대상 10종 중 대표 승인 9종 승계, 청각 남성 투사 1종 PARTIAL. 128·64·40px GIF 9개 무창 실재생, Attack 알파·발점 및 보호 PNG 9/9, ZIP·Manifest·SHA 검증 완료. 피벗과 실제 전투 타이밍은 별도 런타임 검증 대기입니다.
