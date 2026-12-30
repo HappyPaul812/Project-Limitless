@@ -1,3 +1,9 @@
+## 2026-12-30 Issue #135 Main11 재개
+
+Main11 재개 검증 **PARTIAL** · 로컬 `8bc494ca`. 기존 서쪽 안치실 완료 슬롯에서 이어하기로 일반 Battle 진입을 확인했습니다. 검증 코드가 이전 씬 참조를 폐기하도록 수정했고, 이 진입에서 이전 예외는 재현되지 않았습니다. 5시간 잔량 17%에서 안전 종료했습니다. 승리·던전 복귀 및 Main11 동쪽 무너진 묘실부터 Main39는 미검증입니다. 제품 변경 및 원격 Push 없음.
+
+재개 파일 `F:/study/codex/Project-Limitless/Temp/PlayerCombatMotion50Product/StoryResumeEvidence/Main11Resume.json`, Dungeon_01, 목표 `inspect_collapsed_chamber`, SHA-256 `F17FC5C682DAFA5C5DFD633376BBD9763A0B388F2ECF916844238B472D7C571A`.
+
 ## 2026-12-30 Issue #135 펫 관리 잔여 검증과 본편 회귀 · PARTIAL
 
 - 제품 기준 `f7797071`, 검증 `c0d2d30b`, 기존 격리 브랜치 `codex/player-combat-motion50-20261230` · **LOCAL_COMMITTED / REMOTE_NOT_PUSHED**.
