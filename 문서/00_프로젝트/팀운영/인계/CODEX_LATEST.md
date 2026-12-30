@@ -1,3 +1,10 @@
+## Chapter4 개발용 BGM 승인 8곡 연결 · 실제 재생 확인
+
+- 제품 `20ad414e`, 검증 `0edb4ae0`, 기존 로컬 통합 후보 `7a1a8f4d` (이전 `2206f758`의 후속). 원격 Push 및 main 병합은 대표 승인 대기입니다.
+- 로컬 승인 ZIP과 Intro·Loop WAV 16개 SHA-256 일치. Unity 6000.6.5f1 실제 지역·마도기신 Intro→Loop와 8곡 반복 경계 출력 확인. 폴의 집과 공방은 동일 DSP 예약 유지. BGM 80% 믹서 -1.94 dB, 표본 최고 약 -3.16 dBFS.
+- B1 일반전에서 기존 공용곡, 실제 도망 후 B1 음악 복원. B2 마도기신 전용곡과 전투 종료 복귀 경계에서 B2 음악 복원 확인. 보스 승리 플레이는 별도입니다.
+- Chapter1~3 음악·매핑 유지, 전 챕터 상업 출시 권리 HOLD. 기존 PASS와 전체 완주 반복 없음. 로컬 근거 `F:/study/codex/Project-Limitless/Temp/PlayerCombatMotion50Product/Chapter4BgmEvidence`, 상세 `문서/00_프로젝트/Chapter4_BGM_Candidate_20261230.md`.
+
 ## 2026-12-30 플레이어 50종 최종 통합 준비 · PARTIAL
 
 - 기존 모션·배치·파티·펫 PASS를 승계했습니다. Chapter1~4 연속 완주 재검증 중단, 이 분기 실물 입력 미검증.
