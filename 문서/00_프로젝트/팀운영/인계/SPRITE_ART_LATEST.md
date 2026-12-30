@@ -1,5 +1,12 @@
 # SPRITE_ART 최신 인계 — 2026-10-12
 
+## 2026-12-30 / Chapter5 바람여우 — COMPLETE REVIEW 후보
+
+- 기획 `4d5cabb1` / Issue #154 승인 댓글 8206274634. 오직 바람여우 신규 원화. 전열 근접 물리, 독성·원거리 연출 없음. 대기/이동 4방향 각4프레임(32), Claw4, Dash_Warning4, Dash_Execute6, Hit4, Defeat4, Pet_Assault6 = 독립 512 RGBA 60 PNG/14 클립. 서향8 프레임은 동향 정확 대칭 파생, 남/북 보행 교대 수정본 채택. 펫 고유 점프 습격/돌진 분리. 기존 승인 원화 및 기존 환경·로웬·NPC12 ZIP SHA 일치/수정0. Unity/main 변경0, 다음 몬스터 착수0.
+- ZIP `LIMITLESS_Chapter5_WindFox_COMPLETE_REVIEW_20261230.zip` SHA256 `16fcc161d4abb62d6c8a679e85a5291526080fbdedf98d18eac65feba84dd8a7`; CRC97/Manifest95/SHA96 통과. 14 개별·1 통합 실제 반복 GIF 10fps, 128/64/40 비교판, 전체 프레임·기존 원화 대조, 원본 래스터 PNG10·크롭 JSON·재조립 코드(레이어 PSD 아님). 정적 알파/여백/연결요소/유일 SHA60 확인.
+- 중앙 pivot(.5,.5), y447 지면 참고, 공식 wildcat PPU100 참고(신규 확정 아님), 북향 꼬리 돌출 및 일부 뒷발 가림, 40px 세부 식별성·실제 접지·전투 타격/펫 로직·world scale Codex/대표 검수 필요. [검수 기록](../../Chapter5_WindFox_Complete_Review_20261230.md) `6f568559`. USER_ART_REVIEW_PENDING / OFFLINE_TECH_CHECKED. 대표 미술 검수 후 다음 몬스터 착수.
+
+
 ## 2026-12-29 / Chapter5 NPC12 신규·재사용 일괄 — COMPLETE REVIEW
 
 - 승인 기획 `2842f928` §18 / Issue #154 승인 댓글 8176910684. 신규 스토리 베르트·리시아·에단·루아 각각 대화 1254 RGBA + 스탠딩 512 RGBA: 신규8. 서비스 치유사/잡화상/장비/스킬/은행/공방/파티/펫 분양 8역할 현재 main 공식 PNG 실물 8/8 Git blob·SHA256 일치, 신규0·BYTE KEEP. 총12역할 독립16 PNG. 기존 서비스 PPU329~362.25 및 스킬128 각각 보존·일괄 변경 금지. 신규 스탠딩 가시410px·y468 발점, 128PPU 후보. 초상화 가장자리 크롭, 베르트 뺨 흉터·루아 낮은 채도 녹색 및 에단 청록 황동 보조기 미술 해석. 초기 서비스2의 평면 화풍 차이 사용자 재사용 지시상 유지. 실제 게임 적용/상호작용 검수 전.
