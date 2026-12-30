@@ -1,3 +1,11 @@
+## 2026-12-30 Issue #135 펫 관리 잔여 검증과 본편 회귀 · PARTIAL
+
+- 제품 기준 `f7797071`, 검증 `c0d2d30b`, 기존 격리 브랜치 `codex/player-combat-motion50-20261230` · **LOCAL_COMMITTED / REMOTE_NOT_PUSHED**.
+- 실제 아르벨 펫 관리 화면에서 플레이어 Bear→Fox 교체, 세린 Wolf 장착을 확인했습니다. UI 저장을 복원한 실제 Battle의 상세 정보에서 Fox/Wolf가 사수별로 표시됐습니다. 기본 야수가 상시 적용되는 현재 규칙에는 별도 해제 동작이 없습니다.
+- Windows에서 실물 키보드·마우스 연결을 확인했습니다. 실물 입력장치의 게임 조작은 미검증입니다.
+- Main03 완료 격리 저장에서 이어 시작해 Main04~10을 연속 완료했습니다. Main11 B1 중앙 회랑과 서쪽 안치실까지 진행했습니다. 동쪽 묘실 경로에서 일반 조우로 Battle 씬이 열렸으나 검증 코드가 이전 씬의 Transform을 참조해 종료했습니다. 이후 Main39까지 미검증이며 제품 결함으로 판정하지 않았습니다.
+- 로컬 근거 및 재개 폴더 `F:/study/codex/Project-Limitless/Temp/PlayerCombatMotion50Product/PartyResidualEvidence`. 재개 파일 `Main11WestCompleted.json`, SHA-256 `F17FC5C682DAFA5C5DFD633376BBD9763A0B388F2ECF916844238B472D7C571A`. 제품 파일 변경 없이 대표 확인 대기입니다.
+
 ## 2026-12-30 Issue #135 파티 편성과 실제 전투 슬롯 일치
 
 - **LOCAL_COMMITTED / REMOTE_NOT_PUSHED** · 격리 브랜치 `codex/player-combat-motion50-20261230`. 제품 `f7797071`, 검증과 로컬 인계 `709b5e61`. 바울 대표 화면 확인 대기.
