@@ -59,6 +59,30 @@ MonoBehaviour:
   - sceneName: World_NorthF5
     clip: {fileID: 8300000, guid: ba6af61d7fff49c48c932e31032d5684, type: 3}
     intro: {fileID: 8300000, guid: d342f524fb394949b6ded1a49c8c5d74, type: 3}
+  - sceneName: World_Chapter4_F1
+    clip: {fileID: 8300000, guid: 6ef88185c354e20aa0c8e1b4bdaed0bf, type: 3}
+    intro: {fileID: 8300000, guid: 40b2e537b9f7e2b3dc554b6819e4d314, type: 3}
+  - sceneName: World_Chapter4_F2
+    clip: {fileID: 8300000, guid: 061e64eb00a107b150238fab4eb2152a, type: 3}
+    intro: {fileID: 8300000, guid: 026ff628864107c0f27940b18b486308, type: 3}
+  - sceneName: World_Chapter4_Lumiterra
+    clip: {fileID: 8300000, guid: 693010d357fab607db78a2e2ac27bc03, type: 3}
+    intro: {fileID: 8300000, guid: 8190f0b9ebf9d272dbc82e79d897b8f8, type: 3}
+  - sceneName: World_Chapter4_PaulHome
+    clip: {fileID: 8300000, guid: b3d94f2da86fac78087b0274b286123b, type: 3}
+    intro: {fileID: 8300000, guid: 12d41ebf6e1e90316ba9d2644d3f08a2, type: 3}
+  - sceneName: World_Chapter4_Workshop
+    clip: {fileID: 8300000, guid: b3d94f2da86fac78087b0274b286123b, type: 3}
+    intro: {fileID: 8300000, guid: 12d41ebf6e1e90316ba9d2644d3f08a2, type: 3}
+  - sceneName: World_Chapter4_F3
+    clip: {fileID: 8300000, guid: 084726cd49b6444b22c78cd27905510c, type: 3}
+    intro: {fileID: 8300000, guid: 943bef7c396fb32fa3198a3ec7191eea, type: 3}
+  - sceneName: World_Chapter4_B1
+    clip: {fileID: 8300000, guid: 48d9adb17eb80f42ac258dcb4b8e8e54, type: 3}
+    intro: {fileID: 8300000, guid: 8d0448809c621c64a9784c05c1af6a83, type: 3}
+  - sceneName: World_Chapter4_B2
+    clip: {fileID: 8300000, guid: 4a23bea48f3efbe7e541f06e55a9d50b, type: 3}
+    intro: {fileID: 8300000, guid: c9bd0e198dec78002c16e76b371b6a4d, type: 3}
   safeZoneClip: {fileID: 8300000, guid: bbb81dfc8750786489989a28098bbff6, type: 3}
   chapter1BattleClip: {fileID: 8300000, guid: 3d11958c811f4bf68fe4ce3e6fb1675a, type: 3}
   chapter2BattleClip: {fileID: 8300000, guid: 629fdad08236c394ea9623741bd7053f, type: 3}
@@ -68,3 +92,5 @@ MonoBehaviour:
   deepWestClip: {fileID: 8300000, guid: 367915f56ea94efa8715ccf447ba920b, type: 3}
   frostTyrantClip: {fileID: 8300000, guid: 5425084c082340759d5e9a79c231028f, type: 3}
   frostTyrantIntro: {fileID: 8300000, guid: 72c4388f49af4eea8146f11bd4cf72fd, type: 3}
+  arcaneDeityClip: {fileID: 8300000, guid: 2c753f00e4fa3b37677bf102deaa116d, type: 3}
+  arcaneDeityIntro: {fileID: 8300000, guid: 9864b54027a210c5e429d0166d3d72cb, type: 3}

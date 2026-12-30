@@ -23,6 +23,8 @@ namespace ProjectLimitless.Audio
         [SerializeField] private AudioClip veinfireColossusClip;
         [SerializeField] private AudioClip frostTyrantClip;
         [SerializeField] private AudioClip frostTyrantIntro;
+        [SerializeField] private AudioClip arcaneDeityClip;
+        [SerializeField] private AudioClip arcaneDeityIntro;
         [SerializeField] private AudioClip westernIntroductionClip;
         [SerializeField] private AudioClip deepWestClip;
         public AudioClip WesternIntroductionClip => westernIntroductionClip;
@@ -43,6 +45,11 @@ namespace ProjectLimitless.Audio
             }
             if (encounterId == ProjectLimitless.World.MainQuest11DungeonFlow.BossId) return silentWardenClip;
             if (encounterId == ProjectLimitless.World.Chapter2Main20Flow.EncounterId) return veinfireColossusClip;
+            if (encounterId == "ch4_arcane_deity")
+            {
+                intro = arcaneDeityIntro;
+                return arcaneDeityClip;
+            }
             if (isBoss) return null;
             switch (originScene)
             {
@@ -54,6 +61,12 @@ namespace ProjectLimitless.Audio
                 case "Field_09_ObsidianScar":
                 case "Field_10_BurningPulse": return chapter2BattleClip;
                 case "": // 직접 Battle Scene을 실행한 기존 기본 전투도 기본곡을 사용합니다.
+                // 4장 전용 일반 전투곡이 승인될 때까지 기존 공용 전투곡을 사용합니다.
+                case "World_Chapter4_F1":
+                case "World_Chapter4_F2":
+                case "World_Chapter4_F3":
+                case "World_Chapter4_B1":
+                case "World_Chapter4_B2":
                 case "Field_01":
                 case "Field_02":
                 case "Field_03":
