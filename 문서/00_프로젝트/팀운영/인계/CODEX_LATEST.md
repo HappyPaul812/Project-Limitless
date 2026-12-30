@@ -1,3 +1,12 @@
+## 2026-12-30 Issue #135 전투 세로 배치 및 남은 검증
+
+- **LOCAL_COMMITTED / REMOTE_NOT_PUSHED** · 기존 격리 브랜치 `codex/player-combat-motion50-20261230`, 제품 `aa0714fc86f53aee9e4e456c25cf1afea62b3e51`, 검증·SFX 명세 `7afdb1c090d0eb6cd4620c82c3d9603ecf1020cb`. 바울 대표 통합 확인 대기입니다.
+- **배치 표본 PASS.** 이름표는 캐릭터 아래 중앙, 전열·후열은 각 열 상단입니다. 같은 열의 상하 간격과 HP HUD 여백을 조정했습니다. Unity 실제 3대3(아군 3명 같은 열)·휠체어·설빙의 폭군 및 늑대/여우 각각의 기존 펫 공격 연출을 16:9·16:10으로 확인했습니다. 캡처 `BattleFormationEvidence/`, 펫이 둘 다 동시에 필드에 상주하는 동작은 현행 게임에 없습니다.
+- **기본 공격 SFX 제작 명세 확정 / 실물 미확보.** 적합한 승인 기본 공격 큐가 확인되지 않아 5직업 명중음과 타격 콜백·지연·중복 검수 명세를 문서화했습니다. 실제 기본 공격 청감 동기는 미검증이며 기존 스킬 음원과 BGM 권리 HOLD를 보호했습니다.
+- **Chapter1~4 연속 완주 미완료.** 이전 Main02 지정 전투 승리 슬롯에서 정상 이어하기·월드 이동·대화·전투 UI로 Main02와 Main03을 완료했습니다. 보존 슬롯의 마지막 지점은 Main04 미엘 첫 대화 직전입니다. Main04 이후 Main39는 미검증입니다. 체크포인트와 QA 로그 `BattleFormationEvidence/Main03AfterBattleDirectory.txt`, `Main02Continuation.txt`, `Main03Continuation.txt`, `Main03AfterBattle.txt`.
+- **Search 격리 Editor 해결.** Play Mode 진입 예약 중 기본 Search 인덱스 생성이 보류되어 빈 목록 접근 예외가 발생하는 설치본 경로를 확인했습니다. Play 진입을 예약하지 않은 정상 시작으로 로컬 기본 인덱스를 생성했고 자동 인덱싱 ON 상태에서 후속 Play 배치가 종료 0으로 끝났습니다. 제품 전투·퀘스트 영향 관찰 없음. 캐시 삭제·원본 설정 변경 없음. 증거 `SearchStartupProof.txt`.
+- `CURRENT_STATUS`, `BattleFormation_Followup_20261230.md`, `PlayerBasicAttackSfx_Spec_20261230.md` 로컬 갱신. 승인 원화와 개인 저장 보호, 50종 전수 재검증 생략.
+
 ## 2026-12-30 Issue #135 플레이어 전투 모션 50종 잔여 검수
 
 - 기존 격리 브랜치 `codex/player-combat-motion50-20261230`. 이름표 제품 수정 `c8d822dc261351b384fcd4cd9b15227d7be71ecb`, 검증·CURRENT_STATUS·인계 `4b38bfb96e38b7406f21bd22928e25b5931a0651`. `LOCAL_COMMITTED / REMOTE_NOT_PUSHED`, 바울 대표 통합 확인 대기.
