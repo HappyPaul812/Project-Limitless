@@ -1,3 +1,12 @@
+## 2026-12-30 Issue #135 플레이어 전투 모션 50종 잔여 검수
+
+- 기존 격리 브랜치 `codex/player-combat-motion50-20261230`. 이름표 제품 수정 `c8d822dc261351b384fcd4cd9b15227d7be71ecb`, 검증·CURRENT_STATUS·인계 `4b38bfb96e38b7406f21bd22928e25b5931a0651`. `LOCAL_COMMITTED / REMOTE_NOT_PUSHED`, 바울 대표 통합 확인 대기.
+- **이름표 PASS.** 같은 전열·후열에서 아래 슬롯과 겹치던 이름표 위치만 조정했습니다. 승인 그래픽·글꼴을 사용한 실제 Battle RenderTexture 1280×720 및 1280×800 검증을 통과했습니다.
+- **실제 SFX PARTIAL.** BGM·Voice 0인 격리 Unity 믹스에서 난도는 피해 이후 17ms, 파이어볼은 피해와 같은 60fps 프레임에 명중 재생을 검출했습니다. 기존 큐 연결이 없는 두 기본 공격은 출력 피크 0. 승인 기본 공격 큐 미지정과 전 직업·스킬 전수 동기 검증은 미결입니다. BGM 권리 HOLD 유지.
+- **Chapter1~4 연속 완주 NOT_VERIFIED.** 신규 격리 슬롯으로 Main01을 완료하고 남문·Field_01 조사·몬스터 접촉을 거쳐 Main02 지정 전투에서 실제 UI로 공격·스킬·승리·필드 복귀를 확인했습니다. 저장 진척과 전투 수치 주입 없이 같은 슬롯을 사용했습니다. 마지막 목표는 `field01_main02_tracks`입니다.
+- **Unity Search EDITOR_ONLY / REPRODUCED.** Editor 시작 인덱싱에서 기본 인덱스 열거 중 범위 오류가 반복됐습니다. 동일 실행의 전투·캡처·SFX 확인은 종료 0. 특정 인덱스 데이터 원인은 미확정이며 캐시 삭제·초기화 없음.
+- 로컬 증거는 `Temp/PlayerCombatMotion50Product/MotionResidualEvidence/`의 두 화면비 PNG, `SfxTiming.png`, 4개 행동 CSV, `FreshSlot.txt`, `FreshSlot_Field01_Attack.png`, `SearchEvidence.txt`입니다. 승인 원화 수정 및 50종 전수 재검증 없음.
+
 ## 2026-12-30 Issue #135 플레이어 전투 모션 50종 격리 제품 연결
 
 - **LOCAL_COMMITTED / REMOTE_NOT_PUSHED.** 격리 브랜치 `codex/player-combat-motion50-20261230`, 제품 `0b15be5e4122b1c0dcad0dd6f84aa92ab0b206e4`, 결과표·인계 `4ada7bd296b3a15707fe355a40d6b53c48713356`. 바울 대표 통합 확인 대기입니다.
