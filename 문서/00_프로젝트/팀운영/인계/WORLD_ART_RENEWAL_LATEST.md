@@ -1,3 +1,14 @@
+## Issue #135 청각 남성 투사 최종 색상 독립 검수 · PARTIAL
+
+[PhotoCraft 최종 색상 납품](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-8184977549)과 동봉 HANDOFF를 확인했습니다. 비교 기준은 직전 FINAL_REDRAW ZIP이며 실제 SHA-256이 동봉 인계의 `e3e5dcb95bdaf7a49c7395cd5055d5e9687261c9bc0af589b4b9f8c8257b9f00`과 일치합니다.
+
+- **색상 일관성 PARTIAL.** Attack 흉갑·망토 금장의 밝은 선과 그림자가 정리됐고, 검날의 자홍색 가장자리와 밝은 중심이 분리됩니다. 128·64px에서 Attack 금장은 넓고 매끈한 선으로, 보호 Skill 금장은 더 밝고 잘게 끊기는 선으로 읽힙니다. Skill 검날의 거친 자홍색 외곽과 공격 프레임의 매끈한 경계 사이에도 차이가 남습니다. 검의 투영 길이, 옆으로 내딛는 자세, 손잡이 가림, 광원에 따른 차이와 Attack03 베기 잔광은 정상 표현으로 봤습니다.
+- **형태·보호 PASS.** 재작화에서 개선된 머리·몸통 비례, 검날·가드·장갑 접점을 유지했습니다. Attack 변경 픽셀 524·454·526·493개가 동봉 마스크와 4/4 일치합니다. 전체 알파와 하단 118–127행 RGBA가 4/4 동일하며 알파 최하단 y124를 유지했습니다. Skill 4·Hit 2·KO 3 PNG는 9/9 바이트 동일합니다.
+- **GIF 실재생 PASS.** 격리 Edge 무창 재생으로 128·64·40px에서 보정 전 Attack, 후보 Attack, 보호 Skill 9개를 약 5.45초 동안 45회 캡처했습니다. 모든 GIF에서 네 자세가 반복됐고, 40px에서도 검과 동작 방향을 식별했습니다. 프레임당 120ms, 한 주기 480ms, 무한 반복입니다.
+- **무결성 PASS.** `F:/Downloads/LIMITLESS_Player_CombatMotion/PhotoCraft/LIMITLESS_Hearing_Fighter_Male_PhotoCraft_FINAL_COLOR_REVIEW.zip` (448,361 bytes). CRC 33개 오류 0, Manifest 파일 크기·SHA 31/31, SHA256SUMS 32/32. ZIP SHA-256 `a2f7c546e87d29860330ee1ac2894899538f4aa3abb9b1cba670489b229a0586`.
+- **최초 보완 대상 10종.** 대표 승인 9종 승계 — 지체 남성 치유사, 시각 남성 마도사, 지적 여성 마도사, 지적 남성 치유사, 청각 남성 치유사, 지체 남성 수호자, 지적 남성 사수, 지체 여성 투사, 청각 여성 치유사. 청각 남성 투사 1종 PARTIAL이며 바울 대표의 최종 미술 승인 대기입니다. 승인 9종과 별도 HOLD 40종은 이번 검수 범위에서 제외했습니다.
+- Unity 피벗과 실제 전투 타이밍은 별도 런타임 검증 대기입니다. 원화 수정·Unity 제품 적용·main 병합 없이 검수를 마쳤습니다. 로컬 증거는 `Temp/HearingFighterFinalColorReview/`의 `Audit.json`, `Closeup.png`, `PlaybackProof_Independent.json`, `PlaybackSample.png`입니다.
+
 ## 청각 남성 투사 최종 부분 재작화 독립 검수 · PARTIAL
 
 Issue #135의 [대표 승인 9종 및 잔여 재작화 지시](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-8184257343), 기획 인계 `351478ba` 및 [최신 납품](https://github.com/HappyPaul812/Project-Limitless/issues/135#issuecomment-8184629647) 기준입니다.
