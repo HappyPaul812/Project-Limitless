@@ -110,6 +110,7 @@ namespace ProjectLimitless.Battle
                     PlayChapter4FollowupSkill(actor, skill, Apply, invalid);
                 else if (Apply())
                 {
+                    combatantViews[actor].CharacterAnimation?.PlayPlayerSkill();
                     RefreshCombatantViews(null);
                     FinishCurrentAction();
                 }

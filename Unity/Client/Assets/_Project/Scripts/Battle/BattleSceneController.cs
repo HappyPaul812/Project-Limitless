@@ -26,6 +26,10 @@ namespace ProjectLimitless.Battle
             public Button HitArea;
             public RectTransform ActionRoot;
             public Image SpriteImage;
+            public Vector2 PreferredSpriteSize;
+            public Vector2 SlotOffset;
+            public RectTransform NamePlate;
+            public RectTransform StatusAnchor;
             public Sprite IdleSprite;
             public Image GroundMarker;
             public Image FocusCorners;
@@ -130,6 +134,7 @@ namespace ProjectLimitless.Battle
         private string pendingPathFeedback = string.Empty;
         private Font battleFont;
         private RectTransform battleCanvasRect;
+        private const float BattlefieldHeight = 374f;
         private Transform battlefieldTransform;
         private Transform hpHudTransform;
         private Image detailPopup;
@@ -544,7 +549,7 @@ namespace ProjectLimitless.Battle
         {
             // HP 정보는 바로 위의 전용 HUD가 맡습니다. 전장은 HUD 아래와 명령 패널 위에만 배치해
             // 참가자가 6명으로 늘어나도 HP 항목이 Sprite나 도발 표시 위에 그려지지 않게 합니다.
-            Image battlefield = MakeImage(parent, "SideViewBattlefield", new Color(.045f, .08f, .12f, 1f)); SetRect(battlefield.rectTransform, new Vector2(.5f, .452f), new Vector2(1228, 334)); AddOutline(battlefield.gameObject, new Color(.28f, .37f, .5f, 1f), 2);
+            Image battlefield = MakeImage(parent, "SideViewBattlefield", new Color(.045f, .08f, .12f, 1f)); SetRect(battlefield.rectTransform, new Vector2(.5f, .431f), new Vector2(BattleFormationLayout.FieldWidth, BattlefieldHeight)); AddOutline(battlefield.gameObject, new Color(.28f, .37f, .5f, 1f), 2);
             if (ProjectLimitless.World.Main24FrostOwlCandidate.IsEncounter)
             {
                 // 새 후보의4:3 표시에서도 전장 테두리가 잘리지 않게 가로만 부모 폭에 맞춥니다.
@@ -596,7 +601,7 @@ namespace ProjectLimitless.Battle
             Font laneFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             for (int lane = 0; lane < 4; lane++)
             {
-                float x = lane < 2 ? .14f + lane * .18f : .68f + (lane - 2) * .18f;
+                float x = lane < 2 ? .12f + lane * .21f : .67f + (lane - 2) * .21f;
                 Image badge = MakeImage(battlefield.transform, $"FormationLane_{lane}", new Color(.07f, .12f, .19f));
                 Sprite badgeArt = ApprovedRenewalArt.Instance?.BattleFormationTag;
                 if (badgeArt != null) BootstrapLoader.ApplySprite(badge, badgeArt);
@@ -612,21 +617,54 @@ namespace ProjectLimitless.Battle
         {
             foreach (Combatant combatant in formation.Members)
             {
-                Vector2 anchor = GetBattlefieldAnchor(combatant.Side, combatant.Slot);
+                Vector2 anchor = BattleFormationLayout.Anchor(combatant.Side, combatant.Slot.Row);
                 CombatantView view = CreateCombatantView(battlefield, canvas, font, combatant, anchor);
                 combatantViews.Add(combatant, view);
             }
+            LayoutFormation(formation);
         }
 
-        /// <summary>논리 2×3 슬롯을 사이드뷰 전장의 실제 화면 좌표로 변환합니다.</summary>
-        private static Vector2 GetBattlefieldAnchor(BattleSide side, FormationSlot slot)
+        // 슬롯 번호가 같으면 양 진영과 전열/후열의 높이도 같습니다.
+        // 가운데 슬롯만 가로로 엇갈리게 두어 원래 크기의 그림과 중앙 이름표가 겹치지 않게 합니다.
+        private void LayoutFormation(Formation formation)
         {
-            float x;
-            if (side == BattleSide.Enemies) x = slot.Row == FormationRow.Rear ? .14f : .32f;
-            else x = slot.Row == FormationRow.Front ? .68f : .86f;
-            // 세로 공간이 줄어든 전장 안에서도 상태 Anchor가 위쪽 HUD와 닿지 않도록 첫 줄을 조금 내립니다.
-            float y = .68f - slot.Column * .21f;
-            return new Vector2(x, y);
+            foreach (Combatant combatant in formation.Members)
+            {
+                CombatantView view = combatantViews[combatant];
+                Vector2 actionOffset = view.ActionRoot.anchoredPosition;
+                SetRect(view.ActionRoot, BattleFormationLayout.Anchor(combatant.Side, combatant.Slot.Row), new Vector2(110f, 144f));
+                view.ActionRoot.anchoredPosition = BattleFormationLayout.Offset(combatant.Side, combatant.Slot) + actionOffset
+                    - view.SlotOffset;
+                view.SlotOffset = BattleFormationLayout.Offset(combatant.Side, combatant.Slot);
+
+                Vector2 size = view.PreferredSpriteSize;
+                // 일반 캐릭터는 승인 배율 그대로 표시합니다. 전장 높이를 초과하는 대형 원화만 별도 영역에 맞춥니다.
+                const float largeArtHeight = 238f;
+                bool oversized = size.y > largeArtHeight;
+                if (oversized) size *= largeArtHeight / size.y;
+                float fieldHeight = ((RectTransform)view.ActionRoot.parent).rect.height;
+                float portraitY = oversized
+                    ? Mathf.Min(0f, fieldHeight - 35f - view.SlotOffset.y - size.y * .5f)
+                    : 0f;
+                Vector2 middle = new Vector2(.5f, .5f);
+                SetRect(view.SpriteImage.rectTransform, middle, size);
+                SetRect(view.FocusCorners.rectTransform, middle, size);
+                view.SpriteImage.rectTransform.anchoredPosition = new Vector2(0f, portraitY);
+                view.FocusCorners.rectTransform.anchoredPosition = new Vector2(0f, portraitY);
+                view.NamePlate.anchorMin = view.NamePlate.anchorMax = middle;
+                view.NamePlate.anchoredPosition = new Vector2(0f, portraitY - size.y * .5f - 13f);
+                view.StatusAnchor.anchorMin = view.StatusAnchor.anchorMax = middle;
+                // 엇갈린 방향의 바깥쪽에 행동 표시를 붙여 바로 위/아래 슬롯 이름표와 분리합니다.
+                float outward = Mathf.Sign(view.SlotOffset.x) * (size.x * .5f + 64f);
+                bool outsideField = combatant.Slot.Row == FormationRow.Rear && combatant.Slot.Column != 1;
+                view.StatusAnchor.anchoredPosition = new Vector2(outsideField ? -outward : outward,
+                    portraitY + (outsideField ? 34f : 0f));
+                view.GroundMarker.rectTransform.anchorMin = view.GroundMarker.rectTransform.anchorMax = middle;
+                view.GroundMarker.rectTransform.anchoredPosition = new Vector2(0f, portraitY - size.y * .5f);
+                view.ActorGround.rectTransform.anchorMin = view.ActorGround.rectTransform.anchorMax = middle;
+                view.ActorGround.rectTransform.anchoredPosition = new Vector2(0f, portraitY - size.y * .5f);
+                view.TargetArrow.rectTransform.anchoredPosition = new Vector2(-size.x * .5f - 10f, -size.y * .5f);
+            }
         }
 
         private CombatantView CreateCombatantView(Transform battlefield, Transform canvas, Font font, Combatant combatant, Vector2 anchor)
@@ -665,10 +703,12 @@ namespace ProjectLimitless.Battle
                 placeholder = false;
                 spriteImage.color = Color.white;
             }
+            if (setup.VisualType == BattleParticipantVisualType.Player)
+                BattleCharacterSpriteAnimator.TryAttachPlayer(GameSessionData.SelectedAppearanceId, spriteImage, sprite, out characterAnimation);
             spriteImage.sprite = sprite;
             spriteImage.preserveAspect = true;
             // Sprite를 HitArea 중앙보다 조금 아래에 두어 위쪽 StatusAnchor와 시각적으로 분리합니다.
-            Vector2 displaySize = characterAnimation != null ? new Vector2(145, 145) : placeholder ? new Vector2(82, 104) : combatant.Side == BattleSide.Allies
+            Vector2 displaySize = characterAnimation != null && setup.VisualType != BattleParticipantVisualType.Player ? new Vector2(145, 145) : placeholder ? new Vector2(82, 104) : combatant.Side == BattleSide.Allies
                 ? new Vector2(112, 126) : new Vector2(136, 112);
             if (visualDefinition != null && visualDefinition.UsesSpriteSheetAnimation)
                 displaySize *= visualDefinition.VisualScale;
@@ -733,7 +773,7 @@ namespace ProjectLimitless.Battle
                 ApprovedRenewalArt.Instance?.BattleFocusCorners, new Vector2(.5f,.45f), displaySize);
             corners.color = Color.white;
             corners.gameObject.SetActive(false);
-            CombatantView view = new CombatantView { HitArea = hitArea, ActionRoot = hitObject.GetComponent<RectTransform>(), SpriteImage = spriteImage, IdleSprite = spriteImage.sprite, GroundMarker = marker, FocusCorners = corners, ActorGround = actorGround, TargetArrow = targetArrow, TurnMarker = turnMarker, UsesPlaceholderVisual = placeholder, MonsterAnimation = monsterAnimation, CharacterAnimation = characterAnimation, LastHp = combatant.CurrentHp };
+            CombatantView view = new CombatantView { HitArea = hitArea, ActionRoot = hitObject.GetComponent<RectTransform>(), SpriteImage = spriteImage, PreferredSpriteSize = displaySize, NamePlate = namePlate.rectTransform, StatusAnchor = statusAnchor, IdleSprite = spriteImage.sprite, GroundMarker = marker, FocusCorners = corners, ActorGround = actorGround, TargetArrow = targetArrow, TurnMarker = turnMarker, UsesPlaceholderVisual = placeholder, MonsterAnimation = monsterAnimation, CharacterAnimation = characterAnimation, LastHp = combatant.CurrentHp };
             if (combatant == main20Boss.Boss && monsterAnimation != null)
             {
                 var overlay = spriteImage.gameObject.AddComponent<Main20PhaseOverlay>();
@@ -1141,9 +1181,9 @@ namespace ProjectLimitless.Battle
         }
         private void CreateCommandPanel(Transform parent, Font font)
         {
-            Image commandPanel = MakeImage(parent, "CommandPanel", panel); SetRect(commandPanel.rectTransform, new Vector2(.5f, .105f), new Vector2(1228, 136));
+            Image commandPanel = MakeImage(parent, "CommandPanel", panel); SetRect(commandPanel.rectTransform, new Vector2(.5f, .088f), new Vector2(1228, 112));
             ListButtonArt.Surface(commandPanel, "SharedBagBankUI/Panel_Outer");
-            messageText = MakeText(commandPanel.transform, "Message", "행동을 선택하세요.", font, 16, new Vector2(.5f, .79f), new Vector2(1030, 26)); messageText.fontStyle = FontStyle.Bold;
+            messageText = MakeText(commandPanel.transform, "Message", "행동을 선택하세요.", font, 16, new Vector2(.5f, .86f), new Vector2(1030, 24)); messageText.fontStyle = FontStyle.Bold;
             // 기존 205×48 버튼에서 가로·세로를 약 17% 줄였습니다. 글자는 18px을 유지하고
             // 네 버튼 간 중심 간격을 다시 맞춰 클릭 영역은 충분하면서 패널이 덜 답답하게 보이게 합니다.
             attackButton = MakeCommandButton(commandPanel.transform, "AttackButton", BattleUiIconCatalog.Attack, "공격", font, new Vector2(.10f, .42f), BeginAttack);
@@ -1159,7 +1199,7 @@ namespace ProjectLimitless.Battle
             cancelButton.gameObject.SetActive(false);
             MakeText(commandPanel.transform, "Help", "마우스/방향키: 이동   캐릭터 Hover/포커스: 상세   Esc/취소: 이전   시간제한 없음", font, 13, new Vector2(.5f, .1f), new Vector2(1030, 20)).color = new Color(.68f, .75f, .84f, 1f);
             skillMenuPanel = MakeImage(commandPanel.transform, "SkillMenu", new Color(.045f, .075f, .12f, 1f));
-            SetRect(skillMenuPanel.rectTransform, new Vector2(.5f, .42f), new Vector2(1190, 80));
+            SetRect(skillMenuPanel.rectTransform, new Vector2(.5f, .38f), new Vector2(1190, 76));
             skillMenuPanel.color = Color.clear;
             skillMenuPanel.raycastTarget = false;
             skillMenuPanel.gameObject.SetActive(false);
@@ -2136,6 +2176,7 @@ namespace ProjectLimitless.Battle
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
 
             CombatantView actorView = combatantViews[actor];
+            actorView.CharacterAnimation?.PlayPlayerSkill();
             CombatantView targetView = combatantViews[target];
             if (actionPresenter == null) actionPresenter = gameObject.AddComponent<BattleActionPresenter>();
             bool executed = false;
@@ -2270,6 +2311,7 @@ namespace ProjectLimitless.Battle
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
 
             CombatantView actorView = combatantViews[actor];
+            actorView.CharacterAnimation?.PlayPlayerSkill();
             CombatantView targetView = combatantViews[target];
             if (actionPresenter == null) actionPresenter = gameObject.AddComponent<BattleActionPresenter>();
             bool executed = false;
@@ -2383,6 +2425,7 @@ namespace ProjectLimitless.Battle
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
 
             CombatantView actorView = combatantViews[actor];
+            actorView.CharacterAnimation?.PlayPlayerSkill();
             CombatantView[] targetViews = targets.Select(target => combatantViews[target]).ToArray();
             RectTransform[] targetRects = targetViews.Select(view => view.ActionRoot).ToArray();
             Image[] targetSprites = targetViews.Select(view => view.SpriteImage).ToArray();
@@ -2520,6 +2563,7 @@ namespace ProjectLimitless.Battle
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
 
             CombatantView actorView = combatantViews[actor];
+            actorView.CharacterAnimation?.PlayPlayerSkill();
             CombatantView[] targetViews = targets.Select(target => combatantViews[target]).ToArray();
             RectTransform[] targetRects = targetViews.Select(view => view.ActionRoot).ToArray();
             Image[] targetSprites = targetViews.Select(view => view.SpriteImage).ToArray();
@@ -2578,6 +2622,7 @@ namespace ProjectLimitless.Battle
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
 
             CombatantView actorView = combatantViews[actor];
+            actorView.CharacterAnimation?.PlayPlayerSkill();
             if (actionPresenter == null) actionPresenter = gameObject.AddComponent<BattleActionPresenter>();
             bool executed = false;
             StartCoroutine(actionPresenter.PlayGaiaWall(
@@ -2834,7 +2879,7 @@ namespace ProjectLimitless.Battle
         private void Flee()
         {
             if (statusEffects.IsColdActionBlocked(currentActor)) return;
-            if (actionPlaying) return;
+            if (actionPlaying || battleEnded) return;
             if (enemies.Members.Any(item => item.IsBoss)) { messageText.text = "보스전에서는 도망칠 수 없습니다."; return; }
             RecordAllyResources();
             battleEnded = true;
@@ -2843,6 +2888,8 @@ namespace ProjectLimitless.Battle
             ResetOwlFirstChillPattern();
             SetCommandButtons(false);
             messageText.text = "도망에 성공했습니다. 조우했던 필드로 복귀합니다.";
+            // 성공음 0.64초는 기존 1.2초 복귀 대기 동안 재생합니다.
+            PlaySkillClip("Audio/BasicBattleSfx/common_flee", 1f);
             StartCoroutine(ReturnAfterDelay(false));
         }
 
@@ -3218,10 +3265,11 @@ namespace ProjectLimitless.Battle
                 enemies.Place(combatant);
                 participantSetups.Add(combatant, setup);
                 CombatantView view = CreateCombatantView(battlefieldTransform, battleCanvasRect, battleFont,
-                    combatant, GetBattlefieldAnchor(BattleSide.Enemies, setup.Slot));
+                    combatant, BattleFormationLayout.Anchor(BattleSide.Enemies, setup.Slot.Row));
                 combatantViews.Add(combatant, view);
                 summoned.Add(combatant);
             }
+            LayoutFormation(enemies);
             dungeonMonsters.EnterPhaseTwo(summoned);
             CreateHpRoster(hpHudTransform, battleFont, enemies, 6, 2, "적군 · HP");
         }
@@ -3448,7 +3496,7 @@ namespace ProjectLimitless.Battle
 
             if (view?.CharacterAnimation != null)
             {
-                view.CharacterAnimation.PlayIdle();
+                if (!view.CharacterAnimation.IsPlayerMotionPlaying) view.CharacterAnimation.PlayIdle();
                 return;
             }
             if (view?.SpriteImage != null && !view.UsesPlaceholderVisual) view.SpriteImage.sprite = view.IdleSprite;
@@ -3776,7 +3824,7 @@ namespace ProjectLimitless.Battle
                 if (view.CharacterAnimation != null)
                 {
                     if (!combatant.IsAlive) view.CharacterAnimation.PlayDefeat();
-                    else if (view.LastHp == 0) view.CharacterAnimation.PlayIdle();
+                    else if (view.LastHp == 0) view.CharacterAnimation.PlayRevive();
                     else if (combatant.CurrentHp < view.LastHp) view.CharacterAnimation.PlayHit();
                 }
                 if (view.MonsterAnimation != null)

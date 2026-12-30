@@ -77,11 +77,14 @@ namespace ProjectLimitless.Core
         public static FormationRow GetRow(string id) => Rows.TryGetValue(id, out FormationRow row)
             ? row : (CompanionCatalog.Find(id)?.DefaultRow ?? FormationRow.Front);
 
-        public static FormationSlot GetSlot(string id)
+        public static FormationSlot GetSlot(string id) => GetSlot(id, ActiveParty, GetRow);
+
+        // 저장된 편성과 미리보기 초안이 모두 플레이어 우선, 같은 열의 동료 선택 순서로 슬롯을 계산합니다.
+        internal static FormationSlot GetSlot(string id, IEnumerable<string> companions, Func<string, FormationRow> getRow)
         {
-            var members = new[] { PartyResourceService.PlayerCharacterId }.Concat(ActiveParty).ToArray();
-            FormationRow row = GetRow(id);
-            int column = members.TakeWhile(x => x != id).Count(x => GetRow(x) == row);
+            var members = new[] { PartyResourceService.PlayerCharacterId }.Concat(companions);
+            FormationRow row = getRow(id);
+            int column = members.TakeWhile(member => member != id).Count(member => getRow(member) == row);
             return new FormationSlot(row, column);
         }
 

@@ -145,13 +145,20 @@ namespace ProjectLimitless.Battle
 
         private void EnsureApprovedHudFieldGap()
         {
-            if (battlefieldTransform == null || hpHudTransform == null) return; Canvas.ForceUpdateCanvases();
-            var field = battlefieldTransform.GetComponent<RectTransform>(); var hud = hpHudTransform.GetComponent<RectTransform>();
-            var a = new Vector3[4]; var b = new Vector3[4]; field.GetWorldCorners(a); hud.GetWorldCorners(b);
-            Canvas canvas = field.GetComponentInParent<Canvas>(); Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            float top = RectTransformUtility.WorldToScreenPoint(camera, a[2]).y, bottom = RectTransformUtility.WorldToScreenPoint(camera, b[0]).y;
-            float trim = Mathf.Max(0, top - (bottom - 8)) / canvas.scaleFactor;
-            field.sizeDelta -= new Vector2(0, trim); field.anchoredPosition -= new Vector2(0, trim * .5f);
+            if (battlefieldTransform == null || hpHudTransform == null) return;
+            var field = (RectTransform)battlefieldTransform;
+            var hud = (RectTransform)hpHudTransform;
+            // HUD와 전장이 같은 Canvas의 기준 좌표를 사용하므로 카메라/배치 창 해상도에 의존하지 않습니다.
+            const float referenceHeight = 720f;
+            float fieldTop = field.anchorMin.y * referenceHeight + BattlefieldHeight * .5f;
+            float hudBottom = hud.anchorMin.y * referenceHeight + hud.anchoredPosition.y - hud.rect.height * .5f;
+            float trim = Mathf.Max(0f, fieldTop - hudBottom + 8f);
+            float height = BattlefieldHeight - trim;
+            if (Mathf.Approximately(field.sizeDelta.y, height)) return;
+            field.sizeDelta = new Vector2(field.sizeDelta.x, height);
+            field.anchoredPosition = new Vector2(field.anchoredPosition.x, -trim * .5f);
+            LayoutFormation(allies);
+            LayoutFormation(enemies);
         }
     }
 }
