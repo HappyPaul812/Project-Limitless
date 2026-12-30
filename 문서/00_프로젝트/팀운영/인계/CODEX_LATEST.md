@@ -1,3 +1,11 @@
+## 2026-12-30 Issue #135 파티 편성과 실제 전투 슬롯 일치
+
+- **LOCAL_COMMITTED / REMOTE_NOT_PUSHED** · 격리 브랜치 `codex/player-combat-motion50-20261230`. 제품 `f7797071`, 검증과 로컬 인계 `709b5e61`. 바울 대표 화면 확인 대기.
+- 파티 편성에 전열·후열 3슬롯씩을 표시했습니다. 최대 편성은 플레이어와 동료 2명입니다. 전투의 슬롯 기준과 같은 열 안의 선택 순서를 공유하며, 공식 이미지와 빈 슬롯 텍스트를 사용합니다.
+- Unity 6000.6.5f1 Play Mode에서 네 편성별 화면과 전투 아군 12개 좌표를 대조했습니다. 16:9·16:10 캡처 16장, 도망 후 시작 마을 복귀, Bootstrap 슬롯 이어하기, 가상 Tab·게임패드 East 및 왼쪽 포인터 클릭을 확인했습니다.
+- 가상 입력과 사수별 펫 장착의 저장 복원을 확인했습니다. 실물 입력장치와 펫 관리 UI의 장착·해제는 미검증입니다. 실제 조우 접촉과 영입 퀘스트에는 격리 데이터를 사용했습니다.
+- 캡처·실행 로그·SHA256은 로컬 `F:/study/codex/Project-Limitless/Temp/PlayerCombatMotion50Product/PartyFormationPreviewEvidence`에 있습니다. 제품 브랜치와 바이너리는 로컬에 있습니다.
+
 ## 2026-12-30 Issue #135 전투 고정 슬롯과 원래 표시 배율
 
 - **LOCAL_COMMITTED / REMOTE_NOT_PUSHED** · 기존 격리 브랜치 `codex/player-combat-motion50-20261230`. 제품 `39d283e6dd9ec18c4185979413cfe831ab606fec`, 검증과 인계 `a572fd5923a880c57aa3f6759147782ae3fd0dfa`. 바울 대표 화면 확인 대기.
