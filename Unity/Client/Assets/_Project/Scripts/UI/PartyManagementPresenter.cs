@@ -24,6 +24,7 @@ namespace ProjectLimitless.UI
         private RectTransform content;
         private ScrollRect scroll;
         private Text summary, message;
+        private readonly Dictionary<FormationSlot, (Image Frame, Image Portrait, Text Label)> previewSlots = new();
         private Button confirm, cancel;
         private InputAction closeAction;
         private Transform source;
@@ -158,9 +159,8 @@ namespace ProjectLimitless.UI
 
         private void Refresh()
         {
-            summary.text = "현재 편성 · Player 고정 + 동료 " + draft.Count + "/2\n"
-                + GameSessionData.PlayerName + " (Player) · " + RowLabel(rows["player"]) + BeastLabel("player") + "\n"
-                + string.Join("\n", draft.Select(id => CompanionCatalog.Find(id).DisplayName + " · " + RowLabel(rows[id]) + BeastLabel(id)));
+            summary.text = $"편성 미리보기   {draft.Count + 1}/3";
+            RefreshFormationPreview();
             foreach (var pair in memberLabels)
             {
                 var definition = CompanionCatalog.Find(pair.Key);
@@ -180,6 +180,83 @@ namespace ProjectLimitless.UI
             confirm.GetComponentInChildren<Text>().text = "편성 확정"; cancel.GetComponentInChildren<Text>().text = "취소";
             message.text = "동료 이름: 선택/해제    배치 버튼: 전열/후열\n확정 전 변경은 저장되지 않습니다. Tab·방향키 / 게임패드 이동·확인·취소";
         }
+        private void RefreshFormationPreview()
+        {
+            var members = new[] { PartyResourceService.PlayerCharacterId }.Concat(draft);
+            var occupants = members.ToDictionary(id => CompanionRosterService.GetSlot(id, draft, member => rows[member]));
+            foreach (var (slot, preview) in previewSlots)
+            {
+                bool occupied = occupants.TryGetValue(slot, out string id);
+                preview.Frame.color = occupied ? new Color(.32f, .47f, .64f) : new Color(.13f, .17f, .24f);
+                preview.Portrait.sprite = occupied ? ResolvePortrait(id) : null;
+                preview.Portrait.enabled = preview.Portrait.sprite != null;
+                preview.Label.text = !occupied ? "빈 슬롯" :
+                    id == PartyResourceService.PlayerCharacterId ? GameSessionData.PlayerName : CompanionCatalog.Find(id).DisplayName;
+                preview.Label.color = occupied ? Color.white : new Color(.81f, .85f, .91f);
+            }
+        }
+
+        private static Sprite ResolvePortrait(string id)
+        {
+            if (id == PartyResourceService.PlayerCharacterId)
+            {
+                var appearance = PlayerAppearanceCatalog.Resolve(GameSessionData.SelectedAppearanceId);
+                return appearance?.frames[4] ?? FindAnyObjectByType<PlayerVisualController>()?.ActiveDefaultSprite;
+            }
+
+            return DialoguePortraitCatalog.GetPortrait(id)
+                ?? (id == CompanionRosterService.SerinId ? Resources.Load<Sprite>("Chapter2/Serin_Portrait") : null)
+                ?? (id == "companion_haren" ? DialoguePortraitCatalog.GetPortrait("story_haren") : null);
+        }
+
+        private void CreateFormationPreview(RectTransform board)
+        {
+            // 화면 크기에 맞춘 동일 비율의 미니어처입니다. 열 기준점과 중간 슬롯의 엇갈림을 함께 투영합니다.
+            const float scale = .62f;
+            float front = BattleFormationLayout.Anchor(BattleSide.Allies, FormationRow.Front).x;
+            float rear = BattleFormationLayout.Anchor(BattleSide.Allies, FormationRow.Rear).x;
+            float centerX = (front + rear) * .5f * BattleFormationLayout.FieldWidth;
+            float centerY = BattleFormationLayout.Offset(BattleSide.Allies, new FormationSlot(FormationRow.Front, 1)).y;
+            foreach (FormationRow row in new[] { FormationRow.Front, FormationRow.Rear })
+            {
+                float columnX = BattleFormationLayout.Anchor(BattleSide.Allies, row).x * BattleFormationLayout.FieldWidth;
+                var heading = MakeText(board, RowLabel(row), 18);
+                heading.alignment = TextAnchor.MiddleCenter;
+                PlacePreview(heading.rectTransform, new Vector2((columnX - centerX) * scale, 102f), new Vector2(110f, 24f));
+                for (int index = 0; index < 3; index++)
+                {
+                    var slot = new FormationSlot(row, index);
+                    Vector2 offset = BattleFormationLayout.Offset(BattleSide.Allies, slot);
+                    Vector2 position = new Vector2(columnX + offset.x - centerX, offset.y - centerY) * scale;
+                    var frame = new GameObject($"{row}Slot{index + 1}", typeof(Image)).GetComponent<Image>();
+                    frame.transform.SetParent(board, false);
+                    frame.raycastTarget = false;
+                    ListButtonArt.Surface(frame, "SkillListV2/Slot_Normal");
+                    PlacePreview(frame.rectTransform, position, new Vector2(83f, 49f));
+
+                    var portrait = new GameObject("Portrait", typeof(Image)).GetComponent<Image>();
+                    portrait.transform.SetParent(frame.transform, false);
+                    portrait.preserveAspect = true;
+                    portrait.raycastTarget = false;
+                    Rect(portrait.rectTransform, .12f, .28f, .88f, .98f);
+                    var label = MakeText(frame.transform, "빈 슬롯", 14);
+                    label.alignment = TextAnchor.MiddleCenter;
+                    label.resizeTextForBestFit = true;
+                    label.resizeTextMinSize = 11;
+                    label.resizeTextMaxSize = 14;
+                    Rect(label.rectTransform, .03f, 0f, .97f, .31f);
+                    previewSlots.Add(slot, (frame, portrait, label));
+                }
+            }
+        }
+
+        private static void PlacePreview(RectTransform rect, Vector2 position, Vector2 size)
+        {
+            rect.anchorMin = rect.anchorMax = Vector2.one * .5f;
+            rect.sizeDelta = size;
+            rect.anchoredPosition = position;
+        }
+
         private static string RowLabel(FormationRow row) => row == FormationRow.Front ? "전열" : "후열";
         private static string BeastLabel(string characterId) => BeastCompanionService.IsSharpshooter(characterId)
             ? " · 야수 " + BeastCompanionCatalog.Get(BeastCompanionService.GetEquippedId(characterId)).DisplayName : string.Empty;
@@ -199,8 +276,7 @@ namespace ProjectLimitless.UI
             ListButtonArt.Bind(select, "SharedBagBankUI/BagRowScroll");
             select.gameObject.AddComponent<LayoutElement>().preferredHeight = 60;
             memberLabels[id] = select.GetComponentInChildren<Text>(); focus.Add(select);
-            Sprite portrait = DialoguePortraitCatalog.GetPortrait(id)
-                ?? (id == "companion_haren" ? DialoguePortraitCatalog.GetPortrait("story_haren") : null);
+            Sprite portrait = ResolvePortrait(id);
             if (portrait != null)
             {
                 ApprovedPartView.Add(select.transform, "PortraitFrame", new Vector2(.06f,.5f), new Vector2(54,54), Vector2.zero);
@@ -256,8 +332,11 @@ namespace ProjectLimitless.UI
             Rect(panel.GetComponent<RectTransform>(), .07f,.07f,.93f,.93f);
             Text title = MakeText(panel.transform, "파티 편성", 32); Rect(title.rectTransform,.03f,.87f,.97f,.98f);
             var slot = ApprovedPartView.Add(panel.transform, "PartySlot", new Vector2(.19f,.65f), Vector2.zero, Vector2.zero);
-            Rect(slot.rectTransform,.025f,.39f,.365f,.85f);
-            summary = MakeText(panel.transform, "", 21); Rect(summary.rectTransform,.05f,.42f,.345f,.80f);
+            Rect(slot.rectTransform,.025f,.32f,.365f,.85f);
+            CreateFormationPreview(slot.rectTransform);
+            summary = MakeText(panel.transform, "", 18);
+            summary.alignment = TextAnchor.MiddleCenter;
+            Rect(summary.rectTransform,.03f,.325f,.36f,.39f);
             message = MakeText(panel.transform, "", 20); Rect(message.rectTransform,.03f,.12f,.97f,.3f);
             var root = new GameObject("RosterScroll", typeof(RectTransform), typeof(ScrollRect)); root.transform.SetParent(panel.transform,false);
             Rect(root.GetComponent<RectTransform>(),.38f,.32f,.97f,.85f); scroll = root.GetComponent<ScrollRect>();

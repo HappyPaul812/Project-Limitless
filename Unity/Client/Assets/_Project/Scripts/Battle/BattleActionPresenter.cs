@@ -998,7 +998,7 @@ namespace ProjectLimitless.Battle
                 actorSprite.color = Color.Lerp(originalColor, new Color(1f, .9f, .48f, originalColor.a), pulse);
                 if (calloutText != null)
                 {
-                    calloutText.rectTransform.anchoredPosition = new Vector2(0f, 82f + 18f * t);
+                    calloutText.rectTransform.anchoredPosition = new Vector2(0f, 8f * t);
                     Color color = calloutText.color;
                     color.a = 1f - Mathf.Clamp01((t - .65f) / .35f);
                     calloutText.color = color;
@@ -1320,7 +1320,7 @@ namespace ProjectLimitless.Battle
         {
             if (font == null || string.IsNullOrEmpty(callout)) return null;
             GameObject obj = new GameObject("SkillCallout", typeof(Text));
-            obj.transform.SetParent(actor, false);
+            obj.transform.SetParent(actor.parent, false);
             Text text = obj.GetComponent<Text>();
             text.font = font;
             text.fontSize = 24;
@@ -1329,11 +1329,11 @@ namespace ProjectLimitless.Battle
             text.color = new Color(1f, .84f, .36f, 1f);
             text.text = callout;
             text.raycastTarget = false;
-            text.rectTransform.anchorMin = Vector2.one * .5f;
-            text.rectTransform.anchorMax = Vector2.one * .5f;
+            // 행동 문구는 참가자의 높이와 무관하게 전장 상단 중앙의 여백을 사용합니다.
+            text.rectTransform.anchorMin = text.rectTransform.anchorMax = new Vector2(.5f, .75f);
             text.rectTransform.pivot = Vector2.one * .5f;
-            text.rectTransform.sizeDelta = new Vector2(150f, 38f);
-            text.rectTransform.anchoredPosition = new Vector2(0f, 82f);
+            text.rectTransform.sizeDelta = new Vector2(238f, 32f);
+            text.rectTransform.anchoredPosition = Vector2.zero;
             return text;
         }
         /// <summary>원본이 오른쪽을 향한다는 전제에서 수평 반전 뒤에도 이동 기울기가 유지되도록 각도를 계산합니다.</summary>

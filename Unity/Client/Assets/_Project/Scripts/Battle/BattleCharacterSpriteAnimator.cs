@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 
 namespace ProjectLimitless.Battle
 {
@@ -48,7 +50,104 @@ namespace ProjectLimitless.Battle
         private Sprite idleSprite;
         private bool defeated;
 
-        public bool IsConfigured => animator != null && animator.runtimeAnimatorController != null && image != null;
+        private AnimationClip playerAttack;
+        private AnimationClip playerSkill;
+        private AnimationClip playerHit;
+        private AnimationClip playerKo;
+        private AnimationClip activeClip;
+        private float clipTime;
+        private PlayableGraph playerGraph;
+        private AnimationPlayableOutput playerOutput;
+        private AnimationClipPlayable playerPlayable;
+
+        public bool IsConfigured => image != null && (playerAttack != null ||
+            (animator != null && animator.runtimeAnimatorController != null));
+        public bool IsPlayerMotionPlaying => playerAttack != null && activeClip != null && !defeated;
+
+        /// <summary>선택한 공식 외형 ID로 전투 클립만 연결하고, 필드에서 해석한 Idle을 그대로 보관합니다.</summary>
+        public static bool TryAttachPlayer(string appearanceId, Image targetImage, Sprite idle,
+            out BattleCharacterSpriteAnimator playback)
+        {
+            playback = null;
+            if (string.IsNullOrEmpty(appearanceId) || targetImage == null || idle == null) return false;
+            string path = $"PlayerCombatMotions/{appearanceId}";
+            var attack = Resources.Load<AnimationClip>($"{path}/Attack");
+            var skill = Resources.Load<AnimationClip>($"{path}/Skill");
+            var hit = Resources.Load<AnimationClip>($"{path}/Hit");
+            var ko = Resources.Load<AnimationClip>($"{path}/KO");
+            if (attack == null || skill == null || hit == null || ko == null) return false;
+
+            playback = targetImage.gameObject.AddComponent<BattleCharacterSpriteAnimator>();
+            playback.image = targetImage;
+            playback.idleSprite = idle;
+            playback.playerAttack = attack;
+            playback.playerSkill = skill;
+            playback.playerHit = hit;
+            playback.playerKo = ko;
+            playback.animator = targetImage.gameObject.AddComponent<Animator>();
+            playback.animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            playback.playerGraph = PlayableGraph.Create("PlayerBattleMotion");
+            playback.playerGraph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+            playback.playerOutput = AnimationPlayableOutput.Create(playback.playerGraph, "PlayerBattleSprite", playback.animator);
+            playback.playerGraph.Play();
+            return true;
+        }
+
+        private void Update()
+        {
+            if (activeClip == null) return;
+            clipTime += Time.deltaTime;
+            if (clipTime < activeClip.length)
+            {
+                SamplePlayerClip(clipTime);
+                return;
+            }
+
+            // 전투불능은 마지막 자세를 유지하고, 부활에서만 공식 Idle로 돌아갑니다.
+            if (defeated)
+            {
+                SamplePlayerClip(activeClip.length - .001f);
+                activeClip = null;
+            }
+            else PlayIdle();
+        }
+
+        private void PlayPlayerClip(AnimationClip clip)
+        {
+            ReleasePlayerClip();
+            activeClip = clip;
+            clipTime = 0f;
+            playerPlayable = AnimationClipPlayable.Create(playerGraph, clip);
+            playerOutput.SetSourcePlayable(playerPlayable);
+            SamplePlayerClip(0f);
+        }
+
+        private void SamplePlayerClip(float time)
+        {
+            playerPlayable.SetTime(time);
+            playerGraph.Evaluate(0f);
+        }
+
+        private void ReleasePlayerClip()
+        {
+            if (!playerPlayable.IsValid()) return;
+            playerOutput.SetSourcePlayable(Playable.Null);
+            playerGraph.DestroyPlayable(playerPlayable);
+            playerPlayable = default;
+        }
+
+        private void OnDestroy()
+        {
+            if (playerGraph.IsValid()) playerGraph.Destroy();
+        }
+
+        public void PlayRevive()
+        {
+            if (!IsConfigured) return;
+            defeated = false;
+            if (playerAttack == null) animator.ResetTrigger(DefeatTrigger);
+            PlayIdle();
+        }
         public bool IsDefeated => defeated;
 
         public static bool TryAttach(string characterId, Image targetImage,
@@ -97,6 +196,14 @@ namespace ProjectLimitless.Battle
         public void PlayIdle()
         {
             if (!IsConfigured || defeated) return;
+            if (playerAttack != null)
+            {
+                ReleasePlayerClip();
+                activeClip = null;
+                image.sprite = idleSprite;
+                return;
+            }
+
             animator.ResetTrigger(AttackTrigger);
             animator.ResetTrigger(GuardTrigger);
             animator.ResetTrigger(SkillTrigger);
@@ -111,16 +218,32 @@ namespace ProjectLimitless.Battle
         public void PlaySkill() => SetTrigger(SkillTrigger);
         public void PlayHit() => SetTrigger(HitTrigger);
 
+        // 기존 동료가 모션 없이 처리하던 스킬에는 플레이어 전용 클립만 추가합니다.
+        public void PlayPlayerSkill()
+        {
+            if (playerSkill != null && !defeated) PlayPlayerClip(playerSkill);
+        }
+
         public void PlayDefeat()
         {
             if (!IsConfigured || defeated) return;
             defeated = true;
-            animator.SetTrigger(DefeatTrigger);
+            if (playerKo != null) PlayPlayerClip(playerKo);
+            else animator.SetTrigger(DefeatTrigger);
         }
 
         private void SetTrigger(int trigger)
         {
             if (!IsConfigured || defeated) return;
+            if (playerAttack != null)
+            {
+                // 방어 원화는 별도 납품되지 않아 기존 방어 표시를 유지합니다.
+                if (trigger == AttackTrigger) PlayPlayerClip(playerAttack);
+                else if (trigger == SkillTrigger) PlayPlayerClip(playerSkill);
+                else if (trigger == HitTrigger) PlayPlayerClip(playerHit);
+                return;
+            }
+
             animator.SetTrigger(trigger);
         }
     }
